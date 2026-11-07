@@ -6,7 +6,7 @@ description: >
   from unresolved claims and experimental hypotheses.
 ---
 
-# Trace & Emergence Lab 证据审查 v0.1
+# Trace & Emergence Lab 证据审查 v0.2.1
 
 ## 输入与范围
 
@@ -21,9 +21,9 @@ description: >
 5. 用同一条规范记录生成证据表和模拟输入表。证据表的 Claim 分类描述陈述。模拟输入的证据状态描述实际值是否可确定。证据不足时，模拟输入值和证据状态均为 Unknown。候选值可写到独立的“实验假设”栏。核对两表中同一事项的状态，尤其是实际事件、发布时间和阅览情况。
 6. 入配置前复核三项：引文可定位并逐字匹配、空值语义及两表一致、独立确认有具体依据。不满足的字段列入“待人工审核”，保留 Unknown。明确现有材料允许比较的范围。
 
-## 输出
+## 默认输出
 
-- 首行写「证据审查 v0.1」，然后给证据表与模拟输入表。尽量合并重复说明。
+- 首行写「证据审查 v0.2.1」，然后给证据表与模拟输入表。尽量合并重复说明。
 - 证据表列：事项、分类、归档时间、所称事件时间、独立确认时间、来源编号及引文。
 - 模拟输入表列：字段、值、证据状态、来源编号、实验假设。仅任务单明确规定的配置和有充分证据的参数可给确定值。
 - 末尾给出“待人工审核”列表。请把列表中缺少依据的字段与可确认配置分开。
@@ -32,3 +32,32 @@ description: >
 
 - “用证据审查 Skill 核对 data/synthetic-evidence-e05.md。”
 - “用证据审查 Skill 把指定的社区演练记录整理为证据表和模拟输入表。”
+
+## 结构化模式
+
+任务包含 config-json 时，优先使用本节输出约定，返回一个 JSON 代码块。省略两张表和其他文字。最外层为对象：
+
+```json
+{
+  "schema": "trace-evidence-review/0.2.1",
+  "records": [
+    {
+      "id": "example_parameter",
+      "status": "UNKNOWN",
+      "value": null,
+      "event_time": {"applicable": true, "reported": [], "confirmed": null},
+      "sources": [],
+      "hypotheses": [],
+      "reason": "此处写判定依据"
+    }
+  ],
+  "config_record_ids": [],
+  "review_record_ids": []
+}
+```
+
+- 只处理任务指定的字段。id 用指定的字段名，一项一条。
+- status 只能为 CONSTRAINT（任务单明示的配置）、CONFIRMED（独立确认的观察值）或 UNKNOWN（适用但证据不足、冲突或独立性不明）。UNKNOWN 的 value 必须为 null。候选值放进 hypotheses，数量用 JSON 数字，时刻用 HH:MM 字符串。其他两类记录填写有证据的标量值。
+- event_time.applicable 是布尔值。任务目标、截止时间等定义项填 false，reported 为空数组，confirmed 为 null。实际事件填 true。时间未知用 null，保留报告时间时填 reported 元素 {"source_id":"记录编号","time":"HH:MM"}。confirmed 只填能独立确认的时刻。
+- sources 的每个元素为 {"source_id":"记录编号","quote":"同一行的连续原文","archived_at":"HH:MM"}。归档时间缺证可用 null。遇到转述和来源栏时，各取一个连续短片段。quote 不能把引号内的陈述和引号外的来源栏拼在一起。如果一个片段跨越引号，须原样保留中文开闭引号。提交前逐字回查每个 quote。reason 说明来源如何支持判定。仅有一致说法或转述时保留为 UNKNOWN。有独立采集依据时明确写出两条来源及其采集方式。
+- config_record_ids 只列 CONSTRAINT 或 CONFIRMED 的记录 ID。review_record_ids 列出所有 UNKNOWN 的记录 ID。两个数组不相交。无法定位依据的记录进人工审核。
