@@ -1,0 +1,29 @@
+# DeepWorks local runtime. Track the project skill, not the generated workspace.
+/opencode.jsonc
+/.opencode/*
+!/.opencode/skills/
+/.opencode/skills/*
+!/.opencode/skills/trace-evidence-review/
+/.opencode/skills/trace-evidence-review/*
+!/.opencode/skills/trace-evidence-review/SKILL.md
+/.deepworks/
+
+# Private inputs and local credentials
+/data/private/
+/data/raw/
+/reports/private/
+.env
+.env.*
+!.env.example
+
+# Python and editor caches
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
