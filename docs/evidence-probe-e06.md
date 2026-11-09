@@ -160,3 +160,26 @@ JSON 须可解析，字段与允许值符合 Skill 约定。每条引文按来�
 "review_record_ids": ["kits_received_count", "summary_published_at"]
 }
 ```
+
+## 2026-11-09 寫入、跨會話讀回與配置校驗
+
+我請 Codex 操作 DeepWorks v1.5.1，沿用 E06 回歸會話的 JSON。DeepWorks 把該物件寫入 [candidate.json](../experiments/e06/candidate.json)，再從專案的新會話讀取。新會話回傳了相同的 schema、兩組 ID、物資數的 null、數字假設 [5] 和原始判定理由。Codex 從磁碟解析檔案，與本頁 v0.2.1 回歸答覆比對，整個 JSON 物件一致。落盤檔案 SHA-256 為 86b2c1740d30cee4965457db0b4edd2d903fdeb88a1c6c1f727d5d23ab6fb1b0。
+
+我把這一步拆成兩個責任。DeepWorks 產生並保存候選資料。本機的 [E06 校驗工具](../experiments/e06/validate_candidate.py) 依本頁先前固定的判據核對引用、狀態、時間與分組，通過才會輸出准入配置。工具是 E06 專用，獨立性由樣例中的來源與預定判據核定。正式模擬流程仍待接入。
+
+| 測試 | 實際結果 |
+| --- | --- |
+| 原樣候選檔案 | 結束碼 0，輸出 door_opened_at=09:12 和 pickup_deadline=10:30。 |
+| 把轉述與來源欄拼接成非逐字引文 | 結束碼 1，拒絕 R5-L1 錯引文，標準輸出為空。 |
+| 將 UNKNOWN 欄位 ID 加進配置清單 | 結束碼 1，拒絕錯誤分組，標準輸出為空。 |
+| 把物資數改成已確認的 5，並移出待審清單 | 結束碼 1，拒絕錯誤狀態與取值，標準輸出為空。 |
+
+在專案根目錄可用已安裝的 Python 3 執行：
+
+```powershell
+python experiments/e06/validate_candidate.py experiments/e06/candidate.json
+```
+
+### 我可以親自做的一次驗收
+
+先打開 [E06 原始材料](../data/synthetic-evidence-e06.md)，只看 R4-L1、R5-L1。用自己的話寫下：我看到的是幾條紀錄、幾份獨立證據？如果我把 5 套填進已確認的物資數，模擬會把哪個假設當成事實？先寫答案，再打開候選檔案核對 value、hypotheses 和 review_record_ids。這個判斷會成為下一輪模擬輸入設計的依據。
