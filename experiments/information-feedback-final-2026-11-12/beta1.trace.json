@@ -1,0 +1,5703 @@
+{
+ "schema": "information-feedback-trace/0.1",
+ "model_version": "0.1.1",
+ "technical_probe": true,
+ "parameters": {
+  "N": 12,
+  "rounds": 10,
+  "seed": 0,
+  "beta": 1.0,
+  "q": 0.8,
+  "test_profile": null
+ },
+ "materials": {
+  "path": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\data\\drafts\\venue-hidden-profile-v0.1.md",
+  "sha256": "2ffda5d74dc7fba9e44719c6564b17a0ef4eecdbb1abeae46c15a72dbd2849fe"
+ },
+ "clues": [
+  {
+   "clue_id": "clue-01",
+   "source_id": "C1-L1",
+   "vector": {
+    "A": 4,
+    "B": 1,
+    "C": 2
+   }
+  },
+  {
+   "clue_id": "clue-02",
+   "source_id": "C2-L1",
+   "vector": {
+    "A": 3,
+    "B": 1,
+    "C": 1
+   }
+  },
+  {
+   "clue_id": "clue-03",
+   "source_id": "C3-L1",
+   "vector": {
+    "A": 3,
+    "B": 1,
+    "C": 1
+   }
+  },
+  {
+   "clue_id": "clue-04",
+   "source_id": "P1-L1",
+   "vector": {
+    "A": 0,
+    "B": 2,
+    "C": 0
+   }
+  },
+  {
+   "clue_id": "clue-05",
+   "source_id": "P2-L1",
+   "vector": {
+    "A": 0,
+    "B": 2,
+    "C": 0
+   }
+  },
+  {
+   "clue_id": "clue-06",
+   "source_id": "P3-L1",
+   "vector": {
+    "A": 0,
+    "B": 2,
+    "C": 0
+   }
+  },
+  {
+   "clue_id": "clue-07",
+   "source_id": "P4-L1",
+   "vector": {
+    "A": 0,
+    "B": 2,
+    "C": 0
+   }
+  },
+  {
+   "clue_id": "clue-08",
+   "source_id": "P5-L1",
+   "vector": {
+    "A": 0,
+    "B": 2,
+    "C": 0
+   }
+  },
+  {
+   "clue_id": "clue-09",
+   "source_id": "P6-L1",
+   "vector": {
+    "A": 0,
+    "B": 2,
+    "C": 0
+   }
+  }
+ ],
+ "role_ids": [
+  "role-00",
+  "role-01",
+  "role-02",
+  "role-03",
+  "role-04",
+  "role-05",
+  "role-06",
+  "role-07",
+  "role-08",
+  "role-09",
+  "role-10",
+  "role-11"
+ ],
+ "t0": {
+  "states": {
+   "role-00": {
+    "role": "role-00",
+    "k": 4,
+    "b": 4,
+    "K": [
+     "clue-01",
+     "clue-02",
+     "clue-03",
+     "clue-04"
+    ],
+    "B": [
+     "clue-01",
+     "clue-02",
+     "clue-03",
+     "clue-04"
+    ],
+    "received": 0,
+    "new_distinct": 0,
+    "duplicates": 0,
+    "adopted_new": 0,
+    "scores": {
+     "A": 10,
+     "B": 5,
+     "C": 4
+    },
+    "vote": "A"
+   },
+   "role-01": {
+    "role": "role-01",
+    "k": 4,
+    "b": 4,
+    "K": [
+     "clue-01",
+     "clue-02",
+     "clue-03",
+     "clue-04"
+    ],
+    "B": [
+     "clue-01",
+     "clue-02",
+     "clue-03",
+     "clue-04"
+    ],
+    "received": 0,
+    "new_distinct": 0,
+    "duplicates": 0,
+    "adopted_new": 0,
+    "scores": {
+     "A": 10,
+     "B": 5,
+     "C": 4
+    },
+    "vote": "A"
+   },
+   "role-02": {
+    "role": "role-02",
+    "k": 4,
+    "b": 4,
+    "K": [
+     "clue-01",
+     "clue-02",
+     "clue-03",
+     "clue-05"
+    ],
+    "B": [
+     "clue-01",
+     "clue-02",
+     "clue-03",
+     "clue-05"
+    ],
+    "received": 0,
+    "new_distinct": 0,
+    "duplicates": 0,
+    "adopted_new": 0,
+    "scores": {
+     "A": 10,
+     "B": 5,
+     "C": 4
+    },
+    "vote": "A"
+   },
+   "role-03": {
+    "role": "role-03",
+    "k": 4,
+    "b": 4,
+    "K": [
+     "clue-01",
+     "clue-02",
+     "clue-03",
+     "clue-05"
+    ],
+    "B": [
+     "clue-01",
+     "clue-02",
+     "clue-03",
+     "clue-05"
+    ],
+    "received": 0,
+    "new_distinct": 0,
+    "duplicates": 0,
+    "adopted_new": 0,
+    "scores": {
+     "A": 10,
+     "B": 5,
+     "C": 4
+    },
+    "vote": "A"
+   },
+   "role-04": {
+    "role": "role-04",
+    "k": 4,
+    "b": 4,
+    "K": [
+     "clue-01",
+     "clue-02",
+     "clue-03",
+     "clue-06"
+    ],
+    "B": [
+     "clue-01",
+     "clue-02",
+     "clue-03",
+     "clue-06"
+    ],
+    "received": 0,
+    "new_distinct": 0,
+    "duplicates": 0,
+    "adopted_new": 0,
+    "scores": {
+     "A": 10,
+     "B": 5,
+     "C": 4
+    },
+    "vote": "A"
+   },
+   "role-05": {
+    "role": "role-05",
+    "k": 4,
+    "b": 4,
+    "K": [
+     "clue-01",
+     "clue-02",
+     "clue-03",
+     "clue-06"
+    ],
+    "B": [
+     "clue-01",
+     "clue-02",
+     "clue-03",
+     "clue-06"
+    ],
+    "received": 0,
+    "new_distinct": 0,
+    "duplicates": 0,
+    "adopted_new": 0,
+    "scores": {
+     "A": 10,
+     "B": 5,
+     "C": 4
+    },
+    "vote": "A"
+   },
+   "role-06": {
+    "role": "role-06",
+    "k": 4,
+    "b": 4,
+    "K": [
+     "clue-01",
+     "clue-02",
+     "clue-03",
+     "clue-07"
+    ],
+    "B": [
+     "clue-01",
+     "clue-02",
+     "clue-03",
+     "clue-07"
+    ],
+    "received": 0,
+    "new_distinct": 0,
+    "duplicates": 0,
+    "adopted_new": 0,
+    "scores": {
+     "A": 10,
+     "B": 5,
+     "C": 4
+    },
+    "vote": "A"
+   },
+   "role-07": {
+    "role": "role-07",
+    "k": 4,
+    "b": 4,
+    "K": [
+     "clue-01",
+     "clue-02",
+     "clue-03",
+     "clue-07"
+    ],
+    "B": [
+     "clue-01",
+     "clue-02",
+     "clue-03",
+     "clue-07"
+    ],
+    "received": 0,
+    "new_distinct": 0,
+    "duplicates": 0,
+    "adopted_new": 0,
+    "scores": {
+     "A": 10,
+     "B": 5,
+     "C": 4
+    },
+    "vote": "A"
+   },
+   "role-08": {
+    "role": "role-08",
+    "k": 4,
+    "b": 4,
+    "K": [
+     "clue-01",
+     "clue-02",
+     "clue-03",
+     "clue-08"
+    ],
+    "B": [
+     "clue-01",
+     "clue-02",
+     "clue-03",
+     "clue-08"
+    ],
+    "received": 0,
+    "new_distinct": 0,
+    "duplicates": 0,
+    "adopted_new": 0,
+    "scores": {
+     "A": 10,
+     "B": 5,
+     "C": 4
+    },
+    "vote": "A"
+   },
+   "role-09": {
+    "role": "role-09",
+    "k": 4,
+    "b": 4,
+    "K": [
+     "clue-01",
+     "clue-02",
+     "clue-03",
+     "clue-08"
+    ],
+    "B": [
+     "clue-01",
+     "clue-02",
+     "clue-03",
+     "clue-08"
+    ],
+    "received": 0,
+    "new_distinct": 0,
+    "duplicates": 0,
+    "adopted_new": 0,
+    "scores": {
+     "A": 10,
+     "B": 5,
+     "C": 4
+    },
+    "vote": "A"
+   },
+   "role-10": {
+    "role": "role-10",
+    "k": 4,
+    "b": 4,
+    "K": [
+     "clue-01",
+     "clue-02",
+     "clue-03",
+     "clue-09"
+    ],
+    "B": [
+     "clue-01",
+     "clue-02",
+     "clue-03",
+     "clue-09"
+    ],
+    "received": 0,
+    "new_distinct": 0,
+    "duplicates": 0,
+    "adopted_new": 0,
+    "scores": {
+     "A": 10,
+     "B": 5,
+     "C": 4
+    },
+    "vote": "A"
+   },
+   "role-11": {
+    "role": "role-11",
+    "k": 4,
+    "b": 4,
+    "K": [
+     "clue-01",
+     "clue-02",
+     "clue-03",
+     "clue-09"
+    ],
+    "B": [
+     "clue-01",
+     "clue-02",
+     "clue-03",
+     "clue-09"
+    ],
+    "received": 0,
+    "new_distinct": 0,
+    "duplicates": 0,
+    "adopted_new": 0,
+    "scores": {
+     "A": 10,
+     "B": 5,
+     "C": 4
+    },
+    "vote": "A"
+   }
+  },
+  "aggregates": {
+   "t": 0,
+   "mean_k": 4.0,
+   "gini_k": 0.0,
+   "std_k": 0.0,
+   "population": 12,
+   "llm_participants": 0,
+   "senders_active": 0,
+   "receivers_active": 0,
+   "state_changed_roles": 0,
+   "voting_roles": 12
+  }
+ },
+ "rounds": [
+  {
+   "t": 1,
+   "messages": [
+    {
+     "t": 1,
+     "sender": "role-00",
+     "receiver": "role-10",
+     "clue_id": "clue-02",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.09090909090909091,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 1,
+     "sender": "role-01",
+     "receiver": "role-02",
+     "clue_id": "clue-02",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.09090909090909091,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 1,
+     "sender": "role-02",
+     "receiver": "role-01",
+     "clue_id": "clue-01",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.09090909090909091,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 1,
+     "sender": "role-03",
+     "receiver": "role-11",
+     "clue_id": "clue-02",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.09090909090909091,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 1,
+     "sender": "role-04",
+     "receiver": "role-06",
+     "clue_id": "clue-01",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.09090909090909091,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 1,
+     "sender": "role-05",
+     "receiver": "role-07",
+     "clue_id": "clue-06",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.09090909090909091,
+     "was_new_at_round_start": true,
+     "is_first_delivery_this_round": true,
+     "adopt_judged": true,
+     "adopt_outcome": true
+    },
+    {
+     "t": 1,
+     "sender": "role-06",
+     "receiver": "role-01",
+     "clue_id": "clue-01",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.09090909090909091,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 1,
+     "sender": "role-07",
+     "receiver": "role-11",
+     "clue_id": "clue-01",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.09090909090909091,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 1,
+     "sender": "role-08",
+     "receiver": "role-01",
+     "clue_id": "clue-02",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.09090909090909091,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 1,
+     "sender": "role-09",
+     "receiver": "role-04",
+     "clue_id": "clue-03",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.09090909090909091,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 1,
+     "sender": "role-10",
+     "receiver": "role-06",
+     "clue_id": "clue-03",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.09090909090909091,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 1,
+     "sender": "role-11",
+     "receiver": "role-05",
+     "clue_id": "clue-09",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.09090909090909091,
+     "was_new_at_round_start": true,
+     "is_first_delivery_this_round": true,
+     "adopt_judged": true,
+     "adopt_outcome": true
+    }
+   ],
+   "aggregates": {
+    "t": 1,
+    "mean_k": 4.166666666666667,
+    "gini_k": 0.03333333333333333,
+    "std_k": 0.37267799624996495,
+    "population": 12,
+    "llm_participants": 0,
+    "senders_active": 12,
+    "receivers_active": 8,
+    "state_changed_roles": 2,
+    "voting_roles": 12
+   },
+   "states": {
+    "role-00": {
+     "role": "role-00",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-01": {
+     "role": "role-01",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04"
+     ],
+     "received": 3,
+     "new_distinct": 0,
+     "duplicates": 3,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-02": {
+     "role": "role-02",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-03": {
+     "role": "role-03",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-04": {
+     "role": "role-04",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-05": {
+     "role": "role-05",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-09"
+     ],
+     "received": 1,
+     "new_distinct": 1,
+     "duplicates": 0,
+     "adopted_new": 1,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-06": {
+     "role": "role-06",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-07"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-07"
+     ],
+     "received": 2,
+     "new_distinct": 0,
+     "duplicates": 2,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-07": {
+     "role": "role-07",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-07"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-07"
+     ],
+     "received": 1,
+     "new_distinct": 1,
+     "duplicates": 0,
+     "adopted_new": 1,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-08": {
+     "role": "role-08",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-09": {
+     "role": "role-09",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-10": {
+     "role": "role-10",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-09"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-11": {
+     "role": "role-11",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-09"
+     ],
+     "received": 2,
+     "new_distinct": 0,
+     "duplicates": 2,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    }
+   }
+  },
+  {
+   "t": 2,
+   "messages": [
+    {
+     "t": 2,
+     "sender": "role-00",
+     "receiver": "role-02",
+     "clue_id": "clue-01",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.08771929824561403,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 2,
+     "sender": "role-01",
+     "receiver": "role-04",
+     "clue_id": "clue-04",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.08771929824561403,
+     "was_new_at_round_start": true,
+     "is_first_delivery_this_round": true,
+     "adopt_judged": true,
+     "adopt_outcome": true
+    },
+    {
+     "t": 2,
+     "sender": "role-02",
+     "receiver": "role-10",
+     "clue_id": "clue-02",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.08771929824561403,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 2,
+     "sender": "role-03",
+     "receiver": "role-08",
+     "clue_id": "clue-01",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.08771929824561403,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 2,
+     "sender": "role-04",
+     "receiver": "role-00",
+     "clue_id": "clue-02",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.08771929824561403,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 2,
+     "sender": "role-05",
+     "receiver": "role-02",
+     "clue_id": "clue-02",
+     "k_sender": 5,
+     "k_receiver": 4,
+     "p_selected": 0.08928571428571429,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 2,
+     "sender": "role-06",
+     "receiver": "role-04",
+     "clue_id": "clue-01",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.08771929824561403,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 2,
+     "sender": "role-07",
+     "receiver": "role-04",
+     "clue_id": "clue-03",
+     "k_sender": 5,
+     "k_receiver": 4,
+     "p_selected": 0.08928571428571429,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 2,
+     "sender": "role-08",
+     "receiver": "role-04",
+     "clue_id": "clue-03",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.08771929824561403,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 2,
+     "sender": "role-09",
+     "receiver": "role-00",
+     "clue_id": "clue-08",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.08771929824561403,
+     "was_new_at_round_start": true,
+     "is_first_delivery_this_round": true,
+     "adopt_judged": true,
+     "adopt_outcome": true
+    },
+    {
+     "t": 2,
+     "sender": "role-10",
+     "receiver": "role-08",
+     "clue_id": "clue-03",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.08771929824561403,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 2,
+     "sender": "role-11",
+     "receiver": "role-09",
+     "clue_id": "clue-02",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.08771929824561403,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    }
+   ],
+   "aggregates": {
+    "t": 2,
+    "mean_k": 4.333333333333333,
+    "gini_k": 0.05128205128205128,
+    "std_k": 0.4714045207910317,
+    "population": 12,
+    "llm_participants": 0,
+    "senders_active": 12,
+    "receivers_active": 6,
+    "state_changed_roles": 2,
+    "voting_roles": 12
+   },
+   "states": {
+    "role-00": {
+     "role": "role-00",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-08"
+     ],
+     "received": 2,
+     "new_distinct": 1,
+     "duplicates": 1,
+     "adopted_new": 1,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-01": {
+     "role": "role-01",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-02": {
+     "role": "role-02",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05"
+     ],
+     "received": 2,
+     "new_distinct": 0,
+     "duplicates": 2,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-03": {
+     "role": "role-03",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-04": {
+     "role": "role-04",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-06"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-06"
+     ],
+     "received": 4,
+     "new_distinct": 1,
+     "duplicates": 3,
+     "adopted_new": 1,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-05": {
+     "role": "role-05",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-09"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-06": {
+     "role": "role-06",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-07"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-07"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-07": {
+     "role": "role-07",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-07"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-07"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-08": {
+     "role": "role-08",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "received": 2,
+     "new_distinct": 0,
+     "duplicates": 2,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-09": {
+     "role": "role-09",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-10": {
+     "role": "role-10",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-09"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-11": {
+     "role": "role-11",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-09"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    }
+   }
+  },
+  {
+   "t": 3,
+   "messages": [
+    {
+     "t": 3,
+     "sender": "role-00",
+     "receiver": "role-05",
+     "clue_id": "clue-08",
+     "k_sender": 5,
+     "k_receiver": 5,
+     "p_selected": 0.10344827586206896,
+     "was_new_at_round_start": true,
+     "is_first_delivery_this_round": true,
+     "adopt_judged": true,
+     "adopt_outcome": true
+    },
+    {
+     "t": 3,
+     "sender": "role-01",
+     "receiver": "role-03",
+     "clue_id": "clue-01",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.0847457627118644,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 3,
+     "sender": "role-02",
+     "receiver": "role-00",
+     "clue_id": "clue-01",
+     "k_sender": 4,
+     "k_receiver": 5,
+     "p_selected": 0.1016949152542373,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 3,
+     "sender": "role-03",
+     "receiver": "role-00",
+     "clue_id": "clue-03",
+     "k_sender": 4,
+     "k_receiver": 5,
+     "p_selected": 0.1016949152542373,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 3,
+     "sender": "role-04",
+     "receiver": "role-00",
+     "clue_id": "clue-02",
+     "k_sender": 5,
+     "k_receiver": 5,
+     "p_selected": 0.10344827586206896,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 3,
+     "sender": "role-05",
+     "receiver": "role-06",
+     "clue_id": "clue-06",
+     "k_sender": 5,
+     "k_receiver": 4,
+     "p_selected": 0.08620689655172414,
+     "was_new_at_round_start": true,
+     "is_first_delivery_this_round": true,
+     "adopt_judged": true,
+     "adopt_outcome": false
+    },
+    {
+     "t": 3,
+     "sender": "role-06",
+     "receiver": "role-01",
+     "clue_id": "clue-03",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.0847457627118644,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 3,
+     "sender": "role-07",
+     "receiver": "role-01",
+     "clue_id": "clue-01",
+     "k_sender": 5,
+     "k_receiver": 4,
+     "p_selected": 0.08620689655172414,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 3,
+     "sender": "role-08",
+     "receiver": "role-06",
+     "clue_id": "clue-03",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.0847457627118644,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 3,
+     "sender": "role-09",
+     "receiver": "role-02",
+     "clue_id": "clue-03",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.0847457627118644,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 3,
+     "sender": "role-10",
+     "receiver": "role-07",
+     "clue_id": "clue-09",
+     "k_sender": 4,
+     "k_receiver": 5,
+     "p_selected": 0.1016949152542373,
+     "was_new_at_round_start": true,
+     "is_first_delivery_this_round": true,
+     "adopt_judged": true,
+     "adopt_outcome": true
+    },
+    {
+     "t": 3,
+     "sender": "role-11",
+     "receiver": "role-06",
+     "clue_id": "clue-03",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.0847457627118644,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    }
+   ],
+   "aggregates": {
+    "t": 3,
+    "mean_k": 4.583333333333333,
+    "gini_k": 0.08333333333333333,
+    "std_k": 0.7592027982620249,
+    "population": 12,
+    "llm_participants": 0,
+    "senders_active": 12,
+    "receivers_active": 7,
+    "state_changed_roles": 3,
+    "voting_roles": 12
+   },
+   "states": {
+    "role-00": {
+     "role": "role-00",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-08"
+     ],
+     "received": 3,
+     "new_distinct": 0,
+     "duplicates": 3,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-01": {
+     "role": "role-01",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04"
+     ],
+     "received": 2,
+     "new_distinct": 0,
+     "duplicates": 2,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-02": {
+     "role": "role-02",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-03": {
+     "role": "role-03",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-04": {
+     "role": "role-04",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-06"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-06"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-05": {
+     "role": "role-05",
+     "k": 6,
+     "b": 6,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-08",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-08",
+      "clue-09"
+     ],
+     "received": 1,
+     "new_distinct": 1,
+     "duplicates": 0,
+     "adopted_new": 1,
+     "scores": {
+      "A": 10,
+      "B": 9,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-06": {
+     "role": "role-06",
+     "k": 5,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-07"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-07"
+     ],
+     "received": 3,
+     "new_distinct": 1,
+     "duplicates": 2,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-07": {
+     "role": "role-07",
+     "k": 6,
+     "b": 6,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-07",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-07",
+      "clue-09"
+     ],
+     "received": 1,
+     "new_distinct": 1,
+     "duplicates": 0,
+     "adopted_new": 1,
+     "scores": {
+      "A": 10,
+      "B": 9,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-08": {
+     "role": "role-08",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-09": {
+     "role": "role-09",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-10": {
+     "role": "role-10",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-09"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-11": {
+     "role": "role-11",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-09"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    }
+   }
+  },
+  {
+   "t": 4,
+   "messages": [
+    {
+     "t": 4,
+     "sender": "role-00",
+     "receiver": "role-06",
+     "clue_id": "clue-02",
+     "k_sender": 5,
+     "k_receiver": 5,
+     "p_selected": 0.09836065573770492,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 4,
+     "sender": "role-01",
+     "receiver": "role-09",
+     "clue_id": "clue-04",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.08064516129032258,
+     "was_new_at_round_start": true,
+     "is_first_delivery_this_round": true,
+     "adopt_judged": true,
+     "adopt_outcome": false
+    },
+    {
+     "t": 4,
+     "sender": "role-02",
+     "receiver": "role-07",
+     "clue_id": "clue-01",
+     "k_sender": 4,
+     "k_receiver": 6,
+     "p_selected": 0.11290322580645161,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 4,
+     "sender": "role-03",
+     "receiver": "role-06",
+     "clue_id": "clue-01",
+     "k_sender": 4,
+     "k_receiver": 5,
+     "p_selected": 0.0967741935483871,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 4,
+     "sender": "role-04",
+     "receiver": "role-07",
+     "clue_id": "clue-06",
+     "k_sender": 5,
+     "k_receiver": 6,
+     "p_selected": 0.11475409836065574,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 4,
+     "sender": "role-05",
+     "receiver": "role-10",
+     "clue_id": "clue-09",
+     "k_sender": 6,
+     "k_receiver": 4,
+     "p_selected": 0.08333333333333333,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 4,
+     "sender": "role-06",
+     "receiver": "role-11",
+     "clue_id": "clue-01",
+     "k_sender": 5,
+     "k_receiver": 4,
+     "p_selected": 0.08196721311475409,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 4,
+     "sender": "role-07",
+     "receiver": "role-02",
+     "clue_id": "clue-09",
+     "k_sender": 6,
+     "k_receiver": 4,
+     "p_selected": 0.08333333333333333,
+     "was_new_at_round_start": true,
+     "is_first_delivery_this_round": true,
+     "adopt_judged": true,
+     "adopt_outcome": true
+    },
+    {
+     "t": 4,
+     "sender": "role-08",
+     "receiver": "role-05",
+     "clue_id": "clue-03",
+     "k_sender": 4,
+     "k_receiver": 6,
+     "p_selected": 0.11290322580645161,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 4,
+     "sender": "role-09",
+     "receiver": "role-00",
+     "clue_id": "clue-01",
+     "k_sender": 4,
+     "k_receiver": 5,
+     "p_selected": 0.0967741935483871,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 4,
+     "sender": "role-10",
+     "receiver": "role-03",
+     "clue_id": "clue-03",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.08064516129032258,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 4,
+     "sender": "role-11",
+     "receiver": "role-05",
+     "clue_id": "clue-01",
+     "k_sender": 4,
+     "k_receiver": 6,
+     "p_selected": 0.11290322580645161,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    }
+   ],
+   "aggregates": {
+    "t": 4,
+    "mean_k": 4.75,
+    "gini_k": 0.0804093567251462,
+    "std_k": 0.7216878364870322,
+    "population": 12,
+    "llm_participants": 0,
+    "senders_active": 12,
+    "receivers_active": 9,
+    "state_changed_roles": 2,
+    "voting_roles": 12
+   },
+   "states": {
+    "role-00": {
+     "role": "role-00",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-08"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-01": {
+     "role": "role-01",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-02": {
+     "role": "role-02",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05",
+      "clue-09"
+     ],
+     "received": 1,
+     "new_distinct": 1,
+     "duplicates": 0,
+     "adopted_new": 1,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-03": {
+     "role": "role-03",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-04": {
+     "role": "role-04",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-06"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-06"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-05": {
+     "role": "role-05",
+     "k": 6,
+     "b": 6,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-08",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-08",
+      "clue-09"
+     ],
+     "received": 2,
+     "new_distinct": 0,
+     "duplicates": 2,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 9,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-06": {
+     "role": "role-06",
+     "k": 5,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-07"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-07"
+     ],
+     "received": 2,
+     "new_distinct": 0,
+     "duplicates": 2,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-07": {
+     "role": "role-07",
+     "k": 6,
+     "b": 6,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-07",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-07",
+      "clue-09"
+     ],
+     "received": 2,
+     "new_distinct": 0,
+     "duplicates": 2,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 9,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-08": {
+     "role": "role-08",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-09": {
+     "role": "role-09",
+     "k": 5,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "received": 1,
+     "new_distinct": 1,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-10": {
+     "role": "role-10",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-09"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-11": {
+     "role": "role-11",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-09"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    }
+   }
+  },
+  {
+   "t": 5,
+   "messages": [
+    {
+     "t": 5,
+     "sender": "role-00",
+     "receiver": "role-11",
+     "clue_id": "clue-03",
+     "k_sender": 5,
+     "k_receiver": 4,
+     "p_selected": 0.07936507936507936,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 5,
+     "sender": "role-01",
+     "receiver": "role-03",
+     "clue_id": "clue-04",
+     "k_sender": 4,
+     "k_receiver": 4,
+     "p_selected": 0.078125,
+     "was_new_at_round_start": true,
+     "is_first_delivery_this_round": true,
+     "adopt_judged": true,
+     "adopt_outcome": true
+    },
+    {
+     "t": 5,
+     "sender": "role-02",
+     "receiver": "role-05",
+     "clue_id": "clue-02",
+     "k_sender": 5,
+     "k_receiver": 6,
+     "p_selected": 0.1111111111111111,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 5,
+     "sender": "role-03",
+     "receiver": "role-02",
+     "clue_id": "clue-03",
+     "k_sender": 4,
+     "k_receiver": 5,
+     "p_selected": 0.09375,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 5,
+     "sender": "role-04",
+     "receiver": "role-11",
+     "clue_id": "clue-04",
+     "k_sender": 5,
+     "k_receiver": 4,
+     "p_selected": 0.07936507936507936,
+     "was_new_at_round_start": true,
+     "is_first_delivery_this_round": true,
+     "adopt_judged": true,
+     "adopt_outcome": true
+    },
+    {
+     "t": 5,
+     "sender": "role-05",
+     "receiver": "role-03",
+     "clue_id": "clue-06",
+     "k_sender": 6,
+     "k_receiver": 4,
+     "p_selected": 0.08064516129032258,
+     "was_new_at_round_start": true,
+     "is_first_delivery_this_round": true,
+     "adopt_judged": true,
+     "adopt_outcome": true
+    },
+    {
+     "t": 5,
+     "sender": "role-06",
+     "receiver": "role-03",
+     "clue_id": "clue-07",
+     "k_sender": 5,
+     "k_receiver": 4,
+     "p_selected": 0.07936507936507936,
+     "was_new_at_round_start": true,
+     "is_first_delivery_this_round": true,
+     "adopt_judged": true,
+     "adopt_outcome": true
+    },
+    {
+     "t": 5,
+     "sender": "role-07",
+     "receiver": "role-06",
+     "clue_id": "clue-07",
+     "k_sender": 6,
+     "k_receiver": 5,
+     "p_selected": 0.0967741935483871,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 5,
+     "sender": "role-08",
+     "receiver": "role-07",
+     "clue_id": "clue-02",
+     "k_sender": 4,
+     "k_receiver": 6,
+     "p_selected": 0.109375,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 5,
+     "sender": "role-09",
+     "receiver": "role-03",
+     "clue_id": "clue-01",
+     "k_sender": 5,
+     "k_receiver": 4,
+     "p_selected": 0.07936507936507936,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 5,
+     "sender": "role-10",
+     "receiver": "role-09",
+     "clue_id": "clue-01",
+     "k_sender": 4,
+     "k_receiver": 5,
+     "p_selected": 0.09375,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 5,
+     "sender": "role-11",
+     "receiver": "role-05",
+     "clue_id": "clue-09",
+     "k_sender": 4,
+     "k_receiver": 6,
+     "p_selected": 0.109375,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    }
+   ],
+   "aggregates": {
+    "t": 5,
+    "mean_k": 5.083333333333333,
+    "gini_k": 0.08879781420765027,
+    "std_k": 0.8620067027323833,
+    "population": 12,
+    "llm_participants": 0,
+    "senders_active": 12,
+    "receivers_active": 7,
+    "state_changed_roles": 2,
+    "voting_roles": 12
+   },
+   "states": {
+    "role-00": {
+     "role": "role-00",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-08"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-01": {
+     "role": "role-01",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-02": {
+     "role": "role-02",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05",
+      "clue-09"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-03": {
+     "role": "role-03",
+     "k": 7,
+     "b": 7,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-05",
+      "clue-06",
+      "clue-07"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-05",
+      "clue-06",
+      "clue-07"
+     ],
+     "received": 4,
+     "new_distinct": 3,
+     "duplicates": 1,
+     "adopted_new": 3,
+     "scores": {
+      "A": 10,
+      "B": 11,
+      "C": 4
+     },
+     "vote": "B"
+    },
+    "role-04": {
+     "role": "role-04",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-06"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-06"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-05": {
+     "role": "role-05",
+     "k": 6,
+     "b": 6,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-08",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-08",
+      "clue-09"
+     ],
+     "received": 2,
+     "new_distinct": 0,
+     "duplicates": 2,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 9,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-06": {
+     "role": "role-06",
+     "k": 5,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-07"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-07"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-07": {
+     "role": "role-07",
+     "k": 6,
+     "b": 6,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-07",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-07",
+      "clue-09"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 9,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-08": {
+     "role": "role-08",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-09": {
+     "role": "role-09",
+     "k": 5,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-10": {
+     "role": "role-10",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-09"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-11": {
+     "role": "role-11",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-09"
+     ],
+     "received": 2,
+     "new_distinct": 1,
+     "duplicates": 1,
+     "adopted_new": 1,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    }
+   }
+  },
+  {
+   "t": 6,
+   "messages": [
+    {
+     "t": 6,
+     "sender": "role-00",
+     "receiver": "role-03",
+     "clue_id": "clue-02",
+     "k_sender": 5,
+     "k_receiver": 7,
+     "p_selected": 0.11940298507462686,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 6,
+     "sender": "role-01",
+     "receiver": "role-03",
+     "clue_id": "clue-03",
+     "k_sender": 4,
+     "k_receiver": 7,
+     "p_selected": 0.11764705882352941,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 6,
+     "sender": "role-02",
+     "receiver": "role-00",
+     "clue_id": "clue-01",
+     "k_sender": 5,
+     "k_receiver": 5,
+     "p_selected": 0.08955223880597014,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 6,
+     "sender": "role-03",
+     "receiver": "role-07",
+     "clue_id": "clue-05",
+     "k_sender": 7,
+     "k_receiver": 6,
+     "p_selected": 0.1076923076923077,
+     "was_new_at_round_start": true,
+     "is_first_delivery_this_round": true,
+     "adopt_judged": true,
+     "adopt_outcome": true
+    },
+    {
+     "t": 6,
+     "sender": "role-04",
+     "receiver": "role-03",
+     "clue_id": "clue-04",
+     "k_sender": 5,
+     "k_receiver": 7,
+     "p_selected": 0.11940298507462686,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 6,
+     "sender": "role-05",
+     "receiver": "role-07",
+     "clue_id": "clue-08",
+     "k_sender": 6,
+     "k_receiver": 6,
+     "p_selected": 0.10606060606060606,
+     "was_new_at_round_start": true,
+     "is_first_delivery_this_round": true,
+     "adopt_judged": true,
+     "adopt_outcome": true
+    },
+    {
+     "t": 6,
+     "sender": "role-06",
+     "receiver": "role-11",
+     "clue_id": "clue-06",
+     "k_sender": 5,
+     "k_receiver": 5,
+     "p_selected": 0.08955223880597014,
+     "was_new_at_round_start": true,
+     "is_first_delivery_this_round": true,
+     "adopt_judged": true,
+     "adopt_outcome": false
+    },
+    {
+     "t": 6,
+     "sender": "role-07",
+     "receiver": "role-04",
+     "clue_id": "clue-03",
+     "k_sender": 6,
+     "k_receiver": 5,
+     "p_selected": 0.09090909090909091,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 6,
+     "sender": "role-08",
+     "receiver": "role-07",
+     "clue_id": "clue-01",
+     "k_sender": 4,
+     "k_receiver": 6,
+     "p_selected": 0.10294117647058823,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 6,
+     "sender": "role-09",
+     "receiver": "role-08",
+     "clue_id": "clue-01",
+     "k_sender": 5,
+     "k_receiver": 4,
+     "p_selected": 0.07462686567164178,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 6,
+     "sender": "role-10",
+     "receiver": "role-00",
+     "clue_id": "clue-03",
+     "k_sender": 4,
+     "k_receiver": 5,
+     "p_selected": 0.08823529411764706,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 6,
+     "sender": "role-11",
+     "receiver": "role-09",
+     "clue_id": "clue-02",
+     "k_sender": 5,
+     "k_receiver": 5,
+     "p_selected": 0.08955223880597014,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    }
+   ],
+   "aggregates": {
+    "t": 6,
+    "mean_k": 5.333333333333333,
+    "gini_k": 0.1171875,
+    "std_k": 1.1785113019775793,
+    "population": 12,
+    "llm_participants": 0,
+    "senders_active": 12,
+    "receivers_active": 7,
+    "state_changed_roles": 2,
+    "voting_roles": 12
+   },
+   "states": {
+    "role-00": {
+     "role": "role-00",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-08"
+     ],
+     "received": 2,
+     "new_distinct": 0,
+     "duplicates": 2,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-01": {
+     "role": "role-01",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-02": {
+     "role": "role-02",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05",
+      "clue-09"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-03": {
+     "role": "role-03",
+     "k": 7,
+     "b": 7,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-05",
+      "clue-06",
+      "clue-07"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-05",
+      "clue-06",
+      "clue-07"
+     ],
+     "received": 3,
+     "new_distinct": 0,
+     "duplicates": 3,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 11,
+      "C": 4
+     },
+     "vote": "B"
+    },
+    "role-04": {
+     "role": "role-04",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-06"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-06"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-05": {
+     "role": "role-05",
+     "k": 6,
+     "b": 6,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-08",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-08",
+      "clue-09"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 9,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-06": {
+     "role": "role-06",
+     "k": 5,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-07"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-07"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-07": {
+     "role": "role-07",
+     "k": 8,
+     "b": 8,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05",
+      "clue-06",
+      "clue-07",
+      "clue-08",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05",
+      "clue-06",
+      "clue-07",
+      "clue-08",
+      "clue-09"
+     ],
+     "received": 3,
+     "new_distinct": 2,
+     "duplicates": 1,
+     "adopted_new": 2,
+     "scores": {
+      "A": 10,
+      "B": 13,
+      "C": 4
+     },
+     "vote": "B"
+    },
+    "role-08": {
+     "role": "role-08",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-09": {
+     "role": "role-09",
+     "k": 5,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-10": {
+     "role": "role-10",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-09"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-11": {
+     "role": "role-11",
+     "k": 6,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-06",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-09"
+     ],
+     "received": 1,
+     "new_distinct": 1,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    }
+   }
+  },
+  {
+   "t": 7,
+   "messages": [
+    {
+     "t": 7,
+     "sender": "role-00",
+     "receiver": "role-05",
+     "clue_id": "clue-01",
+     "k_sender": 5,
+     "k_receiver": 6,
+     "p_selected": 0.1,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 7,
+     "sender": "role-01",
+     "receiver": "role-06",
+     "clue_id": "clue-03",
+     "k_sender": 4,
+     "k_receiver": 5,
+     "p_selected": 0.08450704225352113,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 7,
+     "sender": "role-02",
+     "receiver": "role-04",
+     "clue_id": "clue-02",
+     "k_sender": 5,
+     "k_receiver": 5,
+     "p_selected": 0.08571428571428572,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 7,
+     "sender": "role-03",
+     "receiver": "role-09",
+     "clue_id": "clue-01",
+     "k_sender": 7,
+     "k_receiver": 5,
+     "p_selected": 0.08823529411764706,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 7,
+     "sender": "role-04",
+     "receiver": "role-10",
+     "clue_id": "clue-04",
+     "k_sender": 5,
+     "k_receiver": 4,
+     "p_selected": 0.07142857142857142,
+     "was_new_at_round_start": true,
+     "is_first_delivery_this_round": true,
+     "adopt_judged": true,
+     "adopt_outcome": false
+    },
+    {
+     "t": 7,
+     "sender": "role-05",
+     "receiver": "role-03",
+     "clue_id": "clue-06",
+     "k_sender": 6,
+     "k_receiver": 7,
+     "p_selected": 0.11594202898550725,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 7,
+     "sender": "role-06",
+     "receiver": "role-08",
+     "clue_id": "clue-02",
+     "k_sender": 5,
+     "k_receiver": 4,
+     "p_selected": 0.07142857142857142,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 7,
+     "sender": "role-07",
+     "receiver": "role-02",
+     "clue_id": "clue-05",
+     "k_sender": 8,
+     "k_receiver": 5,
+     "p_selected": 0.08955223880597014,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 7,
+     "sender": "role-08",
+     "receiver": "role-07",
+     "clue_id": "clue-01",
+     "k_sender": 4,
+     "k_receiver": 8,
+     "p_selected": 0.1267605633802817,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 7,
+     "sender": "role-09",
+     "receiver": "role-07",
+     "clue_id": "clue-02",
+     "k_sender": 5,
+     "k_receiver": 8,
+     "p_selected": 0.12857142857142856,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 7,
+     "sender": "role-10",
+     "receiver": "role-02",
+     "clue_id": "clue-09",
+     "k_sender": 4,
+     "k_receiver": 5,
+     "p_selected": 0.08450704225352113,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 7,
+     "sender": "role-11",
+     "receiver": "role-02",
+     "clue_id": "clue-09",
+     "k_sender": 6,
+     "k_receiver": 5,
+     "p_selected": 0.08695652173913043,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    }
+   ],
+   "aggregates": {
+    "t": 7,
+    "mean_k": 5.416666666666667,
+    "gini_k": 0.1064102564102564,
+    "std_k": 1.114924013354971,
+    "population": 12,
+    "llm_participants": 0,
+    "senders_active": 12,
+    "receivers_active": 9,
+    "state_changed_roles": 1,
+    "voting_roles": 12
+   },
+   "states": {
+    "role-00": {
+     "role": "role-00",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-08"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-01": {
+     "role": "role-01",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-02": {
+     "role": "role-02",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05",
+      "clue-09"
+     ],
+     "received": 3,
+     "new_distinct": 0,
+     "duplicates": 3,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-03": {
+     "role": "role-03",
+     "k": 7,
+     "b": 7,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-05",
+      "clue-06",
+      "clue-07"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-05",
+      "clue-06",
+      "clue-07"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 11,
+      "C": 4
+     },
+     "vote": "B"
+    },
+    "role-04": {
+     "role": "role-04",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-06"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-06"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-05": {
+     "role": "role-05",
+     "k": 6,
+     "b": 6,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-08",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-08",
+      "clue-09"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 9,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-06": {
+     "role": "role-06",
+     "k": 5,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-07"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-07"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-07": {
+     "role": "role-07",
+     "k": 8,
+     "b": 8,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05",
+      "clue-06",
+      "clue-07",
+      "clue-08",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05",
+      "clue-06",
+      "clue-07",
+      "clue-08",
+      "clue-09"
+     ],
+     "received": 2,
+     "new_distinct": 0,
+     "duplicates": 2,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 13,
+      "C": 4
+     },
+     "vote": "B"
+    },
+    "role-08": {
+     "role": "role-08",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-09": {
+     "role": "role-09",
+     "k": 5,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-10": {
+     "role": "role-10",
+     "k": 5,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-09"
+     ],
+     "received": 1,
+     "new_distinct": 1,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-11": {
+     "role": "role-11",
+     "k": 6,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-06",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-09"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    }
+   }
+  },
+  {
+   "t": 8,
+   "messages": [
+    {
+     "t": 8,
+     "sender": "role-00",
+     "receiver": "role-10",
+     "clue_id": "clue-04",
+     "k_sender": 5,
+     "k_receiver": 5,
+     "p_selected": 0.08450704225352113,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 8,
+     "sender": "role-01",
+     "receiver": "role-00",
+     "clue_id": "clue-02",
+     "k_sender": 4,
+     "k_receiver": 5,
+     "p_selected": 0.08333333333333333,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 8,
+     "sender": "role-02",
+     "receiver": "role-03",
+     "clue_id": "clue-05",
+     "k_sender": 5,
+     "k_receiver": 7,
+     "p_selected": 0.11267605633802817,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 8,
+     "sender": "role-03",
+     "receiver": "role-02",
+     "clue_id": "clue-05",
+     "k_sender": 7,
+     "k_receiver": 5,
+     "p_selected": 0.08695652173913043,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 8,
+     "sender": "role-04",
+     "receiver": "role-00",
+     "clue_id": "clue-06",
+     "k_sender": 5,
+     "k_receiver": 5,
+     "p_selected": 0.08450704225352113,
+     "was_new_at_round_start": true,
+     "is_first_delivery_this_round": true,
+     "adopt_judged": true,
+     "adopt_outcome": false
+    },
+    {
+     "t": 8,
+     "sender": "role-05",
+     "receiver": "role-11",
+     "clue_id": "clue-02",
+     "k_sender": 6,
+     "k_receiver": 6,
+     "p_selected": 0.1,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 8,
+     "sender": "role-06",
+     "receiver": "role-04",
+     "clue_id": "clue-01",
+     "k_sender": 5,
+     "k_receiver": 5,
+     "p_selected": 0.08450704225352113,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 8,
+     "sender": "role-07",
+     "receiver": "role-01",
+     "clue_id": "clue-08",
+     "k_sender": 8,
+     "k_receiver": 4,
+     "p_selected": 0.07352941176470588,
+     "was_new_at_round_start": true,
+     "is_first_delivery_this_round": true,
+     "adopt_judged": true,
+     "adopt_outcome": true
+    },
+    {
+     "t": 8,
+     "sender": "role-08",
+     "receiver": "role-04",
+     "clue_id": "clue-02",
+     "k_sender": 4,
+     "k_receiver": 5,
+     "p_selected": 0.08333333333333333,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 8,
+     "sender": "role-09",
+     "receiver": "role-08",
+     "clue_id": "clue-08",
+     "k_sender": 5,
+     "k_receiver": 4,
+     "p_selected": 0.07042253521126761,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 8,
+     "sender": "role-10",
+     "receiver": "role-06",
+     "clue_id": "clue-09",
+     "k_sender": 5,
+     "k_receiver": 5,
+     "p_selected": 0.08450704225352113,
+     "was_new_at_round_start": true,
+     "is_first_delivery_this_round": true,
+     "adopt_judged": true,
+     "adopt_outcome": true
+    },
+    {
+     "t": 8,
+     "sender": "role-11",
+     "receiver": "role-07",
+     "clue_id": "clue-06",
+     "k_sender": 6,
+     "k_receiver": 8,
+     "p_selected": 0.12857142857142856,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    }
+   ],
+   "aggregates": {
+    "t": 8,
+    "mean_k": 5.666666666666667,
+    "gini_k": 0.09558823529411764,
+    "std_k": 1.0274023338281628,
+    "population": 12,
+    "llm_participants": 0,
+    "senders_active": 12,
+    "receivers_active": 10,
+    "state_changed_roles": 3,
+    "voting_roles": 12
+   },
+   "states": {
+    "role-00": {
+     "role": "role-00",
+     "k": 6,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-06",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-08"
+     ],
+     "received": 2,
+     "new_distinct": 1,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-01": {
+     "role": "role-01",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-08"
+     ],
+     "received": 1,
+     "new_distinct": 1,
+     "duplicates": 0,
+     "adopted_new": 1,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-02": {
+     "role": "role-02",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05",
+      "clue-09"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-03": {
+     "role": "role-03",
+     "k": 7,
+     "b": 7,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-05",
+      "clue-06",
+      "clue-07"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-05",
+      "clue-06",
+      "clue-07"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 11,
+      "C": 4
+     },
+     "vote": "B"
+    },
+    "role-04": {
+     "role": "role-04",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-06"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-06"
+     ],
+     "received": 2,
+     "new_distinct": 0,
+     "duplicates": 2,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-05": {
+     "role": "role-05",
+     "k": 6,
+     "b": 6,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-08",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-08",
+      "clue-09"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 9,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-06": {
+     "role": "role-06",
+     "k": 6,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-07",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-07",
+      "clue-09"
+     ],
+     "received": 1,
+     "new_distinct": 1,
+     "duplicates": 0,
+     "adopted_new": 1,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-07": {
+     "role": "role-07",
+     "k": 8,
+     "b": 8,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05",
+      "clue-06",
+      "clue-07",
+      "clue-08",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05",
+      "clue-06",
+      "clue-07",
+      "clue-08",
+      "clue-09"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 13,
+      "C": 4
+     },
+     "vote": "B"
+    },
+    "role-08": {
+     "role": "role-08",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-09": {
+     "role": "role-09",
+     "k": 5,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-10": {
+     "role": "role-10",
+     "k": 5,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-09"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-11": {
+     "role": "role-11",
+     "k": 6,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-06",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-09"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    }
+   }
+  },
+  {
+   "t": 9,
+   "messages": [
+    {
+     "t": 9,
+     "sender": "role-00",
+     "receiver": "role-04",
+     "clue_id": "clue-08",
+     "k_sender": 6,
+     "k_receiver": 5,
+     "p_selected": 0.0821917808219178,
+     "was_new_at_round_start": true,
+     "is_first_delivery_this_round": true,
+     "adopt_judged": true,
+     "adopt_outcome": true
+    },
+    {
+     "t": 9,
+     "sender": "role-01",
+     "receiver": "role-02",
+     "clue_id": "clue-01",
+     "k_sender": 5,
+     "k_receiver": 5,
+     "p_selected": 0.08108108108108109,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 9,
+     "sender": "role-02",
+     "receiver": "role-07",
+     "clue_id": "clue-09",
+     "k_sender": 5,
+     "k_receiver": 8,
+     "p_selected": 0.12162162162162163,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 9,
+     "sender": "role-03",
+     "receiver": "role-09",
+     "clue_id": "clue-05",
+     "k_sender": 7,
+     "k_receiver": 5,
+     "p_selected": 0.08333333333333333,
+     "was_new_at_round_start": true,
+     "is_first_delivery_this_round": true,
+     "adopt_judged": true,
+     "adopt_outcome": true
+    },
+    {
+     "t": 9,
+     "sender": "role-04",
+     "receiver": "role-03",
+     "clue_id": "clue-02",
+     "k_sender": 5,
+     "k_receiver": 7,
+     "p_selected": 0.10810810810810811,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 9,
+     "sender": "role-05",
+     "receiver": "role-06",
+     "clue_id": "clue-09",
+     "k_sender": 6,
+     "k_receiver": 6,
+     "p_selected": 0.0958904109589041,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 9,
+     "sender": "role-06",
+     "receiver": "role-03",
+     "clue_id": "clue-03",
+     "k_sender": 6,
+     "k_receiver": 7,
+     "p_selected": 0.1095890410958904,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 9,
+     "sender": "role-07",
+     "receiver": "role-09",
+     "clue_id": "clue-02",
+     "k_sender": 8,
+     "k_receiver": 5,
+     "p_selected": 0.08450704225352113,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 9,
+     "sender": "role-08",
+     "receiver": "role-01",
+     "clue_id": "clue-01",
+     "k_sender": 4,
+     "k_receiver": 5,
+     "p_selected": 0.08,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 9,
+     "sender": "role-09",
+     "receiver": "role-06",
+     "clue_id": "clue-01",
+     "k_sender": 5,
+     "k_receiver": 6,
+     "p_selected": 0.0945945945945946,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 9,
+     "sender": "role-10",
+     "receiver": "role-07",
+     "clue_id": "clue-04",
+     "k_sender": 5,
+     "k_receiver": 8,
+     "p_selected": 0.12162162162162163,
+     "was_new_at_round_start": true,
+     "is_first_delivery_this_round": true,
+     "adopt_judged": true,
+     "adopt_outcome": true
+    },
+    {
+     "t": 9,
+     "sender": "role-11",
+     "receiver": "role-04",
+     "clue_id": "clue-02",
+     "k_sender": 6,
+     "k_receiver": 5,
+     "p_selected": 0.0821917808219178,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    }
+   ],
+   "aggregates": {
+    "t": 9,
+    "mean_k": 5.916666666666667,
+    "gini_k": 0.09976525821596244,
+    "std_k": 1.1873172373979173,
+    "population": 12,
+    "llm_participants": 0,
+    "senders_active": 12,
+    "receivers_active": 7,
+    "state_changed_roles": 3,
+    "voting_roles": 12
+   },
+   "states": {
+    "role-00": {
+     "role": "role-00",
+     "k": 6,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-06",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-08"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-01": {
+     "role": "role-01",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-08"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-02": {
+     "role": "role-02",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05",
+      "clue-09"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-03": {
+     "role": "role-03",
+     "k": 7,
+     "b": 7,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-05",
+      "clue-06",
+      "clue-07"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-05",
+      "clue-06",
+      "clue-07"
+     ],
+     "received": 2,
+     "new_distinct": 0,
+     "duplicates": 2,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 11,
+      "C": 4
+     },
+     "vote": "B"
+    },
+    "role-04": {
+     "role": "role-04",
+     "k": 6,
+     "b": 6,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-06",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-06",
+      "clue-08"
+     ],
+     "received": 2,
+     "new_distinct": 1,
+     "duplicates": 1,
+     "adopted_new": 1,
+     "scores": {
+      "A": 10,
+      "B": 9,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-05": {
+     "role": "role-05",
+     "k": 6,
+     "b": 6,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-08",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-08",
+      "clue-09"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 9,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-06": {
+     "role": "role-06",
+     "k": 6,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-07",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-07",
+      "clue-09"
+     ],
+     "received": 2,
+     "new_distinct": 0,
+     "duplicates": 2,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-07": {
+     "role": "role-07",
+     "k": 9,
+     "b": 9,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-05",
+      "clue-06",
+      "clue-07",
+      "clue-08",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-05",
+      "clue-06",
+      "clue-07",
+      "clue-08",
+      "clue-09"
+     ],
+     "received": 2,
+     "new_distinct": 1,
+     "duplicates": 1,
+     "adopted_new": 1,
+     "scores": {
+      "A": 10,
+      "B": 15,
+      "C": 4
+     },
+     "vote": "B"
+    },
+    "role-08": {
+     "role": "role-08",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-09": {
+     "role": "role-09",
+     "k": 6,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-05",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05",
+      "clue-08"
+     ],
+     "received": 2,
+     "new_distinct": 1,
+     "duplicates": 1,
+     "adopted_new": 1,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-10": {
+     "role": "role-10",
+     "k": 5,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-09"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-11": {
+     "role": "role-11",
+     "k": 6,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-06",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-09"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    }
+   }
+  },
+  {
+   "t": 10,
+   "messages": [
+    {
+     "t": 10,
+     "sender": "role-00",
+     "receiver": "role-07",
+     "clue_id": "clue-08",
+     "k_sender": 6,
+     "k_receiver": 9,
+     "p_selected": 0.13157894736842105,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 10,
+     "sender": "role-01",
+     "receiver": "role-07",
+     "clue_id": "clue-02",
+     "k_sender": 5,
+     "k_receiver": 9,
+     "p_selected": 0.12987012987012986,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 10,
+     "sender": "role-02",
+     "receiver": "role-10",
+     "clue_id": "clue-02",
+     "k_sender": 5,
+     "k_receiver": 5,
+     "p_selected": 0.07792207792207792,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 10,
+     "sender": "role-03",
+     "receiver": "role-10",
+     "clue_id": "clue-02",
+     "k_sender": 7,
+     "k_receiver": 5,
+     "p_selected": 0.08,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 10,
+     "sender": "role-04",
+     "receiver": "role-03",
+     "clue_id": "clue-08",
+     "k_sender": 6,
+     "k_receiver": 7,
+     "p_selected": 0.10526315789473684,
+     "was_new_at_round_start": true,
+     "is_first_delivery_this_round": true,
+     "adopt_judged": true,
+     "adopt_outcome": true
+    },
+    {
+     "t": 10,
+     "sender": "role-05",
+     "receiver": "role-03",
+     "clue_id": "clue-06",
+     "k_sender": 6,
+     "k_receiver": 7,
+     "p_selected": 0.10526315789473684,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 10,
+     "sender": "role-06",
+     "receiver": "role-08",
+     "clue_id": "clue-01",
+     "k_sender": 6,
+     "k_receiver": 4,
+     "p_selected": 0.06578947368421052,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 10,
+     "sender": "role-07",
+     "receiver": "role-02",
+     "clue_id": "clue-05",
+     "k_sender": 9,
+     "k_receiver": 5,
+     "p_selected": 0.0821917808219178,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 10,
+     "sender": "role-08",
+     "receiver": "role-06",
+     "clue_id": "clue-02",
+     "k_sender": 4,
+     "k_receiver": 6,
+     "p_selected": 0.08974358974358974,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 10,
+     "sender": "role-09",
+     "receiver": "role-08",
+     "clue_id": "clue-02",
+     "k_sender": 6,
+     "k_receiver": 4,
+     "p_selected": 0.06578947368421052,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 10,
+     "sender": "role-10",
+     "receiver": "role-04",
+     "clue_id": "clue-04",
+     "k_sender": 5,
+     "k_receiver": 6,
+     "p_selected": 0.09090909090909091,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    },
+    {
+     "t": 10,
+     "sender": "role-11",
+     "receiver": "role-04",
+     "clue_id": "clue-02",
+     "k_sender": 6,
+     "k_receiver": 6,
+     "p_selected": 0.09210526315789473,
+     "was_new_at_round_start": false,
+     "is_first_delivery_this_round": false,
+     "adopt_judged": false,
+     "adopt_outcome": null
+    }
+   ],
+   "aggregates": {
+    "t": 10,
+    "mean_k": 6.0,
+    "gini_k": 0.1087962962962963,
+    "std_k": 1.2909944487358056,
+    "population": 12,
+    "llm_participants": 0,
+    "senders_active": 12,
+    "receivers_active": 7,
+    "state_changed_roles": 1,
+    "voting_roles": 12
+   },
+   "states": {
+    "role-00": {
+     "role": "role-00",
+     "k": 6,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-06",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-08"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-01": {
+     "role": "role-01",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-08"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-02": {
+     "role": "role-02",
+     "k": 5,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05",
+      "clue-09"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-03": {
+     "role": "role-03",
+     "k": 8,
+     "b": 8,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-05",
+      "clue-06",
+      "clue-07",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-05",
+      "clue-06",
+      "clue-07",
+      "clue-08"
+     ],
+     "received": 2,
+     "new_distinct": 1,
+     "duplicates": 1,
+     "adopted_new": 1,
+     "scores": {
+      "A": 10,
+      "B": 13,
+      "C": 4
+     },
+     "vote": "B"
+    },
+    "role-04": {
+     "role": "role-04",
+     "k": 6,
+     "b": 6,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-06",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-06",
+      "clue-08"
+     ],
+     "received": 2,
+     "new_distinct": 0,
+     "duplicates": 2,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 9,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-05": {
+     "role": "role-05",
+     "k": 6,
+     "b": 6,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-08",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-08",
+      "clue-09"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 9,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-06": {
+     "role": "role-06",
+     "k": 6,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-06",
+      "clue-07",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-07",
+      "clue-09"
+     ],
+     "received": 1,
+     "new_distinct": 0,
+     "duplicates": 1,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-07": {
+     "role": "role-07",
+     "k": 9,
+     "b": 9,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-05",
+      "clue-06",
+      "clue-07",
+      "clue-08",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-05",
+      "clue-06",
+      "clue-07",
+      "clue-08",
+      "clue-09"
+     ],
+     "received": 2,
+     "new_distinct": 0,
+     "duplicates": 2,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 15,
+      "C": 4
+     },
+     "vote": "B"
+    },
+    "role-08": {
+     "role": "role-08",
+     "k": 4,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-08"
+     ],
+     "received": 2,
+     "new_distinct": 0,
+     "duplicates": 2,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-09": {
+     "role": "role-09",
+     "k": 6,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-05",
+      "clue-08"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-05",
+      "clue-08"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-10": {
+     "role": "role-10",
+     "k": 5,
+     "b": 4,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-09"
+     ],
+     "received": 2,
+     "new_distinct": 0,
+     "duplicates": 2,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 5,
+      "C": 4
+     },
+     "vote": "A"
+    },
+    "role-11": {
+     "role": "role-11",
+     "k": 6,
+     "b": 5,
+     "K": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-06",
+      "clue-09"
+     ],
+     "B": [
+      "clue-01",
+      "clue-02",
+      "clue-03",
+      "clue-04",
+      "clue-09"
+     ],
+     "received": 0,
+     "new_distinct": 0,
+     "duplicates": 0,
+     "adopted_new": 0,
+     "scores": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+     },
+     "vote": "A"
+    }
+   }
+  }
+ ],
+ "final": {
+  "choice": "A",
+  "plurality": {
+   "A": 10,
+   "B": 2,
+   "C": 0
+  },
+  "loss": 5,
+  "full_information_scores": {
+   "A": 10,
+   "B": 15,
+   "C": 4
+  }
+ }
+}

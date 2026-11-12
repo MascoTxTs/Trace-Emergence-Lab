@@ -1,0 +1,334 @@
+{
+  "generated_at": "2026-11-12T06:36:23+00:00",
+  "technical_probe": true,
+  "parameters": {
+    "N": 12,
+    "rounds": 10,
+    "seed": 0,
+    "q": 0.8,
+    "betas": [
+      0.0,
+      1.0
+    ]
+  },
+  "material_sha256": "2ffda5d74dc7fba9e44719c6564b17a0ef4eecdbb1abeae46c15a72dbd2849fe",
+  "conditions": {
+    "beta0": {
+      "final_choice": "A",
+      "loss": 5,
+      "plurality": {
+        "A": 9,
+        "B": 3,
+        "C": 0
+      },
+      "duration_seconds": 0.0,
+      "aggregates_by_round": [
+        {
+          "t": 0,
+          "mean_k": 4.0,
+          "gini_k": 0.0,
+          "std_k": 0.0,
+          "population": 12,
+          "llm_participants": 0,
+          "senders_active": 0,
+          "receivers_active": 0,
+          "state_changed_roles": 0,
+          "voting_roles": 12
+        },
+        {
+          "t": 1,
+          "mean_k": 4.166666666666667,
+          "gini_k": 0.03333333333333333,
+          "std_k": 0.37267799624996495,
+          "population": 12,
+          "llm_participants": 0,
+          "senders_active": 12,
+          "receivers_active": 8,
+          "state_changed_roles": 2,
+          "voting_roles": 12
+        },
+        {
+          "t": 2,
+          "mean_k": 4.333333333333333,
+          "gini_k": 0.05128205128205128,
+          "std_k": 0.4714045207910317,
+          "population": 12,
+          "llm_participants": 0,
+          "senders_active": 12,
+          "receivers_active": 6,
+          "state_changed_roles": 2,
+          "voting_roles": 12
+        },
+        {
+          "t": 3,
+          "mean_k": 4.583333333333333,
+          "gini_k": 0.08333333333333333,
+          "std_k": 0.7592027982620249,
+          "population": 12,
+          "llm_participants": 0,
+          "senders_active": 12,
+          "receivers_active": 7,
+          "state_changed_roles": 3,
+          "voting_roles": 12
+        },
+        {
+          "t": 4,
+          "mean_k": 4.75,
+          "gini_k": 0.0804093567251462,
+          "std_k": 0.7216878364870322,
+          "population": 12,
+          "llm_participants": 0,
+          "senders_active": 12,
+          "receivers_active": 8,
+          "state_changed_roles": 2,
+          "voting_roles": 12
+        },
+        {
+          "t": 5,
+          "mean_k": 5.083333333333333,
+          "gini_k": 0.08879781420765027,
+          "std_k": 0.8620067027323833,
+          "population": 12,
+          "llm_participants": 0,
+          "senders_active": 12,
+          "receivers_active": 7,
+          "state_changed_roles": 2,
+          "voting_roles": 12
+        },
+        {
+          "t": 6,
+          "mean_k": 5.25,
+          "gini_k": 0.08333333333333333,
+          "std_k": 0.82915619758885,
+          "population": 12,
+          "llm_participants": 0,
+          "senders_active": 12,
+          "receivers_active": 8,
+          "state_changed_roles": 2,
+          "voting_roles": 12
+        },
+        {
+          "t": 7,
+          "mean_k": 5.333333333333333,
+          "gini_k": 0.0703125,
+          "std_k": 0.7453559924999299,
+          "population": 12,
+          "llm_participants": 0,
+          "senders_active": 12,
+          "receivers_active": 10,
+          "state_changed_roles": 1,
+          "voting_roles": 12
+        },
+        {
+          "t": 8,
+          "mean_k": 5.666666666666667,
+          "gini_k": 0.08088235294117647,
+          "std_k": 0.8498365855987975,
+          "population": 12,
+          "llm_participants": 0,
+          "senders_active": 12,
+          "receivers_active": 8,
+          "state_changed_roles": 3,
+          "voting_roles": 12
+        },
+        {
+          "t": 9,
+          "mean_k": 6.0,
+          "gini_k": 0.0625,
+          "std_k": 0.7071067811865476,
+          "population": 12,
+          "llm_participants": 0,
+          "senders_active": 12,
+          "receivers_active": 8,
+          "state_changed_roles": 4,
+          "voting_roles": 12
+        },
+        {
+          "t": 10,
+          "mean_k": 6.25,
+          "gini_k": 0.07,
+          "std_k": 0.82915619758885,
+          "population": 12,
+          "llm_participants": 0,
+          "senders_active": 12,
+          "receivers_active": 6,
+          "state_changed_roles": 1,
+          "voting_roles": 12
+        }
+      ],
+      "final_b_values": [
+        4,
+        5,
+        5,
+        5,
+        5,
+        6,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7
+      ]
+    },
+    "beta1": {
+      "final_choice": "A",
+      "loss": 5,
+      "plurality": {
+        "A": 10,
+        "B": 2,
+        "C": 0
+      },
+      "duration_seconds": 0.0,
+      "aggregates_by_round": [
+        {
+          "t": 0,
+          "mean_k": 4.0,
+          "gini_k": 0.0,
+          "std_k": 0.0,
+          "population": 12,
+          "llm_participants": 0,
+          "senders_active": 0,
+          "receivers_active": 0,
+          "state_changed_roles": 0,
+          "voting_roles": 12
+        },
+        {
+          "t": 1,
+          "mean_k": 4.166666666666667,
+          "gini_k": 0.03333333333333333,
+          "std_k": 0.37267799624996495,
+          "population": 12,
+          "llm_participants": 0,
+          "senders_active": 12,
+          "receivers_active": 8,
+          "state_changed_roles": 2,
+          "voting_roles": 12
+        },
+        {
+          "t": 2,
+          "mean_k": 4.333333333333333,
+          "gini_k": 0.05128205128205128,
+          "std_k": 0.4714045207910317,
+          "population": 12,
+          "llm_participants": 0,
+          "senders_active": 12,
+          "receivers_active": 6,
+          "state_changed_roles": 2,
+          "voting_roles": 12
+        },
+        {
+          "t": 3,
+          "mean_k": 4.583333333333333,
+          "gini_k": 0.08333333333333333,
+          "std_k": 0.7592027982620249,
+          "population": 12,
+          "llm_participants": 0,
+          "senders_active": 12,
+          "receivers_active": 7,
+          "state_changed_roles": 3,
+          "voting_roles": 12
+        },
+        {
+          "t": 4,
+          "mean_k": 4.75,
+          "gini_k": 0.0804093567251462,
+          "std_k": 0.7216878364870322,
+          "population": 12,
+          "llm_participants": 0,
+          "senders_active": 12,
+          "receivers_active": 9,
+          "state_changed_roles": 2,
+          "voting_roles": 12
+        },
+        {
+          "t": 5,
+          "mean_k": 5.083333333333333,
+          "gini_k": 0.08879781420765027,
+          "std_k": 0.8620067027323833,
+          "population": 12,
+          "llm_participants": 0,
+          "senders_active": 12,
+          "receivers_active": 7,
+          "state_changed_roles": 2,
+          "voting_roles": 12
+        },
+        {
+          "t": 6,
+          "mean_k": 5.333333333333333,
+          "gini_k": 0.1171875,
+          "std_k": 1.1785113019775793,
+          "population": 12,
+          "llm_participants": 0,
+          "senders_active": 12,
+          "receivers_active": 7,
+          "state_changed_roles": 2,
+          "voting_roles": 12
+        },
+        {
+          "t": 7,
+          "mean_k": 5.416666666666667,
+          "gini_k": 0.1064102564102564,
+          "std_k": 1.114924013354971,
+          "population": 12,
+          "llm_participants": 0,
+          "senders_active": 12,
+          "receivers_active": 9,
+          "state_changed_roles": 1,
+          "voting_roles": 12
+        },
+        {
+          "t": 8,
+          "mean_k": 5.666666666666667,
+          "gini_k": 0.09558823529411764,
+          "std_k": 1.0274023338281628,
+          "population": 12,
+          "llm_participants": 0,
+          "senders_active": 12,
+          "receivers_active": 10,
+          "state_changed_roles": 3,
+          "voting_roles": 12
+        },
+        {
+          "t": 9,
+          "mean_k": 5.916666666666667,
+          "gini_k": 0.09976525821596244,
+          "std_k": 1.1873172373979173,
+          "population": 12,
+          "llm_participants": 0,
+          "senders_active": 12,
+          "receivers_active": 7,
+          "state_changed_roles": 3,
+          "voting_roles": 12
+        },
+        {
+          "t": 10,
+          "mean_k": 6.0,
+          "gini_k": 0.1087962962962963,
+          "std_k": 1.2909944487358056,
+          "population": 12,
+          "llm_participants": 0,
+          "senders_active": 12,
+          "receivers_active": 7,
+          "state_changed_roles": 1,
+          "voting_roles": 12
+        }
+      ],
+      "final_b_values": [
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        6,
+        6,
+        8,
+        9
+      ]
+    }
+  },
+  "disclaimer": "technical probe only (12 people, seed 0): not scientific results, not real-world channel evidence, not a final 100+ participant experiment; E06 backend remains specialized and this prototype is not wired into any new-scenario gate."
+}

@@ -1,0 +1,42 @@
+test_finite_large_beta_has_finite_probabilities (tests.test_feedback_boundaries.CoreBoundaryTests.test_finite_large_beta_has_finite_probabilities) ... FAIL
+test_loss_comes_from_material_not_fixed_answer (tests.test_feedback_boundaries.CoreBoundaryTests.test_loss_comes_from_material_not_fixed_answer) ... FAIL
+test_parser_rejects_fractional_score_prefix (tests.test_feedback_boundaries.CoreBoundaryTests.test_parser_rejects_fractional_score_prefix) ... FAIL
+test_uniform_draw_never_rounds_to_one (tests.test_feedback_boundaries.CoreBoundaryTests.test_uniform_draw_never_rounds_to_one) ... FAIL
+
+======================================================================
+FAIL: test_finite_large_beta_has_finite_probabilities (tests.test_feedback_boundaries.CoreBoundaryTests.test_finite_large_beta_has_finite_probabilities)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\lenovo\Desktop\s\Trace-Emergence-Lab\tests\test_feedback_boundaries.py", line 18, in test_finite_large_beta_has_finite_probabilities
+    self.assertTrue(math.isfinite(p))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_loss_comes_from_material_not_fixed_answer (tests.test_feedback_boundaries.CoreBoundaryTests.test_loss_comes_from_material_not_fixed_answer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\lenovo\Desktop\s\Trace-Emergence-Lab\tests\test_feedback_boundaries.py", line 35, in test_loss_comes_from_material_not_fixed_answer
+    self.assertEqual(trace['final']['loss'],0)
+AssertionError: 5 != 0
+
+======================================================================
+FAIL: test_parser_rejects_fractional_score_prefix (tests.test_feedback_boundaries.CoreBoundaryTests.test_parser_rejects_fractional_score_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\lenovo\Desktop\s\Trace-Emergence-Lab\tests\test_feedback_boundaries.py", line 27, in test_parser_rejects_fractional_score_prefix
+    with self.assertRaises(fb.SimulationError):fb.parse_venue_vectors(self.material(text,directory))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SimulationError not raised
+
+======================================================================
+FAIL: test_uniform_draw_never_rounds_to_one (tests.test_feedback_boundaries.CoreBoundaryTests.test_uniform_draw_never_rounds_to_one)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\lenovo\Desktop\s\Trace-Emergence-Lab\tests\test_feedback_boundaries.py", line 13, in test_uniform_draw_never_rounds_to_one
+    self.assertLess(fb.hash_u(0,'boundary'),1)
+AssertionError: 1.0 not less than 1
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.026s
+
+FAILED (failures=4)

@@ -1,5 +1,16 @@
 # Trace & Emergence Lab
 
+最新可用能力：**資訊取得正回饋最小規則核心 0.1.1** 已跑通；79 項測試通過，DeepWorks 已執行 12 人、0 個 LLM、單一配對種子的技術探針與回放。兩條件最後皆選 A，不作機制結論，未冒充正式 120 人實驗。[實作與驗收](docs/information-feedback-probe.md) · [完整軌跡與結果](experiments/information-feedback-final-2026-11-12/summary.json)。
+
+```powershell
+python -m unittest discover -s tests -t . -v
+python src/information_feedback.py 0
+python src/information_feedback.py 1
+```
+
+CLI 目前固定輸出 12 人技術 trace，並未接上新場景准入器。下方較早進度保留作歷史。
+
+
 研究決策更新：**場地選擇場景與共同 A／分散 B 結構已確認**；[資訊取得正回饋機率草案](docs/information-acquisition-feedback-draft.md) 已整理，含均等對照、採納分離、記錄與比較方法。公式及數值仍待確認，未實作模擬。
 
 

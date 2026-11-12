@@ -1,0 +1,199 @@
+{
+  "generated_at": "2026-11-12T06:28:52+00:00",
+  "technical_probe": true,
+  "python": {
+    "executable": "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "version": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "root": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab",
+  "acceptance_dir": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\information-feedback-probe-2026-11-12",
+  "parameters": {
+    "N": 12,
+    "rounds": 10,
+    "seed": 0,
+    "q": 0.8,
+    "betas": [
+      0.0,
+      1.0
+    ]
+  },
+  "unittest": {
+    "command": [
+      "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-t",
+      ".",
+      "-v"
+    ],
+    "cwd": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab",
+    "exit_code": 0,
+    "env": {
+      "PYTHONUTF8": "1",
+      "PYTHONIOENCODING": "utf-8"
+    },
+    "stdout_saved_to": "unittest.stdout.log",
+    "stderr_saved_to": "unittest.stderr.log"
+  },
+  "runs": {
+    "beta0": {
+      "exit_code": 0,
+      "duration_seconds": 0.0,
+      "trace_saved_to": "beta0.trace.json"
+    },
+    "beta1": {
+      "exit_code": 0,
+      "duration_seconds": 0.0,
+      "trace_saved_to": "beta1.trace.json"
+    }
+  },
+  "results": {
+    "beta0": {
+      "final_choice": "A",
+      "loss": 5,
+      "plurality": {
+        "A": 9,
+        "B": 3,
+        "C": 0
+      }
+    },
+    "beta1": {
+      "final_choice": "A",
+      "loss": 5,
+      "plurality": {
+        "A": 10,
+        "B": 2,
+        "C": 0
+      }
+    }
+  },
+  "sha256_sources": {
+    "src/information_feedback.py": "ceb59edb305b9c0983144c8a35a6aa38579ffe04bfd69e63d5f19320e6f203e4",
+    "tests/test_information_feedback.py": "9eb416f879286be7707750670eb2bfa39e9cf2d39c7d6b1ca5127e985f70fcad"
+  },
+  "sha256_sources_after": {
+    "src/information_feedback.py": "ceb59edb305b9c0983144c8a35a6aa38579ffe04bfd69e63d5f19320e6f203e4",
+    "tests/test_information_feedback.py": "9eb416f879286be7707750670eb2bfa39e9cf2d39c7d6b1ca5127e985f70fcad"
+  },
+  "material_sha256_before": "2ffda5d74dc7fba9e44719c6564b17a0ef4eecdbb1abeae46c15a72dbd2849fe",
+  "material_sha256_after": "2ffda5d74dc7fba9e44719c6564b17a0ef4eecdbb1abeae46c15a72dbd2849fe",
+  "checks": [
+    {
+      "name": "unittest.exit_code_zero",
+      "ok": true,
+      "detail": "exit code: 0"
+    },
+    {
+      "name": "run.beta0.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "replay.beta0.equal",
+      "ok": true,
+      "detail": "replay duration 0.016s vs run 0.000s"
+    },
+    {
+      "name": "run.beta1.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "replay.beta1.equal",
+      "ok": true,
+      "detail": "replay duration 0.000s vs run 0.000s"
+    },
+    {
+      "name": "trace.beta0.ten_rounds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "trace.beta0.params",
+      "ok": true,
+      "detail": "{\"N\": 12, \"rounds\": 10, \"seed\": 0, \"beta\": 0.0, \"q\": 0.8, \"test_profile\": null}"
+    },
+    {
+      "name": "trace.beta0.twelve_messages_each_round",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "trace.beta0.no_self_messages",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "trace.beta0.no_round_start_leak",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "trace.beta0.B_subset_K_everywhere",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "trace.beta0.first_round_p_uniform",
+      "ok": true,
+      "detail": "首輪 k 全為 4，機率應為 1/11"
+    },
+    {
+      "name": "trace.beta1.ten_rounds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "trace.beta1.params",
+      "ok": true,
+      "detail": "{\"N\": 12, \"rounds\": 10, \"seed\": 0, \"beta\": 1.0, \"q\": 0.8, \"test_profile\": null}"
+    },
+    {
+      "name": "trace.beta1.twelve_messages_each_round",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "trace.beta1.no_self_messages",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "trace.beta1.no_round_start_leak",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "trace.beta1.B_subset_K_everywhere",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "trace.beta1.first_round_p_uniform",
+      "ok": true,
+      "detail": "首輪 k 全為 4，機率應為 1/11"
+    },
+    {
+      "name": "sources_unchanged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "material_unchanged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "trace.material_sha256_matches",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "failed_checks": [],
+  "overall": "pass",
+  "driver_exit_code": 0,
+  "disclaimer": "technical probe only (12 people, seed 0): not scientific results, not real-world channel evidence, not a final 100+ participant experiment; E06 backend remains specialized and this prototype is not wired into any new-scenario gate."
+}

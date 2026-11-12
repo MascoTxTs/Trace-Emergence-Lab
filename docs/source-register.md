@@ -1,5 +1,8 @@
 # 资料来源与使用边界
 
+新增 [12 人技術探針平台實測](../experiments/information-feedback-final-2026-11-12/manifest.json) 及 [獨立逐訊息核對](../reports/information-feedback-review-2026-11-12/trace-audit.json)。來源仍是既有合成場地材料，沒有現實資料、外部 API 或 LLM 參與者；模型來源與測試版本雜湊已保存。
+
+
 本輪新增 [場地選擇合成草案](../data/drafts/venue-hidden-profile-v0.1.md) 與 [映射文件](scenario-evidence-parameter-draft.md)，全部虛構、待審，不是現實事件或用戶回饋。一手概念來源為 Stasser／Titus 1985、ODD 2020、W3C PROV Primer，連結與適用邊界見映射文件；沒有擴大現實資料存取。
 
 
