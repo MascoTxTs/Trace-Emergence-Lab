@@ -1,5 +1,9 @@
 # 资料来源与使用边界
 
+## 2026-11-12：q敏感性執行與修正來源
+
+我新增 [已批准正式配置](../experiments/configs/information-feedback-q-sensitivity-v1.json)、[失敗快照與來源限制](../reports/information-feedback-q-sensitivity-review-2026-11-12/README.md)、[DeepWorks只讀復驗退出碼](../experiments/information-feedback-q-sensitivity-revalidation-2026-11-12/execution.json)、[獨立核對](../reports/information-feedback-q-sensitivity-review-2026-11-12/audit.json)與[精確配對分析](../reports/information-feedback-q-sensitivity-review-2026-11-12/analysis-reviewed.json)。來源仍是同一合成九卡，沒有新增現實資料或API。實際平台會話仍為「E06 校验器调度与失败停止探针」；保存實際任務文字與工具產物，不以提示詞冒充執行。
+
 ## 2026-11-12：120 人 v1 新增來源
 
 我沿用原合成場地九卡，沒有加入真實個人、事件資料或外部 API。新增 [事前凍結配置](../experiments/configs/information-feedback-120-v1.json)、[DeepWorks 實際批次](../experiments/information-feedback-120-v1-2026-11-12/execution.json)、[完整分析](../experiments/information-feedback-120-v1-2026-11-12/analysis.json) 與 [獨立核對](../reports/information-feedback-120-v1-review-2026-11-12/audit.json)。平台真實會話延續「E06 校验器调度与失败停止探针」；工具命令、stdout/stderr 與子程序退出碼另存，不能把會話標題誤認為只測 E06。

@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "all_36_contrast_means_and_intervals_agree_within": 1e-12,
+  "method": "exact fractions before subtraction; no new contrast, parameter or model change",
+  "sign_count_corrections": [
+    {
+      "contrast": "interaction-q0.5-minus-q0.8",
+      "metric": "B_vote_share",
+      "count": "positive",
+      "source": 13,
+      "exact": 12
+    },
+    {
+      "contrast": "interaction-q0.5-minus-q0.8",
+      "metric": "B_vote_share",
+      "count": "zero",
+      "source": 0,
+      "exact": 2
+    },
+    {
+      "contrast": "interaction-q0.5-minus-q0.8",
+      "metric": "B_vote_share",
+      "count": "negative",
+      "source": 7,
+      "exact": 6
+    }
+  ]
+}

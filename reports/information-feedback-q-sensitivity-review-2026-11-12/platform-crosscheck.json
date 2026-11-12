@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "platform_exit_code": 0,
+  "platform_checks": 190,
+  "platform_model_calls": 0,
+  "independent_trace_count": 120,
+  "new_condition_traces": 80,
+  "reused_baseline_traces": 40,
+  "paired_seed_blocks": 20,
+  "all_36_contrast_means_intervals_pair_values_match_within": 1e-12,
+  "exact_sign_count_corrections": [
+    {
+      "contrast": "interaction-q0.5-minus-q0.8",
+      "metric": "B_vote_share",
+      "count": "positive",
+      "source": 13,
+      "reviewed": 12
+    },
+    {
+      "contrast": "interaction-q0.5-minus-q0.8",
+      "metric": "B_vote_share",
+      "count": "zero",
+      "source": 0,
+      "reviewed": 2
+    },
+    {
+      "contrast": "interaction-q0.5-minus-q0.8",
+      "metric": "B_vote_share",
+      "count": "negative",
+      "source": 7,
+      "reviewed": 6
+    }
+  ],
+  "source_artifacts_not_overwritten": true,
+  "protected_prior_files_unchanged": 228,
+  "source_driver_ast_no_model_call": true,
+  "source_manifest_hash_matches_driver": true
+}

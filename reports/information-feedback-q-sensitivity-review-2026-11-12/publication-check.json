@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "freeze_commit": "45feaaadf22e67ebf52dcb2fa3fb0b749e3edecb",
+  "remote_private": true,
+  "protected_old_files_unchanged": 228,
+  "doc_links_checked": 132,
+  "new_model_condition_traces": 80,
+  "reused_baseline_traces": 40,
+  "paired_seed_blocks": 20,
+  "platform_revalidation_checks": 190,
+  "platform_revalidation_exit": 0,
+  "independent_complete_audit": true,
+  "reviewed_analysis_sha256": "5b7362fd06e7b5a2b6c38480a95e157094602c3202e44a864150e644d343c351",
+  "reviewed_pairs_sha256": "443ec476836ac8646fc2f6b46a14f3856e174d826eb3150fd50261210ba2afa9",
+  "raw_failure_snapshot_preserved": true,
+  "partial_replay_not_counted_as_sample": true
+}

@@ -1,0 +1,21 @@
+{
+  "command": [
+    "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-t",
+    ".",
+    "-v"
+  ],
+  "cwd": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab",
+  "exit_code": 0,
+  "env": {
+    "PYTHONUTF8": "1",
+    "PYTHONIOENCODING": "utf-8"
+  },
+  "stdout_saved_to": "79test.stdout.log",
+  "stderr_saved_to": "79test.stderr.log"
+}

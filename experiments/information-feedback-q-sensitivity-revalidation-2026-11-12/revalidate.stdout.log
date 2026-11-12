@@ -1,0 +1,2 @@
+REVALIDATE: overall=pass failed=0 total_checks=190
+REVALIDATE: traces=120 replayed_messages=144000 model_calls=0 new=80 reused=40 blocks=40

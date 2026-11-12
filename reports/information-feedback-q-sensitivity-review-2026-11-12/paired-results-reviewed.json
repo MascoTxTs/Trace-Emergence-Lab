@@ -1,0 +1,1975 @@
+{
+  "schema": "information-feedback-q-sensitivity-revalidation-paired/1.0",
+  "blocks": [
+    {
+      "seed": 0,
+      "per_condition": {
+        "q0.5_beta0": {
+          "B_vote_share": 0.11666666666666667,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.241666666666666
+        },
+        "q0.5_beta1": {
+          "B_vote_share": 0.11666666666666667,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.208333333333333
+        },
+        "q0.8_beta0": {
+          "B_vote_share": 0.325,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.066666666666666
+        },
+        "q0.8_beta1": {
+          "B_vote_share": 0.3416666666666667,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.933333333333334
+        },
+        "q1.0_beta0": {
+          "B_vote_share": 0.5,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.491666666666666
+        },
+        "q1.0_beta1": {
+          "B_vote_share": 0.475,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.4
+        }
+      },
+      "contrasts": {
+        "q05_minus_q08_beta0": {
+          "B_vote_share": -0.20833333333333334,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.825
+        },
+        "q1_minus_q08_beta0": {
+          "B_vote_share": 0.175,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.425
+        },
+        "q05_minus_q08_beta1": {
+          "B_vote_share": -0.225,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.725
+        },
+        "q1_minus_q08_beta1": {
+          "B_vote_share": 0.13333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.4666666666666667
+        },
+        "beta1_minus_beta0_q0.5": {
+          "B_vote_share": 0.0,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.03333333333333333
+        },
+        "beta1_minus_beta0_q0.8": {
+          "B_vote_share": 0.016666666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.13333333333333333
+        },
+        "beta1_minus_beta0_q1.0": {
+          "B_vote_share": -0.025,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.09166666666666666
+        },
+        "interaction_q05": {
+          "B_vote_share": -0.016666666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.1
+        },
+        "interaction_q1": {
+          "B_vote_share": -0.041666666666666664,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.041666666666666664
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "per_condition": {
+        "q0.5_beta0": {
+          "B_vote_share": 0.075,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.233333333333333
+        },
+        "q0.5_beta1": {
+          "B_vote_share": 0.15833333333333333,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.3
+        },
+        "q0.8_beta0": {
+          "B_vote_share": 0.3,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.925
+        },
+        "q0.8_beta1": {
+          "B_vote_share": 0.3333333333333333,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.908333333333333
+        },
+        "q1.0_beta0": {
+          "B_vote_share": 0.4583333333333333,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.333333333333333
+        },
+        "q1.0_beta1": {
+          "B_vote_share": 0.44166666666666665,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.275
+        }
+      },
+      "contrasts": {
+        "q05_minus_q08_beta0": {
+          "B_vote_share": -0.225,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.6916666666666667
+        },
+        "q1_minus_q08_beta0": {
+          "B_vote_share": 0.15833333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.4083333333333333
+        },
+        "q05_minus_q08_beta1": {
+          "B_vote_share": -0.175,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.6083333333333333
+        },
+        "q1_minus_q08_beta1": {
+          "B_vote_share": 0.10833333333333334,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.36666666666666664
+        },
+        "beta1_minus_beta0_q0.5": {
+          "B_vote_share": 0.08333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.06666666666666667
+        },
+        "beta1_minus_beta0_q0.8": {
+          "B_vote_share": 0.03333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.016666666666666666
+        },
+        "beta1_minus_beta0_q1.0": {
+          "B_vote_share": -0.016666666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.058333333333333334
+        },
+        "interaction_q05": {
+          "B_vote_share": 0.05,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.08333333333333333
+        },
+        "interaction_q1": {
+          "B_vote_share": -0.05,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.041666666666666664
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "per_condition": {
+        "q0.5_beta0": {
+          "B_vote_share": 0.10833333333333334,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.15
+        },
+        "q0.5_beta1": {
+          "B_vote_share": 0.09166666666666666,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.191666666666666
+        },
+        "q0.8_beta0": {
+          "B_vote_share": 0.2833333333333333,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.933333333333334
+        },
+        "q0.8_beta1": {
+          "B_vote_share": 0.26666666666666666,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.925
+        },
+        "q1.0_beta0": {
+          "B_vote_share": 0.5333333333333333,
+          "b_hit": 1,
+          "loss": 0,
+          "mean_b": 6.566666666666666
+        },
+        "q1.0_beta1": {
+          "B_vote_share": 0.4666666666666667,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.483333333333333
+        }
+      },
+      "contrasts": {
+        "q05_minus_q08_beta0": {
+          "B_vote_share": -0.175,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.7833333333333333
+        },
+        "q1_minus_q08_beta0": {
+          "B_vote_share": 0.25,
+          "b_hit": 1.0,
+          "loss": -5.0,
+          "mean_b": 0.6333333333333333
+        },
+        "q05_minus_q08_beta1": {
+          "B_vote_share": -0.175,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.7333333333333333
+        },
+        "q1_minus_q08_beta1": {
+          "B_vote_share": 0.2,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.5583333333333333
+        },
+        "beta1_minus_beta0_q0.5": {
+          "B_vote_share": -0.016666666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.041666666666666664
+        },
+        "beta1_minus_beta0_q0.8": {
+          "B_vote_share": -0.016666666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.008333333333333333
+        },
+        "beta1_minus_beta0_q1.0": {
+          "B_vote_share": -0.06666666666666667,
+          "b_hit": -1.0,
+          "loss": 5.0,
+          "mean_b": -0.08333333333333333
+        },
+        "interaction_q05": {
+          "B_vote_share": 0.0,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.05
+        },
+        "interaction_q1": {
+          "B_vote_share": -0.05,
+          "b_hit": -1.0,
+          "loss": 5.0,
+          "mean_b": -0.075
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "per_condition": {
+        "q0.5_beta0": {
+          "B_vote_share": 0.15,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.266666666666667
+        },
+        "q0.5_beta1": {
+          "B_vote_share": 0.13333333333333333,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.225
+        },
+        "q0.8_beta0": {
+          "B_vote_share": 0.30833333333333335,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.908333333333333
+        },
+        "q0.8_beta1": {
+          "B_vote_share": 0.26666666666666666,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.808333333333334
+        },
+        "q1.0_beta0": {
+          "B_vote_share": 0.45,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.333333333333333
+        },
+        "q1.0_beta1": {
+          "B_vote_share": 0.38333333333333336,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.25
+        }
+      },
+      "contrasts": {
+        "q05_minus_q08_beta0": {
+          "B_vote_share": -0.15833333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.6416666666666667
+        },
+        "q1_minus_q08_beta0": {
+          "B_vote_share": 0.14166666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.425
+        },
+        "q05_minus_q08_beta1": {
+          "B_vote_share": -0.13333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.5833333333333334
+        },
+        "q1_minus_q08_beta1": {
+          "B_vote_share": 0.11666666666666667,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.44166666666666665
+        },
+        "beta1_minus_beta0_q0.5": {
+          "B_vote_share": -0.016666666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.041666666666666664
+        },
+        "beta1_minus_beta0_q0.8": {
+          "B_vote_share": -0.041666666666666664,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.1
+        },
+        "beta1_minus_beta0_q1.0": {
+          "B_vote_share": -0.06666666666666667,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.08333333333333333
+        },
+        "interaction_q05": {
+          "B_vote_share": 0.025,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.058333333333333334
+        },
+        "interaction_q1": {
+          "B_vote_share": -0.025,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.016666666666666666
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "per_condition": {
+        "q0.5_beta0": {
+          "B_vote_share": 0.15,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.375
+        },
+        "q0.5_beta1": {
+          "B_vote_share": 0.08333333333333333,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.133333333333334
+        },
+        "q0.8_beta0": {
+          "B_vote_share": 0.3416666666666667,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.966666666666667
+        },
+        "q0.8_beta1": {
+          "B_vote_share": 0.20833333333333334,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.691666666666666
+        },
+        "q1.0_beta0": {
+          "B_vote_share": 0.4666666666666667,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.391666666666667
+        },
+        "q1.0_beta1": {
+          "B_vote_share": 0.38333333333333336,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.125
+        }
+      },
+      "contrasts": {
+        "q05_minus_q08_beta0": {
+          "B_vote_share": -0.19166666666666668,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.5916666666666667
+        },
+        "q1_minus_q08_beta0": {
+          "B_vote_share": 0.125,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.425
+        },
+        "q05_minus_q08_beta1": {
+          "B_vote_share": -0.125,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.5583333333333333
+        },
+        "q1_minus_q08_beta1": {
+          "B_vote_share": 0.175,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.43333333333333335
+        },
+        "beta1_minus_beta0_q0.5": {
+          "B_vote_share": -0.06666666666666667,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.24166666666666667
+        },
+        "beta1_minus_beta0_q0.8": {
+          "B_vote_share": -0.13333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.275
+        },
+        "beta1_minus_beta0_q1.0": {
+          "B_vote_share": -0.08333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.26666666666666666
+        },
+        "interaction_q05": {
+          "B_vote_share": 0.06666666666666667,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.03333333333333333
+        },
+        "interaction_q1": {
+          "B_vote_share": 0.05,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.008333333333333333
+        }
+      }
+    },
+    {
+      "seed": 5,
+      "per_condition": {
+        "q0.5_beta0": {
+          "B_vote_share": 0.058333333333333334,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 4.991666666666666
+        },
+        "q0.5_beta1": {
+          "B_vote_share": 0.10833333333333334,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.116666666666666
+        },
+        "q0.8_beta0": {
+          "B_vote_share": 0.23333333333333334,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.766666666666667
+        },
+        "q0.8_beta1": {
+          "B_vote_share": 0.3,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.916666666666667
+        },
+        "q1.0_beta0": {
+          "B_vote_share": 0.4083333333333333,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.3
+        },
+        "q1.0_beta1": {
+          "B_vote_share": 0.475,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.383333333333334
+        }
+      },
+      "contrasts": {
+        "q05_minus_q08_beta0": {
+          "B_vote_share": -0.175,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.775
+        },
+        "q1_minus_q08_beta0": {
+          "B_vote_share": 0.175,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.5333333333333333
+        },
+        "q05_minus_q08_beta1": {
+          "B_vote_share": -0.19166666666666668,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.8
+        },
+        "q1_minus_q08_beta1": {
+          "B_vote_share": 0.175,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.4666666666666667
+        },
+        "beta1_minus_beta0_q0.5": {
+          "B_vote_share": 0.05,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.125
+        },
+        "beta1_minus_beta0_q0.8": {
+          "B_vote_share": 0.06666666666666667,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.15
+        },
+        "beta1_minus_beta0_q1.0": {
+          "B_vote_share": 0.06666666666666667,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.08333333333333333
+        },
+        "interaction_q05": {
+          "B_vote_share": -0.016666666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.025
+        },
+        "interaction_q1": {
+          "B_vote_share": 0.0,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.06666666666666667
+        }
+      }
+    },
+    {
+      "seed": 6,
+      "per_condition": {
+        "q0.5_beta0": {
+          "B_vote_share": 0.058333333333333334,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.216666666666667
+        },
+        "q0.5_beta1": {
+          "B_vote_share": 0.075,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.225
+        },
+        "q0.8_beta0": {
+          "B_vote_share": 0.20833333333333334,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.808333333333334
+        },
+        "q0.8_beta1": {
+          "B_vote_share": 0.275,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.766666666666667
+        },
+        "q1.0_beta0": {
+          "B_vote_share": 0.43333333333333335,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.358333333333333
+        },
+        "q1.0_beta1": {
+          "B_vote_share": 0.48333333333333334,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.4
+        }
+      },
+      "contrasts": {
+        "q05_minus_q08_beta0": {
+          "B_vote_share": -0.15,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.5916666666666667
+        },
+        "q1_minus_q08_beta0": {
+          "B_vote_share": 0.225,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.55
+        },
+        "q05_minus_q08_beta1": {
+          "B_vote_share": -0.2,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.5416666666666666
+        },
+        "q1_minus_q08_beta1": {
+          "B_vote_share": 0.20833333333333334,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.6333333333333333
+        },
+        "beta1_minus_beta0_q0.5": {
+          "B_vote_share": 0.016666666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.008333333333333333
+        },
+        "beta1_minus_beta0_q0.8": {
+          "B_vote_share": 0.06666666666666667,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.041666666666666664
+        },
+        "beta1_minus_beta0_q1.0": {
+          "B_vote_share": 0.05,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.041666666666666664
+        },
+        "interaction_q05": {
+          "B_vote_share": -0.05,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.05
+        },
+        "interaction_q1": {
+          "B_vote_share": -0.016666666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.08333333333333333
+        }
+      }
+    },
+    {
+      "seed": 7,
+      "per_condition": {
+        "q0.5_beta0": {
+          "B_vote_share": 0.058333333333333334,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.233333333333333
+        },
+        "q0.5_beta1": {
+          "B_vote_share": 0.09166666666666666,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.2
+        },
+        "q0.8_beta0": {
+          "B_vote_share": 0.3,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.983333333333333
+        },
+        "q0.8_beta1": {
+          "B_vote_share": 0.31666666666666665,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.908333333333333
+        },
+        "q1.0_beta0": {
+          "B_vote_share": 0.45,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.358333333333333
+        },
+        "q1.0_beta1": {
+          "B_vote_share": 0.45,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.341666666666667
+        }
+      },
+      "contrasts": {
+        "q05_minus_q08_beta0": {
+          "B_vote_share": -0.24166666666666667,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.75
+        },
+        "q1_minus_q08_beta0": {
+          "B_vote_share": 0.15,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.375
+        },
+        "q05_minus_q08_beta1": {
+          "B_vote_share": -0.225,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.7083333333333334
+        },
+        "q1_minus_q08_beta1": {
+          "B_vote_share": 0.13333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.43333333333333335
+        },
+        "beta1_minus_beta0_q0.5": {
+          "B_vote_share": 0.03333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.03333333333333333
+        },
+        "beta1_minus_beta0_q0.8": {
+          "B_vote_share": 0.016666666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.075
+        },
+        "beta1_minus_beta0_q1.0": {
+          "B_vote_share": 0.0,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.016666666666666666
+        },
+        "interaction_q05": {
+          "B_vote_share": 0.016666666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.041666666666666664
+        },
+        "interaction_q1": {
+          "B_vote_share": -0.016666666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.058333333333333334
+        }
+      }
+    },
+    {
+      "seed": 8,
+      "per_condition": {
+        "q0.5_beta0": {
+          "B_vote_share": 0.05,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.05
+        },
+        "q0.5_beta1": {
+          "B_vote_share": 0.075,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 4.95
+        },
+        "q0.8_beta0": {
+          "B_vote_share": 0.21666666666666667,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.75
+        },
+        "q0.8_beta1": {
+          "B_vote_share": 0.19166666666666668,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.583333333333333
+        },
+        "q1.0_beta0": {
+          "B_vote_share": 0.425,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.266666666666667
+        },
+        "q1.0_beta1": {
+          "B_vote_share": 0.375,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.116666666666666
+        }
+      },
+      "contrasts": {
+        "q05_minus_q08_beta0": {
+          "B_vote_share": -0.16666666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.7
+        },
+        "q1_minus_q08_beta0": {
+          "B_vote_share": 0.20833333333333334,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.5166666666666667
+        },
+        "q05_minus_q08_beta1": {
+          "B_vote_share": -0.11666666666666667,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.6333333333333333
+        },
+        "q1_minus_q08_beta1": {
+          "B_vote_share": 0.18333333333333332,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.5333333333333333
+        },
+        "beta1_minus_beta0_q0.5": {
+          "B_vote_share": 0.025,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.1
+        },
+        "beta1_minus_beta0_q0.8": {
+          "B_vote_share": -0.025,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.16666666666666666
+        },
+        "beta1_minus_beta0_q1.0": {
+          "B_vote_share": -0.05,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.15
+        },
+        "interaction_q05": {
+          "B_vote_share": 0.05,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.06666666666666667
+        },
+        "interaction_q1": {
+          "B_vote_share": -0.025,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.016666666666666666
+        }
+      }
+    },
+    {
+      "seed": 9,
+      "per_condition": {
+        "q0.5_beta0": {
+          "B_vote_share": 0.058333333333333334,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.058333333333334
+        },
+        "q0.5_beta1": {
+          "B_vote_share": 0.08333333333333333,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.166666666666667
+        },
+        "q0.8_beta0": {
+          "B_vote_share": 0.21666666666666667,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.725
+        },
+        "q0.8_beta1": {
+          "B_vote_share": 0.25,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.825
+        },
+        "q1.0_beta0": {
+          "B_vote_share": 0.39166666666666666,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.116666666666666
+        },
+        "q1.0_beta1": {
+          "B_vote_share": 0.39166666666666666,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.183333333333334
+        }
+      },
+      "contrasts": {
+        "q05_minus_q08_beta0": {
+          "B_vote_share": -0.15833333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.6666666666666666
+        },
+        "q1_minus_q08_beta0": {
+          "B_vote_share": 0.175,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.39166666666666666
+        },
+        "q05_minus_q08_beta1": {
+          "B_vote_share": -0.16666666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.6583333333333333
+        },
+        "q1_minus_q08_beta1": {
+          "B_vote_share": 0.14166666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.35833333333333334
+        },
+        "beta1_minus_beta0_q0.5": {
+          "B_vote_share": 0.025,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.10833333333333334
+        },
+        "beta1_minus_beta0_q0.8": {
+          "B_vote_share": 0.03333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.1
+        },
+        "beta1_minus_beta0_q1.0": {
+          "B_vote_share": 0.0,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.06666666666666667
+        },
+        "interaction_q05": {
+          "B_vote_share": -0.008333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.008333333333333333
+        },
+        "interaction_q1": {
+          "B_vote_share": -0.03333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.03333333333333333
+        }
+      }
+    },
+    {
+      "seed": 10,
+      "per_condition": {
+        "q0.5_beta0": {
+          "B_vote_share": 0.06666666666666667,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.225
+        },
+        "q0.5_beta1": {
+          "B_vote_share": 0.11666666666666667,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.091666666666667
+        },
+        "q0.8_beta0": {
+          "B_vote_share": 0.25,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.883333333333334
+        },
+        "q0.8_beta1": {
+          "B_vote_share": 0.25,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.666666666666667
+        },
+        "q1.0_beta0": {
+          "B_vote_share": 0.4,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.333333333333333
+        },
+        "q1.0_beta1": {
+          "B_vote_share": 0.4083333333333333,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.133333333333334
+        }
+      },
+      "contrasts": {
+        "q05_minus_q08_beta0": {
+          "B_vote_share": -0.18333333333333332,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.6583333333333333
+        },
+        "q1_minus_q08_beta0": {
+          "B_vote_share": 0.15,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.45
+        },
+        "q05_minus_q08_beta1": {
+          "B_vote_share": -0.13333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.575
+        },
+        "q1_minus_q08_beta1": {
+          "B_vote_share": 0.15833333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.4666666666666667
+        },
+        "beta1_minus_beta0_q0.5": {
+          "B_vote_share": 0.05,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.13333333333333333
+        },
+        "beta1_minus_beta0_q0.8": {
+          "B_vote_share": 0.0,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.21666666666666667
+        },
+        "beta1_minus_beta0_q1.0": {
+          "B_vote_share": 0.008333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.2
+        },
+        "interaction_q05": {
+          "B_vote_share": 0.05,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.08333333333333333
+        },
+        "interaction_q1": {
+          "B_vote_share": 0.008333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.016666666666666666
+        }
+      }
+    },
+    {
+      "seed": 11,
+      "per_condition": {
+        "q0.5_beta0": {
+          "B_vote_share": 0.041666666666666664,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.083333333333333
+        },
+        "q0.5_beta1": {
+          "B_vote_share": 0.058333333333333334,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.025
+        },
+        "q0.8_beta0": {
+          "B_vote_share": 0.175,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.783333333333333
+        },
+        "q0.8_beta1": {
+          "B_vote_share": 0.18333333333333332,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.683333333333334
+        },
+        "q1.0_beta0": {
+          "B_vote_share": 0.4166666666666667,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.316666666666666
+        },
+        "q1.0_beta1": {
+          "B_vote_share": 0.35,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.15
+        }
+      },
+      "contrasts": {
+        "q05_minus_q08_beta0": {
+          "B_vote_share": -0.13333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.7
+        },
+        "q1_minus_q08_beta0": {
+          "B_vote_share": 0.24166666666666667,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.5333333333333333
+        },
+        "q05_minus_q08_beta1": {
+          "B_vote_share": -0.125,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.6583333333333333
+        },
+        "q1_minus_q08_beta1": {
+          "B_vote_share": 0.16666666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.4666666666666667
+        },
+        "beta1_minus_beta0_q0.5": {
+          "B_vote_share": 0.016666666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.058333333333333334
+        },
+        "beta1_minus_beta0_q0.8": {
+          "B_vote_share": 0.008333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.1
+        },
+        "beta1_minus_beta0_q1.0": {
+          "B_vote_share": -0.06666666666666667,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.16666666666666666
+        },
+        "interaction_q05": {
+          "B_vote_share": 0.008333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.041666666666666664
+        },
+        "interaction_q1": {
+          "B_vote_share": -0.075,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.06666666666666667
+        }
+      }
+    },
+    {
+      "seed": 12,
+      "per_condition": {
+        "q0.5_beta0": {
+          "B_vote_share": 0.09166666666666666,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.225
+        },
+        "q0.5_beta1": {
+          "B_vote_share": 0.08333333333333333,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.116666666666666
+        },
+        "q0.8_beta0": {
+          "B_vote_share": 0.275,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.816666666666666
+        },
+        "q0.8_beta1": {
+          "B_vote_share": 0.3,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.833333333333333
+        },
+        "q1.0_beta0": {
+          "B_vote_share": 0.38333333333333336,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.166666666666667
+        },
+        "q1.0_beta1": {
+          "B_vote_share": 0.4583333333333333,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.2
+        }
+      },
+      "contrasts": {
+        "q05_minus_q08_beta0": {
+          "B_vote_share": -0.18333333333333332,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.5916666666666667
+        },
+        "q1_minus_q08_beta0": {
+          "B_vote_share": 0.10833333333333334,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.35
+        },
+        "q05_minus_q08_beta1": {
+          "B_vote_share": -0.21666666666666667,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.7166666666666667
+        },
+        "q1_minus_q08_beta1": {
+          "B_vote_share": 0.15833333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.36666666666666664
+        },
+        "beta1_minus_beta0_q0.5": {
+          "B_vote_share": -0.008333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.10833333333333334
+        },
+        "beta1_minus_beta0_q0.8": {
+          "B_vote_share": 0.025,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.016666666666666666
+        },
+        "beta1_minus_beta0_q1.0": {
+          "B_vote_share": 0.075,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.03333333333333333
+        },
+        "interaction_q05": {
+          "B_vote_share": -0.03333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.125
+        },
+        "interaction_q1": {
+          "B_vote_share": 0.05,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.016666666666666666
+        }
+      }
+    },
+    {
+      "seed": 13,
+      "per_condition": {
+        "q0.5_beta0": {
+          "B_vote_share": 0.1,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.141666666666667
+        },
+        "q0.5_beta1": {
+          "B_vote_share": 0.125,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.216666666666667
+        },
+        "q0.8_beta0": {
+          "B_vote_share": 0.225,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.75
+        },
+        "q0.8_beta1": {
+          "B_vote_share": 0.225,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.775
+        },
+        "q1.0_beta0": {
+          "B_vote_share": 0.375,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.266666666666667
+        },
+        "q1.0_beta1": {
+          "B_vote_share": 0.375,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.266666666666667
+        }
+      },
+      "contrasts": {
+        "q05_minus_q08_beta0": {
+          "B_vote_share": -0.125,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.6083333333333333
+        },
+        "q1_minus_q08_beta0": {
+          "B_vote_share": 0.15,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.5166666666666667
+        },
+        "q05_minus_q08_beta1": {
+          "B_vote_share": -0.1,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.5583333333333333
+        },
+        "q1_minus_q08_beta1": {
+          "B_vote_share": 0.15,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.49166666666666664
+        },
+        "beta1_minus_beta0_q0.5": {
+          "B_vote_share": 0.025,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.075
+        },
+        "beta1_minus_beta0_q0.8": {
+          "B_vote_share": 0.0,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.025
+        },
+        "beta1_minus_beta0_q1.0": {
+          "B_vote_share": 0.0,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.0
+        },
+        "interaction_q05": {
+          "B_vote_share": 0.025,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.05
+        },
+        "interaction_q1": {
+          "B_vote_share": 0.0,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.025
+        }
+      }
+    },
+    {
+      "seed": 14,
+      "per_condition": {
+        "q0.5_beta0": {
+          "B_vote_share": 0.08333333333333333,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.133333333333334
+        },
+        "q0.5_beta1": {
+          "B_vote_share": 0.09166666666666666,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.091666666666667
+        },
+        "q0.8_beta0": {
+          "B_vote_share": 0.30833333333333335,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.983333333333333
+        },
+        "q0.8_beta1": {
+          "B_vote_share": 0.2833333333333333,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.841666666666667
+        },
+        "q1.0_beta0": {
+          "B_vote_share": 0.4666666666666667,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.475
+        },
+        "q1.0_beta1": {
+          "B_vote_share": 0.44166666666666665,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.316666666666666
+        }
+      },
+      "contrasts": {
+        "q05_minus_q08_beta0": {
+          "B_vote_share": -0.225,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.85
+        },
+        "q1_minus_q08_beta0": {
+          "B_vote_share": 0.15833333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.49166666666666664
+        },
+        "q05_minus_q08_beta1": {
+          "B_vote_share": -0.19166666666666668,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.75
+        },
+        "q1_minus_q08_beta1": {
+          "B_vote_share": 0.15833333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.475
+        },
+        "beta1_minus_beta0_q0.5": {
+          "B_vote_share": 0.008333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.041666666666666664
+        },
+        "beta1_minus_beta0_q0.8": {
+          "B_vote_share": -0.025,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.14166666666666666
+        },
+        "beta1_minus_beta0_q1.0": {
+          "B_vote_share": -0.025,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.15833333333333333
+        },
+        "interaction_q05": {
+          "B_vote_share": 0.03333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.1
+        },
+        "interaction_q1": {
+          "B_vote_share": 0.0,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.016666666666666666
+        }
+      }
+    },
+    {
+      "seed": 15,
+      "per_condition": {
+        "q0.5_beta0": {
+          "B_vote_share": 0.075,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.025
+        },
+        "q0.5_beta1": {
+          "B_vote_share": 0.075,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 4.95
+        },
+        "q0.8_beta0": {
+          "B_vote_share": 0.25,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.733333333333333
+        },
+        "q0.8_beta1": {
+          "B_vote_share": 0.20833333333333334,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.625
+        },
+        "q1.0_beta0": {
+          "B_vote_share": 0.44166666666666665,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.241666666666666
+        },
+        "q1.0_beta1": {
+          "B_vote_share": 0.375,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.15
+        }
+      },
+      "contrasts": {
+        "q05_minus_q08_beta0": {
+          "B_vote_share": -0.175,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.7083333333333334
+        },
+        "q1_minus_q08_beta0": {
+          "B_vote_share": 0.19166666666666668,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.5083333333333333
+        },
+        "q05_minus_q08_beta1": {
+          "B_vote_share": -0.13333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.675
+        },
+        "q1_minus_q08_beta1": {
+          "B_vote_share": 0.16666666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.525
+        },
+        "beta1_minus_beta0_q0.5": {
+          "B_vote_share": 0.0,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.075
+        },
+        "beta1_minus_beta0_q0.8": {
+          "B_vote_share": -0.041666666666666664,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.10833333333333334
+        },
+        "beta1_minus_beta0_q1.0": {
+          "B_vote_share": -0.06666666666666667,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.09166666666666666
+        },
+        "interaction_q05": {
+          "B_vote_share": 0.041666666666666664,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.03333333333333333
+        },
+        "interaction_q1": {
+          "B_vote_share": -0.025,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.016666666666666666
+        }
+      }
+    },
+    {
+      "seed": 16,
+      "per_condition": {
+        "q0.5_beta0": {
+          "B_vote_share": 0.058333333333333334,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.108333333333333
+        },
+        "q0.5_beta1": {
+          "B_vote_share": 0.05,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.025
+        },
+        "q0.8_beta0": {
+          "B_vote_share": 0.25833333333333336,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.816666666666666
+        },
+        "q0.8_beta1": {
+          "B_vote_share": 0.26666666666666666,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.741666666666666
+        },
+        "q1.0_beta0": {
+          "B_vote_share": 0.4083333333333333,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.258333333333334
+        },
+        "q1.0_beta1": {
+          "B_vote_share": 0.4,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.191666666666666
+        }
+      },
+      "contrasts": {
+        "q05_minus_q08_beta0": {
+          "B_vote_share": -0.2,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.7083333333333334
+        },
+        "q1_minus_q08_beta0": {
+          "B_vote_share": 0.15,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.44166666666666665
+        },
+        "q05_minus_q08_beta1": {
+          "B_vote_share": -0.21666666666666667,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.7166666666666667
+        },
+        "q1_minus_q08_beta1": {
+          "B_vote_share": 0.13333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.45
+        },
+        "beta1_minus_beta0_q0.5": {
+          "B_vote_share": -0.008333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.08333333333333333
+        },
+        "beta1_minus_beta0_q0.8": {
+          "B_vote_share": 0.008333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.075
+        },
+        "beta1_minus_beta0_q1.0": {
+          "B_vote_share": -0.008333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.06666666666666667
+        },
+        "interaction_q05": {
+          "B_vote_share": -0.016666666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.008333333333333333
+        },
+        "interaction_q1": {
+          "B_vote_share": -0.016666666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.008333333333333333
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "per_condition": {
+        "q0.5_beta0": {
+          "B_vote_share": 0.11666666666666667,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.308333333333334
+        },
+        "q0.5_beta1": {
+          "B_vote_share": 0.1,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.241666666666666
+        },
+        "q0.8_beta0": {
+          "B_vote_share": 0.3416666666666667,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.991666666666666
+        },
+        "q0.8_beta1": {
+          "B_vote_share": 0.30833333333333335,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.891666666666667
+        },
+        "q1.0_beta0": {
+          "B_vote_share": 0.48333333333333334,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.425
+        },
+        "q1.0_beta1": {
+          "B_vote_share": 0.4166666666666667,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.3
+        }
+      },
+      "contrasts": {
+        "q05_minus_q08_beta0": {
+          "B_vote_share": -0.225,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.6833333333333333
+        },
+        "q1_minus_q08_beta0": {
+          "B_vote_share": 0.14166666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.43333333333333335
+        },
+        "q05_minus_q08_beta1": {
+          "B_vote_share": -0.20833333333333334,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.65
+        },
+        "q1_minus_q08_beta1": {
+          "B_vote_share": 0.10833333333333334,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.4083333333333333
+        },
+        "beta1_minus_beta0_q0.5": {
+          "B_vote_share": -0.016666666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.06666666666666667
+        },
+        "beta1_minus_beta0_q0.8": {
+          "B_vote_share": -0.03333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.1
+        },
+        "beta1_minus_beta0_q1.0": {
+          "B_vote_share": -0.06666666666666667,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.125
+        },
+        "interaction_q05": {
+          "B_vote_share": 0.016666666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.03333333333333333
+        },
+        "interaction_q1": {
+          "B_vote_share": -0.03333333333333333,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.025
+        }
+      }
+    },
+    {
+      "seed": 18,
+      "per_condition": {
+        "q0.5_beta0": {
+          "B_vote_share": 0.1,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.3
+        },
+        "q0.5_beta1": {
+          "B_vote_share": 0.1,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.15
+        },
+        "q0.8_beta0": {
+          "B_vote_share": 0.30833333333333335,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.95
+        },
+        "q0.8_beta1": {
+          "B_vote_share": 0.26666666666666666,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.766666666666667
+        },
+        "q1.0_beta0": {
+          "B_vote_share": 0.425,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.316666666666666
+        },
+        "q1.0_beta1": {
+          "B_vote_share": 0.36666666666666664,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.15
+        }
+      },
+      "contrasts": {
+        "q05_minus_q08_beta0": {
+          "B_vote_share": -0.20833333333333334,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.65
+        },
+        "q1_minus_q08_beta0": {
+          "B_vote_share": 0.11666666666666667,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.36666666666666664
+        },
+        "q05_minus_q08_beta1": {
+          "B_vote_share": -0.16666666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.6166666666666667
+        },
+        "q1_minus_q08_beta1": {
+          "B_vote_share": 0.1,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.38333333333333336
+        },
+        "beta1_minus_beta0_q0.5": {
+          "B_vote_share": 0.0,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.15
+        },
+        "beta1_minus_beta0_q0.8": {
+          "B_vote_share": -0.041666666666666664,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.18333333333333332
+        },
+        "beta1_minus_beta0_q1.0": {
+          "B_vote_share": -0.058333333333333334,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.16666666666666666
+        },
+        "interaction_q05": {
+          "B_vote_share": 0.041666666666666664,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.03333333333333333
+        },
+        "interaction_q1": {
+          "B_vote_share": -0.016666666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.016666666666666666
+        }
+      }
+    },
+    {
+      "seed": 19,
+      "per_condition": {
+        "q0.5_beta0": {
+          "B_vote_share": 0.08333333333333333,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.208333333333333
+        },
+        "q0.5_beta1": {
+          "B_vote_share": 0.1,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.2
+        },
+        "q0.8_beta0": {
+          "B_vote_share": 0.3,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.0
+        },
+        "q0.8_beta1": {
+          "B_vote_share": 0.31666666666666665,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 5.9
+        },
+        "q1.0_beta0": {
+          "B_vote_share": 0.525,
+          "b_hit": 1,
+          "loss": 0,
+          "mean_b": 6.55
+        },
+        "q1.0_beta1": {
+          "B_vote_share": 0.48333333333333334,
+          "b_hit": 0,
+          "loss": 5,
+          "mean_b": 6.425
+        }
+      },
+      "contrasts": {
+        "q05_minus_q08_beta0": {
+          "B_vote_share": -0.21666666666666667,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.7916666666666666
+        },
+        "q1_minus_q08_beta0": {
+          "B_vote_share": 0.225,
+          "b_hit": 1.0,
+          "loss": -5.0,
+          "mean_b": 0.55
+        },
+        "q05_minus_q08_beta1": {
+          "B_vote_share": -0.21666666666666667,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.7
+        },
+        "q1_minus_q08_beta1": {
+          "B_vote_share": 0.16666666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.525
+        },
+        "beta1_minus_beta0_q0.5": {
+          "B_vote_share": 0.016666666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.008333333333333333
+        },
+        "beta1_minus_beta0_q0.8": {
+          "B_vote_share": 0.016666666666666666,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": -0.1
+        },
+        "beta1_minus_beta0_q1.0": {
+          "B_vote_share": -0.041666666666666664,
+          "b_hit": -1.0,
+          "loss": 5.0,
+          "mean_b": -0.125
+        },
+        "interaction_q05": {
+          "B_vote_share": 0.0,
+          "b_hit": 0.0,
+          "loss": 0.0,
+          "mean_b": 0.09166666666666666
+        },
+        "interaction_q1": {
+          "B_vote_share": -0.058333333333333334,
+          "b_hit": -1.0,
+          "loss": 5.0,
+          "mean_b": -0.025
+        }
+      }
+    }
+  ],
+  "numerical_review": {
+    "method": "Exact fractions from integer vote counts and total adopted-card counts; convert differences to floats only after subtraction, so mathematical zeros are not +/-1e-17.",
+    "model_calls": 0,
+    "no_research_rule_change": true,
+    "source_analysis_sha256": "bded7a1f9dbcd931e67d428951b11983d280b38466ec8c6b0a9518131fd33177",
+    "source_pairs_sha256": "b5337376c892a3170ca5cca0810280491785838b9b43bcdcd0b4126f55da3435",
+    "sign_count_corrections": [
+      {
+        "contrast": "interaction-q0.5-minus-q0.8",
+        "metric": "B_vote_share",
+        "count": "positive",
+        "source": 13,
+        "reviewed": 12
+      },
+      {
+        "contrast": "interaction-q0.5-minus-q0.8",
+        "metric": "B_vote_share",
+        "count": "zero",
+        "source": 0,
+        "reviewed": 2
+      },
+      {
+        "contrast": "interaction-q0.5-minus-q0.8",
+        "metric": "B_vote_share",
+        "count": "negative",
+        "source": 7,
+        "reviewed": 6
+      }
+    ]
+  }
+}

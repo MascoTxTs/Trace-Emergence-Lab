@@ -1,0 +1,3165 @@
+{
+  "schema": "information-feedback-q-sensitivity-revalidation-results/1.0",
+  "experiment_id": "information-feedback-120-q-sensitivity-v1",
+  "config_sha256": "8419662aaa667a79156c09c776f8bcdd84b03f0a17493342d5558c37d8049cdf",
+  "freeze_commit": "45feaaadf22e67ebf52dcb2fa3fb0b749e3edecb",
+  "generated_at": "2026-11-12T08:02:30+00:00",
+  "model_calls": 0,
+  "no_new_model_runs": true,
+  "source_new_model_runs": 80,
+  "reused_baseline_runs": 40,
+  "paired_seed_blocks": 20,
+  "sources": {
+    "new_runs_traces": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\reports\\information-feedback-q-sensitivity-review-2026-11-12\\first-validation-failure",
+    "reused_baseline_traces": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\information-feedback-120-v1-2026-11-12"
+  },
+  "new_runs": [
+    {
+      "label": "seed-00-beta-0-q0.5",
+      "seed": 0,
+      "beta": 0.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-00-beta-0-q0.5.trace.json.gz",
+      "gzip_sha256": "f169a67041b39fc7ce49a7e429bbba883625783b5e8550e0a304484294488637",
+      "raw_json_sha256": "bc637adcd55d6c75b02158bba220abb25fdcbe784a965638c390eff9116d376c",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.11666666666666667,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.241666666666666
+      }
+    },
+    {
+      "label": "seed-00-beta-0-q1.0",
+      "seed": 0,
+      "beta": 0.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-00-beta-0-q1.0.trace.json.gz",
+      "gzip_sha256": "70258e7670e8dd6b8a269bca85e59cfcb28cbca524dda9f65ef485d3e206df4a",
+      "raw_json_sha256": "2fce348b5da31c62396c75577162de94322760e1d8adb909cf7dbd73866367da",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 60"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.5,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.491666666666666
+      }
+    },
+    {
+      "label": "seed-00-beta-1-q0.5",
+      "seed": 0,
+      "beta": 1.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-00-beta-1-q0.5.trace.json.gz",
+      "gzip_sha256": "d3bdfea1cfd6244d10795e2faa8a1500cee3ba0ad57e26fcf3575d2223f588d3",
+      "raw_json_sha256": "1b4509101d2213be1c72d592dfc5631939dfb65dd7b3d098bea901316ab2f312",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.11666666666666667,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.208333333333333
+      }
+    },
+    {
+      "label": "seed-00-beta-1-q1.0",
+      "seed": 0,
+      "beta": 1.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-00-beta-1-q1.0.trace.json.gz",
+      "gzip_sha256": "e1b7e2957b424b41d4a33ff096820b747f531b092883afd9ad40d617fd164bcc",
+      "raw_json_sha256": "9352446ea461c65a0b26fb7a80461ed1e19aa9ce37003726ae205767cdbe2477",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 57"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.475,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.4
+      }
+    },
+    {
+      "label": "seed-01-beta-0-q0.5",
+      "seed": 1,
+      "beta": 0.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-01-beta-0-q0.5.trace.json.gz",
+      "gzip_sha256": "7e3d8e1b43febbb80e35f798eee336ed646167f75de82abb765617ae45a4b0f3",
+      "raw_json_sha256": "5159b1a3e12d1945a245ea63753c75e5b6ce72e9ff18d6a5cb0cc0d9300da9ec",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.075,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.233333333333333
+      }
+    },
+    {
+      "label": "seed-01-beta-0-q1.0",
+      "seed": 1,
+      "beta": 0.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-01-beta-0-q1.0.trace.json.gz",
+      "gzip_sha256": "04c023e8bb75522a9f10ee660c48b7dc764a0c3a583e2e61adf43c3bcbafda19",
+      "raw_json_sha256": "0ce81b3665d2a255e6f0fd7ee1050c7037d95bbdecc40ae8e576803f528024b5",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 55"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.4583333333333333,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.333333333333333
+      }
+    },
+    {
+      "label": "seed-01-beta-1-q0.5",
+      "seed": 1,
+      "beta": 1.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-01-beta-1-q0.5.trace.json.gz",
+      "gzip_sha256": "c55b36ac943120a6315795819c81aa31eb2d3c159afc6aa0a74011cd85b233a2",
+      "raw_json_sha256": "b30ddbcb225d3b382c1cc86e106c845030c95fc5b7ce567d62a426310074d8e2",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.15833333333333333,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.3
+      }
+    },
+    {
+      "label": "seed-01-beta-1-q1.0",
+      "seed": 1,
+      "beta": 1.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-01-beta-1-q1.0.trace.json.gz",
+      "gzip_sha256": "9680eb0a10073efdabb35908c56084f702a9a856a29370bdadbc7712d2f835ec",
+      "raw_json_sha256": "f354d34e6db4cdf95d7861fa2697b542f62f86468989aa97b41669ba7a652b8b",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 53"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.44166666666666665,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.275
+      }
+    },
+    {
+      "label": "seed-02-beta-0-q0.5",
+      "seed": 2,
+      "beta": 0.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-02-beta-0-q0.5.trace.json.gz",
+      "gzip_sha256": "27cf83808ceddfb42ae703855ebb2b97729fc5d8fff9213e7cb2dadc9304f366",
+      "raw_json_sha256": "34679e3606d99f256b2a1369f3d59f9f3185cf979bfc3e47942e5f2acccf82bf",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.10833333333333334,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.15
+      }
+    },
+    {
+      "label": "seed-02-beta-0-q1.0",
+      "seed": 2,
+      "beta": 0.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-02-beta-0-q1.0.trace.json.gz",
+      "gzip_sha256": "2dc875003fe41dcce1984361f421a6afc76540b7ca4acd82c374d80922ea32f1",
+      "raw_json_sha256": "ecfc8564d2cb85816b329190c0271c58f91301005c563fea0406bcb27d672b0b",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.5333333333333333,
+        "b_hit": 1,
+        "loss": 0,
+        "mean_b": 6.566666666666666
+      }
+    },
+    {
+      "label": "seed-02-beta-1-q0.5",
+      "seed": 2,
+      "beta": 1.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-02-beta-1-q0.5.trace.json.gz",
+      "gzip_sha256": "1dce7c28b22ed2ac1611ce7a0b49d069181bce1c4887784eb70260b553629849",
+      "raw_json_sha256": "4dd9cc3460ba3a0bbd45e8191b10fdad5e9483a395283de1087a81fa32054b0a",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.09166666666666666,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.191666666666666
+      }
+    },
+    {
+      "label": "seed-02-beta-1-q1.0",
+      "seed": 2,
+      "beta": 1.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-02-beta-1-q1.0.trace.json.gz",
+      "gzip_sha256": "3f315e403418a932896a30e5cabad3125adf39559387c55361b12f5b9c05e50c",
+      "raw_json_sha256": "a4aa3ce1de5dd5c2fc0ed9edb09eec95671cafb50b5a94baef1d967cc0c2988d",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 56"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.4666666666666667,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.483333333333333
+      }
+    },
+    {
+      "label": "seed-03-beta-0-q0.5",
+      "seed": 3,
+      "beta": 0.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-03-beta-0-q0.5.trace.json.gz",
+      "gzip_sha256": "61d1184811a8e3934dac712161549d382d9e14376b0cd700a79af9452aebfcca",
+      "raw_json_sha256": "55248442bfe46489440ea70500a77b8bdc7bb7d58107d21020bed3b083ac54e9",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.15,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.266666666666667
+      }
+    },
+    {
+      "label": "seed-03-beta-0-q1.0",
+      "seed": 3,
+      "beta": 0.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-03-beta-0-q1.0.trace.json.gz",
+      "gzip_sha256": "ec52af4adee5b7dc812e033210c373da932879f5cfde4c2139ba6d5f3502bf24",
+      "raw_json_sha256": "74492c7279a250844f91f485bc56801e2a863f9ff5a4ffe14cfb659309c306b3",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 54"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.45,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.333333333333333
+      }
+    },
+    {
+      "label": "seed-03-beta-1-q0.5",
+      "seed": 3,
+      "beta": 1.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-03-beta-1-q0.5.trace.json.gz",
+      "gzip_sha256": "04cf8f136eeebe2ef932d2dd3f2a4d9caaa6059e3be54b4790412d4389f7678e",
+      "raw_json_sha256": "49ee9804fb859307ab24d037e695ab57f1ec1cdbcd1ea2c1f065fe9f4de26547",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.13333333333333333,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.225
+      }
+    },
+    {
+      "label": "seed-03-beta-1-q1.0",
+      "seed": 3,
+      "beta": 1.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-03-beta-1-q1.0.trace.json.gz",
+      "gzip_sha256": "35d9488546e2a61d24c369c5189f27ab266f6652c835f1470fa349b6dda699cf",
+      "raw_json_sha256": "6688cf491ac26c151eb9d96969dfb578ab9e8ca30a805eb8c85c12b286cba8b2",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 46"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.38333333333333336,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.25
+      }
+    },
+    {
+      "label": "seed-04-beta-0-q0.5",
+      "seed": 4,
+      "beta": 0.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-04-beta-0-q0.5.trace.json.gz",
+      "gzip_sha256": "910fed3d6f81c5af3f05708a5100e01f433434b977cd7a8da62a71398341d9f0",
+      "raw_json_sha256": "134ce118356a9a60dc6c220eedb8a55a8f2cb396407ab0fd86aaf14b418b03cb",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.15,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.375
+      }
+    },
+    {
+      "label": "seed-04-beta-0-q1.0",
+      "seed": 4,
+      "beta": 0.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-04-beta-0-q1.0.trace.json.gz",
+      "gzip_sha256": "a6fd202beba422196fef9073ba809badd6766200cec492a80fd033d6d30f6b6d",
+      "raw_json_sha256": "53dde1005359408dd78dab5eff9baf35454b93ec1a332ce0f13bf31e7768d39d",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 56"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.4666666666666667,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.391666666666667
+      }
+    },
+    {
+      "label": "seed-04-beta-1-q0.5",
+      "seed": 4,
+      "beta": 1.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-04-beta-1-q0.5.trace.json.gz",
+      "gzip_sha256": "20323c76aa21b517ba34a6e31e2d5664aa4314db4731b9f585cccf352044fb82",
+      "raw_json_sha256": "b0e27693e5188b08b12ca3372e8e95947b46ad20d6e77ce9d266eea5ea7cfe14",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.08333333333333333,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.133333333333334
+      }
+    },
+    {
+      "label": "seed-04-beta-1-q1.0",
+      "seed": 4,
+      "beta": 1.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-04-beta-1-q1.0.trace.json.gz",
+      "gzip_sha256": "7f22b7617c0f3782110503610160f0adefb9bd4417405418092f76c0cd0bf6ae",
+      "raw_json_sha256": "49e250864e63d81792aecd5d633d4672a6e87bf1fad3b149b059ce9a578f214f",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 46"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.38333333333333336,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.125
+      }
+    },
+    {
+      "label": "seed-05-beta-0-q0.5",
+      "seed": 5,
+      "beta": 0.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-05-beta-0-q0.5.trace.json.gz",
+      "gzip_sha256": "883366b00fb383434cb2186967df315b4e65304c9cccecd33084a2822cb60961",
+      "raw_json_sha256": "1a4bff7904a10568aead284b3cea54f8d8aa4bf22e3684e3468d7ff506539354",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.058333333333333334,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 4.991666666666666
+      }
+    },
+    {
+      "label": "seed-05-beta-0-q1.0",
+      "seed": 5,
+      "beta": 0.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-05-beta-0-q1.0.trace.json.gz",
+      "gzip_sha256": "0c4918bfbb74ac8a17daf563298c19db834726c18775bd0b7b688ace018af219",
+      "raw_json_sha256": "3360ec7bf3b5da80ca357d64d692ca658de4f32eb93176c35bf856b8b7502751",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 49"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.4083333333333333,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.3
+      }
+    },
+    {
+      "label": "seed-05-beta-1-q0.5",
+      "seed": 5,
+      "beta": 1.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-05-beta-1-q0.5.trace.json.gz",
+      "gzip_sha256": "4c0e8466aec4ae4465818534019293ed09f493fe4c416f9ceea50042f9770817",
+      "raw_json_sha256": "91cbd076a797e6d9a1de703e8fa1101982a60501852a3b2a7a07c1daec3f8494",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.10833333333333334,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.116666666666666
+      }
+    },
+    {
+      "label": "seed-05-beta-1-q1.0",
+      "seed": 5,
+      "beta": 1.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-05-beta-1-q1.0.trace.json.gz",
+      "gzip_sha256": "80f02127a37a6ceb7467d9c3dec296429bb2ee1e023390beeb75fdf920357abb",
+      "raw_json_sha256": "e22ef1d8ee0b98df2b386a08c34eba6dde8365dcfc3f7e2d08a06617ae886741",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 57"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.475,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.383333333333334
+      }
+    },
+    {
+      "label": "seed-06-beta-0-q0.5",
+      "seed": 6,
+      "beta": 0.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-06-beta-0-q0.5.trace.json.gz",
+      "gzip_sha256": "4b2aaa4adf7c2a95b383fbad686a063f3ead35023c9f4daf8d3745748ee947e2",
+      "raw_json_sha256": "bc4e7389ec0426e65456bc13920d10dffaab3369ab3502005051f4c7ae752bba",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.058333333333333334,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.216666666666667
+      }
+    },
+    {
+      "label": "seed-06-beta-0-q1.0",
+      "seed": 6,
+      "beta": 0.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-06-beta-0-q1.0.trace.json.gz",
+      "gzip_sha256": "7c5ae45380b6c2de176dac950451baea6e14cf599d16e22a0cd3aa8102865c16",
+      "raw_json_sha256": "0e7588c0914ecb0b6bc70f92e4a9ff638f145c631d079c1a1c9274416caf6ddf",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 52"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.43333333333333335,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.358333333333333
+      }
+    },
+    {
+      "label": "seed-06-beta-1-q0.5",
+      "seed": 6,
+      "beta": 1.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-06-beta-1-q0.5.trace.json.gz",
+      "gzip_sha256": "c436f059c231670b6353ed75d634ff26c683948b7a0bc9f75711da388d173707",
+      "raw_json_sha256": "7ea8ef25a14a8a650d7e14c481f053e4a65f44ee980eabfda4127b0bca0b6765",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.075,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.225
+      }
+    },
+    {
+      "label": "seed-06-beta-1-q1.0",
+      "seed": 6,
+      "beta": 1.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-06-beta-1-q1.0.trace.json.gz",
+      "gzip_sha256": "c363d9644d1f159cecda3196555802fa80fa093d1620b7e91d997df574243011",
+      "raw_json_sha256": "d97ed9861f9b842133a523977b8074919c0ea31e48128632fb76ec667da93e63",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 58"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.48333333333333334,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.4
+      }
+    },
+    {
+      "label": "seed-07-beta-0-q0.5",
+      "seed": 7,
+      "beta": 0.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-07-beta-0-q0.5.trace.json.gz",
+      "gzip_sha256": "a6d405409f486defebb7d76eae8c414cb72e779a59b877a41d1f50caa02c8f73",
+      "raw_json_sha256": "1e2cdecefc00d8b4a8bb69e1c541ac24bd1de71ce8c597154341f530896290a6",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.058333333333333334,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.233333333333333
+      }
+    },
+    {
+      "label": "seed-07-beta-0-q1.0",
+      "seed": 7,
+      "beta": 0.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-07-beta-0-q1.0.trace.json.gz",
+      "gzip_sha256": "9cd9fe2edb1699cce7342b530d2cb7407cfe5346b6110db9769e1026df7d8d40",
+      "raw_json_sha256": "a0a193cf63463bd93422a999492017d14fd492b9e57cb7da74c67a0dbdcb24f8",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 54"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.45,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.358333333333333
+      }
+    },
+    {
+      "label": "seed-07-beta-1-q0.5",
+      "seed": 7,
+      "beta": 1.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-07-beta-1-q0.5.trace.json.gz",
+      "gzip_sha256": "39e6933cde700577a74c4d14662ccf3be84c5fda0609bfd891918a88f165c83d",
+      "raw_json_sha256": "1cbe2fcf39241bba7fb2417c5633eea2027e87076c902d46d698024ec8402211",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.09166666666666666,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.2
+      }
+    },
+    {
+      "label": "seed-07-beta-1-q1.0",
+      "seed": 7,
+      "beta": 1.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-07-beta-1-q1.0.trace.json.gz",
+      "gzip_sha256": "cb09f65eaecb0efdec4b6886f070e645586bf575b797e61d4f2d86a25a79f210",
+      "raw_json_sha256": "8a79fe3584d184b1dfb3fde9a2fc36182bd553eb4a244282c042a529a0afcb3b",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 54"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.45,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.341666666666667
+      }
+    },
+    {
+      "label": "seed-08-beta-0-q0.5",
+      "seed": 8,
+      "beta": 0.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-08-beta-0-q0.5.trace.json.gz",
+      "gzip_sha256": "15ce147a6ecf5bbef0f3182045a436795807f72ce4a4bf3fb5f63f5252762035",
+      "raw_json_sha256": "6f378ffe0347418c089ca033e6335de2aa321950b6d91ce4918640f652f4a793",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.05,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.05
+      }
+    },
+    {
+      "label": "seed-08-beta-0-q1.0",
+      "seed": 8,
+      "beta": 0.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-08-beta-0-q1.0.trace.json.gz",
+      "gzip_sha256": "d8a3612fef148c5ff6975c7ff566d1adf3afb80478cc385de4bb6815bed2dccd",
+      "raw_json_sha256": "82e40828d6a7738ec7cbe0d9b2d1e68cf60f48386588003aec6e1fdaa2403405",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 51"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.425,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.266666666666667
+      }
+    },
+    {
+      "label": "seed-08-beta-1-q0.5",
+      "seed": 8,
+      "beta": 1.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-08-beta-1-q0.5.trace.json.gz",
+      "gzip_sha256": "346e4ac13a11472e560243de4a6eea08457b7024567d4f47738a9e4ee62361c4",
+      "raw_json_sha256": "189d3e04d97c10ba6536827972ee9ebde8e1f440168f05b1ec900d771cab6541",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.075,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 4.95
+      }
+    },
+    {
+      "label": "seed-08-beta-1-q1.0",
+      "seed": 8,
+      "beta": 1.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-08-beta-1-q1.0.trace.json.gz",
+      "gzip_sha256": "3db549803d519ae24a81e06ac1101faa20293143f184d1eafc413aa12c9fd00a",
+      "raw_json_sha256": "c89d911d5da297188c318457b3a07ed5e897a15efb64dc9125c5965ddfa68990",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 45"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.375,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.116666666666666
+      }
+    },
+    {
+      "label": "seed-09-beta-0-q0.5",
+      "seed": 9,
+      "beta": 0.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-09-beta-0-q0.5.trace.json.gz",
+      "gzip_sha256": "d9858078e48145054dc38c1b4d11946cc7a1647293b333b9caf38a639f59a8ba",
+      "raw_json_sha256": "ab4ef92a485ae229d67e2524d479c8f64d84ef99d009e5e4adf399374e3b2022",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.058333333333333334,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.058333333333334
+      }
+    },
+    {
+      "label": "seed-09-beta-0-q1.0",
+      "seed": 9,
+      "beta": 0.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-09-beta-0-q1.0.trace.json.gz",
+      "gzip_sha256": "c6f8452bf2e340e81e33692ec557040db1fa595ff508072b6b8a1c84f495e70f",
+      "raw_json_sha256": "0af7184b492d37662305b7be6302c05c866584cb61068221c9a47933085f8fc9",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 47"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.39166666666666666,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.116666666666666
+      }
+    },
+    {
+      "label": "seed-09-beta-1-q0.5",
+      "seed": 9,
+      "beta": 1.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-09-beta-1-q0.5.trace.json.gz",
+      "gzip_sha256": "448486d88420c5d8f66a8b5770e7f3502064590a1fc2314d7be9ca90155d7f32",
+      "raw_json_sha256": "a534a9418a06abbc18f4a20d04e6fbf76e18fda1c807153ee6e5b66b28d408da",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.08333333333333333,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.166666666666667
+      }
+    },
+    {
+      "label": "seed-09-beta-1-q1.0",
+      "seed": 9,
+      "beta": 1.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-09-beta-1-q1.0.trace.json.gz",
+      "gzip_sha256": "cb7c8139973f61238f6bcefe77a438b693abd93fdfb132e35af5e6593d8bb67a",
+      "raw_json_sha256": "7c3be5569ee03109741a4b34847070f4a29c7e23037d299c42adf4e9873e76d9",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 47"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.39166666666666666,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.183333333333334
+      }
+    },
+    {
+      "label": "seed-10-beta-0-q0.5",
+      "seed": 10,
+      "beta": 0.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-10-beta-0-q0.5.trace.json.gz",
+      "gzip_sha256": "6ca7f781ace9dd737ab0d0713fbd5573880344b02f78bb8134a5c33cb715491e",
+      "raw_json_sha256": "dff2fcd9f93de98ecc23469d4228e9f8c4783326215992cb061b053be5e725bc",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.06666666666666667,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.225
+      }
+    },
+    {
+      "label": "seed-10-beta-0-q1.0",
+      "seed": 10,
+      "beta": 0.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-10-beta-0-q1.0.trace.json.gz",
+      "gzip_sha256": "9f6887ac7f9555fb91655f0fae4e0b4738f5c336d627218382ab1b7dc68a58c0",
+      "raw_json_sha256": "1659056e37dfb491ec8256da4cb822a92f22c71efac6fe81730f5c806ccce461",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 48"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.4,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.333333333333333
+      }
+    },
+    {
+      "label": "seed-10-beta-1-q0.5",
+      "seed": 10,
+      "beta": 1.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-10-beta-1-q0.5.trace.json.gz",
+      "gzip_sha256": "a2f4c8ba0caa98760c8e4a6eabb182c152100a5595f989743fdf3d00989af038",
+      "raw_json_sha256": "e82b565c3a59c45d614eb9a0011c6e13235fcbd3e46194b1c7369b01467a2ce8",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.11666666666666667,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.091666666666667
+      }
+    },
+    {
+      "label": "seed-10-beta-1-q1.0",
+      "seed": 10,
+      "beta": 1.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-10-beta-1-q1.0.trace.json.gz",
+      "gzip_sha256": "98ccd21f5fed6499616e9d8b29973bc48bb5be08ed99c0f797ca7c9ff17cddde",
+      "raw_json_sha256": "8144e9e3bb824bf95dc71be9e01b4ea8207b62acb5e380ed2082a124583040b2",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 49"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.4083333333333333,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.133333333333334
+      }
+    },
+    {
+      "label": "seed-11-beta-0-q0.5",
+      "seed": 11,
+      "beta": 0.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-11-beta-0-q0.5.trace.json.gz",
+      "gzip_sha256": "6fd325972521c41735e2a64cc21b9e24b07a41672ed8d1c59b21bf674560091a",
+      "raw_json_sha256": "d8fcdf1765185f9122b75a215f42d089efd1696100676e9c04235c31a8eca266",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.041666666666666664,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.083333333333333
+      }
+    },
+    {
+      "label": "seed-11-beta-0-q1.0",
+      "seed": 11,
+      "beta": 0.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-11-beta-0-q1.0.trace.json.gz",
+      "gzip_sha256": "48a943f34ad88182b5fc1f81d95a69a529d1c7eebcf3ad027b1cfda538411140",
+      "raw_json_sha256": "fc080c0625df24184f9110ad526f0c6ae68e4d25fc9b7a75ae05c5600d88b5fa",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 50"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.4166666666666667,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.316666666666666
+      }
+    },
+    {
+      "label": "seed-11-beta-1-q0.5",
+      "seed": 11,
+      "beta": 1.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-11-beta-1-q0.5.trace.json.gz",
+      "gzip_sha256": "1ce7b225054a3c121c441241bd85e5104393e23fe35a8e01961ecaf633b8f5fc",
+      "raw_json_sha256": "dfc62413bd050b38886b2b4aeeeb1ad5f898549d777b8f8bbd49cf67da1b413b",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.058333333333333334,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.025
+      }
+    },
+    {
+      "label": "seed-11-beta-1-q1.0",
+      "seed": 11,
+      "beta": 1.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-11-beta-1-q1.0.trace.json.gz",
+      "gzip_sha256": "35bf0bd682a90d0d03e5f89c06b5a3179d60468c0d8a70817e836105a4f34c9a",
+      "raw_json_sha256": "7c9b02eae7ce5610c025c8ac8909e6bec57a9afa0ab374ce400f6f87656a02ea",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 42"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.35,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.15
+      }
+    },
+    {
+      "label": "seed-12-beta-0-q0.5",
+      "seed": 12,
+      "beta": 0.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-12-beta-0-q0.5.trace.json.gz",
+      "gzip_sha256": "6cfe70dd653c105f6c2a8bb81475f33adb62c6c0033faac0bec3eed26ec83a61",
+      "raw_json_sha256": "f20673eb5393bef4090af795eb0443b744cbeed4312a17e5224f3f6a1f0ba7aa",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.09166666666666666,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.225
+      }
+    },
+    {
+      "label": "seed-12-beta-0-q1.0",
+      "seed": 12,
+      "beta": 0.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-12-beta-0-q1.0.trace.json.gz",
+      "gzip_sha256": "904975ca133307b2dcad3e4b9ff96a75474ff849ecc0c01fddced9e208c43826",
+      "raw_json_sha256": "b61a40f3fa0cd797afa29fd7c7f90ff6102be0ea80bf5c2d518472b04d057066",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 46"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.38333333333333336,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.166666666666667
+      }
+    },
+    {
+      "label": "seed-12-beta-1-q0.5",
+      "seed": 12,
+      "beta": 1.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-12-beta-1-q0.5.trace.json.gz",
+      "gzip_sha256": "174b1a5b91382bcf8507faf8f9d9d2a97d12ddf3480d209e2f45a4646e4832f4",
+      "raw_json_sha256": "2993ac0655e0657828249c5afb1bd83cf994a7e0778ad9bf25331432d87e6444",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.08333333333333333,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.116666666666666
+      }
+    },
+    {
+      "label": "seed-12-beta-1-q1.0",
+      "seed": 12,
+      "beta": 1.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-12-beta-1-q1.0.trace.json.gz",
+      "gzip_sha256": "8a1f9e76c40de09b204e9bdf47ed39fc5516b6b94863de94b805eb8948a74fb7",
+      "raw_json_sha256": "264b3c780aaffd79833052d24257b915e7c572180c0058341e1f1c8879ce5473",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 55"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.4583333333333333,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.2
+      }
+    },
+    {
+      "label": "seed-13-beta-0-q0.5",
+      "seed": 13,
+      "beta": 0.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-13-beta-0-q0.5.trace.json.gz",
+      "gzip_sha256": "4c6b82daf9ab12b50392bf6da4714d5a6f30a4c542390220850045aafb0817d1",
+      "raw_json_sha256": "af57741fd680123a58c3834fda82f644f03598ab2187e89f61b3ba352ae3cfb6",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.1,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.141666666666667
+      }
+    },
+    {
+      "label": "seed-13-beta-0-q1.0",
+      "seed": 13,
+      "beta": 0.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-13-beta-0-q1.0.trace.json.gz",
+      "gzip_sha256": "adcb8522f391d7f2d6da9e21e26a5b3eea363b833e3daaa13a9f350ae35f79df",
+      "raw_json_sha256": "ea08d990e67bc384f0b55738cf4148a919c57cfc9dcfdf9ccc78d693bc59ab83",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 45"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.375,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.266666666666667
+      }
+    },
+    {
+      "label": "seed-13-beta-1-q0.5",
+      "seed": 13,
+      "beta": 1.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-13-beta-1-q0.5.trace.json.gz",
+      "gzip_sha256": "0d45f99b57287a2be6f4050aba06ea23eaf977918d0527aa599fe4b5117f9865",
+      "raw_json_sha256": "9c00b1af455cc78034d4028444495d1b6d878560e6ff5177a092365db623d426",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.125,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.216666666666667
+      }
+    },
+    {
+      "label": "seed-13-beta-1-q1.0",
+      "seed": 13,
+      "beta": 1.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-13-beta-1-q1.0.trace.json.gz",
+      "gzip_sha256": "ec159bd60ffce1ac7f5fde794993a68e3c52ad05e499af7dcec43bf763487fa6",
+      "raw_json_sha256": "bd6a658d7761b3a93e3b0fceb42932cc6259bbd6db86bc7cabe427660c005d4a",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 45"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.375,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.266666666666667
+      }
+    },
+    {
+      "label": "seed-14-beta-0-q0.5",
+      "seed": 14,
+      "beta": 0.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-14-beta-0-q0.5.trace.json.gz",
+      "gzip_sha256": "480bbfabbc3ddaf3c995d668e310890c507d43bb7273320c64184c3740ff4be3",
+      "raw_json_sha256": "386e2861be99a3ff83efd8850119bdec15c94c02be328545bbebd075ac304b89",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.08333333333333333,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.133333333333334
+      }
+    },
+    {
+      "label": "seed-14-beta-0-q1.0",
+      "seed": 14,
+      "beta": 0.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-14-beta-0-q1.0.trace.json.gz",
+      "gzip_sha256": "6264c58248bc06da2f19693dfad4ba86dfb9becdeaf297920daf3483c40a5cae",
+      "raw_json_sha256": "a6c92fccf96304a7d9da72fe612cfcb89ae404cfdbca3a7f6b48da8a85850c11",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 56"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.4666666666666667,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.475
+      }
+    },
+    {
+      "label": "seed-14-beta-1-q0.5",
+      "seed": 14,
+      "beta": 1.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-14-beta-1-q0.5.trace.json.gz",
+      "gzip_sha256": "521396116ab54dbc87892e701124f7ed4b588d33231d95035bfee5aee1e5b8ae",
+      "raw_json_sha256": "0c927097216586d7c52c6213a764b1b9db2cffba8b04c4ce950d68d3c0fd1633",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.09166666666666666,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.091666666666667
+      }
+    },
+    {
+      "label": "seed-14-beta-1-q1.0",
+      "seed": 14,
+      "beta": 1.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-14-beta-1-q1.0.trace.json.gz",
+      "gzip_sha256": "48cd7f5750347248c4ffb90376e2205d730eaac120d96c7d0ecae20dd631f122",
+      "raw_json_sha256": "7138adfec664a8ec178329127620bb11118285fdfd29d1ac8322f87e9cfb03a6",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 53"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.44166666666666665,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.316666666666666
+      }
+    },
+    {
+      "label": "seed-15-beta-0-q0.5",
+      "seed": 15,
+      "beta": 0.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-15-beta-0-q0.5.trace.json.gz",
+      "gzip_sha256": "52a7d0187cbdc7d76c4d941aa900bee6861679c5a1735d52c2274c83dffbd8a9",
+      "raw_json_sha256": "0730ac3a3efde64552b3d09e2b13945a1b52f6bd09a502113d6447cc68768107",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.075,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.025
+      }
+    },
+    {
+      "label": "seed-15-beta-0-q1.0",
+      "seed": 15,
+      "beta": 0.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-15-beta-0-q1.0.trace.json.gz",
+      "gzip_sha256": "52afc6eee023eac20db25f566d67253b129a547598e7a8ba8e1f77d6a30f7925",
+      "raw_json_sha256": "cd4b9d4ac6aeb860cc38288159c06b052fa884607aa0c910a761f9b54e9885ee",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 53"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.44166666666666665,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.241666666666666
+      }
+    },
+    {
+      "label": "seed-15-beta-1-q0.5",
+      "seed": 15,
+      "beta": 1.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-15-beta-1-q0.5.trace.json.gz",
+      "gzip_sha256": "57cd29a1331836105fad83e86e0160348709f08e1ba372ffb0ad52eb737f1c3d",
+      "raw_json_sha256": "2958ef69a8913b5b8b5095fa188076c6a209ea46710c03d63f4e055ad59575e0",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.075,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 4.95
+      }
+    },
+    {
+      "label": "seed-15-beta-1-q1.0",
+      "seed": 15,
+      "beta": 1.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-15-beta-1-q1.0.trace.json.gz",
+      "gzip_sha256": "6726605ffdbbedb2fda237a1b29eef0c3749791b9309de09254d71f1bdc52fe4",
+      "raw_json_sha256": "52b376266483b041ed4519383ee8e520f36aea67c48bf267e7e68d1c6e72f40a",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 45"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.375,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.15
+      }
+    },
+    {
+      "label": "seed-16-beta-0-q0.5",
+      "seed": 16,
+      "beta": 0.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-16-beta-0-q0.5.trace.json.gz",
+      "gzip_sha256": "ec698eeb53d39697b5ed70464aee3808fd7a723f101c110bb42a95c62c0a517f",
+      "raw_json_sha256": "f1ba3471196bd3eb65fe18da8bdf21c1a7ffc4cd9da2466e54b1cf259d2f36cc",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.058333333333333334,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.108333333333333
+      }
+    },
+    {
+      "label": "seed-16-beta-0-q1.0",
+      "seed": 16,
+      "beta": 0.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-16-beta-0-q1.0.trace.json.gz",
+      "gzip_sha256": "c1d36674302b11594f2364da73d91209ed7728c98ac2d86d7248f81bf0e61dd4",
+      "raw_json_sha256": "c5d7c51037860f482cf0a4b0fbca8b0ea38391fb708974902f54093b64bf76cc",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 49"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.4083333333333333,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.258333333333334
+      }
+    },
+    {
+      "label": "seed-16-beta-1-q0.5",
+      "seed": 16,
+      "beta": 1.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-16-beta-1-q0.5.trace.json.gz",
+      "gzip_sha256": "cf863f6c06c336861c08e3be0e52d5d156c3bd2fee4c95b4ebc600b2e8a5615a",
+      "raw_json_sha256": "f00ac44e13afa0c1cdede692604a08efcf66fcbf05ae6d6660dece6c72a57ffe",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.05,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.025
+      }
+    },
+    {
+      "label": "seed-16-beta-1-q1.0",
+      "seed": 16,
+      "beta": 1.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-16-beta-1-q1.0.trace.json.gz",
+      "gzip_sha256": "91461f516a133f39a0e39d843afc4960c3ce53bd484e262b8356203c8fd022f8",
+      "raw_json_sha256": "403b7b77c3849c3364cdd5225e767e4f2e1bea24f5c98943f83193ae6db6cab0",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 48"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.4,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.191666666666666
+      }
+    },
+    {
+      "label": "seed-17-beta-0-q0.5",
+      "seed": 17,
+      "beta": 0.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-17-beta-0-q0.5.trace.json.gz",
+      "gzip_sha256": "3fbe23ebac649163df71ae2318488ab2e0147e0aad15850f24b77ef3c309c471",
+      "raw_json_sha256": "838c17622c1f4b26e624dcb8490053d5f998ab70840468835998faf1ea2666cf",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.11666666666666667,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.308333333333334
+      }
+    },
+    {
+      "label": "seed-17-beta-0-q1.0",
+      "seed": 17,
+      "beta": 0.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-17-beta-0-q1.0.trace.json.gz",
+      "gzip_sha256": "6e684961b44de2e2535e3dd7772902533f6b2909368a9a51ee5fd0d5b5406c6c",
+      "raw_json_sha256": "72e64e2b3a83affb3e9a088edb80c5462bae5975978eeb3ab266587b0abafea9",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 58"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.48333333333333334,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.425
+      }
+    },
+    {
+      "label": "seed-17-beta-1-q0.5",
+      "seed": 17,
+      "beta": 1.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-17-beta-1-q0.5.trace.json.gz",
+      "gzip_sha256": "dac04201cdba5677c48e3984815d1a41e8e0a1f9c38b7ddda4e137208eef10f3",
+      "raw_json_sha256": "7f9c44d2116f47e0bb6e28de2024f3e9d17b16fa6806fee8a3986fa4f77130af",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.1,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.241666666666666
+      }
+    },
+    {
+      "label": "seed-17-beta-1-q1.0",
+      "seed": 17,
+      "beta": 1.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-17-beta-1-q1.0.trace.json.gz",
+      "gzip_sha256": "481ac67654ec3749ac4fc1deacdb0944f751ba572b4c8fbe58f609a0d3582168",
+      "raw_json_sha256": "4f850093e5d6138b5ca759ec7c022c4040058f0f62115bf94174abbee8728924",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 50"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.4166666666666667,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.3
+      }
+    },
+    {
+      "label": "seed-18-beta-0-q0.5",
+      "seed": 18,
+      "beta": 0.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-18-beta-0-q0.5.trace.json.gz",
+      "gzip_sha256": "91e19e7f90c019ac4311ed3b9fd99a9b66d5b29ad0eae87e654680e5e67fc8e9",
+      "raw_json_sha256": "9efd9efdf08363afe1b3c79880a099e2bad36170e74608ccfa0ccc10a76e09e4",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.1,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.3
+      }
+    },
+    {
+      "label": "seed-18-beta-0-q1.0",
+      "seed": 18,
+      "beta": 0.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-18-beta-0-q1.0.trace.json.gz",
+      "gzip_sha256": "36b20d5c1051e7708c9b929d8985b5cd2665686e2a3d64e62669e65c6446928c",
+      "raw_json_sha256": "574b8bdf8151203f5fe72d6150ae7b229642132a54abf621193b75a4bbcb4131",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 51"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.425,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.316666666666666
+      }
+    },
+    {
+      "label": "seed-18-beta-1-q0.5",
+      "seed": 18,
+      "beta": 1.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-18-beta-1-q0.5.trace.json.gz",
+      "gzip_sha256": "06b860fbed81f1b23d86cb49af265bd55dae6fafda47a0e163759dd6331582f7",
+      "raw_json_sha256": "27eee53d6fa1d1cb6a9d43da0a7720f551d8cf3ce97c73cb494bbff8560b695e",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.1,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.15
+      }
+    },
+    {
+      "label": "seed-18-beta-1-q1.0",
+      "seed": 18,
+      "beta": 1.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-18-beta-1-q1.0.trace.json.gz",
+      "gzip_sha256": "3a2bcaa8c6b447b3ca8040f10071f2c5425c31b5b6d7b2cc38a6eb07edd61e3f",
+      "raw_json_sha256": "7994bcc94068cd9ea32b44a9ae5355d00bc517e2296f1146d926af56e67455be",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 44"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.36666666666666664,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.15
+      }
+    },
+    {
+      "label": "seed-19-beta-0-q0.5",
+      "seed": 19,
+      "beta": 0.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-19-beta-0-q0.5.trace.json.gz",
+      "gzip_sha256": "26cd5dc018e899eba1e0a37d8564bb2b248d0b8fd46086149331052d2fc83fa2",
+      "raw_json_sha256": "f615d3a16012d64fc1d009ad5261958d59729c4291af1097e78e6cd26551a09e",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.08333333333333333,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.208333333333333
+      }
+    },
+    {
+      "label": "seed-19-beta-0-q1.0",
+      "seed": 19,
+      "beta": 0.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-19-beta-0-q1.0.trace.json.gz",
+      "gzip_sha256": "27e9e43e1cd4280c24744aadd630a599614b7e7e6cf817b3b274ca12075cf9bf",
+      "raw_json_sha256": "4c3234a38a0f360c3ebdd33bd5c554ba569a8187797a736a34dc3ea680721540",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.525,
+        "b_hit": 1,
+        "loss": 0,
+        "mean_b": 6.55
+      }
+    },
+    {
+      "label": "seed-19-beta-1-q0.5",
+      "seed": 19,
+      "beta": 1.0,
+      "q": 0.5,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-19-beta-1-q0.5.trace.json.gz",
+      "gzip_sha256": "cd0a4a5aabcede20eeebac8ac8f33f1a82471a602b5615f8c6b2e784b829324b",
+      "raw_json_sha256": "5c2ec1dbd9430827f5f57f5aa3a9f155b4652455ce9fe23d207dfdf0b8840f0f",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.1,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.2
+      }
+    },
+    {
+      "label": "seed-19-beta-1-q1.0",
+      "seed": 19,
+      "beta": 1.0,
+      "q": 1.0,
+      "source": "snapshot first-validation-failure results.json new_runs (原模型 80 次已執行於 2026-11-12 首輪批次)",
+      "source_trace_path": "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-19-beta-1-q1.0.trace.json.gz",
+      "gzip_sha256": "cb817ca3f5bf3c0057f1a22816ab462f006a88e3ab1e8b47de82ba7cf302281a",
+      "raw_json_sha256": "b3b074e1a2251ce6047b421a96fd87a4d3af591fd9a7b0047d41d664be8ff635",
+      "source_function_status": "ok",
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 58"
+      ],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.48333333333333334,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.425
+      }
+    }
+  ],
+  "reused_runs": [
+    {
+      "label": "seed-00-beta-0",
+      "seed": 0,
+      "beta": 0.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-00-beta-0.trace.json.gz",
+      "gzip_sha256": "8550b3ebec4b055cacea0f49735ebeb98bd031b9d99da7b1a4257065d5cdeecd",
+      "raw_json_sha256": "cd72c9b2eecedc710fecdfd5210d7b7051410b1941845db38ba67ecc9388dd56",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.325,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.066666666666666
+      }
+    },
+    {
+      "label": "seed-00-beta-1",
+      "seed": 0,
+      "beta": 1.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-00-beta-1.trace.json.gz",
+      "gzip_sha256": "42b64dcd6e9f77726324a8866a3319a9f8def3b25d36c9e21db59107248dae36",
+      "raw_json_sha256": "c0efebf85371489104f1ba4cd9a6b86a62c425bd545ef9e33f431fca06f7f51d",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.3416666666666667,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.933333333333334
+      }
+    },
+    {
+      "label": "seed-01-beta-0",
+      "seed": 1,
+      "beta": 0.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-01-beta-0.trace.json.gz",
+      "gzip_sha256": "cdb071dea479029fc7850a5d073f20f72cc75ac4267a5248006bebed0ce21124",
+      "raw_json_sha256": "aa1ce5a2b23afb3eab0d2e3341ef02897349e16cfcf50d3b880e765a4d145e5a",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.3,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.925
+      }
+    },
+    {
+      "label": "seed-01-beta-1",
+      "seed": 1,
+      "beta": 1.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-01-beta-1.trace.json.gz",
+      "gzip_sha256": "3dd0e5a7df58b6f0af0941e30a727d8f7e4a844792ab2cd4e23af5fb8b1fa053",
+      "raw_json_sha256": "37fdd6864b5ca697d0486be0f7afafca381051b17ca39ff12a5954f53bca48d4",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.3333333333333333,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.908333333333333
+      }
+    },
+    {
+      "label": "seed-02-beta-0",
+      "seed": 2,
+      "beta": 0.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-02-beta-0.trace.json.gz",
+      "gzip_sha256": "ea35a9a8ff61af55379124dff673b9943ba4c66ab248641d8b23bacf2a36ea07",
+      "raw_json_sha256": "fb0e3319103d9d69e22841d00488245c1d548de7c5cd3c1893667132d89142d7",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.2833333333333333,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.933333333333334
+      }
+    },
+    {
+      "label": "seed-02-beta-1",
+      "seed": 2,
+      "beta": 1.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-02-beta-1.trace.json.gz",
+      "gzip_sha256": "f7b730e70fd4804910bd8aa66545d647f7c4e96f4db4feaab49f7dfefe7d9a98",
+      "raw_json_sha256": "a0ac94a6a8fcb42568bad166291752a1b0b028cc373c96bc35e22df4df30acb8",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.26666666666666666,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.925
+      }
+    },
+    {
+      "label": "seed-03-beta-0",
+      "seed": 3,
+      "beta": 0.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-03-beta-0.trace.json.gz",
+      "gzip_sha256": "985ca7a075c206fad07eaefa4a305c8c383a96c2261e605f9e1b67415e1681b6",
+      "raw_json_sha256": "686339675f67bf9a70a12f7fc100906a7496c8a148915f51978ae1206892e5b6",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.30833333333333335,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.908333333333333
+      }
+    },
+    {
+      "label": "seed-03-beta-1",
+      "seed": 3,
+      "beta": 1.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-03-beta-1.trace.json.gz",
+      "gzip_sha256": "79b9d682f5281b220ac6a6f3698201302de4c32b612e80d50be0ced58e0cb0f0",
+      "raw_json_sha256": "7a6f7468cef74991412140cea0aed1cf7f228451ccf3d559f4c8189208417955",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.26666666666666666,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.808333333333334
+      }
+    },
+    {
+      "label": "seed-04-beta-0",
+      "seed": 4,
+      "beta": 0.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-04-beta-0.trace.json.gz",
+      "gzip_sha256": "6100ea227406279810dc71a9019331cd1dc485ce81c231350a03faff3103dd7f",
+      "raw_json_sha256": "b5d7340a2b307db646637d256254417894cd9afa17919e0da9a2854af02b9861",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.3416666666666667,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.966666666666667
+      }
+    },
+    {
+      "label": "seed-04-beta-1",
+      "seed": 4,
+      "beta": 1.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-04-beta-1.trace.json.gz",
+      "gzip_sha256": "d1a698d1e08ece5f890d071d8d4663c48e14311a7f631813e28d3509c96cc148",
+      "raw_json_sha256": "25dd8d22c4d6b97b2dc91c610eed419393b1ede84a4518f2306f7a7d0825a639",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.20833333333333334,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.691666666666666
+      }
+    },
+    {
+      "label": "seed-05-beta-0",
+      "seed": 5,
+      "beta": 0.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-05-beta-0.trace.json.gz",
+      "gzip_sha256": "8a9eb1723d8d3635a2efe612f92d8fca474333703e5e06efca7d4a62dddfba30",
+      "raw_json_sha256": "0b6835e98463c82651a50736e1331b6353ced95312aa4c345bd1c9051aa8b1d1",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.23333333333333334,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.766666666666667
+      }
+    },
+    {
+      "label": "seed-05-beta-1",
+      "seed": 5,
+      "beta": 1.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-05-beta-1.trace.json.gz",
+      "gzip_sha256": "3dc8477d2a648e7e0f49f97ce4ab344a2ad8b1efc6e1906976540b1beee4263a",
+      "raw_json_sha256": "404ce409e371a8e0829d9c0a58aaa79707cd7ea0590dd8b7b33cd907cf6d4200",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.3,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.916666666666667
+      }
+    },
+    {
+      "label": "seed-06-beta-0",
+      "seed": 6,
+      "beta": 0.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-06-beta-0.trace.json.gz",
+      "gzip_sha256": "123c3165374643f30778b16f003fba15ff63924a409bafcc92be0dce8828597d",
+      "raw_json_sha256": "a1d3b9040fcc545bf633a82a4d527adbe76b114b839e49e10b73e2016acad71c",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.20833333333333334,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.808333333333334
+      }
+    },
+    {
+      "label": "seed-06-beta-1",
+      "seed": 6,
+      "beta": 1.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-06-beta-1.trace.json.gz",
+      "gzip_sha256": "905ded15d0044c39146e8b573b8da968ff1ddb58e3466eafce86585c4ce81fc7",
+      "raw_json_sha256": "07c5774b2fdf0a498555430a99ef5d0173321be600ba48316043ea12bf1925d2",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.275,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.766666666666667
+      }
+    },
+    {
+      "label": "seed-07-beta-0",
+      "seed": 7,
+      "beta": 0.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-07-beta-0.trace.json.gz",
+      "gzip_sha256": "3396e8932d7dd5e35448eff6094361527f9848e766116827bed02435e5bc4d35",
+      "raw_json_sha256": "7fb9c58e61dfcbf2d6ca2ee069e22e4cbf30a131ddf3c06bec2283f4a2a036e5",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.3,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.983333333333333
+      }
+    },
+    {
+      "label": "seed-07-beta-1",
+      "seed": 7,
+      "beta": 1.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-07-beta-1.trace.json.gz",
+      "gzip_sha256": "0455ec11ac7468fe4a222d0a129613e0f9e27a2b31010ffa8bb7d1e9f3daddb0",
+      "raw_json_sha256": "6f48683f1933dc1f5d2d2168f393565fa07a9700641589af2a17b87f1795c8a6",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.31666666666666665,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.908333333333333
+      }
+    },
+    {
+      "label": "seed-08-beta-0",
+      "seed": 8,
+      "beta": 0.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-08-beta-0.trace.json.gz",
+      "gzip_sha256": "057dd3502c4ef0f4d8147e0df4b0f7aefc59166e078ed6b550777665a7e13e0d",
+      "raw_json_sha256": "168bc21099a08d428718013b5bde42823792de8939b094f87889c2620094ab9f",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.21666666666666667,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.75
+      }
+    },
+    {
+      "label": "seed-08-beta-1",
+      "seed": 8,
+      "beta": 1.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-08-beta-1.trace.json.gz",
+      "gzip_sha256": "72ade92d15fb516ffd5928523b27171c38adaaff15c99ca62c32513a267b0da9",
+      "raw_json_sha256": "fe0cecfbe7e4ea87559cfe94e58eb18e254c284c386438095231c4e069e7a366",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.19166666666666668,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.583333333333333
+      }
+    },
+    {
+      "label": "seed-09-beta-0",
+      "seed": 9,
+      "beta": 0.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-09-beta-0.trace.json.gz",
+      "gzip_sha256": "d6606b9f929e036ad81bc45b3ea776f165cfa42d3217bb0c2da285e8d16ab45d",
+      "raw_json_sha256": "6d92ed26e5d64dcaecaf84a763c15e56dc42f44dca9273636e8b3b1ac1eb70be",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.21666666666666667,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.725
+      }
+    },
+    {
+      "label": "seed-09-beta-1",
+      "seed": 9,
+      "beta": 1.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-09-beta-1.trace.json.gz",
+      "gzip_sha256": "ef98fd3f271959100feacbcb1209d9b57a3ac581a25c20892cdff77ef8382f9e",
+      "raw_json_sha256": "dc8e5d0dc13b3138d2063e9b7466efc25170857f21e8be46fc516749ace14b44",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.25,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.825
+      }
+    },
+    {
+      "label": "seed-10-beta-0",
+      "seed": 10,
+      "beta": 0.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-10-beta-0.trace.json.gz",
+      "gzip_sha256": "9e54592e9638ed0792a3671e37c4c38c8c15ba15594f56ac57299eb56bd6254f",
+      "raw_json_sha256": "f0d7feb331013c054b473a99edf8211cc82daf32ea1b3c9fd37b75e4e0b0589f",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.25,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.883333333333334
+      }
+    },
+    {
+      "label": "seed-10-beta-1",
+      "seed": 10,
+      "beta": 1.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-10-beta-1.trace.json.gz",
+      "gzip_sha256": "d791846f98eccc2705e983f4457300a36e53464f45739943a812d07cf58f9fd7",
+      "raw_json_sha256": "c47f7476f0333dc504dc777807833c76401991a2eb616e36a1bd3a78faee3403",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.25,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.666666666666667
+      }
+    },
+    {
+      "label": "seed-11-beta-0",
+      "seed": 11,
+      "beta": 0.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-11-beta-0.trace.json.gz",
+      "gzip_sha256": "66b8638c3d18e94b6af4da911de012d78b4576ea12768c0c9621c7f972b58bce",
+      "raw_json_sha256": "3585d7e763e590162159b40d04b1875dd5ad8133957ba260cf76ac5b20bffaa4",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.175,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.783333333333333
+      }
+    },
+    {
+      "label": "seed-11-beta-1",
+      "seed": 11,
+      "beta": 1.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-11-beta-1.trace.json.gz",
+      "gzip_sha256": "202f0ea8a1e5d3e9af527968c6e210fe310cc0cd62b6c23826c8e1058c9578b4",
+      "raw_json_sha256": "0ab1f8518842fc41af0516efd1bd35bdeb2585ae5d04cb55307a1fa265261317",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.18333333333333332,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.683333333333334
+      }
+    },
+    {
+      "label": "seed-12-beta-0",
+      "seed": 12,
+      "beta": 0.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-12-beta-0.trace.json.gz",
+      "gzip_sha256": "419369d0fac280963135caa4ab489c64cc849bf1055aade03ba7d6a6040f7a79",
+      "raw_json_sha256": "ea5b51423e7726782be6296940a73a9bccc8ab68e6e043cbef1c29a0ebcc28e7",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.275,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.816666666666666
+      }
+    },
+    {
+      "label": "seed-12-beta-1",
+      "seed": 12,
+      "beta": 1.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-12-beta-1.trace.json.gz",
+      "gzip_sha256": "fada31c43438687866c0adb51d7badf83af150337dcb789eba7eb9c9533b08ae",
+      "raw_json_sha256": "97821e94f800130682cf7bc52658c5993b0d8dd3943b09082a923eb460927a65",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.3,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.833333333333333
+      }
+    },
+    {
+      "label": "seed-13-beta-0",
+      "seed": 13,
+      "beta": 0.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-13-beta-0.trace.json.gz",
+      "gzip_sha256": "27e67bba7a8406aeebba85c51d490153b694f974ec00f8ec7f606ea03f4deff2",
+      "raw_json_sha256": "bf9386bdb4586b73133b0e36783cc67f256a2917122822bf0a132b8879624b8b",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.225,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.75
+      }
+    },
+    {
+      "label": "seed-13-beta-1",
+      "seed": 13,
+      "beta": 1.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-13-beta-1.trace.json.gz",
+      "gzip_sha256": "7b5f05483f6d935c52489e02be98db87a344baed0298b5c67abc2167a11942cc",
+      "raw_json_sha256": "c06d2a459a8e8675f3a6e72f49588323f4d68322e59393eab8fd6c44857239b5",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.225,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.775
+      }
+    },
+    {
+      "label": "seed-14-beta-0",
+      "seed": 14,
+      "beta": 0.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-14-beta-0.trace.json.gz",
+      "gzip_sha256": "9fe269f2cbb81578155e45b079a695d248b9c4490e030ca24af9a80b9bcf6357",
+      "raw_json_sha256": "46f6fd0e4c271638eeccd272aba54614eb5bd995f66e910905d69cfb668deeb2",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.30833333333333335,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.983333333333333
+      }
+    },
+    {
+      "label": "seed-14-beta-1",
+      "seed": 14,
+      "beta": 1.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-14-beta-1.trace.json.gz",
+      "gzip_sha256": "af67be257d0052572ed916f3f57b00cb0158d970888581a56f448c750dd15b58",
+      "raw_json_sha256": "bd9afcf3d3f35122511610076d0b39853ffc585397ddbdd1e0035c2e99715432",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.2833333333333333,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.841666666666667
+      }
+    },
+    {
+      "label": "seed-15-beta-0",
+      "seed": 15,
+      "beta": 0.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-15-beta-0.trace.json.gz",
+      "gzip_sha256": "0946c6a1288c98af9f331d4261cb86cada146768c99613ddd9dc34c6176df45c",
+      "raw_json_sha256": "00b4b3c8f406bba035a09d289fd947a41f3f7bac6ed29da6a90a46e4e2033a43",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.25,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.733333333333333
+      }
+    },
+    {
+      "label": "seed-15-beta-1",
+      "seed": 15,
+      "beta": 1.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-15-beta-1.trace.json.gz",
+      "gzip_sha256": "83807edb411951579ea7c31d7905cc0a43a020d748332257b4b688aaef0e88b6",
+      "raw_json_sha256": "887f92cf70ab87052709232765fda1f65eb494b4137418962764af814e6ff8b5",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.20833333333333334,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.625
+      }
+    },
+    {
+      "label": "seed-16-beta-0",
+      "seed": 16,
+      "beta": 0.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-16-beta-0.trace.json.gz",
+      "gzip_sha256": "0c8e59363af6d5bd542a31137579c11d0c0a530c6312dd4fddfd8992f80ae5fe",
+      "raw_json_sha256": "8a4841ff7a0a66ac9c8fffc214cc6dfe2d62af8fa8f51bcb6baeb6879e760da9",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.25833333333333336,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.816666666666666
+      }
+    },
+    {
+      "label": "seed-16-beta-1",
+      "seed": 16,
+      "beta": 1.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-16-beta-1.trace.json.gz",
+      "gzip_sha256": "31ac5d1449b8c27c93d4764c05a61008074441ec18fdbd2ff1941f962a66d8d3",
+      "raw_json_sha256": "623907bcc227089aff01ab303f1753627614d1c669644235d596297e58c7da33",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.26666666666666666,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.741666666666666
+      }
+    },
+    {
+      "label": "seed-17-beta-0",
+      "seed": 17,
+      "beta": 0.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-17-beta-0.trace.json.gz",
+      "gzip_sha256": "575122ad72a736b58ecb204b25f9bbd0e0fce948cf55baa00f874c5aeb9ba70e",
+      "raw_json_sha256": "987f309667fd620743dac5d04bd9546620a00a79e5fea69bc603b3db3b0eacb1",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.3416666666666667,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.991666666666666
+      }
+    },
+    {
+      "label": "seed-17-beta-1",
+      "seed": 17,
+      "beta": 1.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-17-beta-1.trace.json.gz",
+      "gzip_sha256": "462381a7e90c78841eeebaec29bdf6fd071f102632ee3c69b79fa16706709e2a",
+      "raw_json_sha256": "88d4e523931eb077cf5a909cb4a8b4b9c7aae2c60520a3c4745f2a64f7fecd92",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.30833333333333335,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.891666666666667
+      }
+    },
+    {
+      "label": "seed-18-beta-0",
+      "seed": 18,
+      "beta": 0.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-18-beta-0.trace.json.gz",
+      "gzip_sha256": "9a4c2ce48a1de706b805ac4fbdfd98bda6dfad64636b56fd13b1e95990f26569",
+      "raw_json_sha256": "9b782aac4407a433fa95ebfdbe4ad0f5a859dc054b2bd1fe08339952cc20025a",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.30833333333333335,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.95
+      }
+    },
+    {
+      "label": "seed-18-beta-1",
+      "seed": 18,
+      "beta": 1.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-18-beta-1.trace.json.gz",
+      "gzip_sha256": "4abf64ed458a705d70e36a572a946b587ee996f0877f8d92cf00db27db876237",
+      "raw_json_sha256": "4aee630dc8fff3905c3de9bd9b16ed3011bb590cc210d4b3402d9a30b84ac3e9",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.26666666666666666,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.766666666666667
+      }
+    },
+    {
+      "label": "seed-19-beta-0",
+      "seed": 19,
+      "beta": 0.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-19-beta-0.trace.json.gz",
+      "gzip_sha256": "dfeae4f92047b2a10d8b19f246a1a28b1f05501268827e6df7c930d1cea45392",
+      "raw_json_sha256": "bd7a44f652153537e4a37f6a2fd4158d143927dd197a9af00df3bcf61f5db0aa",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.3,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 6.0
+      }
+    },
+    {
+      "label": "seed-19-beta-1",
+      "seed": 19,
+      "beta": 1.0,
+      "q": 0.8,
+      "source": "frozen v1 batch results.json runs (q=0.8 基準，按 hash 核對後引用，非本次新模擬)",
+      "source_trace_path": "experiments/information-feedback-120-v1-2026-11-12/seed-19-beta-1.trace.json.gz",
+      "gzip_sha256": "eb2b65e31481c7f3fcd89b79a77f20ae9f88a5c5ec8f1cdccb145417f812dc1b",
+      "raw_json_sha256": "b1b500cc33e5e896dbd2992d28eabbef3438bd6043d6b857c252c955c8461d8b",
+      "source_function_status": "ok",
+      "source_invariant_ok": true,
+      "source_invariant_violations": [],
+      "reviewed_invariant_ok": true,
+      "reviewed_invariant_violations": [],
+      "reviewed_vote_rule_ok": true,
+      "metrics": {
+        "B_vote_share": 0.31666666666666665,
+        "b_hit": 0,
+        "loss": 5,
+        "mean_b": 5.9
+      }
+    }
+  ],
+  "historical_validation_failures": [
+    {
+      "label": "seed-00-beta-0-q1.0",
+      "seed": 0,
+      "beta": 0.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 60"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-00-beta-1-q1.0",
+      "seed": 0,
+      "beta": 1.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 57"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-01-beta-0-q1.0",
+      "seed": 1,
+      "beta": 0.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 55"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-01-beta-1-q1.0",
+      "seed": 1,
+      "beta": 1.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 53"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-02-beta-1-q1.0",
+      "seed": 2,
+      "beta": 1.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 56"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-03-beta-0-q1.0",
+      "seed": 3,
+      "beta": 0.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 54"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-03-beta-1-q1.0",
+      "seed": 3,
+      "beta": 1.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 46"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-04-beta-0-q1.0",
+      "seed": 4,
+      "beta": 0.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 56"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-04-beta-1-q1.0",
+      "seed": 4,
+      "beta": 1.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 46"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-05-beta-0-q1.0",
+      "seed": 5,
+      "beta": 0.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 49"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-05-beta-1-q1.0",
+      "seed": 5,
+      "beta": 1.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 57"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-06-beta-0-q1.0",
+      "seed": 6,
+      "beta": 0.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 52"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-06-beta-1-q1.0",
+      "seed": 6,
+      "beta": 1.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 58"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-07-beta-0-q1.0",
+      "seed": 7,
+      "beta": 0.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 54"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-07-beta-1-q1.0",
+      "seed": 7,
+      "beta": 1.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 54"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-08-beta-0-q1.0",
+      "seed": 8,
+      "beta": 0.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 51"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-08-beta-1-q1.0",
+      "seed": 8,
+      "beta": 1.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 45"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-09-beta-0-q1.0",
+      "seed": 9,
+      "beta": 0.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 47"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-09-beta-1-q1.0",
+      "seed": 9,
+      "beta": 1.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 47"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-10-beta-0-q1.0",
+      "seed": 10,
+      "beta": 0.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 48"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-10-beta-1-q1.0",
+      "seed": 10,
+      "beta": 1.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 49"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-11-beta-0-q1.0",
+      "seed": 11,
+      "beta": 0.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 50"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-11-beta-1-q1.0",
+      "seed": 11,
+      "beta": 1.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 42"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-12-beta-0-q1.0",
+      "seed": 12,
+      "beta": 0.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 46"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-12-beta-1-q1.0",
+      "seed": 12,
+      "beta": 1.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 55"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-13-beta-0-q1.0",
+      "seed": 13,
+      "beta": 0.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 45"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-13-beta-1-q1.0",
+      "seed": 13,
+      "beta": 1.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 45"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-14-beta-0-q1.0",
+      "seed": 14,
+      "beta": 0.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 56"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-14-beta-1-q1.0",
+      "seed": 14,
+      "beta": 1.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 53"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-15-beta-0-q1.0",
+      "seed": 15,
+      "beta": 0.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 53"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-15-beta-1-q1.0",
+      "seed": 15,
+      "beta": 1.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 45"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-16-beta-0-q1.0",
+      "seed": 16,
+      "beta": 0.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 49"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-16-beta-1-q1.0",
+      "seed": 16,
+      "beta": 1.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 48"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-17-beta-0-q1.0",
+      "seed": 17,
+      "beta": 0.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 58"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-17-beta-1-q1.0",
+      "seed": 17,
+      "beta": 1.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 50"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-18-beta-0-q1.0",
+      "seed": 18,
+      "beta": 0.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 51"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-18-beta-1-q1.0",
+      "seed": 18,
+      "beta": 1.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 44"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    },
+    {
+      "label": "seed-19-beta-1-q1.0",
+      "seed": 19,
+      "beta": 1.0,
+      "q": 1.0,
+      "source_invariant_ok": false,
+      "source_invariant_violations": [
+        "q=1 group B votes < 61: 58"
+      ],
+      "explanation": "原 driver 把 acceptance 條件式要求「當選 B 須至少 61 票」誤寫為 「q=1 必須至少 61 票」；q=1 合法選 A 不是失敗。本復驗以正確票制 choice==B iff B 票>=61 重驗，見 reviewed_vote_rule_ok。"
+    }
+  ],
+  "totals": {
+    "new_traces": 80,
+    "reused_traces": 40,
+    "new_messages": 96000,
+    "new_state_rows_including_t0": 105600,
+    "reviewed_traces": 120,
+    "replayed_messages": 144000,
+    "model_calls": 0
+  }
+}

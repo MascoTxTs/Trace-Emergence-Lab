@@ -1,0 +1,15 @@
+{
+  "wrapper": "run_revalidate_wrapper.py",
+  "command": [
+    "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\information-feedback-q-sensitivity-revalidation-2026-11-12\\revalidate.py"
+  ],
+  "cwd": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab",
+  "exit_code": 0,
+  "timeout_seconds": 1800,
+  "stdout_saved_to": "revalidate.stdout.log",
+  "stderr_saved_to": "revalidate.stderr.log",
+  "stdout_bytes": 142,
+  "stderr_bytes": 0,
+  "note": "exit_code is the actual subprocess return code of revalidate.py; no model runs in revalidation"
+}

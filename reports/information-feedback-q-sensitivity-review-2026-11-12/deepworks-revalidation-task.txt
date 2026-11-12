@@ -1,0 +1,13 @@
+請接續，但先停止任何模型重跑與原目錄覆寫。本次是修正批次校驗，不是改研究規則。
+
+已確認原driver把「當選B須至少61票」誤寫成「q1必須至少61票」；q1合法選A不是失敗。我已把原先退出1的manifest/results/analysis/execution/log與80份完整trace保存到 reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure。該快照和舊v1全部禁止修改。注意快照的run_batch.py是在平台修正後複製，與manifest記錄的初版driverhash不同，不能假稱其為原初版；失敗manifest與execution仍是原先退出1。修正後你已曾在原目錄嘗試重跑，現已停止；無完整完成證據時不要捏造重跑次數或算成獨立樣本。
+
+不要再呼叫run_simulation，也不要再執行原driver/wrapper。已有80份新條件完整trace且函式均正常返回；接著用全新只讀校驗與分析批次，從保存的80份trace及原q.8的40份trace重新驗收，避免無意義重跑。本模型確定性資料可按hash核對，研究網格/種子/原核心不變。
+
+只新增 experiments/information-feedback-q-sensitivity-revalidation-2026-11-12（原先不存在），在此新增只讀revalidate.py及subprocess wrapper。wrapper需真實執行revalidate.py，保存actual execution.json、stdout/stderr、實際exitcode，錯誤即非零。revalidate讀取已存trace，不執行模型，記錄model_calls=0，source_new_model_runs=80,reused_baseline_runs=40,paired_seed_blocks=20。重新核對全部inputgzip/rawJSONhash、參數、配置/材料/核心hash；逐輪核對K/B、票數、active、跨q一致/巢狀/單調及所有原不變量。用正確的雙向票制檢查 choice==B iff B票>=61（本場景無C）；不要強迫q1選B。
+
+將38個誤判只記為historical validation failures，來源function_status=ok與invariant_ok=false都原樣保留；在新結果中以reviewed_invariant_ok另列校驗結果，不覆寫來源狀態。不用錯誤校驗後原driver的成功運行計數代替實際80份trace數：完整資料是96000則、105600列時點，原先輸出部分成功計數偏少是錯誤斷言造成。
+
+按正式配置8419662aaa667a79156c09c776f8bcdd84b03f0a17493342d5558c37d8049cdf和已凍結45feaaa完整重算分析（從trace得最終B票比例、B命中、loss、mean_b；所有預列q對比/β對比/交互對比、同一bootstrap種子區塊索引10000次/20261112/重複choice/線性百分位）。所有逐seed值、差與區間保留。results.json應指向80新trace與40舊trace的實際來源，不能假稱新模擬；保存analysis.json,paired-results.json,manifest.json含精確checks、錯誤修正說明、sourcehash與新driverhash。
+
+本輪只允許新增此校驗目錄及 docs/information-feedback-q-sensitivity-results.md，既有程式/測試/材料/凍結配置協議/README/日誌/來源批次不可改。結果文件第一人稱，清楚說「原模型80次已執行、原校驗退出1因錯誤斷言、只讀復驗退出碼以實測為準、復驗沒有新模型運行」，不預寫獨立複核已通過。K不變與B單調是程式約束，不作實證發現。全部零效應與逆向β效果保留。直接執行並給真實產物，不只提出計畫；不要提交推送。

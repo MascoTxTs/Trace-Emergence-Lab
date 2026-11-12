@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "kind": "read-only validation regression; no model execution",
+  "original_batch_exit_code": 1,
+  "original_driver_sha256": "c9b9a287d4680069741f0c1be0835ea7740a54668d2789a616071bfd986fc42c",
+  "initial_source_limit": "Initial complete driver source was overwritten by platform before snapshot; initial manifest retains its hash. Snapshot run_batch.py is corrected source and does not match that initial hash. Regression reproduces the observed original predicate, not a verified full-source reconstruction.",
+  "corrected_driver_sha256": "281ac798dff9933ff25c7ac335e0b02f3e6eb77ba4c5087efc9325ebcc2df7c5",
+  "case": {
+    "seed": 0,
+    "beta": 0,
+    "q": 1,
+    "group_choice": "A",
+    "B_votes": 60,
+    "expected_validation": "pass",
+    "original_errors": [
+      "q=1 group B votes < 61: 60"
+    ],
+    "corrected_errors": []
+  },
+  "source_function_calls_completed": 80,
+  "source_function_status_all": "ok",
+  "historical_invariant_false": 38,
+  "source_trace_raw_and_gzip_hashes_checked": 80,
+  "fail_fast_violation": "Initial driver collected 38 validation failures but still completed all 80 runs; it did not implement the agreed immediate stop.",
+  "interrupted_replay": "Platform corrected the conditional and attempted to rerun in the same directory before being stopped. No complete replay exit record is available; replay count is unknown and contributes no samples.",
+  "scope": "Correction concerns validation only; model/material/config/initialization/seeds unchanged. Subsequent recovery reads saved traces, no model rerun needed."
+}

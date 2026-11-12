@@ -1,0 +1,17 @@
+接續現有專案。研究者已明確確認 q 敏感性方案，正式配置及協議已在任何新運行前提交。請直接實作並真實執行本批次，不只給建議或虛構結果。
+
+先讀 docs/information-feedback-q-sensitivity-protocol.md 及 experiments/configs/information-feedback-q-sensitivity-v1.json；正式JSON SHA256必須為 8419662aaa667a79156c09c776f8bcdd84b03f0a17493342d5558c37d8049cdf；事前凍結commit是45feaaadf22e67ebf52dcb2fa3fb0b749e3edecb。模型/材料hash沿用正式JSON，不得改src、tests、data、原v1配置協議、任何舊結果或Git/README/既有docs。草案待審狀態是歷史，正式配置CONFIRMED_BY_OWNER優先。無須提及協作工具名稱或替研究者聲稱理解、感受、回饋。
+
+執行環境：工作區 C:/Users/lenovo/Desktop/s/Trace-Emergence-Lab；Python C:/Users/lenovo/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe。只用標準庫，不安裝依賴。可參照原 experiments/information-feedback-120-v1-2026-11-12/run_batch.py 和 wrapper 的錯誤處理與gzip做法，但不要執行舊driver，不要改舊文件。
+
+只建立新目錄 experiments/information-feedback-120-q-sensitivity-v1-2026-11-12，須原先不存在；新增driver及subprocess wrapper，正式呼叫核心0.1.1 run_simulation。預檢正式hash/approval/全部規則，核對原v1配置及核心材料hash、九卡向量、原40份trace的gzip及解壓JSON hash與results；完整79項必要測試通過才開始。保留預檢及測試命令、cwd、實際stdout/stderr及退出碼。以wrapper真實subprocess啟動driver，保存execution.json實際子程序退出碼、命令、cwd、timeout、stdout/stderr，不以固定0或函式返回冒充退出碼；失敗停止、保留資料，不覆寫/補成功種子。
+
+新運行只含q=.5及1.0，β0/1，seed0..19，N120，rounds10，共80次。q=.8引用原40次，不重跑也不當新增樣本；合併分析120個條件運行但只有20個配對種子區塊。初始K=B=4（共同3卡+一P，六P各20人），原票制、點數、hash亂數鍵完全不變。核心頂層technical_probe=True可只覆寫為False並加本實驗id/config_sha256/freeze_commit，記錄這項元資料操作；不可改參數、狀態或機制。
+
+每個新運行保存完整逐人逐輪K/B/k/b、採納、訊息、分數、票、活躍數（含t0）的compact sorted JSON gzip，allow_nan=False、mtime=0，記原JSON及gzip SHA256。每次1200則，共96000訊息、105600列個體時點，LLM0。保存每次真實function_status/duration/參數/trace路徑/hash、每輪k和b統計、活躍人數、最終票/choice/loss、原主要k-Gini1..10均值。引用舊q.8須保存來源路徑/hash，不複寫原trace。
+
+關鍵驗收：固定seed/β，跨三q逐輪所有K、投遞欄位（採納相關欄位除外）、received/new_distinct/duplicates、k統計與接收活躍數完全一致；同人同時點B(.5)⊆B(.8)⊆B(1)，q1 B=K；每輪B票數隨q非遞減、最終損失非遞增；此場景不會投C，B票須採納至少4種P（總b>=7），群體B需>=61票。全部原不變量（人口/無自收/同步/B⊆K/票數總和/素材一致）也核對。這些是預定正確性要求，不是新研究發現。
+
+分析必須完整依正式配置：本敏感性摘要是最終B票比例，另報B命中(每次0/1)、loss、平均b，條件分布和A/B/C票、每seed原值及差。四個指標均報：(1)各β內q.5−.8、q1−.8；(2)各q內β1−0；(3)q.5及q1的β差減q.8的β差。配對區塊bootstrap10000次分析seed20261112，每次用rng.choice(list(range(20)))重複20次，同一索引向量用於所有指標和對比，線性插值百分位2.5/97.5。報均值/中位數/正零負/95%區間，探索性個別區間無多重比較校正無p值。保留零及反向效果。不要把120角色當獨立樣本，不調參或挑種子求B。
+
+保存 results.json（含80新運行及40引用標記/來源）、paired-results.json（全部逐seed對比）、analysis.json、manifest.json（實際checks與失敗）、執行/測試原始log。新增 docs/information-feedback-q-sensitivity-results.md 第一人稱結果文件；數字直接取analysis，避免上次四個均值轉寫錯誤，不預寫獨立複核成功。說清新80/引用40、人口120/LLM0/逐輪活躍，以及本合成機制的邊界。K不變及採納單調是正確性條件，不能包裝成經驗發現。完成後給真實運行狀態和可核對路徑。不要提交推送，也不要修改既有文件。

@@ -1,5 +1,9 @@
 # Trace & Emergence Lab
 
+最新成果：**q敏感性120人批次已執行並完成只讀復驗／獨立核對**。q0.5與1共80個新條件，引用原q0.8的40次，仍為20個配對種子區塊。q1時均等組2/20選B，回饋組0/20；q0.5／0.8兩組皆全選A。原模型與v1不改。
+
+初版校驗誤把q1選A判失敗，退出1的原件已保留；修正後DeepWorks只讀復驗退出0、190項檢查通過，沒有新增模型運行。原79項測試通過，獨立核對全部120份trace及統計；精確配對差另修正兩個浮點近零的符號計數。[結果、來源限制與重跑](docs/information-feedback-q-sensitivity-results.md) · [獨立複核](reports/information-feedback-q-sensitivity-review-2026-11-12/audit.json)。下方待審／待運行文字為本輪較早歷史。
+
 本輪更新：我已明確確認 q 敏感性具體方案，並在執行前 [凍結正式協議](docs/information-feedback-q-sensitivity-protocol.md)；接著讓 DeepWorks 執行80次新運行。以下待審草案文字屬批准前歷史。新運行結果尚待實際產物與獨立核對，不預先寫成成功。
 
 最新規劃：我同意接續 q 敏感性方向，已整理 [具體方案草案](docs/information-feedback-q-sensitivity-draft.md)：建議 q=0.5／0.8／1.0、沿用 20 個配對種子與 β0/1，新增 80 次、引用原 40 次。具體數值與比較規則仍待確認；本輪沒有新運行。原 v1 結果不變，靜態檢查與原 40 份 trace 雜湊核對已通過。

@@ -1,5 +1,7 @@
 # 核心项目说明：Trace & Emergence Lab
 
+2026-11-12最新驗證：我已完成批准的q敏感性批次，80份新條件軌跡加原40份基準，人口120／LLM0、固定10輪及20種子區塊。q1只有均等組seed2/19選B，回饋組全選A；較低q皆全選A。初版校驗誤判失敗保留，DeepWorks只讀復驗0與獨立完整核對均通過；原v1不變。[完整結果與限制](information-feedback-q-sensitivity-results.md)。
+
 2026-11-12 後續決策：我已確認 q=0.5／0.8／1.0、沿用β0/1和原20種子、新增80次並引用40次，以及草案列出的摘要和配對比較。[正式協議](information-feedback-q-sensitivity-protocol.md) 與 JSON 事前凍結；只批准這個敏感性批次，不改原v1。
 
 ## 2026-11-12：q 敏感性具體方案待確認
