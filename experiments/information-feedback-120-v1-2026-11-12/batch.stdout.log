@@ -1,0 +1,3 @@
+BATCH: overall=pass failed=0 total_checks=60
+BATCH: runs=40 traces=40 messages=48000 rows=52800 failed_runs=0
+BATCH: diff mean=0.006639 median=0.006542 ci95=[0.004967, 0.008217]

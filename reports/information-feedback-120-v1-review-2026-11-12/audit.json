@@ -1,0 +1,3628 @@
+{
+  "passed": true,
+  "scope": "independent audit of all 40 saved traces; no model execution",
+  "config_sha256": "6aeda3b913a27d27126ca0a3a4d793c078d24293547f4e7f3655918d786dcd4d",
+  "baseline_files_unchanged": 196,
+  "population_per_run": 120,
+  "llm_per_run": 0,
+  "run_count": 40,
+  "paired_seed_count": 20,
+  "total_messages": 48000,
+  "person_state_rows": 52800,
+  "conditions": {
+    "0": {
+      "choice_counts": {
+        "A": 20
+      },
+      "optimal_hit_rate": 0.0,
+      "mean_loss": 5,
+      "mean_gini": 0.08792912137394966,
+      "final_mean_k": 6.343333333333333,
+      "final_mean_b": 5.877083333333333,
+      "final_mean_gini": 0.09516014004729967,
+      "full_k_fraction": 0.021666666666666667,
+      "receivers_min": 65,
+      "receivers_max": 87
+    },
+    "1": {
+      "choice_counts": {
+        "A": 20
+      },
+      "optimal_hit_rate": 0.0,
+      "mean_loss": 5,
+      "mean_gini": 0.09456860649602006,
+      "final_mean_k": 6.262083333333333,
+      "final_mean_b": 5.7995833333333335,
+      "final_mean_gini": 0.1096169099943198,
+      "full_k_fraction": 0.035,
+      "receivers_min": 64,
+      "receivers_max": 87
+    }
+  },
+  "primary_difference": {
+    "mean": 0.006639485122070394,
+    "median": 0.006541532762688151,
+    "positive": 19,
+    "zero": 0,
+    "negative": 1,
+    "bootstrap_mean_95": [
+      0.004967417324388872,
+      0.008216693232163558
+    ]
+  },
+  "loss_difference": {
+    "mean": 0,
+    "median": 0.0,
+    "positive": 0,
+    "zero": 20,
+    "negative": 0,
+    "bootstrap_mean_95": [
+      0.0,
+      0.0
+    ]
+  },
+  "paired": [
+    {
+      "seed": 0,
+      "delta_mean_gini": 0.013555184594459174,
+      "delta_final_mean_k": -0.0916666666666659,
+      "delta_loss": 0
+    },
+    {
+      "seed": 1,
+      "delta_mean_gini": 0.009358401527601576,
+      "delta_final_mean_k": -0.05833333333333268,
+      "delta_loss": 0
+    },
+    {
+      "seed": 2,
+      "delta_mean_gini": 0.003750081831960045,
+      "delta_final_mean_k": -0.08333333333333304,
+      "delta_loss": 0
+    },
+    {
+      "seed": 3,
+      "delta_mean_gini": 0.005965845164828551,
+      "delta_final_mean_k": -0.08333333333333304,
+      "delta_loss": 0
+    },
+    {
+      "seed": 4,
+      "delta_mean_gini": 0.0037655696002870664,
+      "delta_final_mean_k": -0.2666666666666666,
+      "delta_loss": 0
+    },
+    {
+      "seed": 5,
+      "delta_mean_gini": 0.008679277629614984,
+      "delta_final_mean_k": 0.08333333333333393,
+      "delta_loss": 0
+    },
+    {
+      "seed": 6,
+      "delta_mean_gini": 0.003945632280016459,
+      "delta_final_mean_k": 0.04166666666666696,
+      "delta_loss": 0
+    },
+    {
+      "seed": 7,
+      "delta_mean_gini": 0.004628801222557127,
+      "delta_final_mean_k": -0.016666666666666607,
+      "delta_loss": 0
+    },
+    {
+      "seed": 8,
+      "delta_mean_gini": -0.0033658713657549744,
+      "delta_final_mean_k": -0.15000000000000036,
+      "delta_loss": 0
+    },
+    {
+      "seed": 9,
+      "delta_mean_gini": 0.002365633294266492,
+      "delta_final_mean_k": 0.06666666666666732,
+      "delta_loss": 0
+    },
+    {
+      "seed": 10,
+      "delta_mean_gini": 0.009954159828710687,
+      "delta_final_mean_k": -0.1999999999999993,
+      "delta_loss": 0
+    },
+    {
+      "seed": 11,
+      "delta_mean_gini": 0.008058152454555184,
+      "delta_final_mean_k": -0.16666666666666607,
+      "delta_loss": 0
+    },
+    {
+      "seed": 12,
+      "delta_mean_gini": 0.01011767183692501,
+      "delta_final_mean_k": 0.033333333333333215,
+      "delta_loss": 0
+    },
+    {
+      "seed": 13,
+      "delta_mean_gini": 0.006368907824792117,
+      "delta_final_mean_k": 0.0,
+      "delta_loss": 0
+    },
+    {
+      "seed": 14,
+      "delta_mean_gini": 0.009829058046795014,
+      "delta_final_mean_k": -0.15833333333333321,
+      "delta_loss": 0
+    },
+    {
+      "seed": 15,
+      "delta_mean_gini": 0.004682275971171657,
+      "delta_final_mean_k": -0.0916666666666659,
+      "delta_loss": 0
+    },
+    {
+      "seed": 16,
+      "delta_mean_gini": 0.008537540542353464,
+      "delta_final_mean_k": -0.06666666666666732,
+      "delta_loss": 0
+    },
+    {
+      "seed": 17,
+      "delta_mean_gini": 0.006714157700584186,
+      "delta_final_mean_k": -0.125,
+      "delta_loss": 0
+    },
+    {
+      "seed": 18,
+      "delta_mean_gini": 0.011409821609148815,
+      "delta_final_mean_k": -0.16666666666666607,
+      "delta_loss": 0
+    },
+    {
+      "seed": 19,
+      "delta_mean_gini": 0.004469400846535243,
+      "delta_final_mean_k": -0.125,
+      "delta_loss": 0
+    }
+  ],
+  "runs": [
+    {
+      "condition": "beta0",
+      "trace_sha256": "8550b3ebec4b055cacea0f49735ebeb98bd031b9d99da7b1a4257065d5cdeecd",
+      "total_messages": 1200,
+      "seed": 0,
+      "mean_gini": 0.09035245802690137,
+      "final_mean_k": 6.491666666666666,
+      "final_mean_b": 6.066666666666666,
+      "full_k_fraction": 0.03333333333333333,
+      "final_gini": 0.09695121951219512,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 81,
+        "B": 39,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        74,
+        80,
+        69,
+        79,
+        73,
+        78,
+        85,
+        83,
+        83,
+        77
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          5,
+          5,
+          5,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "condition": "beta1",
+      "trace_sha256": "42b64dcd6e9f77726324a8866a3319a9f8def3b25d36c9e21db59107248dae36",
+      "total_messages": 1200,
+      "seed": 0,
+      "mean_gini": 0.10390764262136054,
+      "final_mean_k": 6.4,
+      "final_mean_b": 5.933333333333334,
+      "full_k_fraction": 0.041666666666666664,
+      "final_gini": 0.12078993055555555,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 79,
+        "B": 41,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        74,
+        72,
+        73,
+        78,
+        71,
+        76,
+        85,
+        77,
+        75,
+        78
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          5,
+          5,
+          5,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          5,
+          5,
+          5,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "condition": "beta0",
+      "trace_sha256": "cdb071dea479029fc7850a5d073f20f72cc75ac4267a5248006bebed0ce21124",
+      "total_messages": 1200,
+      "seed": 1,
+      "mean_gini": 0.08602103201538418,
+      "final_mean_k": 6.333333333333333,
+      "final_mean_b": 5.925,
+      "full_k_fraction": 0.0,
+      "final_gini": 0.09098684210526316,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 84,
+        "B": 36,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        73,
+        78,
+        83,
+        78,
+        77,
+        70,
+        73,
+        66,
+        75,
+        78
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "condition": "beta1",
+      "trace_sha256": "3dd0e5a7df58b6f0af0941e30a727d8f7e4a844792ab2cd4e23af5fb8b1fa053",
+      "total_messages": 1200,
+      "seed": 1,
+      "mean_gini": 0.09537943354298575,
+      "final_mean_k": 6.275,
+      "final_mean_b": 5.908333333333333,
+      "full_k_fraction": 0.025,
+      "final_gini": 0.11594732182381584,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 80,
+        "B": 40,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        73,
+        76,
+        79,
+        75,
+        80,
+        72,
+        76,
+        69,
+        74,
+        74
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "condition": "beta0",
+      "trace_sha256": "ea35a9a8ff61af55379124dff673b9943ba4c66ab248641d8b23bacf2a36ea07",
+      "total_messages": 1200,
+      "seed": 2,
+      "mean_gini": 0.0938854805506357,
+      "final_mean_k": 6.566666666666666,
+      "final_mean_b": 5.933333333333334,
+      "full_k_fraction": 0.03333333333333333,
+      "final_gini": 0.09088409475465313,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 86,
+        "B": 34,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        74,
+        69,
+        73,
+        77,
+        78,
+        71,
+        72,
+        74,
+        76,
+        71
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          6,
+          7,
+          7,
+          7
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          6,
+          6,
+          7,
+          8,
+          8,
+          8
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          6,
+          6,
+          6,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          6,
+          6,
+          7,
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "condition": "beta1",
+      "trace_sha256": "f7b730e70fd4804910bd8aa66545d647f7c4e96f4db4feaab49f7dfefe7d9a98",
+      "total_messages": 1200,
+      "seed": 2,
+      "mean_gini": 0.09763556238259574,
+      "final_mean_k": 6.483333333333333,
+      "final_mean_b": 5.925,
+      "full_k_fraction": 0.025,
+      "final_gini": 0.09440874035989717,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 88,
+        "B": 32,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        74,
+        77,
+        75,
+        80,
+        77,
+        71,
+        73,
+        76,
+        76,
+        69
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          6,
+          7,
+          7,
+          7
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          6,
+          6,
+          6,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7
+        ]
+      }
+    },
+    {
+      "condition": "beta0",
+      "trace_sha256": "985ca7a075c206fad07eaefa4a305c8c383a96c2261e605f9e1b67415e1681b6",
+      "total_messages": 1200,
+      "seed": 3,
+      "mean_gini": 0.0865988647023341,
+      "final_mean_k": 6.333333333333333,
+      "final_mean_b": 5.908333333333333,
+      "full_k_fraction": 0.03333333333333333,
+      "final_gini": 0.09473684210526316,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 83,
+        "B": 37,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        69,
+        77,
+        67,
+        72,
+        71,
+        73,
+        79,
+        79,
+        74,
+        82
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "condition": "beta1",
+      "trace_sha256": "79b9d682f5281b220ac6a6f3698201302de4c32b612e80d50be0ced58e0cb0f0",
+      "total_messages": 1200,
+      "seed": 3,
+      "mean_gini": 0.09256470986716266,
+      "final_mean_k": 6.25,
+      "final_mean_b": 5.808333333333334,
+      "full_k_fraction": 0.03333333333333333,
+      "final_gini": 0.10993333333333333,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 88,
+        "B": 32,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        69,
+        79,
+        73,
+        77,
+        73,
+        80,
+        77,
+        81,
+        75,
+        78
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "condition": "beta0",
+      "trace_sha256": "6100ea227406279810dc71a9019331cd1dc485ce81c231350a03faff3103dd7f",
+      "total_messages": 1200,
+      "seed": 4,
+      "mean_gini": 0.09737179845224961,
+      "final_mean_k": 6.391666666666667,
+      "final_mean_b": 5.966666666666667,
+      "full_k_fraction": 0.025,
+      "final_gini": 0.09888092133854846,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 79,
+        "B": 41,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        81,
+        70,
+        77,
+        72,
+        73,
+        78,
+        72,
+        72,
+        77,
+        71
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          5,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          5,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7
+        ]
+      }
+    },
+    {
+      "condition": "beta1",
+      "trace_sha256": "d1a698d1e08ece5f890d071d8d4663c48e14311a7f631813e28d3509c96cc148",
+      "total_messages": 1200,
+      "seed": 4,
+      "mean_gini": 0.10113736805253667,
+      "final_mean_k": 6.125,
+      "final_mean_b": 5.691666666666666,
+      "full_k_fraction": 0.025,
+      "final_gini": 0.1157482993197279,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 95,
+        "B": 25,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        81,
+        77,
+        73,
+        72,
+        75,
+        73,
+        78,
+        73,
+        79,
+        74
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          5,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          5,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ]
+      }
+    },
+    {
+      "condition": "beta0",
+      "trace_sha256": "8a9eb1723d8d3635a2efe612f92d8fca474333703e5e06efca7d4a62dddfba30",
+      "total_messages": 1200,
+      "seed": 5,
+      "mean_gini": 0.08549064151634536,
+      "final_mean_k": 6.3,
+      "final_mean_b": 5.766666666666667,
+      "full_k_fraction": 0.008333333333333333,
+      "final_gini": 0.08831569664902998,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 92,
+        "B": 28,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        68,
+        73,
+        69,
+        75,
+        73,
+        70,
+        72,
+        78,
+        76,
+        75
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          6,
+          6,
+          8
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          6,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "condition": "beta1",
+      "trace_sha256": "3dc8477d2a648e7e0f49f97ce4ab344a2ad8b1efc6e1906976540b1beee4263a",
+      "total_messages": 1200,
+      "seed": 5,
+      "mean_gini": 0.09416991914596035,
+      "final_mean_k": 6.383333333333334,
+      "final_mean_b": 5.916666666666667,
+      "full_k_fraction": 0.06666666666666667,
+      "final_gini": 0.11318537859007832,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 84,
+        "B": 36,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        68,
+        73,
+        72,
+        76,
+        76,
+        73,
+        70,
+        70,
+        77,
+        75
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          6,
+          6,
+          7
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "condition": "beta0",
+      "trace_sha256": "123c3165374643f30778b16f003fba15ff63924a409bafcc92be0dce8828597d",
+      "total_messages": 1200,
+      "seed": 6,
+      "mean_gini": 0.08617351830515234,
+      "final_mean_k": 6.358333333333333,
+      "final_mean_b": 5.808333333333334,
+      "full_k_fraction": 0.03333333333333333,
+      "final_gini": 0.09503058103975535,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 95,
+        "B": 25,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        75,
+        71,
+        75,
+        75,
+        84,
+        78,
+        76,
+        71,
+        77,
+        76
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          5,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7,
+          8,
+          8,
+          8
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "condition": "beta1",
+      "trace_sha256": "905ded15d0044c39146e8b573b8da968ff1ddb58e3466eafce86585c4ce81fc7",
+      "total_messages": 1200,
+      "seed": 6,
+      "mean_gini": 0.0901191505851688,
+      "final_mean_k": 6.4,
+      "final_mean_b": 5.766666666666667,
+      "full_k_fraction": 0.025,
+      "final_gini": 0.09871961805555556,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 87,
+        "B": 33,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        75,
+        77,
+        74,
+        75,
+        82,
+        78,
+        79,
+        71,
+        78,
+        78
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          5,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7,
+          8,
+          8,
+          8
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          7,
+          7,
+          7
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "condition": "beta0",
+      "trace_sha256": "3396e8932d7dd5e35448eff6094361527f9848e766116827bed02435e5bc4d35",
+      "total_messages": 1200,
+      "seed": 7,
+      "mean_gini": 0.09377066871053942,
+      "final_mean_k": 6.358333333333333,
+      "final_mean_b": 5.983333333333333,
+      "full_k_fraction": 0.041666666666666664,
+      "final_gini": 0.09981432940148537,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 84,
+        "B": 36,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        80,
+        75,
+        70,
+        79,
+        76,
+        77,
+        80,
+        76,
+        75,
+        77
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          6,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "role-119": [
+          4,
+          4,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          6,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "condition": "beta1",
+      "trace_sha256": "0455ec11ac7468fe4a222d0a129613e0f9e27a2b31010ffa8bb7d1e9f3daddb0",
+      "total_messages": 1200,
+      "seed": 7,
+      "mean_gini": 0.09839946993309655,
+      "final_mean_k": 6.341666666666667,
+      "final_mean_b": 5.908333333333333,
+      "full_k_fraction": 0.03333333333333333,
+      "final_gini": 0.10471966710468682,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 82,
+        "B": 38,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        80,
+        71,
+        71,
+        74,
+        77,
+        77,
+        82,
+        74,
+        70,
+        76
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          6,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "role-119": [
+          4,
+          4,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          6,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "condition": "beta0",
+      "trace_sha256": "057dd3502c4ef0f4d8147e0df4b0f7aefc59166e078ed6b550777665a7e13e0d",
+      "total_messages": 1200,
+      "seed": 8,
+      "mean_gini": 0.09192078629454832,
+      "final_mean_k": 6.266666666666667,
+      "final_mean_b": 5.75,
+      "full_k_fraction": 0.016666666666666666,
+      "final_gini": 0.1055186170212766,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 94,
+        "B": 26,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        75,
+        77,
+        78,
+        71,
+        73,
+        74,
+        74,
+        76,
+        74,
+        76
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "role-119": [
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "condition": "beta1",
+      "trace_sha256": "72ade92d15fb516ffd5928523b27171c38adaaff15c99ca62c32513a267b0da9",
+      "total_messages": 1200,
+      "seed": 8,
+      "mean_gini": 0.08855491492879335,
+      "final_mean_k": 6.116666666666666,
+      "final_mean_b": 5.583333333333333,
+      "full_k_fraction": 0.016666666666666666,
+      "final_gini": 0.10074931880108992,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 97,
+        "B": 23,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        75,
+        74,
+        78,
+        71,
+        78,
+        73,
+        71,
+        77,
+        76,
+        76
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "role-119": [
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "condition": "beta0",
+      "trace_sha256": "d6606b9f929e036ad81bc45b3ea776f165cfa42d3217bb0c2da285e8d16ab45d",
+      "total_messages": 1200,
+      "seed": 9,
+      "mean_gini": 0.08780127323575666,
+      "final_mean_k": 6.116666666666666,
+      "final_mean_b": 5.725,
+      "full_k_fraction": 0.008333333333333333,
+      "final_gini": 0.09673024523160763,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 94,
+        "B": 26,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        71,
+        72,
+        75,
+        75,
+        82,
+        70,
+        76,
+        76,
+        77,
+        75
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6,
+          6
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "condition": "beta1",
+      "trace_sha256": "ef98fd3f271959100feacbcb1209d9b57a3ac581a25c20892cdff77ef8382f9e",
+      "total_messages": 1200,
+      "seed": 9,
+      "mean_gini": 0.09016690653002316,
+      "final_mean_k": 6.183333333333334,
+      "final_mean_b": 5.825,
+      "full_k_fraction": 0.025,
+      "final_gini": 0.0958670260557053,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 90,
+        "B": 30,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        71,
+        77,
+        74,
+        70,
+        73,
+        73,
+        75,
+        76,
+        78,
+        76
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          6,
+          7,
+          7,
+          7
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          6,
+          7,
+          7,
+          7
+        ]
+      }
+    },
+    {
+      "condition": "beta0",
+      "trace_sha256": "9e54592e9638ed0792a3671e37c4c38c8c15ba15594f56ac57299eb56bd6254f",
+      "total_messages": 1200,
+      "seed": 10,
+      "mean_gini": 0.08152745178376337,
+      "final_mean_k": 6.333333333333333,
+      "final_mean_b": 5.883333333333334,
+      "full_k_fraction": 0.016666666666666666,
+      "final_gini": 0.08831140350877192,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 90,
+        "B": 30,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        76,
+        80,
+        76,
+        79,
+        77,
+        78,
+        74,
+        74,
+        76,
+        74
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6,
+          6,
+          7,
+          7
+        ],
+        "role-119": [
+          4,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6,
+          6,
+          7,
+          7
+        ],
+        "role-119": [
+          4,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "condition": "beta1",
+      "trace_sha256": "d791846f98eccc2705e983f4457300a36e53464f45739943a812d07cf58f9fd7",
+      "total_messages": 1200,
+      "seed": 10,
+      "mean_gini": 0.09148161161247406,
+      "final_mean_k": 6.133333333333334,
+      "final_mean_b": 5.666666666666667,
+      "full_k_fraction": 0.016666666666666666,
+      "final_gini": 0.11397192028985507,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 90,
+        "B": 30,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        76,
+        77,
+        75,
+        75,
+        74,
+        69,
+        75,
+        70,
+        79,
+        74
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          5,
+          5,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7,
+          8
+        ],
+        "role-119": [
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          5,
+          5,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7,
+          8
+        ],
+        "role-119": [
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "condition": "beta0",
+      "trace_sha256": "66b8638c3d18e94b6af4da911de012d78b4576ea12768c0c9621c7f972b58bce",
+      "total_messages": 1200,
+      "seed": 11,
+      "mean_gini": 0.08416712751456074,
+      "final_mean_k": 6.316666666666666,
+      "final_mean_b": 5.783333333333333,
+      "full_k_fraction": 0.008333333333333333,
+      "final_gini": 0.08529023746701847,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 99,
+        "B": 21,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        80,
+        69,
+        82,
+        79,
+        73,
+        71,
+        77,
+        77,
+        80,
+        73
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          6,
+          6
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "condition": "beta1",
+      "trace_sha256": "202f0ea8a1e5d3e9af527968c6e210fe310cc0cd62b6c23826c8e1058c9578b4",
+      "total_messages": 1200,
+      "seed": 11,
+      "mean_gini": 0.09222527996911592,
+      "final_mean_k": 6.15,
+      "final_mean_b": 5.683333333333334,
+      "full_k_fraction": 0.041666666666666664,
+      "final_gini": 0.10706865401987353,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 98,
+        "B": 22,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        80,
+        70,
+        78,
+        76,
+        72,
+        68,
+        77,
+        77,
+        76,
+        75
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "condition": "beta0",
+      "trace_sha256": "419369d0fac280963135caa4ab489c64cc849bf1055aade03ba7d6a6040f7a79",
+      "total_messages": 1200,
+      "seed": 12,
+      "mean_gini": 0.08280595451884777,
+      "final_mean_k": 6.166666666666667,
+      "final_mean_b": 5.816666666666666,
+      "full_k_fraction": 0.0,
+      "final_gini": 0.09234234234234234,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 87,
+        "B": 33,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        76,
+        72,
+        77,
+        78,
+        70,
+        80,
+        75,
+        79,
+        75,
+        70
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ],
+        "role-119": [
+          4,
+          4,
+          5,
+          6,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ],
+        "role-119": [
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "condition": "beta1",
+      "trace_sha256": "fada31c43438687866c0adb51d7badf83af150337dcb789eba7eb9c9533b08ae",
+      "total_messages": 1200,
+      "seed": 12,
+      "mean_gini": 0.09292362635577278,
+      "final_mean_k": 6.2,
+      "final_mean_b": 5.833333333333333,
+      "full_k_fraction": 0.016666666666666666,
+      "final_gini": 0.11570340501792115,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 84,
+        "B": 36,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        76,
+        78,
+        82,
+        75,
+        72,
+        78,
+        78,
+        77,
+        76,
+        71
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ],
+        "role-119": [
+          4,
+          4,
+          5,
+          6,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ],
+        "role-119": [
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "condition": "beta0",
+      "trace_sha256": "27e67bba7a8406aeebba85c51d490153b694f974ec00f8ec7f606ea03f4deff2",
+      "total_messages": 1200,
+      "seed": 13,
+      "mean_gini": 0.09274449648690541,
+      "final_mean_k": 6.266666666666667,
+      "final_mean_b": 5.75,
+      "full_k_fraction": 0.025,
+      "final_gini": 0.09884751773049645,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 93,
+        "B": 27,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        81,
+        79,
+        76,
+        77,
+        75,
+        76,
+        65,
+        75,
+        76,
+        79
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "condition": "beta1",
+      "trace_sha256": "7b5f05483f6d935c52489e02be98db87a344baed0298b5c67abc2167a11942cc",
+      "total_messages": 1200,
+      "seed": 13,
+      "mean_gini": 0.09911340431169753,
+      "final_mean_k": 6.266666666666667,
+      "final_mean_b": 5.775,
+      "full_k_fraction": 0.05,
+      "final_gini": 0.11775265957446808,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 93,
+        "B": 27,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        81,
+        77,
+        77,
+        77,
+        71,
+        76,
+        65,
+        77,
+        78,
+        81
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "condition": "beta0",
+      "trace_sha256": "9fe269f2cbb81578155e45b079a695d248b9c4490e030ca24af9a80b9bcf6357",
+      "total_messages": 1200,
+      "seed": 14,
+      "mean_gini": 0.08406764905517587,
+      "final_mean_k": 6.475,
+      "final_mean_b": 5.983333333333333,
+      "full_k_fraction": 0.041666666666666664,
+      "final_gini": 0.09805877305877306,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 83,
+        "B": 37,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        74,
+        70,
+        70,
+        76,
+        71,
+        73,
+        82,
+        86,
+        84,
+        71
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          5,
+          6,
+          6,
+          6,
+          6,
+          7,
+          8,
+          8,
+          8
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          7,
+          7,
+          7
+        ]
+      }
+    },
+    {
+      "condition": "beta1",
+      "trace_sha256": "af67be257d0052572ed916f3f57b00cb0158d970888581a56f448c750dd15b58",
+      "total_messages": 1200,
+      "seed": 14,
+      "mean_gini": 0.09389670710197089,
+      "final_mean_k": 6.316666666666666,
+      "final_mean_b": 5.841666666666667,
+      "full_k_fraction": 0.05,
+      "final_gini": 0.11048812664907652,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 86,
+        "B": 34,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        74,
+        78,
+        64,
+        72,
+        67,
+        75,
+        79,
+        82,
+        82,
+        68
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6,
+          7,
+          8,
+          8
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "condition": "beta0",
+      "trace_sha256": "0946c6a1288c98af9f331d4261cb86cada146768c99613ddd9dc34c6176df45c",
+      "total_messages": 1200,
+      "seed": 15,
+      "mean_gini": 0.08427647766139237,
+      "final_mean_k": 6.241666666666666,
+      "final_mean_b": 5.733333333333333,
+      "full_k_fraction": 0.025,
+      "final_gini": 0.0996328437917223,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 90,
+        "B": 30,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        75,
+        75,
+        81,
+        73,
+        77,
+        73,
+        73,
+        87,
+        77,
+        72
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "condition": "beta1",
+      "trace_sha256": "83807edb411951579ea7c31d7905cc0a43a020d748332257b4b688aaef0e88b6",
+      "total_messages": 1200,
+      "seed": 15,
+      "mean_gini": 0.08895875363256403,
+      "final_mean_k": 6.15,
+      "final_mean_b": 5.625,
+      "full_k_fraction": 0.025,
+      "final_gini": 0.11644083107497742,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 95,
+        "B": 25,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        75,
+        77,
+        77,
+        78,
+        67,
+        73,
+        74,
+        78,
+        79,
+        76
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "condition": "beta0",
+      "trace_sha256": "0c8e59363af6d5bd542a31137579c11d0c0a530c6312dd4fddfd8992f80ae5fe",
+      "total_messages": 1200,
+      "seed": 16,
+      "mean_gini": 0.08455915256435151,
+      "final_mean_k": 6.258333333333334,
+      "final_mean_b": 5.816666666666666,
+      "full_k_fraction": 0.008333333333333333,
+      "final_gini": 0.09306480248557479,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 89,
+        "B": 31,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        77,
+        73,
+        72,
+        84,
+        82,
+        83,
+        79,
+        78,
+        73,
+        80
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5
+        ],
+        "role-119": [
+          4,
+          4,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5
+        ],
+        "role-119": [
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "condition": "beta1",
+      "trace_sha256": "31ac5d1449b8c27c93d4764c05a61008074441ec18fdbd2ff1941f962a66d8d3",
+      "total_messages": 1200,
+      "seed": 16,
+      "mean_gini": 0.09309669310670497,
+      "final_mean_k": 6.191666666666666,
+      "final_mean_b": 5.741666666666666,
+      "full_k_fraction": 0.016666666666666666,
+      "final_gini": 0.10932032301480485,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 88,
+        "B": 32,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        77,
+        70,
+        71,
+        87,
+        83,
+        78,
+        84,
+        76,
+        71,
+        80
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          7
+        ],
+        "role-119": [
+          4,
+          4,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          7
+        ],
+        "role-119": [
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "condition": "beta0",
+      "trace_sha256": "575122ad72a736b58ecb204b25f9bbd0e0fce948cf55baa00f874c5aeb9ba70e",
+      "total_messages": 1200,
+      "seed": 17,
+      "mean_gini": 0.08553037223550672,
+      "final_mean_k": 6.425,
+      "final_mean_b": 5.991666666666666,
+      "full_k_fraction": 0.016666666666666666,
+      "final_gini": 0.09687635105923044,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 79,
+        "B": 41,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        72,
+        72,
+        71,
+        75,
+        79,
+        77,
+        69,
+        79,
+        79,
+        72
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          6
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "condition": "beta1",
+      "trace_sha256": "462381a7e90c78841eeebaec29bdf6fd071f102632ee3c69b79fa16706709e2a",
+      "total_messages": 1200,
+      "seed": 17,
+      "mean_gini": 0.0922445299360909,
+      "final_mean_k": 6.3,
+      "final_mean_b": 5.891666666666667,
+      "full_k_fraction": 0.041666666666666664,
+      "final_gini": 0.10725308641975309,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 83,
+        "B": 37,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        72,
+        73,
+        75,
+        76,
+        76,
+        75,
+        68,
+        73,
+        81,
+        70
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "condition": "beta0",
+      "trace_sha256": "9a4c2ce48a1de706b805ac4fbdfd98bda6dfad64636b56fd13b1e95990f26569",
+      "total_messages": 1200,
+      "seed": 18,
+      "mean_gini": 0.08913773350017097,
+      "final_mean_k": 6.316666666666666,
+      "final_mean_b": 5.95,
+      "full_k_fraction": 0.03333333333333333,
+      "final_gini": 0.10389182058047493,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 83,
+        "B": 37,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        81,
+        79,
+        73,
+        81,
+        73,
+        77,
+        77,
+        72,
+        69,
+        73
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          7,
+          7
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          7,
+          7
+        ]
+      }
+    },
+    {
+      "condition": "beta1",
+      "trace_sha256": "4abf64ed458a705d70e36a572a946b587ee996f0877f8d92cf00db27db876237",
+      "total_messages": 1200,
+      "seed": 18,
+      "mean_gini": 0.10054755510931979,
+      "final_mean_k": 6.15,
+      "final_mean_b": 5.766666666666667,
+      "full_k_fraction": 0.075,
+      "final_gini": 0.12134146341463414,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 88,
+        "B": 32,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        81,
+        77,
+        66,
+        80,
+        74,
+        73,
+        80,
+        75,
+        65,
+        74
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          6,
+          6,
+          7,
+          7,
+          8,
+          8
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "condition": "beta0",
+      "trace_sha256": "dfeae4f92047b2a10d8b19f246a1a28b1f05501268827e6df7c930d1cea45392",
+      "total_messages": 1200,
+      "seed": 19,
+      "mean_gini": 0.09037949034847134,
+      "final_mean_k": 6.55,
+      "final_mean_b": 6.0,
+      "full_k_fraction": 0.025,
+      "final_gini": 0.0890373197625106,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 84,
+        "B": 36,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        82,
+        78,
+        70,
+        78,
+        82,
+        72,
+        83,
+        71,
+        75,
+        74
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "condition": "beta1",
+      "trace_sha256": "eb2b65e31481c7f3fcd89b79a77f20ae9f88a5c5ec8f1cdccb145417f812dc1b",
+      "total_messages": 1200,
+      "seed": 19,
+      "mean_gini": 0.09484889119500658,
+      "final_mean_k": 6.425,
+      "final_mean_b": 5.9,
+      "full_k_fraction": 0.05,
+      "final_gini": 0.10292909641158668,
+      "choice": "A",
+      "loss": 5,
+      "votes": {
+        "A": 82,
+        "B": 38,
+        "C": 0
+      },
+      "receivers_active_by_round": [
+        82,
+        77,
+        76,
+        75,
+        80,
+        69,
+        81,
+        75,
+        76,
+        69
+      ],
+      "example_k": {
+        "role-00": [
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      "example_b": {
+        "role-00": [
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6
+        ],
+        "role-119": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      }
+    }
+  ]
+}

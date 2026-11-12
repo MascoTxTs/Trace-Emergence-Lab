@@ -1,0 +1,70 @@
+{
+  "schema": "information-feedback-analysis/1.0",
+  "generated_at": "2026-11-12T07:02:42+00:00",
+  "primary_differences": [
+    0.013555184594459174,
+    0.009358401527601576,
+    0.003750081831960045,
+    0.005965845164828551,
+    0.0037655696002870664,
+    0.008679277629614984,
+    0.003945632280016459,
+    0.004628801222557127,
+    -0.0033658713657549744,
+    0.002365633294266492,
+    0.009954159828710674,
+    0.008058152454555184,
+    0.01011767183692501,
+    0.006368907824792117,
+    0.009829058046795014,
+    0.004682275971171657,
+    0.008537540542353464,
+    0.006714157700584186,
+    0.011409821609148815,
+    0.004469400846535243
+  ],
+  "difference_summary": {
+    "mean": 0.006639485122070393,
+    "median": 0.006541532762688151,
+    "positive": 19,
+    "zero": 0,
+    "negative": 1
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20261112,
+    "quantile": "linear interpolation at 2.5 and 97.5 percentiles",
+    "ci95": [
+      0.004967417324388871,
+      0.008216693232163555
+    ]
+  },
+  "condition_distributions": {
+    "beta0": {
+      "choice_counts": {
+        "A": 20,
+        "B": 0,
+        "C": 0
+      },
+      "b_hit_rate": 0.0,
+      "mean_loss": 5.0,
+      "primary_mean": 0.08792912137394966,
+      "final_mean_k_mean": 6.343333333333333,
+      "final_mean_b_mean": 5.877083333333333
+    },
+    "beta1": {
+      "choice_counts": {
+        "A": 20,
+        "B": 0,
+        "C": 0
+      },
+      "b_hit_rate": 0.0,
+      "mean_loss": 5.0,
+      "primary_mean": 0.09456860649602004,
+      "final_mean_k_mean": 6.262083333333334,
+      "final_mean_b_mean": 5.7995833333333335
+    }
+  },
+  "no_p_value_claim": true,
+  "unit": "one complete 120-person group decision per condition and seed"
+}

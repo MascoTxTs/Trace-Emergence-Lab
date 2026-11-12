@@ -1,5 +1,13 @@
 # Trace & Emergence Lab
 
+最新成果：**120 人正式配置 v1 已先凍結、後由 DeepWorks 完成 20 配對種子 × 2 條件共 40 次運行**。每次 120 人、0 個 LLM；10 輪、q=0.8、β=0 vs 1。79 項測試、60 項批次斷言及全部軌跡的獨立核對通過。
+
+主要 k-Gini 均值為 0.087929／0.094569，配對差均值 +0.006639，95% 配對 bootstrap 區間 [0.004967, 0.008217]；19 正、1 負。兩組 20/20 都選 A，最優 B 命中率皆 0；沒有改善群體選擇，不改參數追效果。這是固定合成規則的結果，不是現實有效性驗證。
+
+[凍結協議](docs/information-feedback-120-protocol.md) · [正式結果與逐人例子](docs/information-feedback-120-results.md) · [原始分析](experiments/information-feedback-120-v1-2026-11-12/analysis.json) · [獨立核對](reports/information-feedback-120-v1-review-2026-11-12/audit.json)。原始文字摘要的四個均值誤植已更正並留存，原軌跡與分析檔未變。E06 閘門仍專用，完整產品閉環尚未完成。
+
+以下是按時間保留的較早進度，待審文字不能取代本次已凍結配置。
+
 最新可用能力：**資訊取得正回饋最小規則核心 0.1.1** 已跑通；79 項測試通過，DeepWorks 已執行 12 人、0 個 LLM、單一配對種子的技術探針與回放。兩條件最後皆選 A，不作機制結論，未冒充正式 120 人實驗。[實作與驗收](docs/information-feedback-probe.md) · [完整軌跡與結果](experiments/information-feedback-final-2026-11-12/summary.json)。
 
 ```powershell

@@ -1,0 +1,354 @@
+{
+  "generated_at": "2026-11-12T07:02:42+00:00",
+  "experiment_id": "information-feedback-120-v1",
+  "frozen": {
+    "config_sha256": "6aeda3b913a27d27126ca0a3a4d793c078d24293547f4e7f3655918d786dcd4d",
+    "freeze_commit": "ad2cad1cf74ff6de09ffde09f515ea2444992ebc",
+    "model_sha256": "2f907f9a4657d1fa664e532e3e0e49ea501642d322ba6aa072ca70663d1116f5",
+    "material_sha256": "2ffda5d74dc7fba9e44719c6564b17a0ef4eecdbb1abeae46c15a72dbd2849fe",
+    "config_approval_status": "CONFIRMED_BY_OWNER"
+  },
+  "hashes_before": {
+    "config": "6aeda3b913a27d27126ca0a3a4d793c078d24293547f4e7f3655918d786dcd4d",
+    "material": "2ffda5d74dc7fba9e44719c6564b17a0ef4eecdbb1abeae46c15a72dbd2849fe",
+    "model": "2f907f9a4657d1fa664e532e3e0e49ea501642d322ba6aa072ca70663d1116f5",
+    "test_information_feedback": "9eb416f879286be7707750670eb2bfa39e9cf2d39c7d6b1ca5127e985f70fcad",
+    "test_feedback_boundaries": "886c1d0820f8acc8b85c3206bf98bdd76716cf21bbd5e4dbd1c9d016872a7a50"
+  },
+  "hashes_after": {
+    "config": "6aeda3b913a27d27126ca0a3a4d793c078d24293547f4e7f3655918d786dcd4d",
+    "material": "2ffda5d74dc7fba9e44719c6564b17a0ef4eecdbb1abeae46c15a72dbd2849fe",
+    "model": "2f907f9a4657d1fa664e532e3e0e49ea501642d322ba6aa072ca70663d1116f5",
+    "test_information_feedback": "9eb416f879286be7707750670eb2bfa39e9cf2d39c7d6b1ca5127e985f70fcad",
+    "test_feedback_boundaries": "886c1d0820f8acc8b85c3206bf98bdd76716cf21bbd5e4dbd1c9d016872a7a50"
+  },
+  "metadata_override": "top-level technical_probe set to False and experiment_id/config_sha256/freeze_commit added per trace; no mechanism or state fields modified.",
+  "function_call_note": "runs call run_simulation directly; function_status records ok/exception. subprocess exit code of this batch script is recorded by the wrapper.",
+  "unittest": {
+    "command": [
+      "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-t",
+      ".",
+      "-v"
+    ],
+    "cwd": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab",
+    "exit_code": 0,
+    "env": {
+      "PYTHONUTF8": "1",
+      "PYTHONIOENCODING": "utf-8"
+    },
+    "stdout_saved_to": "79test.stdout.log",
+    "stderr_saved_to": "79test.stderr.log"
+  },
+  "checks": [
+    {
+      "name": "precheck.config_sha256_exact",
+      "ok": true,
+      "detail": "got 6aeda3b913a27d27126ca0a3a4d793c078d24293547f4e7f3655918d786dcd4d"
+    },
+    {
+      "name": "precheck.approval_status",
+      "ok": true,
+      "detail": "CONFIRMED_BY_OWNER"
+    },
+    {
+      "name": "precheck.params.N",
+      "ok": true,
+      "detail": "120"
+    },
+    {
+      "name": "precheck.params.rounds",
+      "ok": true,
+      "detail": "10"
+    },
+    {
+      "name": "precheck.params.q",
+      "ok": true,
+      "detail": "0.8"
+    },
+    {
+      "name": "precheck.params.betas",
+      "ok": true,
+      "detail": "[0.0, 1.0]"
+    },
+    {
+      "name": "precheck.params.seeds",
+      "ok": true,
+      "detail": "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]"
+    },
+    {
+      "name": "precheck.params.llm",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "precheck.params.test_profile",
+      "ok": true,
+      "detail": "None"
+    },
+    {
+      "name": "precheck.model_hash",
+      "ok": true,
+      "detail": "frozen 2f907f9a4657d1fa664e532e3e0e49ea501642d322ba6aa072ca70663d1116f5 vs actual 2f907f9a4657d1fa664e532e3e0e49ea501642d322ba6aa072ca70663d1116f5"
+    },
+    {
+      "name": "precheck.model_version",
+      "ok": true,
+      "detail": "module '0.1.1' vs frozen '0.1.1'"
+    },
+    {
+      "name": "precheck.material_hash",
+      "ok": true,
+      "detail": "frozen 2ffda5d74dc7fba9e44719c6564b17a0ef4eecdbb1abeae46c15a72dbd2849fe vs actual 2ffda5d74dc7fba9e44719c6564b17a0ef4eecdbb1abeae46c15a72dbd2849fe"
+    },
+    {
+      "name": "precheck.clue_vectors_match_frozen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "unittest.exit_code_zero",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "unittest.ran_79_tests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-00-beta-0.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-00-beta-1.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-01-beta-0.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-01-beta-1.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-02-beta-0.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-02-beta-1.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-03-beta-0.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-03-beta-1.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-04-beta-0.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-04-beta-1.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-05-beta-0.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-05-beta-1.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-06-beta-0.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-06-beta-1.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-07-beta-0.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-07-beta-1.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-08-beta-0.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-08-beta-1.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-09-beta-0.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-09-beta-1.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-10-beta-0.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-10-beta-1.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-11-beta-0.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-11-beta-1.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-12-beta-0.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-12-beta-1.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-13-beta-0.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-13-beta-1.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-14-beta-0.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-14-beta-1.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-15-beta-0.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-15-beta-1.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-16-beta-0.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-16-beta-1.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-17-beta-0.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-17-beta-1.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-18-beta-0.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-18-beta-1.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-19-beta-0.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "run.seed-19-beta-1.ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "batch.total_traces_40",
+      "ok": true,
+      "detail": "40"
+    },
+    {
+      "name": "batch.total_messages_48000",
+      "ok": true,
+      "detail": "48000"
+    },
+    {
+      "name": "batch.total_state_rows_52800",
+      "ok": true,
+      "detail": "52800"
+    },
+    {
+      "name": "batch.no_failed_runs",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "post_run.hashes_unchanged",
+      "ok": true,
+      "detail": "changed: []"
+    }
+  ],
+  "failed_checks": [],
+  "overall": "pass",
+  "batch_exit_code": 0,
+  "batch_script_sha256": "f278105e9440c79c52db60f6432b47210ad6c75f4fe42e7d5c5c49510120cc3a"
+}

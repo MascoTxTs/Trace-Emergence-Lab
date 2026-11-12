@@ -1,0 +1,31 @@
+{
+  "kind": "prose transcription correction only; no model rerun",
+  "original_report_sha256": "009be3e028f3dab81b3dd46bb3588cac11f916adffd3237dd6cef3a05bbdbd45",
+  "evidence": "analysis.json corroborated by independent audit of all 40 saved traces",
+  "values": [
+    {
+      "condition": "beta0",
+      "metric": "final_mean_k",
+      "original": 6.36,
+      "correct": 6.343333333333333
+    },
+    {
+      "condition": "beta0",
+      "metric": "final_mean_b",
+      "original": 5.36,
+      "correct": 5.877083333333333
+    },
+    {
+      "condition": "beta1",
+      "metric": "final_mean_k",
+      "original": 6.47,
+      "correct": 6.262083333333333
+    },
+    {
+      "condition": "beta1",
+      "metric": "final_mean_b",
+      "original": 5.52,
+      "correct": 5.7995833333333335
+    }
+  ]
+}

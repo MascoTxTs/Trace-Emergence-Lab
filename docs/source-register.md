@@ -1,5 +1,11 @@
 # 资料来源与使用边界
 
+## 2026-11-12：120 人 v1 新增來源
+
+我沿用原合成場地九卡，沒有加入真實個人、事件資料或外部 API。新增 [事前凍結配置](../experiments/configs/information-feedback-120-v1.json)、[DeepWorks 實際批次](../experiments/information-feedback-120-v1-2026-11-12/execution.json)、[完整分析](../experiments/information-feedback-120-v1-2026-11-12/analysis.json) 與 [獨立核對](../reports/information-feedback-120-v1-review-2026-11-12/audit.json)。平台真實會話延續「E06 校验器调度与失败停止探针」；工具命令、stdout/stderr 與子程序退出碼另存，不能把會話標題誤認為只測 E06。
+
+原文字報告轉寫錯誤與更正亦保存，沒有改原始 trace 或冒充新來源。凍結協議記錄事前批准狀態；更早的材料／映射草案中「待審」屬歷史，不將合成初始化寫成現實證據。
+
 新增 [12 人技術探針平台實測](../experiments/information-feedback-final-2026-11-12/manifest.json) 及 [獨立逐訊息核對](../reports/information-feedback-review-2026-11-12/trace-audit.json)。來源仍是既有合成場地材料，沒有現實資料、外部 API 或 LLM 參與者；模型來源與測試版本雜湊已保存。
 
 

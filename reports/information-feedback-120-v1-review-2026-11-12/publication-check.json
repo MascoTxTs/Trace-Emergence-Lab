@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "freeze_commit": "ad2cad1cf74ff6de09ffde09f515ea2444992ebc",
+  "frozen_config_sha256": "6aeda3b913a27d27126ca0a3a4d793c078d24293547f4e7f3655918d786dcd4d",
+  "unchanged_preexisting_files": 187,
+  "expected_updated_docs": [
+    "README.md",
+    "docs/architecture.md",
+    "docs/development-log.md",
+    "docs/information-acquisition-feedback-draft.md",
+    "docs/information-feedback-probe.md",
+    "docs/project-brief.md",
+    "docs/research-notes.md",
+    "docs/scenario-evidence-parameter-draft.md",
+    "docs/source-register.md"
+  ],
+  "trace_count": 40,
+  "independent_audit_passed": true,
+  "remote_private": true,
+  "note": "Original 196-file baseline was fully unchanged at audit; only listed documents changed afterward. Staged raw bytes and local document links verified."
+}

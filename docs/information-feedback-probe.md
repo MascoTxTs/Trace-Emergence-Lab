@@ -1,5 +1,7 @@
 # information-feedback-probe：資訊取得正回饋 12 人技術探針
 
+2026-11-12 後續更新：我已另行確認並凍結 [120 人正式 v1](information-feedback-120-protocol.md)，完成 20 種子對共 40 次運行與獨立核對，見 [正式結果](information-feedback-120-results.md)。下方保留本文件原階段的草案／12 人技術狀態，不覆寫歷史，也不把未採用的其他建議當成已批准。
+
 版本 **0.1.1**（2026-11-12），最小核心與技術探針已跑通。我讓 DeepWorks 實作初版，經獨立程式審查修正後，再由 DeepWorks 復驗。最後版本完整 **79 個測試、22 項探針斷言通過**；來源、逐訊息狀態與分數經獨立重算。
 
 [最後平台實測](../experiments/information-feedback-final-2026-11-12/manifest.json) · [逐人／逐訊息完整軌跡 β=0](../experiments/information-feedback-final-2026-11-12/beta0.trace.json) · [β=1](../experiments/information-feedback-final-2026-11-12/beta1.trace.json) · [獨立軌跡核對](../reports/information-feedback-review-2026-11-12/trace-audit.json)
