@@ -1,0 +1,211 @@
+{
+  "adoption": {
+    "all_received_new_ids_enter_K": true,
+    "first_new_clue_only": true,
+    "key": "sha256(seed|adopt|receiver|opaque_clue_id); high 53 bits / 2**53",
+    "only_adopted_new_ids_enter_B": true,
+    "probability": 0.8,
+    "repeated_messages_retry": false
+  },
+  "analysis": {
+    "difference": "beta1 minus beta0",
+    "no_automatic_parameter_search": true,
+    "no_p_value_claim": true,
+    "primary": "mean of k-Gini at rounds 1..10 per run",
+    "secondary": [
+      "final_mean_k",
+      "final_gini_k",
+      "final_mean_b",
+      "full_k_fraction",
+      "choice",
+      "loss",
+      "plurality",
+      "active_role_counts_by_round"
+    ],
+    "uncertainty": {
+      "method": "paired percentile bootstrap of mean pair difference",
+      "quantile": "linear interpolation at 2.5 and 97.5 percentiles",
+      "replicates": 10000,
+      "seed": 20261112
+    }
+  },
+  "approval_status": "CONFIRMED_BY_OWNER",
+  "approval_text": "確認並凍結正式 120 人配置的點數、初始化、輪數、票制與配對種子，再擴大運行。",
+  "artifact_contract": {
+    "include_all_person_states_and_messages": true,
+    "never_overwrite_existing_run_directory": true,
+    "person_state_rows_including_t0": 52800,
+    "raw_json_and_gzip_sha256": true,
+    "record_failures": true,
+    "run_count": 40,
+    "total_message_count": 48000,
+    "trace_format": "compact sorted JSON gzip, allow_nan=False, mtime=0"
+  },
+  "delivery": {
+    "clue_selection": "uniform over sorted sender round-start K; repeats allowed",
+    "clues_per_message": 1,
+    "contact_pool": "all other roles; same pool in both conditions",
+    "forward_unadopted_clues": true,
+    "loss_or_distortion": false,
+    "messages_per_sender_per_round": 1,
+    "receive_limit": null,
+    "receiver_probability": "(1+beta*k_receiver)/sum_{j!=sender}(1+beta*k_j)",
+    "round_messages": 120,
+    "self_delivery": false,
+    "synchronous": true
+  },
+  "experiment_id": "information-feedback-120-v1",
+  "frozen_at": "2026-11-12T14:54:10.005551+08:00",
+  "initialization": {
+    "initial_K_equals_B": true,
+    "initial_distinct_count": 4,
+    "private_holders_per_type": 20,
+    "private_source_assignment": "numeric role indices 0..19=P1-L1,20..39=P2-L1,...,100..119=P6-L1",
+    "role_order": "numeric i=0..119; role id role-%02d",
+    "seed_changes_contact_pool": false,
+    "seed_changes_initialization": false,
+    "shared_sources": [
+      "C1-L1",
+      "C2-L1",
+      "C3-L1"
+    ]
+  },
+  "limits": [
+    "synthetic mechanism experiment, not real-world validity",
+    "20 seeds quantify random-seed variability conditional on this fixed task and initialization",
+    "no sensitivity analysis in this batch; no LLM-role comparison in this batch",
+    "E06 evidence gate is not a general scenario validator; no complete product workflow claimed"
+  ],
+  "material": {
+    "path": "data/drafts/venue-hidden-profile-v0.1.md",
+    "sha256": "2ffda5d74dc7fba9e44719c6564b17a0ef4eecdbb1abeae46c15a72dbd2849fe",
+    "source_vectors_ABC": {
+      "C1-L1": [
+        4,
+        1,
+        2
+      ],
+      "C2-L1": [
+        3,
+        1,
+        1
+      ],
+      "C3-L1": [
+        3,
+        1,
+        1
+      ],
+      "P1-L1": [
+        0,
+        2,
+        0
+      ],
+      "P2-L1": [
+        0,
+        2,
+        0
+      ],
+      "P3-L1": [
+        0,
+        2,
+        0
+      ],
+      "P4-L1": [
+        0,
+        2,
+        0
+      ],
+      "P5-L1": [
+        0,
+        2,
+        0
+      ],
+      "P6-L1": [
+        0,
+        2,
+        0
+      ]
+    },
+    "synthetic": true
+  },
+  "model": {
+    "mechanism_changes": false,
+    "path": "src/information_feedback.py",
+    "sha256": "2f907f9a4657d1fa664e532e3e0e49ea501642d322ba6aa072ca70663d1116f5",
+    "version": "0.1.1"
+  },
+  "pairing": {
+    "clue_key": "seed|card|t|sender",
+    "common_external_U": true,
+    "preserve_all_seeds": true,
+    "receiver_key": "seed|receiver|t|sender",
+    "replays_not_independent_repetitions": true,
+    "unit": "one complete 120-person group decision per condition and seed"
+  },
+  "parameters": {
+    "N": 120,
+    "betas": [
+      0.0,
+      1.0
+    ],
+    "llm_participants": 0,
+    "q": 0.8,
+    "rounds": 10,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "test_profile": null
+  },
+  "run_scope": "first exploratory batch under a frozen 120-person synthetic mechanism configuration",
+  "schema": "information-feedback-experiment/1.0",
+  "scoring": {
+    "abstention": false,
+    "full_information_scores": {
+      "A": 10,
+      "B": 15,
+      "C": 4
+    },
+    "full_optimum": "B",
+    "group_tie_order": [
+      "A",
+      "B",
+      "C"
+    ],
+    "group_vote": "one vote per role; plurality after round 10",
+    "individual_tie_order": [
+      "A",
+      "B",
+      "C"
+    ],
+    "loss_by_choice": {
+      "A": 5,
+      "B": 0,
+      "C": 11
+    },
+    "options": [
+      "A",
+      "B",
+      "C"
+    ],
+    "rule": "equal-weight sum of distinct adopted clue vectors"
+  }
+}
