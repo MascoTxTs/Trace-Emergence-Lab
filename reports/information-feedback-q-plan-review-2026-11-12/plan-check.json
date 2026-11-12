@@ -1,0 +1,77 @@
+{
+  "status": "STATIC_PLAN_CHECK_PASSED",
+  "simulation_executed": false,
+  "new_run_count": 0,
+  "draft_approval_status": "PENDING_OWNER_CONFIRMATION",
+  "existing_trace_hashes_checked": 40,
+  "base_config_sha256": "6aeda3b913a27d27126ca0a3a4d793c078d24293547f4e7f3655918d786dcd4d",
+  "model_sha256": "2f907f9a4657d1fa664e532e3e0e49ea501642d322ba6aa072ca70663d1116f5",
+  "material_sha256": "2ffda5d74dc7fba9e44719c6564b17a0ef4eecdbb1abeae46c15a72dbd2849fe",
+  "unchanged_prior_data_code_and_experiment_files": 228,
+  "planned_new_runs": 80,
+  "planned_new_messages": 96000,
+  "planned_new_person_time_rows": 105600,
+  "derived_score_thresholds": [
+    {
+      "adopted_private": 1,
+      "total_adopted": 4,
+      "scores": {
+        "A": 10,
+        "B": 5,
+        "C": 4
+      },
+      "vote": "A"
+    },
+    {
+      "adopted_private": 2,
+      "total_adopted": 5,
+      "scores": {
+        "A": 10,
+        "B": 7,
+        "C": 4
+      },
+      "vote": "A"
+    },
+    {
+      "adopted_private": 3,
+      "total_adopted": 6,
+      "scores": {
+        "A": 10,
+        "B": 9,
+        "C": 4
+      },
+      "vote": "A"
+    },
+    {
+      "adopted_private": 4,
+      "total_adopted": 7,
+      "scores": {
+        "A": 10,
+        "B": 11,
+        "C": 4
+      },
+      "vote": "B"
+    },
+    {
+      "adopted_private": 5,
+      "total_adopted": 8,
+      "scores": {
+        "A": 10,
+        "B": 13,
+        "C": 4
+      },
+      "vote": "B"
+    },
+    {
+      "adopted_private": 6,
+      "total_adopted": 9,
+      "scores": {
+        "A": 10,
+        "B": 15,
+        "C": 4
+      },
+      "vote": "B"
+    }
+  ],
+  "method": "Read current source and base artifacts; verify reuse hashes, design counts and point arithmetic only. No model import/execution, no new outcome calculation."
+}

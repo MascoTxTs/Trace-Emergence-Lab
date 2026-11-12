@@ -1,0 +1,175 @@
+{
+  "acceptance": [
+    "Exact grid and comparison plan confirmed by owner; commit frozen protocol and config before execution.",
+    "No edits to model, material, base config/protocol, old traces or old analysis.",
+    "Complete existing required tests pass before the new batch; no new model features.",
+    "Exactly 80 new attempted runs with actual status, errors, subprocess exit codes; failures stop batch and are retained. Do not silently substitute seeds or failed outcomes.",
+    "Preserve all new messages and all person-time K/B, scores, votes and activity in full gzip JSON traces with raw and gzip SHA256.",
+    "Same seed/beta across q: identical K, routing/card selections and receiving/new/duplicate counts; adoption and votes may differ.",
+    "At every person-time: B(q=.5) subset B(q=.8) subset B(q=1); q=1 implies B=K.",
+    "For this specific point design, B vote requires at least four distinct P cards adopted (total b>=7); C never wins; group B needs >=61 B votes.",
+    "For this design and fixed seed/beta: B-vote count cannot decrease with q, group loss cannot increase. This is an implementation constraint, not an empirical discovery.",
+    "DeepWorks truly builds/executes batch after confirmation, followed by independent read-only verification; preserve failed, zero and reverse contrasts."
+  ],
+  "analysis": {
+    "beta_contrasts": "Within each q: beta1 minus beta0.",
+    "bootstrap": {
+      "interpolation": "linear",
+      "method": "paired percentile mean-difference interval",
+      "percentiles": [
+        2.5,
+        97.5
+      ],
+      "replicates": 10000,
+      "sampling": "For each replicate draw 20 seed indices using repeated random.Random.choice; share that index vector across all contrasts and metrics.",
+      "seed": 20261112
+    },
+    "focus": "Sensitivity of decision outcomes to adoption q, conditional on fixed K propagation.",
+    "interaction_contrasts": "For q=0.5 and q=1: (beta1-beta0 at q) minus (beta1-beta0 at q=0.8).",
+    "interpretation": "Exploratory marginal 95% intervals without multiplicity correction; no omnibus significance or p-value claim. All contrasts retained, including zeros and reverse effects.",
+    "other_decision_summaries": [
+      "final group choice and B hit rate",
+      "final group loss",
+      "final vote counts for A/B/C",
+      "final mean adopted b"
+    ],
+    "paired_unit": "One complete seed block containing both betas and all three q values; 20 blocks, never 120 independent samples.",
+    "primary_sensitivity_summary": "final B-vote share = final plurality[B]/120",
+    "propagation_check": "Every K set, pre-adoption delivery field, exposure count, k statistic and active receiver count must match q=0.8 within the same seed and beta; no new estimate of a K effect from q.",
+    "q_contrasts": "Within each beta: q=0.5 minus q=0.8; q=1 minus q=0.8."
+  },
+  "approval_status": "CONFIRMED_BY_OWNER",
+  "approval_text": "確認，按此方案凍結並執行",
+  "authorization_scope": "Owner explicitly confirmed q=.5/.8/1, 80 new runs, reuse 40, and proposed comparisons; freeze before DeepWorks execution.",
+  "base_commit": "2ce43b9db9d8060cb9d29a0b15ecfcc2055a9db2",
+  "base_config": {
+    "path": "experiments/configs/information-feedback-120-v1.json",
+    "sha256": "6aeda3b913a27d27126ca0a3a4d793c078d24293547f4e7f3655918d786dcd4d"
+  },
+  "experiment_id": "information-feedback-120-q-sensitivity-v1",
+  "frozen_at": "2026-11-12T15:40:15.397969+08:00",
+  "limits": [
+    "Synthetic first-adoption probability, not measured human belief.",
+    "q=1 does not guarantee complete information; undistributed cards remain absent.",
+    "This does not validate initial adoption, no-retry rule, network shape, other beta values or real-world validity.",
+    "Confirmed scope authorizes only this batch and its necessary driver, verification and reports; no model-rule changes."
+  ],
+  "material": {
+    "path": "data/drafts/venue-hidden-profile-v0.1.md",
+    "sha256": "2ffda5d74dc7fba9e44719c6564b17a0ef4eecdbb1abeae46c15a72dbd2849fe",
+    "source_vectors_ABC": {
+      "C1-L1": [
+        4,
+        1,
+        2
+      ],
+      "C2-L1": [
+        3,
+        1,
+        1
+      ],
+      "C3-L1": [
+        3,
+        1,
+        1
+      ],
+      "P1-L1": [
+        0,
+        2,
+        0
+      ],
+      "P2-L1": [
+        0,
+        2,
+        0
+      ],
+      "P3-L1": [
+        0,
+        2,
+        0
+      ],
+      "P4-L1": [
+        0,
+        2,
+        0
+      ],
+      "P5-L1": [
+        0,
+        2,
+        0
+      ],
+      "P6-L1": [
+        0,
+        2,
+        0
+      ]
+    },
+    "synthetic": true
+  },
+  "model": {
+    "mechanism_changes": false,
+    "path": "src/information_feedback.py",
+    "sha256": "2f907f9a4657d1fa664e532e3e0e49ea501642d322ba6aa072ca70663d1116f5",
+    "version": "0.1.1"
+  },
+  "new_execution_q_values": [
+    0.5,
+    1.0
+  ],
+  "other_rules": "Inherit initialization, scoring, tie order, delivery, and keyed random U exactly from base config. q affects only first-ever new-clue adoption; initialization always K=B=4.",
+  "parameters_fixed": {
+    "N": 120,
+    "betas": [
+      0.0,
+      1.0
+    ],
+    "llm_participants": 0,
+    "rounds": 10,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ]
+  },
+  "planned_counts": {
+    "new_messages": 96000,
+    "new_person_state_rows_including_t0": 105600,
+    "new_runs": 80,
+    "reused_runs": 40,
+    "seed_blocks": 20,
+    "total_condition_runs": 120
+  },
+  "proposed_q_values": [
+    0.5,
+    0.8,
+    1.0
+  ],
+  "reuse": {
+    "directory": "experiments/information-feedback-120-v1-2026-11-12",
+    "hash_check_before_use": true,
+    "manifest_sha256": "90c051db81a0f1aa02a6dff689bff3b4d29b87e285faf6e75099d3a3e8ab6a64",
+    "no_reexecution_counted_as_new_sample": true,
+    "results_sha256": "fc0a81e4ca46dbbb0e71f381a1a813bd1a10f30df0bdf0c2a42ef349666072ff",
+    "run_count": 40
+  },
+  "reuse_q": 0.8,
+  "schema": "information-feedback-q-sensitivity-experiment/1.0",
+  "status": "FROZEN_BEFORE_EXECUTION"
+}
