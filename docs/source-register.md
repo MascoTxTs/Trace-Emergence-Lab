@@ -1,5 +1,8 @@
 # 资料来源与使用边界
 
+本輪新增 [場地選擇合成草案](../data/drafts/venue-hidden-profile-v0.1.md) 與 [映射文件](scenario-evidence-parameter-draft.md)，全部虛構、待審，不是現實事件或用戶回饋。一手概念來源為 Stasser／Titus 1985、ODD 2020、W3C PROV Primer，連結與適用邊界見映射文件；沒有擴大現實資料存取。
+
+
 本輪新增 [只讀消費者平台實測](../experiments/consumer-final-2026-11-12/manifest.json) 與 [獨立回歸／複核](../reports/consumer-review-2026-11-12/review.json)。GitHub API 已核對現有 origin 為 private；沒有新增事件來源或擴大資料存取範圍。
 
 

@@ -1,5 +1,8 @@
 # Trace & Emergence Lab
 
+研究設計待確認：[單一場景證據→參數草案](docs/scenario-evidence-parameter-draft.md)，含新合成場地選擇材料、逐項映射、手算與兩組待決定事項。這是草案，沒有新增模擬或正式場景准入能力。
+
+
 最新可用能力：**最小只讀消費者 0.1.1** 已接上配置閘門，53 項測試及平台正常／拒絕鏈路驗收通過。[使用說明](docs/config-consumer.md) · [實測證據](experiments/consumer-final-2026-11-12/manifest.json)。
 
 在專案根目錄執行，結果目錄須尚未存在：

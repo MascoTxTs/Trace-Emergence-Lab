@@ -1,0 +1,112 @@
+{
+  "status": "DRAFT_NOT_APPROVED",
+  "check_type": "static references and arithmetic only; no simulation",
+  "source_sha256": "2ffda5d74dc7fba9e44719c6564b17a0ef4eecdbb1abeae46c15a72dbd2849fe",
+  "source_records": 15,
+  "clue_vectors": {
+    "C1-L1": [
+      4,
+      1,
+      2
+    ],
+    "C2-L1": [
+      3,
+      1,
+      1
+    ],
+    "C3-L1": [
+      3,
+      1,
+      1
+    ],
+    "P1-L1": [
+      0,
+      2,
+      0
+    ],
+    "P2-L1": [
+      0,
+      2,
+      0
+    ],
+    "P3-L1": [
+      0,
+      2,
+      0
+    ],
+    "P4-L1": [
+      0,
+      2,
+      0
+    ],
+    "P5-L1": [
+      0,
+      2,
+      0
+    ],
+    "P6-L1": [
+      0,
+      2,
+      0
+    ]
+  },
+  "common": [
+    10,
+    3,
+    4
+  ],
+  "locals": {
+    "P1": [
+      10,
+      5,
+      4
+    ],
+    "P2": [
+      10,
+      5,
+      4
+    ],
+    "P3": [
+      10,
+      5,
+      4
+    ],
+    "P4": [
+      10,
+      5,
+      4
+    ],
+    "P5": [
+      10,
+      5,
+      4
+    ],
+    "P6": [
+      10,
+      5,
+      4
+    ]
+  },
+  "full": [
+    10,
+    15,
+    4
+  ],
+  "local_unique_winner": "A",
+  "full_unique_winner": "B",
+  "loss_by_choice": {
+    "A": 5,
+    "B": 0,
+    "C": 11
+  },
+  "proposed_assignment": {
+    "private_types": 6,
+    "holders_per_type": 20,
+    "total_population": 120,
+    "llm_participants": 0
+  },
+  "source_references_valid": true,
+  "simulation_runs": 0,
+  "approved_hypotheses": [],
+  "all_static_checks_passed": true
+}
