@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "version": "0.1.1",
+  "tests": 53,
+  "original_probe_files_unchanged": 15,
+  "final_manifest": "experiments/consumer-final-2026-11-12/manifest.json",
+  "regression": "one CLI reread-output failure reproduced, fixed by emitting checked bytes",
+  "normal_consumer": 0,
+  "rejected_consumer": 1,
+  "read_only_verified": true,
+  "boundary": "artifact consistency only; not signatures, general evidence validation, or simulation"
+}

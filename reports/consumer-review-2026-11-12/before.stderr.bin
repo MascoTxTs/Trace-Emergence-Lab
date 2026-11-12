@@ -1,0 +1,14 @@
+test_cli_outputs_checked_bytes_only_once (tests.test_consumer_output.ConsumerOutputRegression.test_cli_outputs_checked_bytes_only_once) ... FAIL
+
+======================================================================
+FAIL: test_cli_outputs_checked_bytes_only_once (tests.test_consumer_output.ConsumerOutputRegression.test_cli_outputs_checked_bytes_only_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\lenovo\Desktop\s\Trace-Emergence-Lab\tests\test_consumer_output.py", line 27, in test_cli_outputs_checked_bytes_only_once
+    self.assertEqual(output.getvalue(),expected)
+AssertionError: b'{"unvalidated":"replacement"}' != b'{"door_opened_at": "09:12", "pickup_deadline": "10:30"}\r\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.131s
+
+FAILED (failures=1)

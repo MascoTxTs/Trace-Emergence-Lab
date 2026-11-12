@@ -1,5 +1,17 @@
 # Trace & Emergence Lab
 
+最新可用能力：**最小只讀消費者 0.1.1** 已接上配置閘門，53 項測試及平台正常／拒絕鏈路驗收通過。[使用說明](docs/config-consumer.md) · [實測證據](experiments/consumer-final-2026-11-12/manifest.json)。
+
+在專案根目錄執行，結果目錄須尚未存在：
+
+```powershell
+python src/config_gate.py experiments/e06/candidate.json --output-dir experiments/gate-readonly-demo --timeout 30
+python src/config_consumer.py experiments/gate-readonly-demo
+```
+
+正常消費只輸出兩項准入值；拒絕配置、缺最終准入檔或內容不一致均無配置輸出。消費者不修改運行目錄，也不執行模擬。下方較早進度保留作歷史。
+
+
 目前可用能力：**配置閘門 0.1.1**。DeepWorks 實作初版，Codex 審查修正，最後由 DeepWorks 復驗。20 個測試通過；仍以 E06 專用校驗器為唯一後端。[使用契約](docs/config-gate.md) · [最終平台驗收](experiments/config-gate-final-2026-11-12/manifest.json)。
 
 在專案根目錄，用可用的 Python 3 執行（結果目錄必須尚未存在）：

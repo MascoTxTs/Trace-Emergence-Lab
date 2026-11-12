@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "executor": "independent CLI review",
+  "cases": [
+    {
+      "name": "normal",
+      "command": [
+        "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\src\\config_consumer.py",
+        "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\config-gate-final-2026-11-12\\normal-run-20261112-120024"
+      ],
+      "cwd": "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\consumer-review-20261112-132653",
+      "exit_code": 0,
+      "stdout": "{\"door_opened_at\": \"09:12\", \"pickup_deadline\": \"10:30\"}\r\n",
+      "stderr": "",
+      "unchanged": true
+    },
+    {
+      "name": "rejected",
+      "command": [
+        "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\src\\config_consumer.py",
+        "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\config-gate-final-2026-11-12\\fault-run-20261112-120024"
+      ],
+      "cwd": "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\consumer-review-20261112-132653",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "config-consumer: audit status is not admitted: 'rejected'\r\n",
+      "unchanged": true
+    },
+    {
+      "name": "old_config_injected",
+      "command": [
+        "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\src\\config_consumer.py",
+        "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\consumer-review-20261112-132653\\rejected-with-old-config"
+      ],
+      "cwd": "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\consumer-review-20261112-132653",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "config-consumer: audit status is not admitted: 'rejected'\r\n",
+      "unchanged": true
+    },
+    {
+      "name": "intent_without_final_file",
+      "command": [
+        "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\src\\config_consumer.py",
+        "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\consumer-review-20261112-132653\\intent-only"
+      ],
+      "cwd": "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\consumer-review-20261112-132653",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "config-consumer: final admitted-config.json missing; audit intent alone is not sufficient\r\n",
+      "unchanged": true
+    },
+    {
+      "name": "bad_snapshot",
+      "command": [
+        "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\src\\config_consumer.py",
+        "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\consumer-review-20261112-132653\\bad-snapshot"
+      ],
+      "cwd": "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\consumer-review-20261112-132653",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "config-consumer: snapshot sha256 does not match actual candidate.json\r\n",
+      "unchanged": true
+    }
+  ]
+}

@@ -1,5 +1,8 @@
 # 资料来源与使用边界
 
+本輪新增 [只讀消費者平台實測](../experiments/consumer-final-2026-11-12/manifest.json) 與 [獨立回歸／複核](../reports/consumer-review-2026-11-12/review.json)。GitHub API 已核對現有 origin 為 private；沒有新增事件來源或擴大資料存取範圍。
+
+
 新增實作證據：[配置閘門最終平台驗收](../experiments/config-gate-final-2026-11-12/manifest.json) 與 [Codex 修正前後測試及複核](../reports/config-gate-review-2026-11-12/review.json)。資料仍為 E06 合成材料；沒有新增外部資料存取或研究主張。
 
 

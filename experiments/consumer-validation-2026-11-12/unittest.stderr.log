@@ -1,0 +1,90 @@
+test_admitted_config_path_elsewhere_rejected (tests.test_config_consumer.HandmadeAuditTests.test_admitted_config_path_elsewhere_rejected)
+[HANDMADE] 审计声明准入档路径指向别处：拒绝且不跟随该路径。 ... ok
+test_admitted_duplicate_keys_rejected (tests.test_config_consumer.HandmadeAuditTests.test_admitted_duplicate_keys_rejected) ... ok
+test_admitted_nan_rejected (tests.test_config_consumer.HandmadeAuditTests.test_admitted_nan_rejected) ... ok
+test_admitted_published_false_rejected (tests.test_config_consumer.HandmadeAuditTests.test_admitted_published_false_rejected) ... ok
+test_admitted_stdout_byte_mismatch_rejected (tests.test_config_consumer.HandmadeAuditTests.test_admitted_stdout_byte_mismatch_rejected) ... ok
+test_audit_duplicate_keys_error (tests.test_config_consumer.HandmadeAuditTests.test_audit_duplicate_keys_error) ... ok
+test_audit_gate_name_mismatch_error (tests.test_config_consumer.HandmadeAuditTests.test_audit_gate_name_mismatch_error) ... ok
+test_audit_nan_error (tests.test_config_consumer.HandmadeAuditTests.test_audit_nan_error) ... ok
+test_audit_schema_mismatch_error (tests.test_config_consumer.HandmadeAuditTests.test_audit_schema_mismatch_error) ... ok
+test_candidate_sha_mismatch_rejected (tests.test_config_consumer.HandmadeAuditTests.test_candidate_sha_mismatch_rejected) ... ok
+test_fixture_before_after_mismatch_rejected (tests.test_config_consumer.HandmadeAuditTests.test_fixture_before_after_mismatch_rejected) ... ok
+test_gate_exit_code_bool_rejected (tests.test_config_consumer.HandmadeAuditTests.test_gate_exit_code_bool_rejected)
+[HANDMADE] gate_exit_code 为布尔 true：拒绝（bool 不算整数 0）。 ... ok
+test_handmade_valid_run_consumed (tests.test_config_consumer.HandmadeAuditTests.test_handmade_valid_run_consumed) ... ok
+test_missing_admitted_file_rejected (tests.test_config_consumer.HandmadeAuditTests.test_missing_admitted_file_rejected)
+[HANDMADE] 缺最终准入档（仅审计意图）：拒绝。 ... ok
+test_missing_run_dir_error (tests.test_config_consumer.HandmadeAuditTests.test_missing_run_dir_error) ... ok
+test_snapshot_path_mismatch_rejected (tests.test_config_consumer.HandmadeAuditTests.test_snapshot_path_mismatch_rejected) ... ok
+test_snapshot_sha_mismatch_rejected (tests.test_config_consumer.HandmadeAuditTests.test_snapshot_sha_mismatch_rejected) ... ok
+test_status_rejected_rejected (tests.test_config_consumer.HandmadeAuditTests.test_status_rejected_rejected)
+[HANDMADE] 审计 status=rejected：拒绝。 ... ok
+test_validator_exit_code_float_rejected (tests.test_config_consumer.HandmadeAuditTests.test_validator_exit_code_float_rejected)
+[HANDMADE] validator_exit_code 为浮点 0.0：拒绝。 ... ok
+test_validator_stdout_saved_to_mismatch_rejected (tests.test_config_consumer.HandmadeAuditTests.test_validator_stdout_saved_to_mismatch_rejected) ... ok
+test_validator_unchanged_false_rejected (tests.test_config_consumer.HandmadeAuditTests.test_validator_unchanged_false_rejected) ... ok
+test_consume_fault_cli (tests.test_config_consumer.RealFixtureTests.test_consume_fault_cli)
+[REAL CLI] 故障消费非零、stdout 空、stderr 给理由。 ... ok
+test_consume_fault_read_raises (tests.test_config_consumer.RealFixtureTests.test_consume_fault_read_raises) ... ok
+test_consume_normal_cli (tests.test_config_consumer.RealFixtureTests.test_consume_normal_cli)
+[REAL CLI] 正常消费退出 0，stdout 只输出准入 JSON（原始字节）。 ... ok
+test_consume_normal_read_admitted_config (tests.test_config_consumer.RealFixtureTests.test_consume_normal_read_admitted_config)
+[REAL] 正常消费只得到 09:12 / 10:30。 ... ok
+test_fixture_gate_exit_codes (tests.test_config_consumer.RealFixtureTests.test_fixture_gate_exit_codes) ... ok
+test_inject_old_admitted_into_fault_copy_still_rejected (tests.test_config_consumer.RealFixtureTests.test_inject_old_admitted_into_fault_copy_still_rejected)
+[REAL] 把旧正常准入档放进故障目录临时副本：仍拒绝，不跟随单一文件。 ... ok
+test_invalid_audit_json_error (tests.test_config_consumer.RealFixtureTests.test_invalid_audit_json_error)
+[REAL] 审计非法 JSON：非零（协议错误）、stdout 空。 ... ok
+test_missing_admitted_only_audit_intent_rejected (tests.test_config_consumer.RealFixtureTests.test_missing_admitted_only_audit_intent_rejected)
+[REAL] 正常目录缺准入档（只剩审计意图）：一律拒绝。 ... ok
+test_missing_audit_error (tests.test_config_consumer.RealFixtureTests.test_missing_audit_error)
+[REAL] 缺失审计：非零（执行错误）、stdout 空。 ... ok
+test_tampered_admitted_rejected (tests.test_config_consumer.RealFixtureTests.test_tampered_admitted_rejected)
+[REAL] 准入档损坏：拒绝。 ... ok
+test_tampered_snapshot_rejected (tests.test_config_consumer.RealFixtureTests.test_tampered_snapshot_rejected)
+[REAL] 快照损坏：拒绝。 ... ok
+test_invalid_timeout_value_exit2 (tests.test_config_gate.MockedErrorPathTests.test_invalid_timeout_value_exit2)
+[MOCK-无关] 非正 timeout 直接退出 2，不创建输出目录。 ... config-gate: error: timeout must be a positive integer number of seconds, got: 0
+config-gate: error: timeout must be a positive integer number of seconds, got: -5
+ok
+test_mock_crlf_bytes_preserved_admit (tests.test_config_gate.MockedErrorPathTests.test_mock_crlf_bytes_preserved_admit)
+[MOCK] 原始 CRLF 字节保存：准入档与 stdout.txt 与校验器 stdout 完全一致。 ... ok
+test_mock_rejected_exit1 (tests.test_config_gate.MockedErrorPathTests.test_mock_rejected_exit1)
+[MOCK] 校验器退出 1：闸门返回 1、无准入档、审计状态 rejected。 ... ok
+test_mock_validator_cannot_start_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_validator_cannot_start_exit2)
+[MOCK] 校验器无法启动（OSError）：退出 2。 ... ok
+test_mock_validator_timeout_exit2_and_null_exit_code (tests.test_config_gate.MockedErrorPathTests.test_mock_validator_timeout_exit2_and_null_exit_code)
+[MOCK] 子进程超时：退出 2、validator_exit_code 为 null、无准入档。 ... ok
+test_mock_validator_unexpected_exit_code_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_validator_unexpected_exit_code_exit2)
+[MOCK] 校验器崩溃/意外退出（如 3）：退出 2。 ... ok
+test_mock_zero_but_duplicate_keys_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_zero_but_duplicate_keys_exit2)
+[MOCK] 返回 0 但 stdout 含重复键：退出 2。 ... ok
+test_mock_zero_but_invalid_json_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_zero_but_invalid_json_exit2)
+[MOCK] 校验器返回 0 但 stdout 不是 JSON：输出协议错误，退出 2。 ... ok
+test_mock_zero_but_invalid_utf8_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_zero_but_invalid_utf8_exit2)
+[MOCK] 返回 0 但 stdout 是非法 UTF-8 字节：退出 2。 ... ok
+test_mock_zero_but_nan_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_zero_but_nan_exit2)
+[MOCK] 返回 0 但 stdout 含 NaN：退出 2。 ... ok
+test_mock_zero_but_non_object_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_zero_but_non_object_exit2)
+[MOCK] 返回 0 但 stdout 顶层不是对象：退出 2。 ... ok
+test_existing_output_dir_is_preserved_and_exit2 (tests.test_config_gate.RealCliTests.test_existing_output_dir_is_preserved_and_exit2)
+[REAL CLI] 输出目录已存在：退出 2、stdout 空、旧内容原样保留。 ... ok
+test_missing_candidate_exit2 (tests.test_config_gate.RealCliTests.test_missing_candidate_exit2)
+[REAL CLI] 候选缺失：退出 2、stdout 空、不创建输出目录。 ... ok
+test_real_cli_admits_original_candidate (tests.test_config_gate.RealCliTests.test_real_cli_admits_original_candidate)
+[REAL CLI] 正常输入只放行 door_opened_at=09:12 与 pickup_deadline=10:30。 ... ok
+test_real_cli_rejects_unknown_id_in_admit_list (tests.test_config_gate.RealCliTests.test_real_cli_rejects_unknown_id_in_admit_list)
+[REAL CLI] 把 UNKNOWN 物资数 ID 加进准入列表：退出 1、stdout 空、无准入档。 ... ok
+test_audit_failure_never_publishes (tests.test_gate_regressions.GateReviewRegressions.test_audit_failure_never_publishes) ... config-gate: error: cannot write audit record C:\Users\lenovo\AppData\Roaming\com.deepexi.deepworks\managed-opencode-workdir\tmp\tmpyi4i_g6n\result\execution.json: simulated disk failure
+ok
+test_no_audit_write_after_commit (tests.test_gate_regressions.GateReviewRegressions.test_no_audit_write_after_commit) ... ok
+test_numeric_overflow_is_protocol_error (tests.test_gate_regressions.GateReviewRegressions.test_numeric_overflow_is_protocol_error) ... ok
+test_real_cli_relative_output_from_different_cwd (tests.test_gate_regressions.GateReviewRegressions.test_real_cli_relative_output_from_different_cwd) ... ok
+test_rename_failure_never_publishes (tests.test_gate_regressions.GateReviewRegressions.test_rename_failure_never_publishes) ... config-gate: error: cannot publish admitted config: simulated rename failure
+ok
+
+----------------------------------------------------------------------
+Ran 52 tests in 3.320s
+
+OK

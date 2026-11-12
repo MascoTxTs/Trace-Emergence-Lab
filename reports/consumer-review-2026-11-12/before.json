@@ -1,0 +1,1 @@
+{"command": ["C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "-m", "unittest", "discover", "-s", "tests", "-t", ".", "-v", "-p", "test_consumer_output.py"], "cwd": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab", "exit_code": 1}
