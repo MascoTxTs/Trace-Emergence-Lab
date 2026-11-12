@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace &amp; Emergence Lab — q=1 只讀檢視</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <h1>Trace &amp; Emergence Lab</h1>
+    <p class="subtitle">合成 q=1 固定批次檢視頁</p>
+    <ul class="badges" id="header-badges">
+      <li>120 人</li>
+      <li>0 LLM 角色</li>
+      <li>10 輪</li>
+      <li>20 種子對</li>
+      <li>只讀</li>
+      <li>無新模擬</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="rule-line" id="rule-line">
+    <span class="rule-label">投票規則</span>
+    <span>共同卡合計 A10 / B3 / C4；</span>
+    <span>每張新 P 卡 +B2（B = 3 + 2m）；</span>
+    <span>個人 m≥4 才投 B；</span>
+    <span>群體需 ≥61 B 票。</span>
+  </section>
+
+  <details class="limits-box" id="limits-box">
+    <summary>限制說明（常駐，請先閱讀）</summary>
+    <ul id="limits-list"></ul>
+  </details>
+
+  <section class="panel" id="overview-panel">
+    <h2>20 種子對摘要（B 票差 = 回饋 β1 − 均等 β0）</h2>
+    <p class="case-intro">並列案例入口：
+      <button type="button" class="case-btn case-pos" data-seed="5">正差 seed5 +8</button>
+      <button type="button" class="case-btn case-zero" data-seed="13">零差 seed13 0</button>
+      <button type="button" class="case-btn case-neg" data-seed="2">負差 seed2 −8</button>
+      <span class="case-note">（seed19 亦可於下方表格點選）</span>
+    </p>
+    <p class="direction-line" id="direction-line"></p>
+    <div class="table-scroll">
+      <table class="seed-table" id="seed-table">
+        <thead>
+          <tr>
+            <th scope="col">seed</th>
+            <th scope="col">β0 B 票</th>
+            <th scope="col">β1 B 票</th>
+            <th scope="col">流失</th>
+            <th scope="col">補入</th>
+            <th scope="col">B 票差</th>
+            <th scope="col">方向</th>
+            <th scope="col">群體選擇 β0→β1</th>
+            <th scope="col">新 P 差</th>
+          </tr>
+        </thead>
+        <tbody id="seed-tbody"></tbody>
+      </table>
+    </div>
+    <p class="hint">點選任一 seed 列查看 120 個角色（數字順序 role-00…role-119）。</p>
+  </section>
+
+  <section class="panel hidden" id="seed-panel">
+    <h2 id="seed-title">種子</h2>
+    <p class="back-row"><button type="button" id="back-to-overview">← 回摘要</button></p>
+    <p class="seed-summary" id="seed-summary-line"></p>
+    <p>
+      <label for="role-filter">角色過濾</label>
+      <select id="role-filter">
+        <option value="all">全部</option>
+        <option value="lost">流失（β0 B → β1 A）</option>
+        <option value="gained">補入（β0 A → β1 B）</option>
+        <option value="stable_B">兩組 B</option>
+        <option value="stable_A">兩組 A</option>
+      </select>
+    </p>
+    <ul class="role-grid" id="role-grid"></ul>
+  </section>
+
+  <section class="panel hidden" id="role-panel">
+    <h2 id="role-title">角色</h2>
+    <p class="back-row">
+      <button type="button" id="back-to-seed">← 回種子角色列表</button>
+    </p>
+    <p class="role-badge" id="role-badge"></p>
+    <div class="two-col" id="role-conditions"></div>
+    <h3>11 個時點（t0 初始 + 10 輪）</h3>
+    <div class="table-scroll">
+      <table class="timeline-table" id="timeline-table">
+        <thead>
+          <tr>
+            <th scope="col">t</th>
+            <th scope="col">β0 m</th>
+            <th scope="col">β0 票</th>
+            <th scope="col">β1 m</th>
+            <th scope="col">β1 票</th>
+            <th scope="col">β0 收件</th>
+            <th scope="col">β1 收件</th>
+            <th scope="col">β0 新P</th>
+            <th scope="col">β1 新P</th>
+          </tr>
+        </thead>
+        <tbody id="timeline-tbody"></tbody>
+      </table>
+    </div>
+    <h3>卡片首次到達（可選任何卡；共同卡顯示 t0 初始化）</h3>
+    <div class="card-picker" id="card-picker"></div>
+    <div id="card-view"></div>
+  </section>
+
+  <details class="panel provenance-box" id="provenance-box">
+    <summary>來源與驗證</summary>
+    <div id="provenance-content"></div>
+  </details>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">只讀檢視既有結果；收到不等於現實相信。</div>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

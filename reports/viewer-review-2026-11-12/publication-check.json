@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "source_commit": "58be6d721a05afb3b371ad187994704602353fa5",
+  "prior_tracked_files": 504,
+  "expected_updates": [
+    ".gitignore",
+    "README.md",
+    "docs/architecture.md",
+    "docs/development-log.md",
+    "docs/project-brief.md",
+    "docs/research-notes.md",
+    "docs/source-register.md"
+  ],
+  "all_other_prior_files_unchanged": true,
+  "old_research_runs_unchanged": true,
+  "new_formal_research_runs": 0,
+  "final_unittest_count": 112,
+  "http_requests": 118,
+  "http_semantic_checks": 1137,
+  "doc_links_checked": 186,
+  "remote_private": true,
+  "uploads_duplicate_inputs_archived": true
+}

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-X",
+    "utf8",
+    "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\reports\\viewer-review-2026-11-12\\audit_live_viewer.py",
+    "--output-dir",
+    "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\reports\\viewer-review-2026-11-12\\final-http"
+  ],
+  "cwd": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab",
+  "actual_exit_code": 0,
+  "source_sha256": "5eadad2cbae52ae305cda56a30aac8125570c5fad632b405129ba6b793e3f874",
+  "note": "Actual independent HTTP audit subprocess; never imports viewer/model."
+}

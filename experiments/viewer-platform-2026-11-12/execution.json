@@ -1,0 +1,15 @@
+{
+  "wrapper": "run_acceptance_wrapper.py",
+  "command": [
+    "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\viewer-platform-2026-11-12\\run_acceptance.py"
+  ],
+  "cwd": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab",
+  "exit_code": 0,
+  "timeout_seconds": 2400,
+  "stdout_saved_to": "acceptance.stdout.log",
+  "stderr_saved_to": "acceptance.stderr.log",
+  "stdout_bytes": 134,
+  "stderr_bytes": 0,
+  "note": "exit_code is the actual subprocess return code of run_acceptance.py"
+}

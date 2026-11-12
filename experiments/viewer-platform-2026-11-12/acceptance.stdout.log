@@ -1,0 +1,2 @@
+ACCEPTANCE: overall=pass unittest_exit=0 smoke_passed=True source_unchanged=True
+ACCEPTANCE: http_requests=28 port=57739 failures=0

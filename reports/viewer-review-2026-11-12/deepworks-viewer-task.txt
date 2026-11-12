@@ -1,0 +1,22 @@
+接續現有 Trace & Emergence Lab，研究者已批准：做最小本機只讀檢視頁，同時呈現正差、零差、負差，能下鑽核對角色與卡片首次送達路徑。請實際建構、啟動HTTP並測試，不只給方案。不要提及協作工具身份，不編造使用者回饋或獨立複核成功。
+
+工作區 C:/Users/lenovo/Desktop/s/Trace-Emergence-Lab；Python C:/Users/lenovo/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe。先讀 docs/all-seed-q1-diagnosis.md、reports/all-seed-q1-diagnosis-2026-11-12/README.md、summary.json、representativeness.json與現有diagnose/verify程式，確認資料schema。現有HEAD 58be6d721a05afb3b371ad187994704602353fa5。這輪不改研究參數、初始化、核心、資料、舊測試、任何既有實驗/報告/docs/README/Git。只新增必要檔案：src/trace_viewer.py、src/viewer_static/index.html/app.js/style.css、tests/test_trace_viewer.py、docs/local-viewer.md，以及 experiments/viewer-platform-2026-11-12 真實驗證產物。不安裝依賴、不用CDN/外部字型、模型API或第三方框架。
+
+最小架構：Python標準庫ThreadingHTTPServer綁127.0.0.1，預設8765，可--port指定；python -m src.trace_viewer 從專案根啟動。HTML/CSS/原生JS頁面。僅GET/HEAD與明確路由白名單；POST/PUT/PATCH/DELETE等返回405，不提供設定編輯、重跑、儲存或任意檔案路徑接口。不要import模型或呼叫run_simulation，也不要import會頂層寫檔的分析器。產品只讀既有結果，沒有新增模擬樣本。
+
+資料：reports/all-seed-q1-diagnosis-2026-11-12 中20對摘要、2400角色末輪對比、壓縮明細等；真正trace來源由 experiments/information-feedback-q-sensitivity-revalidation-2026-11-12/results.json 的source_trace_path查找（q=1、seed0..19、β0/1），不要猜檔名或修改來源。既有diagnosis.witnesses只含783位轉換角色，穩定票角色也必須能查看其已接觸卡路徑，因此從原trace按首次接收建父鏈，根為t0初始化持有人，父節點取得時間必須小於投遞輪次。任何角色都支援；未接觸卡明示10輪內未接觸，不補造路徑。共同3卡可顯示t0初始化。
+
+來源一致性：啟動時核對正式q配置SHA256 8419662aaa667a79156c09c776f8bcdd84b03f0a17493342d5558c37d8049cdf、其模型/材料hash、summary記載的inputhash/明細gzip與rawJSONhash、來源索引和40份trace。資料解析用同一次已驗證bytes；trace延遲載入時也核對gzip/rawJSON與seed/β/q/N/rounds metadata。缺檔或hash不符明確停止/錯誤，不顯示假成功、假0值或默默換資料。可用少量記憶體cache，無資料庫。這是固定結果檢視器的來源一致性，不把它稱為新場景通用准入或完整現實證據閉環。
+
+建議固定API便於驗收：GET /api/overview；/api/seed?seed=N；/api/role?seed=N&role=role-NN；/api/card?seed=N&role=role-NN&source_id=P2-L1（C1..3/P1..6-L1亦可）；/api/provenance。JSON錯誤有清楚狀態碼。所有角色/seed/card使用既有ID白名單，URL不能變成任意讀檔或目錄列舉。來源對應以相對路徑、完整SHA256及JSON位置呈現；不需開放整個專案檔案伺服器。
+
+頁面功能與內容：
+1. 清楚標示Trace & Emergence Lab、合成q=1、120人／0 LLM角色／10輪／20種子對、只讀。B票差固定為回饋β1−均等β0，不混成群體勝率。列全20seed數字順序表，顯示兩組B票、流失/補入、差值及群體選擇。三個並列案例入口：正差seed5 +8、零差seed13 0、負差seed2 -8（19仍可查）。不隱藏4正/3零/13負，零差須保留角色更替。
+2. 點seed後列120角色，數字順序role-00..119（不能詞典排序），可按全部/流失/補入/兩組B/兩組A過濾。角色點選後兩組並列：收件、新不同P、m、A/B/C分數、票；11個時點m與票的小表；明示共同A10/B3/C4，每P加B2，m>=4才投B、群體需61B票。
+3. 卡片選擇顯示各P（共同卡也能查初始）。已接觸顯示首次到達輪次與鏈，未接觸顯示未接觸。每個鏈邊可展開「同一sender/round在另一條件」的實際訊息、卡片、接收者與是否重複，以及來源trace位置；便於看送給誰與送哪張卡的共同變化。這是一條首次到達見證，不稱唯一必要因果鏈。
+4. 支援seed/role/card的URL查閱狀態或等效清楚選擇；快速切換時清除舊角色/舊卡片內容，避免延遲response把其他seed資料混回來。原生button/select語意、鍵盤focus可見，窄螢幕可堆疊，不用大面積炫技裝飾。UI只呈現理解結果所需內容，原始hash/位置收進「來源與驗證」。所有來自資料的文字用textContent等安全方式，不用未轉義innerHTML。
+5. 限制常駐簡短可見：合成固定批次，收到不等於現實相信；q1全採納是模型假設；零差不等於微觀不變，流失是跨條件比較；來源原批次校驗退出1是錯誤斷言，後續只讀復驗退出0，詳情可展開。不要把source invariant_ok=false直接叫模型失敗，也不能隱瞞原校驗誤判。
+
+必要驗證（新增有意義測試，不修改原測試）：全20摘要與4/3/13；seed5正差/seed13零差且11流失11補入；seed2 role-01 P2首次鏈36→84(t5)→01(t6)，另一條件同slot送C3、角色收件都12；seed19 role-12缺P3/P6；至少一個穩定票角色可查其新卡路徑和初始化卡；角色排序100不得提前到11前；未知seed/role/card與編碼路徑遍歷拒絕；缺檔/hash損壞在副本中拒絕；HTTP GET/HEAD正常、POST/PUT等拒絕，來源前後hash不變。網絡測試用臨時port，不佔預設port；測試副本不得改原件。
+
+實際運行完整unittest及本機HTTP smoke，保存真實command/cwd/stdout/stderr/退出碼、實際API回應與來源前後hash到新experiments目錄。保存驗收driver與wrapper（真實subprocess退出碼，非固定0）。新HTTP smoke用ephemeral port啟動自家server後請求上述流程並關閉，沒有瀏覽器視覺驗證就明說未驗，不冒充已測畫面。遇錯保留失敗再修正，禁止覆寫原始失敗紀錄。新增docs/local-viewer.md含啟動/停止、功能、限制與可核對產物，第一人稱如實記錄DeepWorks實作與實測。不要改README/開發日誌，收尾時另外同步；不要git提交推送。請做到能真正打開查閱後再回報。

@@ -1,5 +1,9 @@
 # 资料来源与使用边界
 
+## 2026-11-12：本機只讀頁的建構與核對來源
+
+我沿用全20種子診斷及原復驗索引中的40份q1 trace，不新增現實資料或正式模擬。新增 [DeepWorks實際任務](../reports/viewer-review-2026-11-12/deepworks-viewer-task.txt)、[平台初版執行](../experiments/viewer-platform-2026-11-12/execution.json)、[初版來源快照](../reports/viewer-review-2026-11-12/platform-initial/)、[最終測試](../reports/viewer-review-2026-11-12/final-unittest.json)、[獨立HTTP核對](../reports/viewer-review-2026-11-12/final-http/live-http-audit.json)與[瀏覽器記錄](../reports/viewer-review-2026-11-12/viewer-browser-qa.json)。修正前失敗及來源原件保留，後續本機修正沒有冒充DeepWorks重驗。自動產生的uploads貼文副本留在本地，實際任務正文另存至報告並版本化。[功能與來源限制](local-viewer.md)。
+
 ## 2026-11-12：全20個既有q1種子的只讀分析
 
 我引用相同q敏感性復驗results索引中的40份q1 trace，原JSON／gzip hash與凍結配置逐一核對。新增 [整批摘要與輸入hash](../reports/all-seed-q1-diagnosis-2026-11-12/summary.json)、[原2／其他18／全20描述](../reports/all-seed-q1-diagnosis-2026-11-12/representativeness.json)及[獨立核對](../reports/all-seed-q1-diagnosis-2026-11-12/independent-check.json)。既有資料、原兩例診斷與凍結協議未改，沒有新增現實來源、外部API或DeepWorks新執行。

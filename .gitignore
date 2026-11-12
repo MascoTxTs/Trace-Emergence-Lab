@@ -27,3 +27,6 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# DeepWorks pasted input copies; task text is archived in reports.
+/uploads/

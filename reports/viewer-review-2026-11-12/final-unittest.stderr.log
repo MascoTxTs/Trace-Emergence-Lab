@@ -1,0 +1,151 @@
+test_admitted_config_path_elsewhere_rejected (tests.test_config_consumer.HandmadeAuditTests.test_admitted_config_path_elsewhere_rejected)
+[HANDMADE] 审计声明准入档路径指向别处：拒绝且不跟随该路径。 ... ok
+test_admitted_duplicate_keys_rejected (tests.test_config_consumer.HandmadeAuditTests.test_admitted_duplicate_keys_rejected) ... ok
+test_admitted_nan_rejected (tests.test_config_consumer.HandmadeAuditTests.test_admitted_nan_rejected) ... ok
+test_admitted_published_false_rejected (tests.test_config_consumer.HandmadeAuditTests.test_admitted_published_false_rejected) ... ok
+test_admitted_stdout_byte_mismatch_rejected (tests.test_config_consumer.HandmadeAuditTests.test_admitted_stdout_byte_mismatch_rejected) ... ok
+test_audit_duplicate_keys_error (tests.test_config_consumer.HandmadeAuditTests.test_audit_duplicate_keys_error) ... ok
+test_audit_gate_name_mismatch_error (tests.test_config_consumer.HandmadeAuditTests.test_audit_gate_name_mismatch_error) ... ok
+test_audit_nan_error (tests.test_config_consumer.HandmadeAuditTests.test_audit_nan_error) ... ok
+test_audit_schema_mismatch_error (tests.test_config_consumer.HandmadeAuditTests.test_audit_schema_mismatch_error) ... ok
+test_candidate_sha_mismatch_rejected (tests.test_config_consumer.HandmadeAuditTests.test_candidate_sha_mismatch_rejected) ... ok
+test_fixture_before_after_mismatch_rejected (tests.test_config_consumer.HandmadeAuditTests.test_fixture_before_after_mismatch_rejected) ... ok
+test_gate_exit_code_bool_rejected (tests.test_config_consumer.HandmadeAuditTests.test_gate_exit_code_bool_rejected)
+[HANDMADE] gate_exit_code 为布尔 true：拒绝（bool 不算整数 0）。 ... ok
+test_handmade_valid_run_consumed (tests.test_config_consumer.HandmadeAuditTests.test_handmade_valid_run_consumed) ... ok
+test_missing_admitted_file_rejected (tests.test_config_consumer.HandmadeAuditTests.test_missing_admitted_file_rejected)
+[HANDMADE] 缺最终准入档（仅审计意图）：拒绝。 ... ok
+test_missing_run_dir_error (tests.test_config_consumer.HandmadeAuditTests.test_missing_run_dir_error) ... ok
+test_snapshot_path_mismatch_rejected (tests.test_config_consumer.HandmadeAuditTests.test_snapshot_path_mismatch_rejected) ... ok
+test_snapshot_sha_mismatch_rejected (tests.test_config_consumer.HandmadeAuditTests.test_snapshot_sha_mismatch_rejected) ... ok
+test_status_rejected_rejected (tests.test_config_consumer.HandmadeAuditTests.test_status_rejected_rejected)
+[HANDMADE] 审计 status=rejected：拒绝。 ... ok
+test_validator_exit_code_float_rejected (tests.test_config_consumer.HandmadeAuditTests.test_validator_exit_code_float_rejected)
+[HANDMADE] validator_exit_code 为浮点 0.0：拒绝。 ... ok
+test_validator_stdout_saved_to_mismatch_rejected (tests.test_config_consumer.HandmadeAuditTests.test_validator_stdout_saved_to_mismatch_rejected) ... ok
+test_validator_unchanged_false_rejected (tests.test_config_consumer.HandmadeAuditTests.test_validator_unchanged_false_rejected) ... ok
+test_consume_fault_cli (tests.test_config_consumer.RealFixtureTests.test_consume_fault_cli)
+[REAL CLI] 故障消费非零、stdout 空、stderr 给理由。 ... ok
+test_consume_fault_read_raises (tests.test_config_consumer.RealFixtureTests.test_consume_fault_read_raises) ... ok
+test_consume_normal_cli (tests.test_config_consumer.RealFixtureTests.test_consume_normal_cli)
+[REAL CLI] 正常消费退出 0，stdout 只输出准入 JSON（原始字节）。 ... ok
+test_consume_normal_read_admitted_config (tests.test_config_consumer.RealFixtureTests.test_consume_normal_read_admitted_config)
+[REAL] 正常消费只得到 09:12 / 10:30。 ... ok
+test_fixture_gate_exit_codes (tests.test_config_consumer.RealFixtureTests.test_fixture_gate_exit_codes) ... ok
+test_inject_old_admitted_into_fault_copy_still_rejected (tests.test_config_consumer.RealFixtureTests.test_inject_old_admitted_into_fault_copy_still_rejected)
+[REAL] 把旧正常准入档放进故障目录临时副本：仍拒绝，不跟随单一文件。 ... ok
+test_invalid_audit_json_error (tests.test_config_consumer.RealFixtureTests.test_invalid_audit_json_error)
+[REAL] 审计非法 JSON：非零（协议错误）、stdout 空。 ... ok
+test_missing_admitted_only_audit_intent_rejected (tests.test_config_consumer.RealFixtureTests.test_missing_admitted_only_audit_intent_rejected)
+[REAL] 正常目录缺准入档（只剩审计意图）：一律拒绝。 ... ok
+test_missing_audit_error (tests.test_config_consumer.RealFixtureTests.test_missing_audit_error)
+[REAL] 缺失审计：非零（执行错误）、stdout 空。 ... ok
+test_tampered_admitted_rejected (tests.test_config_consumer.RealFixtureTests.test_tampered_admitted_rejected)
+[REAL] 准入档损坏：拒绝。 ... ok
+test_tampered_snapshot_rejected (tests.test_config_consumer.RealFixtureTests.test_tampered_snapshot_rejected)
+[REAL] 快照损坏：拒绝。 ... ok
+test_invalid_timeout_value_exit2 (tests.test_config_gate.MockedErrorPathTests.test_invalid_timeout_value_exit2)
+[MOCK-无关] 非正 timeout 直接退出 2，不创建输出目录。 ... config-gate: error: timeout must be a positive integer number of seconds, got: 0
+config-gate: error: timeout must be a positive integer number of seconds, got: -5
+ok
+test_mock_crlf_bytes_preserved_admit (tests.test_config_gate.MockedErrorPathTests.test_mock_crlf_bytes_preserved_admit)
+[MOCK] 原始 CRLF 字节保存：准入档与 stdout.txt 与校验器 stdout 完全一致。 ... ok
+test_mock_rejected_exit1 (tests.test_config_gate.MockedErrorPathTests.test_mock_rejected_exit1)
+[MOCK] 校验器退出 1：闸门返回 1、无准入档、审计状态 rejected。 ... ok
+test_mock_validator_cannot_start_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_validator_cannot_start_exit2)
+[MOCK] 校验器无法启动（OSError）：退出 2。 ... ok
+test_mock_validator_timeout_exit2_and_null_exit_code (tests.test_config_gate.MockedErrorPathTests.test_mock_validator_timeout_exit2_and_null_exit_code)
+[MOCK] 子进程超时：退出 2、validator_exit_code 为 null、无准入档。 ... ok
+test_mock_validator_unexpected_exit_code_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_validator_unexpected_exit_code_exit2)
+[MOCK] 校验器崩溃/意外退出（如 3）：退出 2。 ... ok
+test_mock_zero_but_duplicate_keys_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_zero_but_duplicate_keys_exit2)
+[MOCK] 返回 0 但 stdout 含重复键：退出 2。 ... ok
+test_mock_zero_but_invalid_json_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_zero_but_invalid_json_exit2)
+[MOCK] 校验器返回 0 但 stdout 不是 JSON：输出协议错误，退出 2。 ... ok
+test_mock_zero_but_invalid_utf8_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_zero_but_invalid_utf8_exit2)
+[MOCK] 返回 0 但 stdout 是非法 UTF-8 字节：退出 2。 ... ok
+test_mock_zero_but_nan_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_zero_but_nan_exit2)
+[MOCK] 返回 0 但 stdout 含 NaN：退出 2。 ... ok
+test_mock_zero_but_non_object_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_zero_but_non_object_exit2)
+[MOCK] 返回 0 但 stdout 顶层不是对象：退出 2。 ... ok
+test_existing_output_dir_is_preserved_and_exit2 (tests.test_config_gate.RealCliTests.test_existing_output_dir_is_preserved_and_exit2)
+[REAL CLI] 输出目录已存在：退出 2、stdout 空、旧内容原样保留。 ... ok
+test_missing_candidate_exit2 (tests.test_config_gate.RealCliTests.test_missing_candidate_exit2)
+[REAL CLI] 候选缺失：退出 2、stdout 空、不创建输出目录。 ... ok
+test_real_cli_admits_original_candidate (tests.test_config_gate.RealCliTests.test_real_cli_admits_original_candidate)
+[REAL CLI] 正常输入只放行 door_opened_at=09:12 与 pickup_deadline=10:30。 ... ok
+test_real_cli_rejects_unknown_id_in_admit_list (tests.test_config_gate.RealCliTests.test_real_cli_rejects_unknown_id_in_admit_list)
+[REAL CLI] 把 UNKNOWN 物资数 ID 加进准入列表：退出 1、stdout 空、无准入档。 ... ok
+test_cli_outputs_checked_bytes_only_once (tests.test_consumer_output.ConsumerOutputRegression.test_cli_outputs_checked_bytes_only_once) ... ok
+test_finite_large_beta_has_finite_probabilities (tests.test_feedback_boundaries.CoreBoundaryTests.test_finite_large_beta_has_finite_probabilities) ... ok
+test_loss_comes_from_material_not_fixed_answer (tests.test_feedback_boundaries.CoreBoundaryTests.test_loss_comes_from_material_not_fixed_answer) ... ok
+test_parser_rejects_fractional_score_prefix (tests.test_feedback_boundaries.CoreBoundaryTests.test_parser_rejects_fractional_score_prefix) ... ok
+test_uniform_draw_never_rounds_to_one (tests.test_feedback_boundaries.CoreBoundaryTests.test_uniform_draw_never_rounds_to_one) ... ok
+test_audit_failure_never_publishes (tests.test_gate_regressions.GateReviewRegressions.test_audit_failure_never_publishes) ... config-gate: error: cannot write audit record C:\Users\lenovo\AppData\Local\Temp\tmpndal379v\result\execution.json: simulated disk failure
+ok
+test_no_audit_write_after_commit (tests.test_gate_regressions.GateReviewRegressions.test_no_audit_write_after_commit) ... ok
+test_numeric_overflow_is_protocol_error (tests.test_gate_regressions.GateReviewRegressions.test_numeric_overflow_is_protocol_error) ... ok
+test_real_cli_relative_output_from_different_cwd (tests.test_gate_regressions.GateReviewRegressions.test_real_cli_relative_output_from_different_cwd) ... ok
+test_rename_failure_never_publishes (tests.test_gate_regressions.GateReviewRegressions.test_rename_failure_never_publishes) ... config-gate: error: cannot publish admitted config: simulated rename failure
+ok
+test_K_B_dedup_monotone_B_subset_K (tests.test_information_feedback.MechanismTests.test_K_B_dedup_monotone_B_subset_K) ... ok
+test_aggregates (tests.test_information_feedback.MechanismTests.test_aggregates) ... ok
+test_beta0_uniform_probabilities (tests.test_information_feedback.MechanismTests.test_beta0_uniform_probabilities) ... ok
+test_equal_initial_k_first_round_same_in_both_beta (tests.test_information_feedback.MechanismTests.test_equal_initial_k_first_round_same_in_both_beta) ... ok
+test_full_information_control (tests.test_information_feedback.MechanismTests.test_full_information_control) ... ok
+test_gini_known_values (tests.test_information_feedback.MechanismTests.test_gini_known_values) ... ok
+test_material_hash_preserved_in_result (tests.test_information_feedback.MechanismTests.test_material_hash_preserved_in_result) ... ok
+test_messages_p_in_01_and_k_fields (tests.test_information_feedback.MechanismTests.test_messages_p_in_01_and_k_fields) ... ok
+test_no_communication_rounds_zero (tests.test_information_feedback.MechanismTests.test_no_communication_rounds_zero) ... ok
+test_probability_normalization_and_self_exclusion (tests.test_information_feedback.MechanismTests.test_probability_normalization_and_self_exclusion) ... ok
+test_q0_keeps_initial_B_votes_A_but_K_can_grow (tests.test_information_feedback.MechanismTests.test_q0_keeps_initial_B_votes_A_but_K_can_grow) ... ok
+test_q1_adopts_all_new_cards (tests.test_information_feedback.MechanismTests.test_q1_adopts_all_new_cards) ... ok
+test_recompute_scores_and_choice_from_state (tests.test_information_feedback.MechanismTests.test_recompute_scores_and_choice_from_state) ... ok
+test_replay_equality (tests.test_information_feedback.MechanismTests.test_replay_equality) ... ok
+test_retransmit_no_retry_handmade (tests.test_information_feedback.MechanismTests.test_retransmit_no_retry_handmade) ... ok
+test_roles_only_see_opaque_clue_ids (tests.test_information_feedback.MechanismTests.test_roles_only_see_opaque_clue_ids) ... ok
+test_sent_clue_in_sender_round_start_K_no_forwarding (tests.test_information_feedback.MechanismTests.test_sent_clue_in_sender_round_start_K_no_forwarding) ... ok
+test_twelve_messages_each_round (tests.test_information_feedback.MechanismTests.test_twelve_messages_each_round) ... ok
+test_invalid_parameters_raise (tests.test_information_feedback.ParameterTests.test_invalid_parameters_raise) ... ok
+test_valid_parameters_accepted (tests.test_information_feedback.ParameterTests.test_valid_parameters_accepted) ... ok
+test_full_vector_sum (tests.test_information_feedback.ParseTests.test_full_vector_sum)
+完整九卡：A=10、B=15、C=4；三共用卡：A=10、B=3、C=4。 ... ok
+test_parse_vectors_nine_complete (tests.test_information_feedback.ParseTests.test_parse_vectors_nine_complete) ... ok
+test_case_seed_values (tests.test_trace_viewer.DataStoreTestCase.test_case_seed_values) ... ok
+test_common_card_shows_t0_init (tests.test_trace_viewer.DataStoreTestCase.test_common_card_shows_t0_init) ... ok
+test_config_anchor (tests.test_trace_viewer.DataStoreTestCase.test_config_anchor) ... ok
+test_overview_20_and_directions_4_3_13 (tests.test_trace_viewer.DataStoreTestCase.test_overview_20_and_directions_4_3_13) ... ok
+test_seed13_roles_numeric_order_100_after_11 (tests.test_trace_viewer.DataStoreTestCase.test_seed13_roles_numeric_order_100_after_11) ... ok
+test_seed19_role12_missing_P3_P6_in_beta1 (tests.test_trace_viewer.DataStoreTestCase.test_seed19_role12_missing_P3_P6_in_beta1) ... ok
+test_seed2_role01_P2_first_arrival_chain (tests.test_trace_viewer.DataStoreTestCase.test_seed2_role01_P2_first_arrival_chain) ... ok
+test_seed2_role01_equal_receipts (tests.test_trace_viewer.DataStoreTestCase.test_seed2_role01_equal_receipts) ... ok
+test_stable_role_paths_and_init_cards (tests.test_trace_viewer.DataStoreTestCase.test_stable_role_paths_and_init_cards) ... ok
+test_verifications_all_ok (tests.test_trace_viewer.DataStoreTestCase.test_verifications_all_ok) ... ok
+test_api_flow_seed_role_card_provenance (tests.test_trace_viewer.HttpServerTestCase.test_api_flow_seed_role_card_provenance) ... ok
+test_bad_parameters_400 (tests.test_trace_viewer.HttpServerTestCase.test_bad_parameters_400) ... ok
+test_get_overview (tests.test_trace_viewer.HttpServerTestCase.test_get_overview) ... ok
+test_head_ok_no_body (tests.test_trace_viewer.HttpServerTestCase.test_head_ok_no_body) ... ok
+test_sources_unchanged_after_requests (tests.test_trace_viewer.HttpServerTestCase.test_sources_unchanged_after_requests) ... ok
+test_static_pages (tests.test_trace_viewer.HttpServerTestCase.test_static_pages) ... ok
+test_unknown_route_404 (tests.test_trace_viewer.HttpServerTestCase.test_unknown_route_404) ... ok
+test_write_methods_rejected_405 (tests.test_trace_viewer.HttpServerTestCase.test_write_methods_rejected_405) ... ok
+test_parameter_value_sanitization (tests.test_trace_viewer.ParameterValidationTestCase.test_parameter_value_sanitization) ... ok
+test_unknown_seed_role_card_rejected (tests.test_trace_viewer.ParameterValidationTestCase.test_unknown_seed_role_card_rejected) ... ok
+test_corrupt_config_rejected (tests.test_trace_viewer.SourceIntegrityTestCase.test_corrupt_config_rejected) ... ok
+test_corrupt_detail_hash_rejected (tests.test_trace_viewer.SourceIntegrityTestCase.test_corrupt_detail_hash_rejected) ... ok
+test_corrupt_trace_hash_rejected (tests.test_trace_viewer.SourceIntegrityTestCase.test_corrupt_trace_hash_rejected) ... ok
+test_healthy_copy_loads (tests.test_trace_viewer.SourceIntegrityTestCase.test_healthy_copy_loads) ... ok
+test_missing_trace_rejected (tests.test_trace_viewer.SourceIntegrityTestCase.test_missing_trace_rejected) ... ok
+test_blank_repeated_query_parameter_is_rejected (tests.test_viewer_review.ViewerReviewTests.test_blank_repeated_query_parameter_is_rejected) ... ok
+test_common_holder_metadata_is_a_complete_list (tests.test_viewer_review.ViewerReviewTests.test_common_holder_metadata_is_a_complete_list) ... ok
+test_invalid_timeline_number_is_not_zero (tests.test_viewer_review.ViewerReviewTests.test_invalid_timeline_number_is_not_zero) ... ok
+test_missing_inventory_reports_source_error (tests.test_viewer_review.ViewerReviewTests.test_missing_inventory_reports_source_error) ... ok
+test_missing_required_summary_hash_is_rejected (tests.test_viewer_review.ViewerReviewTests.test_missing_required_summary_hash_is_rejected) ... ok
+test_non_loopback_host_rejected_before_bind (tests.test_viewer_review.ViewerReviewTests.test_non_loopback_host_rejected_before_bind) ... ok
+test_parse_same_config_bytes_that_were_verified (tests.test_viewer_review.ViewerReviewTests.test_parse_same_config_bytes_that_were_verified) ... ok
+test_three_digit_roles_are_queryable (tests.test_viewer_review.ViewerReviewTests.test_three_digit_roles_are_queryable) ... ok
+
+----------------------------------------------------------------------
+Ran 112 tests in 8.867s
+
+OK

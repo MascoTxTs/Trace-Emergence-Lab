@@ -1,0 +1,14 @@
+test_common_holder_metadata_is_a_complete_list (tests.test_viewer_review.ViewerReviewTests.test_common_holder_metadata_is_a_complete_list) ... FAIL
+
+======================================================================
+FAIL: test_common_holder_metadata_is_a_complete_list (tests.test_viewer_review.ViewerReviewTests.test_common_holder_metadata_is_a_complete_list)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\lenovo\Desktop\s\Trace-Emergence-Lab\tests\test_viewer_review.py", line 29, in test_common_holder_metadata_is_a_complete_list
+    self.assertIsInstance(meta["initial_holders"],list)
+AssertionError: '全部 120 個角色（t0 共同初始化）' is not an instance of <class 'list'>
+
+----------------------------------------------------------------------
+Ran 1 test in 0.814s
+
+FAILED (failures=1)

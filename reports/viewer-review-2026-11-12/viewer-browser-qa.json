@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "checked_at": "2026-11-12T11:58:15.208Z",
+  "url": "http://127.0.0.1:8765/#/seed/2/role/role-01/P2-L1",
+  "cases": [
+    {
+      "case": "negative_seed2_role01_P2",
+      "result": "passed",
+      "observed": "64→56 B votes; role-01 receipts12/12, m4/3; beta0 path36@0→84@5→01@6; beta1 absent; counterpart C3 at rounds[5].messages[84]"
+    },
+    {
+      "case": "positive_seed5",
+      "result": "passed",
+      "observed": "49→57 B votes; 28 gained role buttons; role-02 m3→4, voteA→B, beta1 P6 first arrival role105→02@9"
+    },
+    {
+      "case": "zero_seed13",
+      "result": "passed",
+      "observed": "45→45 B votes; lost11/gained11 filters both show11; role-06 changesB→A; timeline has11 rows and trace-backed P3 path"
+    },
+    {
+      "case": "numeric_role100_common_card",
+      "passed": true,
+      "observed": "role-100 accepted; both C1 paths initialize at t0; 120 initial holders"
+    },
+    {
+      "case": "negative_seed19_role12_P6",
+      "passed": true,
+      "observed": "receipts 7/7; m4/2; root108@0→27@1→35@2→44@5→12@6; counterpart sender44 uses P4"
+    },
+    {
+      "case": "rapid_case_navigation",
+      "passed": true,
+      "observed": "seed5→13→2, final seed2/role01/P2 shows correct m4/3 and 36→84→01 path"
+    },
+    {
+      "case": "provenance_parallel_with_card_navigation",
+      "passed": true,
+      "observed": "source panel loaded during card navigation; config/core/material hashes match frozen inputs"
+    },
+    {
+      "case": "narrow_layout",
+      "passed": true,
+      "requestedViewport": {
+        "width": 390,
+        "height": 844
+      },
+      "observed": "single-column cards; document scrollWidth=clientWidth=340; no element exceeded right boundary; override reset"
+    },
+    {
+      "case": "final_console",
+      "passed": true,
+      "since": "2026-11-12T11:56:30.792Z",
+      "newErrors": 0,
+      "historicalErrors": [
+        {
+          "level": "error",
+          "message": "TypeError: Cannot read properties of null (reading 'firstChild')\n    at clear (http://127.0.0.1:8765/app.js:18:17)\n    at loadSeed (http://127.0.0.1:8765/app.js:162:5)\n    at render (http://127.0.0.1:8765/app.js:81:7)\n    at applyHash (http://127.0.0.1:8765/app.js:70:5)",
+          "timestamp": "2026-11-12T10:25:28.041Z",
+          "url": "http://127.0.0.1:8765/app.js"
+        }
+      ]
+    }
+  ],
+  "scope": "Observed browser flows, not exhaustive concurrency proof",
+  "screenshot": "viewer-final.png"
+}
