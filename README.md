@@ -1,5 +1,7 @@
 # Trace & Emergence Lab
 
+最新只讀診斷：已追查seed2、19在q1下的逐人B票差。seed2流失21、補入13，64→56票；seed19流失23、補入18，63→58票。兩例新增不同P接觸較少、重複投遞較多；部分流失者收件相同或更多。已追到首次送達與上游選卡差異，沒有重跑模型或改參數。[診斷報告](docs/seed-2-19-vote-diagnosis.md) · [逐人CSV](reports/seed-2-19-q1-diagnosis-2026-11-12/role-comparison.csv)。
+
 最新成果：**q敏感性120人批次已執行並完成只讀復驗／獨立核對**。q0.5與1共80個新條件，引用原q0.8的40次，仍為20個配對種子區塊。q1時均等組2/20選B，回饋組0/20；q0.5／0.8兩組皆全選A。原模型與v1不改。
 
 初版校驗誤把q1選A判失敗，退出1的原件已保留；修正後DeepWorks只讀復驗退出0、190項檢查通過，沒有新增模型運行。原79項測試通過，獨立核對全部120份trace及統計；精確配對差另修正兩個浮點近零的符號計數。[結果、來源限制與重跑](docs/information-feedback-q-sensitivity-results.md) · [獨立複核](reports/information-feedback-q-sensitivity-review-2026-11-12/audit.json)。下方待審／待運行文字為本輪較早歷史。

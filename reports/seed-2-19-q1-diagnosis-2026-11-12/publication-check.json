@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "source_commit": "64a7ebe40ee3134122adcf3b05c7e4b4359a191a",
+  "prior_tracked_files": 470,
+  "expected_document_updates": [
+    "README.md",
+    "docs/architecture.md",
+    "docs/development-log.md",
+    "docs/project-brief.md",
+    "docs/research-notes.md",
+    "docs/source-register.md"
+  ],
+  "all_other_prior_files_unchanged": true,
+  "model_runs": 0,
+  "independent_check_passed": true,
+  "doc_links_checked": 141,
+  "remote_private": true,
+  "main_analyzer_sha256": "ac71397eb353053b2fa24d88db5341e404dd62a447731f8db1d9ea280509204d",
+  "verifier_sha256": "1fa81400b5d9bb786e194386d3b9d4a3b04454c84d7e5ab9a70c1ca0e15e4f98"
+}

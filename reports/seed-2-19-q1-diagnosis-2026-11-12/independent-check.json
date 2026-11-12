@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "method": "Second implementation checks derived tables and witness edges directly against raw trace records; no analyzer import and no simulation.",
+  "input_traces": 4,
+  "messages_in_source": 4800,
+  "person_time_states_in_source": 5280,
+  "role_rows_checked": 240,
+  "role_round_rows_checked": 2640,
+  "message_slots_checked": 2400,
+  "witness_roles_checked": 75,
+  "all_input_hashes_unchanged": true,
+  "groups": {
+    "2": {
+      "stable_B": 43,
+      "lost": 21,
+      "stable_A": 43,
+      "gained": 13
+    },
+    "19": {
+      "stable_A": 39,
+      "stable_B": 40,
+      "gained": 18,
+      "lost": 23
+    }
+  }
+}

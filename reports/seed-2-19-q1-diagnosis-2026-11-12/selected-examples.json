@@ -1,0 +1,570 @@
+[
+  {
+    "seed": 2,
+    "role": "role-01",
+    "selection": "first numeric lost-role id with equal total receipts in both conditions; illustrative, not random sample",
+    "final_comparison": {
+      "seed": 2,
+      "role": "role-01",
+      "group": "lost",
+      "m_beta0": 4,
+      "m_beta1": 3,
+      "vote_beta0": "B",
+      "vote_beta1": "A",
+      "margin_B_minus_A_beta0": 1,
+      "margin_B_minus_A_beta1": -1,
+      "first_B_round_beta0": 6,
+      "first_B_round_beta1": null,
+      "received_beta0": 12,
+      "received_beta1": 12,
+      "duplicate_beta0": 9,
+      "duplicate_beta1": 10,
+      "P_beta0": "P1-L1;P2-L1;P4-L1;P6-L1",
+      "P_beta1": "P1-L1;P4-L1;P6-L1",
+      "present_only_beta0": "P2-L1",
+      "present_only_beta1": ""
+    },
+    "witness": {
+      "seed": 2,
+      "role": "role-01",
+      "group": "lost",
+      "reference_beta": 0,
+      "m_beta0": 4,
+      "m_beta1": 3,
+      "received_beta0": 12,
+      "received_beta1": 12,
+      "cards": [
+        {
+          "source_id": "P2-L1",
+          "clue_id": "clue-05",
+          "observed_first_arrival": {
+            "t": 6,
+            "role": "role-01",
+            "sender": "role-84",
+            "clue_id": "clue-05",
+            "source_id": "P2-L1",
+            "kind": "first_delivery",
+            "message_index": 84
+          },
+          "first_arrival_witness_path": [
+            {
+              "t": 0,
+              "role": "role-36",
+              "clue_id": "clue-05",
+              "source_id": "P2-L1",
+              "kind": "initialization"
+            },
+            {
+              "t": 5,
+              "role": "role-84",
+              "sender": "role-36",
+              "clue_id": "clue-05",
+              "source_id": "P2-L1",
+              "kind": "first_delivery",
+              "message_index": 36
+            },
+            {
+              "t": 6,
+              "role": "role-01",
+              "sender": "role-84",
+              "clue_id": "clue-05",
+              "source_id": "P2-L1",
+              "kind": "first_delivery",
+              "message_index": 84
+            }
+          ],
+          "path_counterparts": [
+            {
+              "reference_edge": {
+                "t": 5,
+                "role": "role-84",
+                "sender": "role-36",
+                "clue_id": "clue-05",
+                "source_id": "P2-L1",
+                "kind": "first_delivery",
+                "message_index": 36
+              },
+              "counterpart_same_slot": {
+                "adopt_judged": true,
+                "adopt_outcome": true,
+                "clue_id": "clue-05",
+                "is_first_delivery_this_round": true,
+                "k_receiver": 4,
+                "k_sender": 6,
+                "p_selected": 0.006858710562414266,
+                "receiver": "role-83",
+                "sender": "role-36",
+                "t": 5,
+                "was_new_at_round_start": true,
+                "message_index": 36
+              },
+              "reference_sender_round_start_cards": [
+                "C1-L1",
+                "C2-L1",
+                "C3-L1",
+                "P1-L1",
+                "P2-L1",
+                "P6-L1"
+              ],
+              "other_sender_round_start_cards": [
+                "C1-L1",
+                "C2-L1",
+                "C3-L1",
+                "P1-L1",
+                "P2-L1",
+                "P6-L1"
+              ]
+            },
+            {
+              "reference_edge": {
+                "t": 6,
+                "role": "role-01",
+                "sender": "role-84",
+                "clue_id": "clue-05",
+                "source_id": "P2-L1",
+                "kind": "first_delivery",
+                "message_index": 84
+              },
+              "counterpart_same_slot": {
+                "adopt_judged": false,
+                "adopt_outcome": null,
+                "clue_id": "clue-03",
+                "is_first_delivery_this_round": false,
+                "k_receiver": 6,
+                "k_sender": 5,
+                "p_selected": 0.009210526315789473,
+                "receiver": "role-01",
+                "sender": "role-84",
+                "t": 6,
+                "was_new_at_round_start": false,
+                "message_index": 84
+              },
+              "reference_sender_round_start_cards": [
+                "C1-L1",
+                "C2-L1",
+                "C3-L1",
+                "P1-L1",
+                "P2-L1",
+                "P5-L1",
+                "P6-L1"
+              ],
+              "other_sender_round_start_cards": [
+                "C1-L1",
+                "C2-L1",
+                "C3-L1",
+                "P5-L1",
+                "P6-L1"
+              ]
+            }
+          ],
+          "counterpart_same_sender_and_round": {
+            "adopt_judged": false,
+            "adopt_outcome": null,
+            "clue_id": "clue-03",
+            "is_first_delivery_this_round": false,
+            "k_receiver": 6,
+            "k_sender": 5,
+            "p_selected": 0.009210526315789473,
+            "receiver": "role-01",
+            "sender": "role-84",
+            "t": 6,
+            "was_new_at_round_start": false,
+            "message_index": 84
+          },
+          "counterpart_source_id": "C3-L1",
+          "same_clue": false,
+          "other_run_never_received_by_target": true
+        }
+      ]
+    },
+    "source_message_locations": [
+      {
+        "source_id": "P2-L1",
+        "location": "rounds[5].messages[84]",
+        "note": "Same sender/round slot in beta0 and beta1; card and receiver may differ."
+      }
+    ]
+  },
+  {
+    "seed": 19,
+    "role": "role-12",
+    "selection": "first numeric lost-role id with equal total receipts in both conditions; illustrative, not random sample",
+    "final_comparison": {
+      "seed": 19,
+      "role": "role-12",
+      "group": "lost",
+      "m_beta0": 4,
+      "m_beta1": 2,
+      "vote_beta0": "B",
+      "vote_beta1": "A",
+      "margin_B_minus_A_beta0": 1,
+      "margin_B_minus_A_beta1": -3,
+      "first_B_round_beta0": 10,
+      "first_B_round_beta1": null,
+      "received_beta0": 7,
+      "received_beta1": 7,
+      "duplicate_beta0": 4,
+      "duplicate_beta1": 6,
+      "P_beta0": "P1-L1;P3-L1;P4-L1;P6-L1",
+      "P_beta1": "P1-L1;P4-L1",
+      "present_only_beta0": "P3-L1;P6-L1",
+      "present_only_beta1": ""
+    },
+    "witness": {
+      "seed": 19,
+      "role": "role-12",
+      "group": "lost",
+      "reference_beta": 0,
+      "m_beta0": 4,
+      "m_beta1": 2,
+      "received_beta0": 7,
+      "received_beta1": 7,
+      "cards": [
+        {
+          "source_id": "P3-L1",
+          "clue_id": "clue-06",
+          "observed_first_arrival": {
+            "t": 10,
+            "role": "role-12",
+            "sender": "role-44",
+            "clue_id": "clue-06",
+            "source_id": "P3-L1",
+            "kind": "first_delivery",
+            "message_index": 44
+          },
+          "first_arrival_witness_path": [
+            {
+              "t": 0,
+              "role": "role-44",
+              "clue_id": "clue-06",
+              "source_id": "P3-L1",
+              "kind": "initialization"
+            },
+            {
+              "t": 10,
+              "role": "role-12",
+              "sender": "role-44",
+              "clue_id": "clue-06",
+              "source_id": "P3-L1",
+              "kind": "first_delivery",
+              "message_index": 44
+            }
+          ],
+          "path_counterparts": [
+            {
+              "reference_edge": {
+                "t": 10,
+                "role": "role-12",
+                "sender": "role-44",
+                "clue_id": "clue-06",
+                "source_id": "P3-L1",
+                "kind": "first_delivery",
+                "message_index": 44
+              },
+              "counterpart_same_slot": {
+                "adopt_judged": false,
+                "adopt_outcome": null,
+                "clue_id": "clue-07",
+                "is_first_delivery_this_round": false,
+                "k_receiver": 6,
+                "k_sender": 9,
+                "p_selected": 0.008225616921269096,
+                "receiver": "role-11",
+                "sender": "role-44",
+                "t": 10,
+                "was_new_at_round_start": false,
+                "message_index": 44
+              },
+              "reference_sender_round_start_cards": [
+                "C1-L1",
+                "C2-L1",
+                "C3-L1",
+                "P1-L1",
+                "P3-L1",
+                "P6-L1"
+              ],
+              "other_sender_round_start_cards": [
+                "C1-L1",
+                "C2-L1",
+                "C3-L1",
+                "P1-L1",
+                "P2-L1",
+                "P3-L1",
+                "P4-L1",
+                "P5-L1",
+                "P6-L1"
+              ]
+            }
+          ],
+          "counterpart_same_sender_and_round": {
+            "adopt_judged": false,
+            "adopt_outcome": null,
+            "clue_id": "clue-07",
+            "is_first_delivery_this_round": false,
+            "k_receiver": 6,
+            "k_sender": 9,
+            "p_selected": 0.008225616921269096,
+            "receiver": "role-11",
+            "sender": "role-44",
+            "t": 10,
+            "was_new_at_round_start": false,
+            "message_index": 44
+          },
+          "counterpart_source_id": "P4-L1",
+          "same_clue": false,
+          "other_run_never_received_by_target": true
+        },
+        {
+          "source_id": "P6-L1",
+          "clue_id": "clue-09",
+          "observed_first_arrival": {
+            "t": 6,
+            "role": "role-12",
+            "sender": "role-44",
+            "clue_id": "clue-09",
+            "source_id": "P6-L1",
+            "kind": "first_delivery",
+            "message_index": 44
+          },
+          "first_arrival_witness_path": [
+            {
+              "t": 0,
+              "role": "role-108",
+              "clue_id": "clue-09",
+              "source_id": "P6-L1",
+              "kind": "initialization"
+            },
+            {
+              "t": 1,
+              "role": "role-27",
+              "sender": "role-108",
+              "clue_id": "clue-09",
+              "source_id": "P6-L1",
+              "kind": "first_delivery",
+              "message_index": 108
+            },
+            {
+              "t": 2,
+              "role": "role-35",
+              "sender": "role-27",
+              "clue_id": "clue-09",
+              "source_id": "P6-L1",
+              "kind": "first_delivery",
+              "message_index": 27
+            },
+            {
+              "t": 5,
+              "role": "role-44",
+              "sender": "role-35",
+              "clue_id": "clue-09",
+              "source_id": "P6-L1",
+              "kind": "first_delivery",
+              "message_index": 35
+            },
+            {
+              "t": 6,
+              "role": "role-12",
+              "sender": "role-44",
+              "clue_id": "clue-09",
+              "source_id": "P6-L1",
+              "kind": "first_delivery",
+              "message_index": 44
+            }
+          ],
+          "path_counterparts": [
+            {
+              "reference_edge": {
+                "t": 1,
+                "role": "role-27",
+                "sender": "role-108",
+                "clue_id": "clue-09",
+                "source_id": "P6-L1",
+                "kind": "first_delivery",
+                "message_index": 108
+              },
+              "counterpart_same_slot": {
+                "adopt_judged": true,
+                "adopt_outcome": true,
+                "clue_id": "clue-09",
+                "is_first_delivery_this_round": true,
+                "k_receiver": 4,
+                "k_sender": 4,
+                "p_selected": 0.008403361344537815,
+                "receiver": "role-27",
+                "sender": "role-108",
+                "t": 1,
+                "was_new_at_round_start": true,
+                "message_index": 108
+              },
+              "reference_sender_round_start_cards": [
+                "C1-L1",
+                "C2-L1",
+                "C3-L1",
+                "P6-L1"
+              ],
+              "other_sender_round_start_cards": [
+                "C1-L1",
+                "C2-L1",
+                "C3-L1",
+                "P6-L1"
+              ]
+            },
+            {
+              "reference_edge": {
+                "t": 2,
+                "role": "role-35",
+                "sender": "role-27",
+                "clue_id": "clue-09",
+                "source_id": "P6-L1",
+                "kind": "first_delivery",
+                "message_index": 27
+              },
+              "counterpart_same_slot": {
+                "adopt_judged": true,
+                "adopt_outcome": true,
+                "clue_id": "clue-09",
+                "is_first_delivery_this_round": true,
+                "k_receiver": 4,
+                "k_sender": 6,
+                "p_selected": 0.00792393026941363,
+                "receiver": "role-34",
+                "sender": "role-27",
+                "t": 2,
+                "was_new_at_round_start": true,
+                "message_index": 27
+              },
+              "reference_sender_round_start_cards": [
+                "C1-L1",
+                "C2-L1",
+                "C3-L1",
+                "P2-L1",
+                "P3-L1",
+                "P6-L1"
+              ],
+              "other_sender_round_start_cards": [
+                "C1-L1",
+                "C2-L1",
+                "C3-L1",
+                "P2-L1",
+                "P3-L1",
+                "P6-L1"
+              ]
+            },
+            {
+              "reference_edge": {
+                "t": 5,
+                "role": "role-44",
+                "sender": "role-35",
+                "clue_id": "clue-09",
+                "source_id": "P6-L1",
+                "kind": "first_delivery",
+                "message_index": 35
+              },
+              "counterpart_same_slot": {
+                "adopt_judged": true,
+                "adopt_outcome": true,
+                "clue_id": "clue-08",
+                "is_first_delivery_this_round": true,
+                "k_receiver": 4,
+                "k_sender": 6,
+                "p_selected": 0.0068775790921595595,
+                "receiver": "role-43",
+                "sender": "role-35",
+                "t": 5,
+                "was_new_at_round_start": true,
+                "message_index": 35
+              },
+              "reference_sender_round_start_cards": [
+                "C1-L1",
+                "C2-L1",
+                "C3-L1",
+                "P2-L1",
+                "P5-L1",
+                "P6-L1"
+              ],
+              "other_sender_round_start_cards": [
+                "C1-L1",
+                "C2-L1",
+                "C3-L1",
+                "P2-L1",
+                "P3-L1",
+                "P5-L1"
+              ]
+            },
+            {
+              "reference_edge": {
+                "t": 6,
+                "role": "role-12",
+                "sender": "role-44",
+                "clue_id": "clue-09",
+                "source_id": "P6-L1",
+                "kind": "first_delivery",
+                "message_index": 44
+              },
+              "counterpart_same_slot": {
+                "adopt_judged": false,
+                "adopt_outcome": null,
+                "clue_id": "clue-07",
+                "is_first_delivery_this_round": false,
+                "k_receiver": 5,
+                "k_sender": 8,
+                "p_selected": 0.00801068090787717,
+                "receiver": "role-12",
+                "sender": "role-44",
+                "t": 6,
+                "was_new_at_round_start": false,
+                "message_index": 44
+              },
+              "reference_sender_round_start_cards": [
+                "C1-L1",
+                "C2-L1",
+                "C3-L1",
+                "P3-L1",
+                "P6-L1"
+              ],
+              "other_sender_round_start_cards": [
+                "C1-L1",
+                "C2-L1",
+                "C3-L1",
+                "P1-L1",
+                "P2-L1",
+                "P3-L1",
+                "P4-L1",
+                "P6-L1"
+              ]
+            }
+          ],
+          "counterpart_same_sender_and_round": {
+            "adopt_judged": false,
+            "adopt_outcome": null,
+            "clue_id": "clue-07",
+            "is_first_delivery_this_round": false,
+            "k_receiver": 5,
+            "k_sender": 8,
+            "p_selected": 0.00801068090787717,
+            "receiver": "role-12",
+            "sender": "role-44",
+            "t": 6,
+            "was_new_at_round_start": false,
+            "message_index": 44
+          },
+          "counterpart_source_id": "P4-L1",
+          "same_clue": false,
+          "other_run_never_received_by_target": true
+        }
+      ]
+    },
+    "source_message_locations": [
+      {
+        "source_id": "P3-L1",
+        "location": "rounds[9].messages[44]",
+        "note": "Same sender/round slot in beta0 and beta1; card and receiver may differ."
+      },
+      {
+        "source_id": "P6-L1",
+        "location": "rounds[5].messages[44]",
+        "note": "Same sender/round slot in beta0 and beta1; card and receiver may differ."
+      }
+    ]
+  }
+]

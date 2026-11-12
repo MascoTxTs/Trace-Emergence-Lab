@@ -1,5 +1,9 @@
 # 资料来源与使用边界
 
+## 2026-11-12：seed2/19只讀診斷來源
+
+我只引用既有q敏感性復驗results索引中的四份q1 trace（seed2/19、β0/1），gzip/raw JSON hash逐一核對，原件不變；沒有新增現實資料、外部API或模型運行。[新診斷資料與來源hash](../reports/seed-2-19-q1-diagnosis-2026-11-12/diagnosis.json) · [說明](seed-2-19-vote-diagnosis.md)。本輪未操作DeepWorks新會話，沒有把會話外只讀分析記成平台執行。
+
 ## 2026-11-12：q敏感性執行與修正來源
 
 我新增 [已批准正式配置](../experiments/configs/information-feedback-q-sensitivity-v1.json)、[失敗快照與來源限制](../reports/information-feedback-q-sensitivity-review-2026-11-12/README.md)、[DeepWorks只讀復驗退出碼](../experiments/information-feedback-q-sensitivity-revalidation-2026-11-12/execution.json)、[獨立核對](../reports/information-feedback-q-sensitivity-review-2026-11-12/audit.json)與[精確配對分析](../reports/information-feedback-q-sensitivity-review-2026-11-12/analysis-reviewed.json)。來源仍是同一合成九卡，沒有新增現實資料或API。實際平台會話仍為「E06 校验器调度与失败停止探针」；保存實際任務文字與工具產物，不以提示詞冒充執行。

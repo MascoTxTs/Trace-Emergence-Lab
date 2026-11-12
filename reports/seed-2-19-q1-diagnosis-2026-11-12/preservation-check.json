@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "source_commit": "64a7ebe40ee3134122adcf3b05c7e4b4359a191a",
+  "prior_tracked_files": 470,
+  "expected_document_updates": [
+    "README.md",
+    "docs/architecture.md",
+    "docs/development-log.md",
+    "docs/project-brief.md",
+    "docs/research-notes.md",
+    "docs/source-register.md"
+  ],
+  "all_other_prior_files_unchanged": true,
+  "model_runs": 0,
+  "new_trace_count": 0,
+  "analyzed_old_traces": 4,
+  "checked_messages": 4800,
+  "checked_person_time_states": 5280
+}
