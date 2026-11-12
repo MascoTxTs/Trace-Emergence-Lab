@@ -1,5 +1,8 @@
 # Trace & Emergence Lab
 
+研究決策更新：**場地選擇場景與共同 A／分散 B 結構已確認**；[資訊取得正回饋機率草案](docs/information-acquisition-feedback-draft.md) 已整理，含均等對照、採納分離、記錄與比較方法。公式及數值仍待確認，未實作模擬。
+
+
 研究設計待確認：[單一場景證據→參數草案](docs/scenario-evidence-parameter-draft.md)，含新合成場地選擇材料、逐項映射、手算與兩組待決定事項。這是草案，沒有新增模擬或正式場景准入能力。
 
 
