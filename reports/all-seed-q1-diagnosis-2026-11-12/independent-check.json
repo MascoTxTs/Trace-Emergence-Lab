@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "method": "Second implementation checks all derived CSV/JSON and first-arrival edges directly against original traces; receiver Gini independently recomputed using pairwise absolute differences; no analyzer import or model execution.",
+  "input_traces": 40,
+  "messages_in_source": 48000,
+  "person_time_states_in_source": 52800,
+  "role_rows_checked": 2400,
+  "role_round_rows_checked": 26400,
+  "message_slots_checked": 24000,
+  "witness_roles_checked": 783,
+  "all_input_hashes_unchanged": true,
+  "all_20_seed_decompositions_match_original": true,
+  "all_20_vote_differences_match_prior_q_analysis": true,
+  "all_3_group_descriptions_match": true,
+  "new_simulation_runs": 0
+}

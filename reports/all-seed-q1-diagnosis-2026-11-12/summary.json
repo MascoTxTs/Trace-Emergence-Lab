@@ -1,0 +1,8818 @@
+{
+  "passed": true,
+  "scope": "post hoc read-only trace diagnosis of all 20 existing q=1 seed pairs; original cases 2/19 and other 18 compared; no model import or execution",
+  "new_simulation_runs": 0,
+  "population_per_trace": 120,
+  "llm_roles": 0,
+  "input_trace_count": 40,
+  "input_messages": 48000,
+  "input_person_time_states": 52800,
+  "analytical_unit": "20 existing seed pairs, comprising original 2 cases and other 18; descriptive diagnosis of the fixed batch, no new independent replication or external-validity claim",
+  "threshold": {
+    "A_score": 10,
+    "C_score": 4,
+    "B_score": "3 + 2*m",
+    "m": "number of distinct P cards adopted; at q=1 equals exposed P count",
+    "B_vote_min_m": 4,
+    "group_B_votes_required": 61
+  },
+  "inputs": {
+    "experiments/configs/information-feedback-q-sensitivity-v1.json": "8419662aaa667a79156c09c776f8bcdd84b03f0a17493342d5558c37d8049cdf",
+    "experiments/information-feedback-q-sensitivity-revalidation-2026-11-12/results.json": "41468321c65a8e34fe20f822a68f072fd29a282cfa8dd9a35cfe190d0cf22cc4",
+    "src/information_feedback.py": "2f907f9a4657d1fa664e532e3e0e49ea501642d322ba6aa072ca70663d1116f5",
+    "data/drafts/venue-hidden-profile-v0.1.md": "2ffda5d74dc7fba9e44719c6564b17a0ef4eecdbb1abeae46c15a72dbd2849fe",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-00-beta-0-q1.0.trace.json.gz": "70258e7670e8dd6b8a269bca85e59cfcb28cbca524dda9f65ef485d3e206df4a",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-00-beta-1-q1.0.trace.json.gz": "e1b7e2957b424b41d4a33ff096820b747f531b092883afd9ad40d617fd164bcc",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-01-beta-0-q1.0.trace.json.gz": "04c023e8bb75522a9f10ee660c48b7dc764a0c3a583e2e61adf43c3bcbafda19",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-01-beta-1-q1.0.trace.json.gz": "9680eb0a10073efdabb35908c56084f702a9a856a29370bdadbc7712d2f835ec",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-02-beta-0-q1.0.trace.json.gz": "2dc875003fe41dcce1984361f421a6afc76540b7ca4acd82c374d80922ea32f1",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-02-beta-1-q1.0.trace.json.gz": "3f315e403418a932896a30e5cabad3125adf39559387c55361b12f5b9c05e50c",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-03-beta-0-q1.0.trace.json.gz": "ec52af4adee5b7dc812e033210c373da932879f5cfde4c2139ba6d5f3502bf24",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-03-beta-1-q1.0.trace.json.gz": "35d9488546e2a61d24c369c5189f27ab266f6652c835f1470fa349b6dda699cf",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-04-beta-0-q1.0.trace.json.gz": "a6fd202beba422196fef9073ba809badd6766200cec492a80fd033d6d30f6b6d",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-04-beta-1-q1.0.trace.json.gz": "7f22b7617c0f3782110503610160f0adefb9bd4417405418092f76c0cd0bf6ae",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-05-beta-0-q1.0.trace.json.gz": "0c4918bfbb74ac8a17daf563298c19db834726c18775bd0b7b688ace018af219",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-05-beta-1-q1.0.trace.json.gz": "80f02127a37a6ceb7467d9c3dec296429bb2ee1e023390beeb75fdf920357abb",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-06-beta-0-q1.0.trace.json.gz": "7c5ae45380b6c2de176dac950451baea6e14cf599d16e22a0cd3aa8102865c16",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-06-beta-1-q1.0.trace.json.gz": "c363d9644d1f159cecda3196555802fa80fa093d1620b7e91d997df574243011",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-07-beta-0-q1.0.trace.json.gz": "9cd9fe2edb1699cce7342b530d2cb7407cfe5346b6110db9769e1026df7d8d40",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-07-beta-1-q1.0.trace.json.gz": "cb09f65eaecb0efdec4b6886f070e645586bf575b797e61d4f2d86a25a79f210",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-08-beta-0-q1.0.trace.json.gz": "d8a3612fef148c5ff6975c7ff566d1adf3afb80478cc385de4bb6815bed2dccd",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-08-beta-1-q1.0.trace.json.gz": "3db549803d519ae24a81e06ac1101faa20293143f184d1eafc413aa12c9fd00a",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-09-beta-0-q1.0.trace.json.gz": "c6f8452bf2e340e81e33692ec557040db1fa595ff508072b6b8a1c84f495e70f",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-09-beta-1-q1.0.trace.json.gz": "cb7c8139973f61238f6bcefe77a438b693abd93fdfb132e35af5e6593d8bb67a",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-10-beta-0-q1.0.trace.json.gz": "9f6887ac7f9555fb91655f0fae4e0b4738f5c336d627218382ab1b7dc68a58c0",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-10-beta-1-q1.0.trace.json.gz": "98ccd21f5fed6499616e9d8b29973bc48bb5be08ed99c0f797ca7c9ff17cddde",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-11-beta-0-q1.0.trace.json.gz": "48a943f34ad88182b5fc1f81d95a69a529d1c7eebcf3ad027b1cfda538411140",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-11-beta-1-q1.0.trace.json.gz": "35bf0bd682a90d0d03e5f89c06b5a3179d60468c0d8a70817e836105a4f34c9a",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-12-beta-0-q1.0.trace.json.gz": "904975ca133307b2dcad3e4b9ff96a75474ff849ecc0c01fddced9e208c43826",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-12-beta-1-q1.0.trace.json.gz": "8a1f9e76c40de09b204e9bdf47ed39fc5516b6b94863de94b805eb8948a74fb7",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-13-beta-0-q1.0.trace.json.gz": "adcb8522f391d7f2d6da9e21e26a5b3eea363b833e3daaa13a9f350ae35f79df",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-13-beta-1-q1.0.trace.json.gz": "ec159bd60ffce1ac7f5fde794993a68e3c52ad05e499af7dcec43bf763487fa6",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-14-beta-0-q1.0.trace.json.gz": "6264c58248bc06da2f19693dfad4ba86dfb9becdeaf297920daf3483c40a5cae",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-14-beta-1-q1.0.trace.json.gz": "48cd7f5750347248c4ffb90376e2205d730eaac120d96c7d0ecae20dd631f122",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-15-beta-0-q1.0.trace.json.gz": "52afc6eee023eac20db25f566d67253b129a547598e7a8ba8e1f77d6a30f7925",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-15-beta-1-q1.0.trace.json.gz": "6726605ffdbbedb2fda237a1b29eef0c3749791b9309de09254d71f1bdc52fe4",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-16-beta-0-q1.0.trace.json.gz": "c1d36674302b11594f2364da73d91209ed7728c98ac2d86d7248f81bf0e61dd4",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-16-beta-1-q1.0.trace.json.gz": "91461f516a133f39a0e39d843afc4960c3ce53bd484e262b8356203c8fd022f8",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-17-beta-0-q1.0.trace.json.gz": "6e684961b44de2e2535e3dd7772902533f6b2909368a9a51ee5fd0d5b5406c6c",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-17-beta-1-q1.0.trace.json.gz": "481ac67654ec3749ac4fc1deacdb0944f751ba572b4c8fbe58f609a0d3582168",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-18-beta-0-q1.0.trace.json.gz": "36b20d5c1051e7708c9b929d8985b5cd2665686e2a3d64e62669e65c6446928c",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-18-beta-1-q1.0.trace.json.gz": "3a2bcaa8c6b447b3ca8040f10071f2c5425c31b5b6d7b2cc38a6eb07edd61e3f",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-19-beta-0-q1.0.trace.json.gz": "27e9e43e1cd4280c24744aadd630a599614b7e7e6cf817b3b274ca12075cf9bf",
+    "reports/information-feedback-q-sensitivity-review-2026-11-12/first-validation-failure/seed-19-beta-1-q1.0.trace.json.gz": "cb817ca3f5bf3c0057f1a22816ab462f006a88e3ab1e8b47de82ba7cf302281a"
+  },
+  "seeds": [
+    {
+      "seed": 0,
+      "groups": {
+        "lost": [
+          "role-10",
+          "role-11",
+          "role-12",
+          "role-27",
+          "role-30",
+          "role-37",
+          "role-45",
+          "role-48",
+          "role-49",
+          "role-58",
+          "role-73",
+          "role-76",
+          "role-78",
+          "role-82",
+          "role-85",
+          "role-88",
+          "role-98",
+          "role-99",
+          "role-104",
+          "role-113"
+        ],
+        "gained": [
+          "role-13",
+          "role-14",
+          "role-23",
+          "role-24",
+          "role-42",
+          "role-50",
+          "role-52",
+          "role-53",
+          "role-59",
+          "role-70",
+          "role-74",
+          "role-77",
+          "role-84",
+          "role-89",
+          "role-93",
+          "role-100",
+          "role-111"
+        ],
+        "stable_B": [
+          "role-00",
+          "role-01",
+          "role-03",
+          "role-06",
+          "role-07",
+          "role-08",
+          "role-19",
+          "role-20",
+          "role-21",
+          "role-31",
+          "role-35",
+          "role-38",
+          "role-39",
+          "role-41",
+          "role-51",
+          "role-54",
+          "role-56",
+          "role-62",
+          "role-67",
+          "role-69",
+          "role-71",
+          "role-72",
+          "role-75",
+          "role-79",
+          "role-80",
+          "role-83",
+          "role-86",
+          "role-87",
+          "role-95",
+          "role-96",
+          "role-97",
+          "role-105",
+          "role-106",
+          "role-107",
+          "role-109",
+          "role-110",
+          "role-114",
+          "role-115",
+          "role-116",
+          "role-118"
+        ],
+        "stable_A": [
+          "role-02",
+          "role-04",
+          "role-05",
+          "role-09",
+          "role-15",
+          "role-16",
+          "role-17",
+          "role-18",
+          "role-22",
+          "role-25",
+          "role-26",
+          "role-28",
+          "role-29",
+          "role-32",
+          "role-33",
+          "role-34",
+          "role-36",
+          "role-40",
+          "role-43",
+          "role-44",
+          "role-46",
+          "role-47",
+          "role-55",
+          "role-57",
+          "role-60",
+          "role-61",
+          "role-63",
+          "role-64",
+          "role-65",
+          "role-66",
+          "role-68",
+          "role-81",
+          "role-90",
+          "role-91",
+          "role-92",
+          "role-94",
+          "role-101",
+          "role-102",
+          "role-103",
+          "role-108",
+          "role-112",
+          "role-117",
+          "role-119"
+        ]
+      },
+      "group_counts": {
+        "lost": 20,
+        "gained": 17,
+        "stable_B": 40,
+        "stable_A": 43
+      },
+      "net_B_change": -3,
+      "final_beta0": {
+        "seed": 0,
+        "beta": 0,
+        "t": 10,
+        "B_votes": 60,
+        "A_votes": 60,
+        "unique_P_role_pairs": 419,
+        "new_P_role_pairs": 299,
+        "m1": 4,
+        "m2": 20,
+        "m3": 36,
+        "m4": 37,
+        "m5": 19,
+        "m6": 4,
+        "mean_k": 6.491666666666666,
+        "gini_k": 0.09695121951219512,
+        "received": 1200,
+        "duplicate": 901,
+        "common_messages": 716,
+        "duplicate_P": 185,
+        "receiver_gini": 0.16266666666666665,
+        "max_received": 18,
+        "P_pairs_below_threshold": 152,
+        "P_pairs_above_four": 27
+      },
+      "final_beta1": {
+        "seed": 0,
+        "beta": 1,
+        "t": 10,
+        "B_votes": 57,
+        "A_votes": 63,
+        "unique_P_role_pairs": 408,
+        "new_P_role_pairs": 288,
+        "m1": 13,
+        "m2": 19,
+        "m3": 31,
+        "m4": 26,
+        "m5": 26,
+        "m6": 5,
+        "mean_k": 6.4,
+        "gini_k": 0.12078993055555555,
+        "received": 1200,
+        "duplicate": 912,
+        "common_messages": 729,
+        "duplicate_P": 183,
+        "receiver_gini": 0.22677777777777777,
+        "max_received": 24,
+        "P_pairs_below_threshold": 144,
+        "P_pairs_above_four": 36
+      },
+      "B_votes_by_round_beta0": [
+        0,
+        0,
+        1,
+        4,
+        9,
+        20,
+        24,
+        32,
+        39,
+        48,
+        60
+      ],
+      "B_votes_by_round_beta1": [
+        0,
+        0,
+        1,
+        4,
+        11,
+        21,
+        25,
+        31,
+        40,
+        51,
+        57
+      ],
+      "first_route_divergence_round": 2,
+      "first_card_divergence_round": 3,
+      "route_differences_by_round": [
+        0,
+        47,
+        57,
+        71,
+        92,
+        80,
+        36,
+        31,
+        29,
+        54
+      ],
+      "card_differences_by_round": [
+        0,
+        0,
+        10,
+        21,
+        22,
+        34,
+        38,
+        37,
+        32,
+        37
+      ],
+      "slot_novelty_comparison": {
+        "both_duplicate": 832,
+        "both_new": 219,
+        "only_beta0_new": 80,
+        "only_beta1_new": 69
+      },
+      "lost_receipt_comparison": {
+        "fewer": 16,
+        "equal": 2,
+        "more": 2
+      },
+      "example_selection": "first numeric lost-role id with equal total receipts in both conditions; illustrative, not random sample",
+      "selected_lost_role": "role-10",
+      "role_transition_matrix": [
+        {
+          "m_beta0": 1,
+          "m_beta1": 1,
+          "count": 2
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 3,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 4,
+          "count": 1
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 5,
+          "count": 1
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 1,
+          "count": 7
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 2,
+          "count": 9
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 3,
+          "count": 3
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 4,
+          "count": 1
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 1,
+          "count": 3
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 2,
+          "count": 6
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 3,
+          "count": 13
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 4,
+          "count": 10
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 5,
+          "count": 4
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 2,
+          "count": 3
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 3,
+          "count": 9
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 4,
+          "count": 12
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 5,
+          "count": 12
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 6,
+          "count": 1
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 1,
+          "count": 1
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 2,
+          "count": 1
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 3,
+          "count": 4
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 4,
+          "count": 2
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 5,
+          "count": 8
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 6,
+          "count": 3
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 3,
+          "count": 2
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 4,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 5,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 6,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "groups": {
+        "lost": [
+          "role-23",
+          "role-24",
+          "role-29",
+          "role-32",
+          "role-34",
+          "role-35",
+          "role-46",
+          "role-56",
+          "role-68",
+          "role-83",
+          "role-85",
+          "role-90",
+          "role-98",
+          "role-100",
+          "role-101",
+          "role-106",
+          "role-117"
+        ],
+        "gained": [
+          "role-02",
+          "role-33",
+          "role-42",
+          "role-48",
+          "role-57",
+          "role-61",
+          "role-64",
+          "role-71",
+          "role-73",
+          "role-74",
+          "role-79",
+          "role-84",
+          "role-91",
+          "role-105",
+          "role-111"
+        ],
+        "stable_B": [
+          "role-01",
+          "role-03",
+          "role-07",
+          "role-08",
+          "role-10",
+          "role-17",
+          "role-21",
+          "role-36",
+          "role-38",
+          "role-40",
+          "role-41",
+          "role-43",
+          "role-49",
+          "role-50",
+          "role-53",
+          "role-54",
+          "role-58",
+          "role-59",
+          "role-60",
+          "role-70",
+          "role-72",
+          "role-75",
+          "role-76",
+          "role-81",
+          "role-82",
+          "role-86",
+          "role-87",
+          "role-88",
+          "role-92",
+          "role-94",
+          "role-95",
+          "role-96",
+          "role-97",
+          "role-103",
+          "role-110",
+          "role-114",
+          "role-115",
+          "role-116"
+        ],
+        "stable_A": [
+          "role-00",
+          "role-04",
+          "role-05",
+          "role-06",
+          "role-09",
+          "role-11",
+          "role-12",
+          "role-13",
+          "role-14",
+          "role-15",
+          "role-16",
+          "role-18",
+          "role-19",
+          "role-20",
+          "role-22",
+          "role-25",
+          "role-26",
+          "role-27",
+          "role-28",
+          "role-30",
+          "role-31",
+          "role-37",
+          "role-39",
+          "role-44",
+          "role-45",
+          "role-47",
+          "role-51",
+          "role-52",
+          "role-55",
+          "role-62",
+          "role-63",
+          "role-65",
+          "role-66",
+          "role-67",
+          "role-69",
+          "role-77",
+          "role-78",
+          "role-80",
+          "role-89",
+          "role-93",
+          "role-99",
+          "role-102",
+          "role-104",
+          "role-107",
+          "role-108",
+          "role-109",
+          "role-112",
+          "role-113",
+          "role-118",
+          "role-119"
+        ]
+      },
+      "group_counts": {
+        "lost": 17,
+        "gained": 15,
+        "stable_B": 38,
+        "stable_A": 50
+      },
+      "net_B_change": -2,
+      "final_beta0": {
+        "seed": 1,
+        "beta": 0,
+        "t": 10,
+        "B_votes": 55,
+        "A_votes": 65,
+        "unique_P_role_pairs": 400,
+        "new_P_role_pairs": 280,
+        "m1": 6,
+        "m2": 19,
+        "m3": 40,
+        "m4": 39,
+        "m5": 16,
+        "m6": 0,
+        "mean_k": 6.333333333333333,
+        "gini_k": 0.09098684210526316,
+        "received": 1200,
+        "duplicate": 920,
+        "common_messages": 749,
+        "duplicate_P": 171,
+        "receiver_gini": 0.1952361111111111,
+        "max_received": 20,
+        "P_pairs_below_threshold": 164,
+        "P_pairs_above_four": 16
+      },
+      "final_beta1": {
+        "seed": 1,
+        "beta": 1,
+        "t": 10,
+        "B_votes": 53,
+        "A_votes": 67,
+        "unique_P_role_pairs": 393,
+        "new_P_role_pairs": 273,
+        "m1": 12,
+        "m2": 23,
+        "m3": 32,
+        "m4": 29,
+        "m5": 21,
+        "m6": 3,
+        "mean_k": 6.275,
+        "gini_k": 0.11594732182381584,
+        "received": 1200,
+        "duplicate": 927,
+        "common_messages": 748,
+        "duplicate_P": 179,
+        "receiver_gini": 0.22756944444444444,
+        "max_received": 25,
+        "P_pairs_below_threshold": 154,
+        "P_pairs_above_four": 27
+      },
+      "B_votes_by_round_beta0": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        10,
+        13,
+        22,
+        34,
+        44,
+        55
+      ],
+      "B_votes_by_round_beta1": [
+        0,
+        0,
+        1,
+        3,
+        5,
+        12,
+        15,
+        25,
+        33,
+        42,
+        53
+      ],
+      "first_route_divergence_round": 2,
+      "first_card_divergence_round": 3,
+      "route_differences_by_round": [
+        0,
+        37,
+        54,
+        45,
+        47,
+        38,
+        57,
+        56,
+        51,
+        38
+      ],
+      "card_differences_by_round": [
+        0,
+        0,
+        7,
+        18,
+        21,
+        23,
+        35,
+        35,
+        35,
+        48
+      ],
+      "slot_novelty_comparison": {
+        "both_duplicate": 854,
+        "both_new": 207,
+        "only_beta0_new": 73,
+        "only_beta1_new": 66
+      },
+      "lost_receipt_comparison": {
+        "fewer": 11,
+        "equal": 1,
+        "more": 5
+      },
+      "example_selection": "first numeric lost-role id with equal total receipts in both conditions; illustrative, not random sample",
+      "selected_lost_role": "role-34",
+      "role_transition_matrix": [
+        {
+          "m_beta0": 1,
+          "m_beta1": 1,
+          "count": 4
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 2,
+          "count": 2
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 3,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 4,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 1,
+          "count": 4
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 2,
+          "count": 7
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 3,
+          "count": 6
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 4,
+          "count": 1
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 5,
+          "count": 1
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 1,
+          "count": 2
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 2,
+          "count": 11
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 3,
+          "count": 14
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 4,
+          "count": 11
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 5,
+          "count": 2
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 1,
+          "count": 2
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 2,
+          "count": 2
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 3,
+          "count": 8
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 4,
+          "count": 14
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 5,
+          "count": 11
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 6,
+          "count": 2
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 2,
+          "count": 1
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 3,
+          "count": 4
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 4,
+          "count": 3
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 5,
+          "count": 7
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 6,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 3,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 4,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 6,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "groups": {
+        "lost": [
+          "role-01",
+          "role-23",
+          "role-29",
+          "role-31",
+          "role-32",
+          "role-33",
+          "role-38",
+          "role-39",
+          "role-41",
+          "role-50",
+          "role-51",
+          "role-53",
+          "role-55",
+          "role-56",
+          "role-70",
+          "role-80",
+          "role-84",
+          "role-90",
+          "role-94",
+          "role-96",
+          "role-114"
+        ],
+        "gained": [
+          "role-08",
+          "role-26",
+          "role-30",
+          "role-64",
+          "role-68",
+          "role-74",
+          "role-76",
+          "role-95",
+          "role-98",
+          "role-104",
+          "role-106",
+          "role-112",
+          "role-116"
+        ],
+        "stable_B": [
+          "role-00",
+          "role-02",
+          "role-05",
+          "role-07",
+          "role-10",
+          "role-11",
+          "role-15",
+          "role-19",
+          "role-21",
+          "role-25",
+          "role-27",
+          "role-34",
+          "role-35",
+          "role-36",
+          "role-37",
+          "role-40",
+          "role-43",
+          "role-44",
+          "role-45",
+          "role-47",
+          "role-49",
+          "role-52",
+          "role-57",
+          "role-58",
+          "role-59",
+          "role-60",
+          "role-63",
+          "role-65",
+          "role-72",
+          "role-75",
+          "role-78",
+          "role-85",
+          "role-86",
+          "role-93",
+          "role-97",
+          "role-102",
+          "role-103",
+          "role-107",
+          "role-108",
+          "role-115",
+          "role-117",
+          "role-118",
+          "role-119"
+        ],
+        "stable_A": [
+          "role-03",
+          "role-04",
+          "role-06",
+          "role-09",
+          "role-12",
+          "role-13",
+          "role-14",
+          "role-16",
+          "role-17",
+          "role-18",
+          "role-20",
+          "role-22",
+          "role-24",
+          "role-28",
+          "role-42",
+          "role-46",
+          "role-48",
+          "role-54",
+          "role-61",
+          "role-62",
+          "role-66",
+          "role-67",
+          "role-69",
+          "role-71",
+          "role-73",
+          "role-77",
+          "role-79",
+          "role-81",
+          "role-82",
+          "role-83",
+          "role-87",
+          "role-88",
+          "role-89",
+          "role-91",
+          "role-92",
+          "role-99",
+          "role-100",
+          "role-101",
+          "role-105",
+          "role-109",
+          "role-110",
+          "role-111",
+          "role-113"
+        ]
+      },
+      "group_counts": {
+        "lost": 21,
+        "gained": 13,
+        "stable_B": 43,
+        "stable_A": 43
+      },
+      "net_B_change": -8,
+      "final_beta0": {
+        "seed": 2,
+        "beta": 0,
+        "t": 10,
+        "B_votes": 64,
+        "A_votes": 56,
+        "unique_P_role_pairs": 428,
+        "new_P_role_pairs": 308,
+        "m1": 2,
+        "m2": 19,
+        "m3": 35,
+        "m4": 41,
+        "m5": 19,
+        "m6": 4,
+        "mean_k": 6.566666666666666,
+        "gini_k": 0.09088409475465313,
+        "received": 1200,
+        "duplicate": 892,
+        "common_messages": 693,
+        "duplicate_P": 199,
+        "receiver_gini": 0.171625,
+        "max_received": 18,
+        "P_pairs_below_threshold": 145,
+        "P_pairs_above_four": 27
+      },
+      "final_beta1": {
+        "seed": 2,
+        "beta": 1,
+        "t": 10,
+        "B_votes": 56,
+        "A_votes": 64,
+        "unique_P_role_pairs": 418,
+        "new_P_role_pairs": 298,
+        "m1": 5,
+        "m2": 15,
+        "m3": 44,
+        "m4": 32,
+        "m5": 21,
+        "m6": 3,
+        "mean_k": 6.483333333333333,
+        "gini_k": 0.09440874035989717,
+        "received": 1200,
+        "duplicate": 902,
+        "common_messages": 695,
+        "duplicate_P": 207,
+        "receiver_gini": 0.23797222222222222,
+        "max_received": 22,
+        "P_pairs_below_threshold": 167,
+        "P_pairs_above_four": 27
+      },
+      "B_votes_by_round_beta0": [
+        0,
+        0,
+        1,
+        5,
+        10,
+        20,
+        25,
+        37,
+        47,
+        54,
+        64
+      ],
+      "B_votes_by_round_beta1": [
+        0,
+        0,
+        3,
+        6,
+        13,
+        18,
+        25,
+        36,
+        44,
+        51,
+        56
+      ],
+      "first_route_divergence_round": 2,
+      "first_card_divergence_round": 3,
+      "route_differences_by_round": [
+        0,
+        23,
+        47,
+        26,
+        45,
+        53,
+        63,
+        68,
+        54,
+        48
+      ],
+      "card_differences_by_round": [
+        0,
+        0,
+        6,
+        11,
+        12,
+        20,
+        24,
+        21,
+        29,
+        26
+      ],
+      "slot_novelty_comparison": {
+        "both_duplicate": 838,
+        "both_new": 244,
+        "only_beta1_new": 54,
+        "only_beta0_new": 64
+      },
+      "lost_receipt_comparison": {
+        "fewer": 16,
+        "equal": 1,
+        "more": 4
+      },
+      "example_selection": "first numeric lost-role id with equal total receipts in both conditions; illustrative, not random sample",
+      "selected_lost_role": "role-01",
+      "role_transition_matrix": [
+        {
+          "m_beta0": 1,
+          "m_beta1": 1,
+          "count": 2
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 3,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 4,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 1,
+          "count": 3
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 2,
+          "count": 8
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 3,
+          "count": 6
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 4,
+          "count": 2
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 2,
+          "count": 3
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 3,
+          "count": 21
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 4,
+          "count": 7
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 5,
+          "count": 4
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 2,
+          "count": 2
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 3,
+          "count": 16
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 4,
+          "count": 14
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 5,
+          "count": 8
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 6,
+          "count": 1
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 2,
+          "count": 2
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 3,
+          "count": 1
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 4,
+          "count": 8
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 5,
+          "count": 6
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 6,
+          "count": 2
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 3,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 4,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 5,
+          "count": 3
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 6,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "groups": {
+        "lost": [
+          "role-10",
+          "role-16",
+          "role-17",
+          "role-22",
+          "role-23",
+          "role-25",
+          "role-27",
+          "role-44",
+          "role-52",
+          "role-53",
+          "role-57",
+          "role-59",
+          "role-65",
+          "role-73",
+          "role-75",
+          "role-79",
+          "role-86",
+          "role-89",
+          "role-91",
+          "role-92",
+          "role-94",
+          "role-100",
+          "role-111"
+        ],
+        "gained": [
+          "role-11",
+          "role-18",
+          "role-19",
+          "role-21",
+          "role-26",
+          "role-34",
+          "role-68",
+          "role-71",
+          "role-80",
+          "role-90",
+          "role-99",
+          "role-105",
+          "role-110",
+          "role-115",
+          "role-116"
+        ],
+        "stable_B": [
+          "role-02",
+          "role-03",
+          "role-04",
+          "role-05",
+          "role-07",
+          "role-15",
+          "role-20",
+          "role-35",
+          "role-37",
+          "role-38",
+          "role-39",
+          "role-43",
+          "role-45",
+          "role-46",
+          "role-48",
+          "role-54",
+          "role-58",
+          "role-61",
+          "role-62",
+          "role-69",
+          "role-70",
+          "role-72",
+          "role-78",
+          "role-81",
+          "role-82",
+          "role-84",
+          "role-87",
+          "role-98",
+          "role-106",
+          "role-108",
+          "role-109"
+        ],
+        "stable_A": [
+          "role-00",
+          "role-01",
+          "role-06",
+          "role-08",
+          "role-09",
+          "role-12",
+          "role-13",
+          "role-14",
+          "role-24",
+          "role-28",
+          "role-29",
+          "role-30",
+          "role-31",
+          "role-32",
+          "role-33",
+          "role-36",
+          "role-40",
+          "role-41",
+          "role-42",
+          "role-47",
+          "role-49",
+          "role-50",
+          "role-51",
+          "role-55",
+          "role-56",
+          "role-60",
+          "role-63",
+          "role-64",
+          "role-66",
+          "role-67",
+          "role-74",
+          "role-76",
+          "role-77",
+          "role-83",
+          "role-85",
+          "role-88",
+          "role-93",
+          "role-95",
+          "role-96",
+          "role-97",
+          "role-101",
+          "role-102",
+          "role-103",
+          "role-104",
+          "role-107",
+          "role-112",
+          "role-113",
+          "role-114",
+          "role-117",
+          "role-118",
+          "role-119"
+        ]
+      },
+      "group_counts": {
+        "lost": 23,
+        "gained": 15,
+        "stable_B": 31,
+        "stable_A": 51
+      },
+      "net_B_change": -8,
+      "final_beta0": {
+        "seed": 3,
+        "beta": 0,
+        "t": 10,
+        "B_votes": 54,
+        "A_votes": 66,
+        "unique_P_role_pairs": 400,
+        "new_P_role_pairs": 280,
+        "m1": 6,
+        "m2": 20,
+        "m3": 40,
+        "m4": 40,
+        "m5": 10,
+        "m6": 4,
+        "mean_k": 6.333333333333333,
+        "gini_k": 0.09473684210526316,
+        "received": 1200,
+        "duplicate": 920,
+        "common_messages": 762,
+        "duplicate_P": 158,
+        "receiver_gini": 0.19202777777777777,
+        "max_received": 19,
+        "P_pairs_below_threshold": 166,
+        "P_pairs_above_four": 18
+      },
+      "final_beta1": {
+        "seed": 3,
+        "beta": 1,
+        "t": 10,
+        "B_votes": 46,
+        "A_votes": 74,
+        "unique_P_role_pairs": 390,
+        "new_P_role_pairs": 270,
+        "m1": 9,
+        "m2": 24,
+        "m3": 41,
+        "m4": 24,
+        "m5": 18,
+        "m6": 4,
+        "mean_k": 6.25,
+        "gini_k": 0.10993333333333333,
+        "received": 1200,
+        "duplicate": 930,
+        "common_messages": 765,
+        "duplicate_P": 165,
+        "receiver_gini": 0.20516666666666666,
+        "max_received": 22,
+        "P_pairs_below_threshold": 180,
+        "P_pairs_above_four": 26
+      },
+      "B_votes_by_round_beta0": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        12,
+        17,
+        24,
+        35,
+        45,
+        54
+      ],
+      "B_votes_by_round_beta1": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        13,
+        20,
+        27,
+        33,
+        44,
+        46
+      ],
+      "first_route_divergence_round": 2,
+      "first_card_divergence_round": 3,
+      "route_differences_by_round": [
+        0,
+        41,
+        33,
+        60,
+        57,
+        91,
+        96,
+        86,
+        110,
+        86
+      ],
+      "card_differences_by_round": [
+        0,
+        0,
+        8,
+        14,
+        21,
+        26,
+        39,
+        27,
+        46,
+        34
+      ],
+      "slot_novelty_comparison": {
+        "both_duplicate": 854,
+        "both_new": 204,
+        "only_beta1_new": 66,
+        "only_beta0_new": 76
+      },
+      "lost_receipt_comparison": {
+        "fewer": 17,
+        "equal": 1,
+        "more": 5
+      },
+      "example_selection": "first numeric lost-role id with equal total receipts in both conditions; illustrative, not random sample",
+      "selected_lost_role": "role-44",
+      "role_transition_matrix": [
+        {
+          "m_beta0": 1,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 2,
+          "count": 5
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 3,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 4,
+          "count": 1
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 1,
+          "count": 4
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 2,
+          "count": 6
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 3,
+          "count": 8
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 4,
+          "count": 1
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 6,
+          "count": 1
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 1,
+          "count": 5
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 2,
+          "count": 7
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 3,
+          "count": 16
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 4,
+          "count": 8
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 5,
+          "count": 4
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 2,
+          "count": 6
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 3,
+          "count": 12
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 4,
+          "count": 9
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 5,
+          "count": 11
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 6,
+          "count": 2
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 3,
+          "count": 4
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 4,
+          "count": 3
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 5,
+          "count": 2
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 6,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 3,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 4,
+          "count": 2
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 5,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 6,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "seed": 4,
+      "groups": {
+        "lost": [
+          "role-03",
+          "role-11",
+          "role-19",
+          "role-21",
+          "role-29",
+          "role-30",
+          "role-37",
+          "role-39",
+          "role-47",
+          "role-51",
+          "role-54",
+          "role-55",
+          "role-57",
+          "role-65",
+          "role-67",
+          "role-70",
+          "role-73",
+          "role-75",
+          "role-76",
+          "role-80",
+          "role-81",
+          "role-88",
+          "role-92",
+          "role-102",
+          "role-107",
+          "role-116",
+          "role-118"
+        ],
+        "gained": [
+          "role-02",
+          "role-08",
+          "role-14",
+          "role-38",
+          "role-41",
+          "role-42",
+          "role-44",
+          "role-49",
+          "role-52",
+          "role-62",
+          "role-66",
+          "role-69",
+          "role-71",
+          "role-74",
+          "role-83",
+          "role-114",
+          "role-115"
+        ],
+        "stable_B": [
+          "role-01",
+          "role-04",
+          "role-10",
+          "role-12",
+          "role-16",
+          "role-17",
+          "role-18",
+          "role-20",
+          "role-22",
+          "role-27",
+          "role-32",
+          "role-33",
+          "role-34",
+          "role-36",
+          "role-43",
+          "role-45",
+          "role-53",
+          "role-68",
+          "role-72",
+          "role-78",
+          "role-79",
+          "role-84",
+          "role-91",
+          "role-93",
+          "role-98",
+          "role-106",
+          "role-109",
+          "role-117",
+          "role-119"
+        ],
+        "stable_A": [
+          "role-00",
+          "role-05",
+          "role-06",
+          "role-07",
+          "role-09",
+          "role-13",
+          "role-15",
+          "role-23",
+          "role-24",
+          "role-25",
+          "role-26",
+          "role-28",
+          "role-31",
+          "role-35",
+          "role-40",
+          "role-46",
+          "role-48",
+          "role-50",
+          "role-56",
+          "role-58",
+          "role-59",
+          "role-60",
+          "role-61",
+          "role-63",
+          "role-64",
+          "role-77",
+          "role-82",
+          "role-85",
+          "role-86",
+          "role-87",
+          "role-89",
+          "role-90",
+          "role-94",
+          "role-95",
+          "role-96",
+          "role-97",
+          "role-99",
+          "role-100",
+          "role-101",
+          "role-103",
+          "role-104",
+          "role-105",
+          "role-108",
+          "role-110",
+          "role-111",
+          "role-112",
+          "role-113"
+        ]
+      },
+      "group_counts": {
+        "lost": 27,
+        "gained": 17,
+        "stable_B": 29,
+        "stable_A": 47
+      },
+      "net_B_change": -10,
+      "final_beta0": {
+        "seed": 4,
+        "beta": 0,
+        "t": 10,
+        "B_votes": 56,
+        "A_votes": 64,
+        "unique_P_role_pairs": 407,
+        "new_P_role_pairs": 287,
+        "m1": 7,
+        "m2": 18,
+        "m3": 39,
+        "m4": 36,
+        "m5": 17,
+        "m6": 3,
+        "mean_k": 6.391666666666667,
+        "gini_k": 0.09888092133854846,
+        "received": 1200,
+        "duplicate": 913,
+        "common_messages": 747,
+        "duplicate_P": 166,
+        "receiver_gini": 0.17694444444444443,
+        "max_received": 20,
+        "P_pairs_below_threshold": 160,
+        "P_pairs_above_four": 23
+      },
+      "final_beta1": {
+        "seed": 4,
+        "beta": 1,
+        "t": 10,
+        "B_votes": 46,
+        "A_votes": 74,
+        "unique_P_role_pairs": 375,
+        "new_P_role_pairs": 255,
+        "m1": 12,
+        "m2": 29,
+        "m3": 33,
+        "m4": 27,
+        "m5": 16,
+        "m6": 3,
+        "mean_k": 6.125,
+        "gini_k": 0.1157482993197279,
+        "received": 1200,
+        "duplicate": 945,
+        "common_messages": 772,
+        "duplicate_P": 173,
+        "receiver_gini": 0.19970833333333332,
+        "max_received": 20,
+        "P_pairs_below_threshold": 169,
+        "P_pairs_above_four": 22
+      },
+      "B_votes_by_round_beta0": [
+        0,
+        0,
+        1,
+        5,
+        8,
+        13,
+        23,
+        32,
+        36,
+        41,
+        56
+      ],
+      "B_votes_by_round_beta1": [
+        0,
+        0,
+        2,
+        4,
+        8,
+        15,
+        22,
+        31,
+        38,
+        43,
+        46
+      ],
+      "first_route_divergence_round": 2,
+      "first_card_divergence_round": 3,
+      "route_differences_by_round": [
+        0,
+        57,
+        82,
+        76,
+        79,
+        90,
+        86,
+        74,
+        60,
+        75
+      ],
+      "card_differences_by_round": [
+        0,
+        0,
+        12,
+        17,
+        25,
+        28,
+        43,
+        44,
+        45,
+        50
+      ],
+      "slot_novelty_comparison": {
+        "both_new": 200,
+        "both_duplicate": 858,
+        "only_beta1_new": 55,
+        "only_beta0_new": 87
+      },
+      "lost_receipt_comparison": {
+        "fewer": 22,
+        "equal": 3,
+        "more": 2
+      },
+      "example_selection": "first numeric lost-role id with equal total receipts in both conditions; illustrative, not random sample",
+      "selected_lost_role": "role-30",
+      "role_transition_matrix": [
+        {
+          "m_beta0": 1,
+          "m_beta1": 1,
+          "count": 1
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 2,
+          "count": 2
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 3,
+          "count": 3
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 4,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 5,
+          "count": 1
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 1,
+          "count": 3
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 2,
+          "count": 5
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 3,
+          "count": 7
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 4,
+          "count": 2
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 5,
+          "count": 1
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 1,
+          "count": 2
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 2,
+          "count": 13
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 3,
+          "count": 11
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 4,
+          "count": 8
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 5,
+          "count": 5
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 1,
+          "count": 4
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 2,
+          "count": 7
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 3,
+          "count": 8
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 4,
+          "count": 11
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 5,
+          "count": 3
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 6,
+          "count": 3
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 1,
+          "count": 2
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 2,
+          "count": 2
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 3,
+          "count": 3
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 4,
+          "count": 4
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 5,
+          "count": 6
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 3,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 4,
+          "count": 2
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 6,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "seed": 5,
+      "groups": {
+        "lost": [
+          "role-08",
+          "role-13",
+          "role-18",
+          "role-19",
+          "role-22",
+          "role-23",
+          "role-26",
+          "role-27",
+          "role-38",
+          "role-43",
+          "role-54",
+          "role-60",
+          "role-65",
+          "role-87",
+          "role-91",
+          "role-94",
+          "role-97",
+          "role-102",
+          "role-111",
+          "role-114"
+        ],
+        "gained": [
+          "role-02",
+          "role-05",
+          "role-14",
+          "role-15",
+          "role-24",
+          "role-29",
+          "role-32",
+          "role-37",
+          "role-39",
+          "role-44",
+          "role-47",
+          "role-55",
+          "role-56",
+          "role-57",
+          "role-61",
+          "role-67",
+          "role-70",
+          "role-74",
+          "role-75",
+          "role-78",
+          "role-79",
+          "role-86",
+          "role-92",
+          "role-93",
+          "role-104",
+          "role-106",
+          "role-107",
+          "role-116"
+        ],
+        "stable_B": [
+          "role-06",
+          "role-11",
+          "role-20",
+          "role-25",
+          "role-28",
+          "role-31",
+          "role-33",
+          "role-36",
+          "role-48",
+          "role-52",
+          "role-59",
+          "role-63",
+          "role-64",
+          "role-66",
+          "role-73",
+          "role-76",
+          "role-77",
+          "role-83",
+          "role-85",
+          "role-90",
+          "role-95",
+          "role-96",
+          "role-98",
+          "role-108",
+          "role-110",
+          "role-112",
+          "role-117",
+          "role-118",
+          "role-119"
+        ],
+        "stable_A": [
+          "role-00",
+          "role-01",
+          "role-03",
+          "role-04",
+          "role-07",
+          "role-09",
+          "role-10",
+          "role-12",
+          "role-16",
+          "role-17",
+          "role-21",
+          "role-30",
+          "role-34",
+          "role-35",
+          "role-40",
+          "role-41",
+          "role-42",
+          "role-45",
+          "role-46",
+          "role-49",
+          "role-50",
+          "role-51",
+          "role-53",
+          "role-58",
+          "role-62",
+          "role-68",
+          "role-69",
+          "role-71",
+          "role-72",
+          "role-80",
+          "role-81",
+          "role-82",
+          "role-84",
+          "role-88",
+          "role-89",
+          "role-99",
+          "role-100",
+          "role-101",
+          "role-103",
+          "role-105",
+          "role-109",
+          "role-113",
+          "role-115"
+        ]
+      },
+      "group_counts": {
+        "lost": 20,
+        "gained": 28,
+        "stable_B": 29,
+        "stable_A": 43
+      },
+      "net_B_change": 8,
+      "final_beta0": {
+        "seed": 5,
+        "beta": 0,
+        "t": 10,
+        "B_votes": 49,
+        "A_votes": 71,
+        "unique_P_role_pairs": 396,
+        "new_P_role_pairs": 276,
+        "m1": 4,
+        "m2": 21,
+        "m3": 46,
+        "m4": 34,
+        "m5": 14,
+        "m6": 1,
+        "mean_k": 6.3,
+        "gini_k": 0.08831569664902998,
+        "received": 1200,
+        "duplicate": 924,
+        "common_messages": 720,
+        "duplicate_P": 204,
+        "receiver_gini": 0.16784722222222223,
+        "max_received": 19,
+        "P_pairs_below_threshold": 184,
+        "P_pairs_above_four": 16
+      },
+      "final_beta1": {
+        "seed": 5,
+        "beta": 1,
+        "t": 10,
+        "B_votes": 57,
+        "A_votes": 63,
+        "unique_P_role_pairs": 406,
+        "new_P_role_pairs": 286,
+        "m1": 11,
+        "m2": 18,
+        "m3": 34,
+        "m4": 36,
+        "m5": 13,
+        "m6": 8,
+        "mean_k": 6.383333333333334,
+        "gini_k": 0.11318537859007832,
+        "received": 1200,
+        "duplicate": 914,
+        "common_messages": 723,
+        "duplicate_P": 191,
+        "receiver_gini": 0.23425,
+        "max_received": 24,
+        "P_pairs_below_threshold": 149,
+        "P_pairs_above_four": 29
+      },
+      "B_votes_by_round_beta0": [
+        0,
+        0,
+        1,
+        2,
+        4,
+        9,
+        18,
+        24,
+        34,
+        40,
+        49
+      ],
+      "B_votes_by_round_beta1": [
+        0,
+        0,
+        1,
+        3,
+        5,
+        12,
+        19,
+        25,
+        34,
+        44,
+        57
+      ],
+      "first_route_divergence_round": 2,
+      "first_card_divergence_round": 3,
+      "route_differences_by_round": [
+        0,
+        43,
+        40,
+        35,
+        70,
+        63,
+        43,
+        43,
+        36,
+        36
+      ],
+      "card_differences_by_round": [
+        0,
+        0,
+        7,
+        18,
+        19,
+        39,
+        42,
+        37,
+        45,
+        47
+      ],
+      "slot_novelty_comparison": {
+        "both_duplicate": 851,
+        "both_new": 213,
+        "only_beta0_new": 63,
+        "only_beta1_new": 73
+      },
+      "lost_receipt_comparison": {
+        "fewer": 16,
+        "equal": 1,
+        "more": 3
+      },
+      "example_selection": "first numeric lost-role id with equal total receipts in both conditions; illustrative, not random sample",
+      "selected_lost_role": "role-60",
+      "role_transition_matrix": [
+        {
+          "m_beta0": 1,
+          "m_beta1": 1,
+          "count": 1
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 2,
+          "count": 1
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 3,
+          "count": 2
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 4,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 1,
+          "count": 6
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 2,
+          "count": 4
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 3,
+          "count": 7
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 4,
+          "count": 4
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 1,
+          "count": 1
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 2,
+          "count": 7
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 3,
+          "count": 14
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 4,
+          "count": 18
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 5,
+          "count": 5
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 6,
+          "count": 1
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 1,
+          "count": 3
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 2,
+          "count": 4
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 3,
+          "count": 9
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 4,
+          "count": 10
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 5,
+          "count": 5
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 6,
+          "count": 3
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 2,
+          "count": 2
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 3,
+          "count": 2
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 4,
+          "count": 3
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 5,
+          "count": 3
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 6,
+          "count": 4
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 3,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 4,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 6,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "seed": 6,
+      "groups": {
+        "lost": [
+          "role-14",
+          "role-23",
+          "role-31",
+          "role-45",
+          "role-54",
+          "role-59",
+          "role-64",
+          "role-69",
+          "role-73",
+          "role-75",
+          "role-76",
+          "role-77",
+          "role-82",
+          "role-93",
+          "role-96",
+          "role-106",
+          "role-108",
+          "role-112",
+          "role-114",
+          "role-116"
+        ],
+        "gained": [
+          "role-04",
+          "role-15",
+          "role-20",
+          "role-24",
+          "role-26",
+          "role-30",
+          "role-39",
+          "role-40",
+          "role-43",
+          "role-48",
+          "role-52",
+          "role-55",
+          "role-56",
+          "role-62",
+          "role-72",
+          "role-74",
+          "role-81",
+          "role-85",
+          "role-87",
+          "role-88",
+          "role-89",
+          "role-90",
+          "role-94",
+          "role-100",
+          "role-109",
+          "role-118"
+        ],
+        "stable_B": [
+          "role-00",
+          "role-01",
+          "role-05",
+          "role-10",
+          "role-11",
+          "role-12",
+          "role-17",
+          "role-21",
+          "role-25",
+          "role-27",
+          "role-28",
+          "role-35",
+          "role-36",
+          "role-44",
+          "role-47",
+          "role-50",
+          "role-51",
+          "role-53",
+          "role-58",
+          "role-60",
+          "role-61",
+          "role-65",
+          "role-68",
+          "role-78",
+          "role-79",
+          "role-80",
+          "role-98",
+          "role-101",
+          "role-107",
+          "role-110",
+          "role-111",
+          "role-115"
+        ],
+        "stable_A": [
+          "role-02",
+          "role-03",
+          "role-06",
+          "role-07",
+          "role-08",
+          "role-09",
+          "role-13",
+          "role-16",
+          "role-18",
+          "role-19",
+          "role-22",
+          "role-29",
+          "role-32",
+          "role-33",
+          "role-34",
+          "role-37",
+          "role-38",
+          "role-41",
+          "role-42",
+          "role-46",
+          "role-49",
+          "role-57",
+          "role-63",
+          "role-66",
+          "role-67",
+          "role-70",
+          "role-71",
+          "role-83",
+          "role-84",
+          "role-86",
+          "role-91",
+          "role-92",
+          "role-95",
+          "role-97",
+          "role-99",
+          "role-102",
+          "role-103",
+          "role-104",
+          "role-105",
+          "role-113",
+          "role-117",
+          "role-119"
+        ]
+      },
+      "group_counts": {
+        "lost": 20,
+        "gained": 26,
+        "stable_B": 32,
+        "stable_A": 42
+      },
+      "net_B_change": 6,
+      "final_beta0": {
+        "seed": 6,
+        "beta": 0,
+        "t": 10,
+        "B_votes": 52,
+        "A_votes": 68,
+        "unique_P_role_pairs": 403,
+        "new_P_role_pairs": 283,
+        "m1": 5,
+        "m2": 20,
+        "m3": 43,
+        "m4": 35,
+        "m5": 13,
+        "m6": 4,
+        "mean_k": 6.358333333333333,
+        "gini_k": 0.09503058103975535,
+        "received": 1200,
+        "duplicate": 917,
+        "common_messages": 736,
+        "duplicate_P": 181,
+        "receiver_gini": 0.1743472222222222,
+        "max_received": 18,
+        "P_pairs_below_threshold": 174,
+        "P_pairs_above_four": 21
+      },
+      "final_beta1": {
+        "seed": 6,
+        "beta": 1,
+        "t": 10,
+        "B_votes": 58,
+        "A_votes": 62,
+        "unique_P_role_pairs": 408,
+        "new_P_role_pairs": 288,
+        "m1": 5,
+        "m2": 23,
+        "m3": 34,
+        "m4": 38,
+        "m5": 17,
+        "m6": 3,
+        "mean_k": 6.4,
+        "gini_k": 0.09871961805555556,
+        "received": 1200,
+        "duplicate": 912,
+        "common_messages": 734,
+        "duplicate_P": 178,
+        "receiver_gini": 0.19819444444444445,
+        "max_received": 21,
+        "P_pairs_below_threshold": 153,
+        "P_pairs_above_four": 23
+      },
+      "B_votes_by_round_beta0": [
+        0,
+        0,
+        1,
+        3,
+        6,
+        12,
+        16,
+        27,
+        34,
+        43,
+        52
+      ],
+      "B_votes_by_round_beta1": [
+        0,
+        0,
+        1,
+        4,
+        8,
+        14,
+        19,
+        30,
+        35,
+        47,
+        58
+      ],
+      "first_route_divergence_round": 2,
+      "first_card_divergence_round": 3,
+      "route_differences_by_round": [
+        0,
+        52,
+        37,
+        47,
+        23,
+        61,
+        32,
+        44,
+        29,
+        29
+      ],
+      "card_differences_by_round": [
+        0,
+        0,
+        5,
+        6,
+        17,
+        22,
+        23,
+        27,
+        37,
+        44
+      ],
+      "slot_novelty_comparison": {
+        "both_duplicate": 852,
+        "both_new": 223,
+        "only_beta1_new": 65,
+        "only_beta0_new": 60
+      },
+      "lost_receipt_comparison": {
+        "fewer": 14,
+        "equal": 1,
+        "more": 5
+      },
+      "example_selection": "first numeric lost-role id with equal total receipts in both conditions; illustrative, not random sample",
+      "selected_lost_role": "role-82",
+      "role_transition_matrix": [
+        {
+          "m_beta0": 1,
+          "m_beta1": 1,
+          "count": 1
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 2,
+          "count": 3
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 3,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 4,
+          "count": 1
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 1,
+          "count": 2
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 2,
+          "count": 9
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 3,
+          "count": 5
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 4,
+          "count": 2
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 5,
+          "count": 2
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 1,
+          "count": 2
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 2,
+          "count": 8
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 3,
+          "count": 12
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 4,
+          "count": 17
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 5,
+          "count": 4
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 2,
+          "count": 1
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 3,
+          "count": 14
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 4,
+          "count": 13
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 5,
+          "count": 7
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 2,
+          "count": 2
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 3,
+          "count": 3
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 4,
+          "count": 4
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 5,
+          "count": 3
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 6,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 3,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 4,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 5,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 6,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "groups": {
+        "lost": [
+          "role-04",
+          "role-08",
+          "role-11",
+          "role-15",
+          "role-18",
+          "role-24",
+          "role-30",
+          "role-36",
+          "role-38",
+          "role-41",
+          "role-43",
+          "role-45",
+          "role-47",
+          "role-61",
+          "role-66",
+          "role-72",
+          "role-73",
+          "role-77",
+          "role-78",
+          "role-80",
+          "role-93",
+          "role-96",
+          "role-102",
+          "role-103",
+          "role-110"
+        ],
+        "gained": [
+          "role-03",
+          "role-13",
+          "role-17",
+          "role-23",
+          "role-35",
+          "role-39",
+          "role-44",
+          "role-46",
+          "role-48",
+          "role-51",
+          "role-55",
+          "role-59",
+          "role-69",
+          "role-71",
+          "role-76",
+          "role-81",
+          "role-82",
+          "role-84",
+          "role-88",
+          "role-95",
+          "role-99",
+          "role-104",
+          "role-105",
+          "role-112",
+          "role-115"
+        ],
+        "stable_B": [
+          "role-00",
+          "role-01",
+          "role-06",
+          "role-12",
+          "role-14",
+          "role-16",
+          "role-22",
+          "role-25",
+          "role-29",
+          "role-33",
+          "role-34",
+          "role-52",
+          "role-53",
+          "role-56",
+          "role-60",
+          "role-64",
+          "role-65",
+          "role-74",
+          "role-75",
+          "role-85",
+          "role-92",
+          "role-94",
+          "role-97",
+          "role-98",
+          "role-100",
+          "role-101",
+          "role-107",
+          "role-114",
+          "role-116"
+        ],
+        "stable_A": [
+          "role-02",
+          "role-05",
+          "role-07",
+          "role-09",
+          "role-10",
+          "role-19",
+          "role-20",
+          "role-21",
+          "role-26",
+          "role-27",
+          "role-28",
+          "role-31",
+          "role-32",
+          "role-37",
+          "role-40",
+          "role-42",
+          "role-49",
+          "role-50",
+          "role-54",
+          "role-57",
+          "role-58",
+          "role-62",
+          "role-63",
+          "role-67",
+          "role-68",
+          "role-70",
+          "role-79",
+          "role-83",
+          "role-86",
+          "role-87",
+          "role-89",
+          "role-90",
+          "role-91",
+          "role-106",
+          "role-108",
+          "role-109",
+          "role-111",
+          "role-113",
+          "role-117",
+          "role-118",
+          "role-119"
+        ]
+      },
+      "group_counts": {
+        "lost": 25,
+        "gained": 25,
+        "stable_B": 29,
+        "stable_A": 41
+      },
+      "net_B_change": 0,
+      "final_beta0": {
+        "seed": 7,
+        "beta": 0,
+        "t": 10,
+        "B_votes": 54,
+        "A_votes": 66,
+        "unique_P_role_pairs": 403,
+        "new_P_role_pairs": 283,
+        "m1": 4,
+        "m2": 26,
+        "m3": 36,
+        "m4": 36,
+        "m5": 13,
+        "m6": 5,
+        "mean_k": 6.358333333333333,
+        "gini_k": 0.09981432940148537,
+        "received": 1200,
+        "duplicate": 917,
+        "common_messages": 732,
+        "duplicate_P": 185,
+        "receiver_gini": 0.17848611111111112,
+        "max_received": 20,
+        "P_pairs_below_threshold": 164,
+        "P_pairs_above_four": 23
+      },
+      "final_beta1": {
+        "seed": 7,
+        "beta": 1,
+        "t": 10,
+        "B_votes": 54,
+        "A_votes": 66,
+        "unique_P_role_pairs": 401,
+        "new_P_role_pairs": 281,
+        "m1": 8,
+        "m2": 21,
+        "m3": 37,
+        "m4": 34,
+        "m5": 16,
+        "m6": 4,
+        "mean_k": 6.341666666666667,
+        "gini_k": 0.10471966710468682,
+        "received": 1200,
+        "duplicate": 919,
+        "common_messages": 724,
+        "duplicate_P": 195,
+        "receiver_gini": 0.1966388888888889,
+        "max_received": 25,
+        "P_pairs_below_threshold": 161,
+        "P_pairs_above_four": 24
+      },
+      "B_votes_by_round_beta0": [
+        0,
+        0,
+        2,
+        4,
+        13,
+        14,
+        21,
+        25,
+        29,
+        43,
+        54
+      ],
+      "B_votes_by_round_beta1": [
+        0,
+        0,
+        2,
+        3,
+        10,
+        13,
+        20,
+        30,
+        34,
+        42,
+        54
+      ],
+      "first_route_divergence_round": 2,
+      "first_card_divergence_round": 3,
+      "route_differences_by_round": [
+        0,
+        49,
+        70,
+        52,
+        65,
+        44,
+        54,
+        47,
+        50,
+        51
+      ],
+      "card_differences_by_round": [
+        0,
+        0,
+        7,
+        15,
+        24,
+        34,
+        34,
+        43,
+        41,
+        54
+      ],
+      "slot_novelty_comparison": {
+        "both_new": 210,
+        "both_duplicate": 846,
+        "only_beta1_new": 71,
+        "only_beta0_new": 73
+      },
+      "lost_receipt_comparison": {
+        "fewer": 18,
+        "equal": 3,
+        "more": 4
+      },
+      "example_selection": "first numeric lost-role id with equal total receipts in both conditions; illustrative, not random sample",
+      "selected_lost_role": "role-18",
+      "role_transition_matrix": [
+        {
+          "m_beta0": 1,
+          "m_beta1": 1,
+          "count": 1
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 2,
+          "count": 3
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 3,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 4,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 1,
+          "count": 2
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 2,
+          "count": 7
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 3,
+          "count": 8
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 4,
+          "count": 8
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 5,
+          "count": 1
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 1,
+          "count": 4
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 2,
+          "count": 5
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 3,
+          "count": 11
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 4,
+          "count": 12
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 5,
+          "count": 4
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 2,
+          "count": 5
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 3,
+          "count": 12
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 4,
+          "count": 7
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 5,
+          "count": 10
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 6,
+          "count": 2
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 1,
+          "count": 1
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 2,
+          "count": 1
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 3,
+          "count": 5
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 4,
+          "count": 5
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 5,
+          "count": 1
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 3,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 4,
+          "count": 2
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 6,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "seed": 8,
+      "groups": {
+        "lost": [
+          "role-03",
+          "role-11",
+          "role-22",
+          "role-32",
+          "role-35",
+          "role-38",
+          "role-39",
+          "role-42",
+          "role-47",
+          "role-48",
+          "role-51",
+          "role-52",
+          "role-54",
+          "role-62",
+          "role-63",
+          "role-69",
+          "role-72",
+          "role-74",
+          "role-75",
+          "role-81",
+          "role-92",
+          "role-98",
+          "role-107",
+          "role-109"
+        ],
+        "gained": [
+          "role-18",
+          "role-29",
+          "role-33",
+          "role-40",
+          "role-43",
+          "role-46",
+          "role-50",
+          "role-55",
+          "role-59",
+          "role-64",
+          "role-68",
+          "role-71",
+          "role-76",
+          "role-80",
+          "role-90",
+          "role-91",
+          "role-94",
+          "role-116"
+        ],
+        "stable_B": [
+          "role-01",
+          "role-06",
+          "role-10",
+          "role-17",
+          "role-23",
+          "role-28",
+          "role-30",
+          "role-31",
+          "role-53",
+          "role-57",
+          "role-58",
+          "role-60",
+          "role-61",
+          "role-65",
+          "role-66",
+          "role-77",
+          "role-79",
+          "role-85",
+          "role-87",
+          "role-93",
+          "role-101",
+          "role-102",
+          "role-103",
+          "role-104",
+          "role-106",
+          "role-110",
+          "role-118"
+        ],
+        "stable_A": [
+          "role-00",
+          "role-02",
+          "role-04",
+          "role-05",
+          "role-07",
+          "role-08",
+          "role-09",
+          "role-12",
+          "role-13",
+          "role-14",
+          "role-15",
+          "role-16",
+          "role-19",
+          "role-20",
+          "role-21",
+          "role-24",
+          "role-25",
+          "role-26",
+          "role-27",
+          "role-34",
+          "role-36",
+          "role-37",
+          "role-41",
+          "role-44",
+          "role-45",
+          "role-49",
+          "role-56",
+          "role-67",
+          "role-70",
+          "role-73",
+          "role-78",
+          "role-82",
+          "role-83",
+          "role-84",
+          "role-86",
+          "role-88",
+          "role-89",
+          "role-95",
+          "role-96",
+          "role-97",
+          "role-99",
+          "role-100",
+          "role-105",
+          "role-108",
+          "role-111",
+          "role-112",
+          "role-113",
+          "role-114",
+          "role-115",
+          "role-117",
+          "role-119"
+        ]
+      },
+      "group_counts": {
+        "lost": 24,
+        "gained": 18,
+        "stable_B": 27,
+        "stable_A": 51
+      },
+      "net_B_change": -6,
+      "final_beta0": {
+        "seed": 8,
+        "beta": 0,
+        "t": 10,
+        "B_votes": 51,
+        "A_votes": 69,
+        "unique_P_role_pairs": 392,
+        "new_P_role_pairs": 272,
+        "m1": 8,
+        "m2": 25,
+        "m3": 36,
+        "m4": 31,
+        "m5": 18,
+        "m6": 2,
+        "mean_k": 6.266666666666667,
+        "gini_k": 0.1055186170212766,
+        "received": 1200,
+        "duplicate": 928,
+        "common_messages": 760,
+        "duplicate_P": 168,
+        "receiver_gini": 0.19133333333333333,
+        "max_received": 20,
+        "P_pairs_below_threshold": 166,
+        "P_pairs_above_four": 22
+      },
+      "final_beta1": {
+        "seed": 8,
+        "beta": 1,
+        "t": 10,
+        "B_votes": 45,
+        "A_votes": 75,
+        "unique_P_role_pairs": 374,
+        "new_P_role_pairs": 254,
+        "m1": 8,
+        "m2": 29,
+        "m3": 38,
+        "m4": 33,
+        "m5": 10,
+        "m6": 2,
+        "mean_k": 6.116666666666666,
+        "gini_k": 0.10074931880108992,
+        "received": 1200,
+        "duplicate": 946,
+        "common_messages": 762,
+        "duplicate_P": 184,
+        "receiver_gini": 0.22752777777777777,
+        "max_received": 23,
+        "P_pairs_below_threshold": 180,
+        "P_pairs_above_four": 14
+      },
+      "B_votes_by_round_beta0": [
+        0,
+        0,
+        1,
+        4,
+        7,
+        13,
+        18,
+        25,
+        29,
+        39,
+        51
+      ],
+      "B_votes_by_round_beta1": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        8,
+        11,
+        20,
+        28,
+        37,
+        45
+      ],
+      "first_route_divergence_round": 2,
+      "first_card_divergence_round": 3,
+      "route_differences_by_round": [
+        0,
+        57,
+        53,
+        26,
+        49,
+        62,
+        99,
+        84,
+        83,
+        78
+      ],
+      "card_differences_by_round": [
+        0,
+        0,
+        10,
+        8,
+        22,
+        24,
+        35,
+        31,
+        41,
+        41
+      ],
+      "slot_novelty_comparison": {
+        "both_new": 197,
+        "both_duplicate": 871,
+        "only_beta0_new": 75,
+        "only_beta1_new": 57
+      },
+      "lost_receipt_comparison": {
+        "fewer": 17,
+        "equal": 1,
+        "more": 6
+      },
+      "example_selection": "first numeric lost-role id with equal total receipts in both conditions; illustrative, not random sample",
+      "selected_lost_role": "role-52",
+      "role_transition_matrix": [
+        {
+          "m_beta0": 1,
+          "m_beta1": 1,
+          "count": 3
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 2,
+          "count": 1
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 3,
+          "count": 2
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 4,
+          "count": 2
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 1,
+          "count": 3
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 2,
+          "count": 9
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 3,
+          "count": 10
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 4,
+          "count": 3
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 1,
+          "count": 1
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 2,
+          "count": 7
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 3,
+          "count": 15
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 4,
+          "count": 10
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 5,
+          "count": 3
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 1,
+          "count": 1
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 2,
+          "count": 9
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 3,
+          "count": 8
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 4,
+          "count": 11
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 5,
+          "count": 2
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 2,
+          "count": 2
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 3,
+          "count": 3
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 4,
+          "count": 6
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 5,
+          "count": 5
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 6,
+          "count": 2
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 2,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 3,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 4,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 6,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "seed": 9,
+      "groups": {
+        "lost": [
+          "role-02",
+          "role-10",
+          "role-25",
+          "role-33",
+          "role-40",
+          "role-44",
+          "role-47",
+          "role-51",
+          "role-52",
+          "role-62",
+          "role-79",
+          "role-87",
+          "role-89",
+          "role-92",
+          "role-96",
+          "role-98",
+          "role-99",
+          "role-106",
+          "role-111",
+          "role-114"
+        ],
+        "gained": [
+          "role-11",
+          "role-23",
+          "role-24",
+          "role-30",
+          "role-32",
+          "role-39",
+          "role-50",
+          "role-55",
+          "role-56",
+          "role-58",
+          "role-61",
+          "role-67",
+          "role-76",
+          "role-83",
+          "role-93",
+          "role-94",
+          "role-97",
+          "role-104",
+          "role-110",
+          "role-119"
+        ],
+        "stable_B": [
+          "role-04",
+          "role-06",
+          "role-09",
+          "role-13",
+          "role-14",
+          "role-18",
+          "role-21",
+          "role-22",
+          "role-37",
+          "role-38",
+          "role-42",
+          "role-43",
+          "role-45",
+          "role-46",
+          "role-68",
+          "role-71",
+          "role-78",
+          "role-82",
+          "role-88",
+          "role-90",
+          "role-91",
+          "role-109",
+          "role-113",
+          "role-115",
+          "role-116",
+          "role-117",
+          "role-118"
+        ],
+        "stable_A": [
+          "role-00",
+          "role-01",
+          "role-03",
+          "role-05",
+          "role-07",
+          "role-08",
+          "role-12",
+          "role-15",
+          "role-16",
+          "role-17",
+          "role-19",
+          "role-20",
+          "role-26",
+          "role-27",
+          "role-28",
+          "role-29",
+          "role-31",
+          "role-34",
+          "role-35",
+          "role-36",
+          "role-41",
+          "role-48",
+          "role-49",
+          "role-53",
+          "role-54",
+          "role-57",
+          "role-59",
+          "role-60",
+          "role-63",
+          "role-64",
+          "role-65",
+          "role-66",
+          "role-69",
+          "role-70",
+          "role-72",
+          "role-73",
+          "role-74",
+          "role-75",
+          "role-77",
+          "role-80",
+          "role-81",
+          "role-84",
+          "role-85",
+          "role-86",
+          "role-95",
+          "role-100",
+          "role-101",
+          "role-102",
+          "role-103",
+          "role-105",
+          "role-107",
+          "role-108",
+          "role-112"
+        ]
+      },
+      "group_counts": {
+        "lost": 20,
+        "gained": 20,
+        "stable_B": 27,
+        "stable_A": 53
+      },
+      "net_B_change": 0,
+      "final_beta0": {
+        "seed": 9,
+        "beta": 0,
+        "t": 10,
+        "B_votes": 47,
+        "A_votes": 73,
+        "unique_P_role_pairs": 374,
+        "new_P_role_pairs": 254,
+        "m1": 10,
+        "m2": 23,
+        "m3": 40,
+        "m4": 38,
+        "m5": 8,
+        "m6": 1,
+        "mean_k": 6.116666666666666,
+        "gini_k": 0.09673024523160763,
+        "received": 1200,
+        "duplicate": 946,
+        "common_messages": 772,
+        "duplicate_P": 174,
+        "receiver_gini": 0.17415277777777777,
+        "max_received": 19,
+        "P_pairs_below_threshold": 176,
+        "P_pairs_above_four": 10
+      },
+      "final_beta1": {
+        "seed": 9,
+        "beta": 1,
+        "t": 10,
+        "B_votes": 47,
+        "A_votes": 73,
+        "unique_P_role_pairs": 382,
+        "new_P_role_pairs": 262,
+        "m1": 6,
+        "m2": 27,
+        "m3": 40,
+        "m4": 36,
+        "m5": 8,
+        "m6": 3,
+        "mean_k": 6.183333333333334,
+        "gini_k": 0.0958670260557053,
+        "received": 1200,
+        "duplicate": 938,
+        "common_messages": 773,
+        "duplicate_P": 165,
+        "receiver_gini": 0.22069444444444444,
+        "max_received": 23,
+        "P_pairs_below_threshold": 180,
+        "P_pairs_above_four": 14
+      },
+      "B_votes_by_round_beta0": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        9,
+        13,
+        19,
+        30,
+        36,
+        47
+      ],
+      "B_votes_by_round_beta1": [
+        0,
+        0,
+        1,
+        1,
+        6,
+        13,
+        16,
+        23,
+        33,
+        41,
+        47
+      ],
+      "first_route_divergence_round": 2,
+      "first_card_divergence_round": 3,
+      "route_differences_by_round": [
+        0,
+        48,
+        73,
+        67,
+        59,
+        63,
+        71,
+        49,
+        31,
+        35
+      ],
+      "card_differences_by_round": [
+        0,
+        0,
+        9,
+        16,
+        28,
+        28,
+        34,
+        42,
+        47,
+        38
+      ],
+      "slot_novelty_comparison": {
+        "both_new": 194,
+        "both_duplicate": 878,
+        "only_beta1_new": 68,
+        "only_beta0_new": 60
+      },
+      "lost_receipt_comparison": {
+        "fewer": 17,
+        "equal": 1,
+        "more": 2
+      },
+      "example_selection": "first numeric lost-role id with equal total receipts in both conditions; illustrative, not random sample",
+      "selected_lost_role": "role-99",
+      "role_transition_matrix": [
+        {
+          "m_beta0": 1,
+          "m_beta1": 1,
+          "count": 2
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 2,
+          "count": 5
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 3,
+          "count": 2
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 4,
+          "count": 1
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 2,
+          "count": 10
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 3,
+          "count": 8
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 4,
+          "count": 4
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 5,
+          "count": 1
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 1,
+          "count": 1
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 2,
+          "count": 4
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 3,
+          "count": 21
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 4,
+          "count": 13
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 5,
+          "count": 1
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 1,
+          "count": 3
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 2,
+          "count": 7
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 3,
+          "count": 8
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 4,
+          "count": 14
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 5,
+          "count": 3
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 6,
+          "count": 3
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 2,
+          "count": 1
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 3,
+          "count": 1
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 4,
+          "count": 3
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 5,
+          "count": 3
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 3,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 4,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 6,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "seed": 10,
+      "groups": {
+        "lost": [
+          "role-01",
+          "role-04",
+          "role-07",
+          "role-12",
+          "role-17",
+          "role-19",
+          "role-26",
+          "role-29",
+          "role-32",
+          "role-41",
+          "role-54",
+          "role-61",
+          "role-67",
+          "role-68",
+          "role-75",
+          "role-78",
+          "role-83",
+          "role-85",
+          "role-98",
+          "role-107",
+          "role-110",
+          "role-114",
+          "role-117"
+        ],
+        "gained": [
+          "role-11",
+          "role-16",
+          "role-18",
+          "role-21",
+          "role-22",
+          "role-25",
+          "role-28",
+          "role-31",
+          "role-34",
+          "role-38",
+          "role-49",
+          "role-53",
+          "role-63",
+          "role-65",
+          "role-74",
+          "role-82",
+          "role-87",
+          "role-101",
+          "role-103",
+          "role-105",
+          "role-108",
+          "role-112",
+          "role-115",
+          "role-116"
+        ],
+        "stable_B": [
+          "role-00",
+          "role-05",
+          "role-06",
+          "role-08",
+          "role-23",
+          "role-35",
+          "role-42",
+          "role-45",
+          "role-50",
+          "role-57",
+          "role-70",
+          "role-71",
+          "role-72",
+          "role-73",
+          "role-76",
+          "role-77",
+          "role-81",
+          "role-89",
+          "role-90",
+          "role-96",
+          "role-97",
+          "role-100",
+          "role-102",
+          "role-106",
+          "role-109"
+        ],
+        "stable_A": [
+          "role-02",
+          "role-03",
+          "role-09",
+          "role-10",
+          "role-13",
+          "role-14",
+          "role-15",
+          "role-20",
+          "role-24",
+          "role-27",
+          "role-30",
+          "role-33",
+          "role-36",
+          "role-37",
+          "role-39",
+          "role-40",
+          "role-43",
+          "role-44",
+          "role-46",
+          "role-47",
+          "role-48",
+          "role-51",
+          "role-52",
+          "role-55",
+          "role-56",
+          "role-58",
+          "role-59",
+          "role-60",
+          "role-62",
+          "role-64",
+          "role-66",
+          "role-69",
+          "role-79",
+          "role-80",
+          "role-84",
+          "role-86",
+          "role-88",
+          "role-91",
+          "role-92",
+          "role-93",
+          "role-94",
+          "role-95",
+          "role-99",
+          "role-104",
+          "role-111",
+          "role-113",
+          "role-118",
+          "role-119"
+        ]
+      },
+      "group_counts": {
+        "lost": 23,
+        "gained": 24,
+        "stable_B": 25,
+        "stable_A": 48
+      },
+      "net_B_change": 1,
+      "final_beta0": {
+        "seed": 10,
+        "beta": 0,
+        "t": 10,
+        "B_votes": 48,
+        "A_votes": 72,
+        "unique_P_role_pairs": 400,
+        "new_P_role_pairs": 280,
+        "m1": 2,
+        "m2": 23,
+        "m3": 47,
+        "m4": 31,
+        "m5": 15,
+        "m6": 2,
+        "mean_k": 6.333333333333333,
+        "gini_k": 0.08831140350877192,
+        "received": 1200,
+        "duplicate": 920,
+        "common_messages": 761,
+        "duplicate_P": 159,
+        "receiver_gini": 0.17798611111111112,
+        "max_received": 18,
+        "P_pairs_below_threshold": 189,
+        "P_pairs_above_four": 19
+      },
+      "final_beta1": {
+        "seed": 10,
+        "beta": 1,
+        "t": 10,
+        "B_votes": 49,
+        "A_votes": 71,
+        "unique_P_role_pairs": 376,
+        "new_P_role_pairs": 256,
+        "m1": 14,
+        "m2": 24,
+        "m3": 33,
+        "m4": 32,
+        "m5": 15,
+        "m6": 2,
+        "mean_k": 6.133333333333334,
+        "gini_k": 0.11397192028985507,
+        "received": 1200,
+        "duplicate": 944,
+        "common_messages": 775,
+        "duplicate_P": 169,
+        "receiver_gini": 0.22741666666666666,
+        "max_received": 20,
+        "P_pairs_below_threshold": 161,
+        "P_pairs_above_four": 19
+      },
+      "B_votes_by_round_beta0": [
+        0,
+        0,
+        0,
+        0,
+        4,
+        7,
+        12,
+        20,
+        28,
+        38,
+        48
+      ],
+      "B_votes_by_round_beta1": [
+        0,
+        0,
+        0,
+        0,
+        4,
+        9,
+        14,
+        22,
+        31,
+        42,
+        49
+      ],
+      "first_route_divergence_round": 2,
+      "first_card_divergence_round": 3,
+      "route_differences_by_round": [
+        0,
+        72,
+        74,
+        44,
+        39,
+        48,
+        49,
+        61,
+        57,
+        48
+      ],
+      "card_differences_by_round": [
+        0,
+        0,
+        9,
+        28,
+        27,
+        28,
+        34,
+        38,
+        47,
+        44
+      ],
+      "slot_novelty_comparison": {
+        "both_duplicate": 859,
+        "both_new": 195,
+        "only_beta0_new": 85,
+        "only_beta1_new": 61
+      },
+      "lost_receipt_comparison": {
+        "fewer": 14,
+        "equal": 3,
+        "more": 6
+      },
+      "example_selection": "first numeric lost-role id with equal total receipts in both conditions; illustrative, not random sample",
+      "selected_lost_role": "role-07",
+      "role_transition_matrix": [
+        {
+          "m_beta0": 1,
+          "m_beta1": 1,
+          "count": 1
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 3,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 4,
+          "count": 1
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 1,
+          "count": 7
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 2,
+          "count": 4
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 3,
+          "count": 7
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 4,
+          "count": 4
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 5,
+          "count": 1
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 1,
+          "count": 3
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 2,
+          "count": 16
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 3,
+          "count": 10
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 4,
+          "count": 11
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 5,
+          "count": 6
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 6,
+          "count": 1
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 1,
+          "count": 3
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 2,
+          "count": 4
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 3,
+          "count": 9
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 4,
+          "count": 11
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 5,
+          "count": 4
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 3,
+          "count": 7
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 4,
+          "count": 4
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 5,
+          "count": 4
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 3,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 4,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 6,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "seed": 11,
+      "groups": {
+        "lost": [
+          "role-16",
+          "role-24",
+          "role-29",
+          "role-38",
+          "role-39",
+          "role-43",
+          "role-45",
+          "role-47",
+          "role-50",
+          "role-51",
+          "role-59",
+          "role-60",
+          "role-61",
+          "role-67",
+          "role-74",
+          "role-78",
+          "role-79",
+          "role-86",
+          "role-93",
+          "role-101",
+          "role-104",
+          "role-106",
+          "role-108",
+          "role-109",
+          "role-114",
+          "role-116"
+        ],
+        "gained": [
+          "role-09",
+          "role-17",
+          "role-20",
+          "role-21",
+          "role-23",
+          "role-26",
+          "role-30",
+          "role-32",
+          "role-46",
+          "role-53",
+          "role-57",
+          "role-62",
+          "role-85",
+          "role-87",
+          "role-92",
+          "role-94",
+          "role-96",
+          "role-112"
+        ],
+        "stable_B": [
+          "role-02",
+          "role-03",
+          "role-06",
+          "role-10",
+          "role-19",
+          "role-31",
+          "role-40",
+          "role-44",
+          "role-48",
+          "role-49",
+          "role-56",
+          "role-63",
+          "role-66",
+          "role-68",
+          "role-70",
+          "role-77",
+          "role-80",
+          "role-82",
+          "role-90",
+          "role-97",
+          "role-102",
+          "role-103",
+          "role-105",
+          "role-107"
+        ],
+        "stable_A": [
+          "role-00",
+          "role-01",
+          "role-04",
+          "role-05",
+          "role-07",
+          "role-08",
+          "role-11",
+          "role-12",
+          "role-13",
+          "role-14",
+          "role-15",
+          "role-18",
+          "role-22",
+          "role-25",
+          "role-27",
+          "role-28",
+          "role-33",
+          "role-34",
+          "role-35",
+          "role-36",
+          "role-37",
+          "role-41",
+          "role-42",
+          "role-52",
+          "role-54",
+          "role-55",
+          "role-58",
+          "role-64",
+          "role-65",
+          "role-69",
+          "role-71",
+          "role-72",
+          "role-73",
+          "role-75",
+          "role-76",
+          "role-81",
+          "role-83",
+          "role-84",
+          "role-88",
+          "role-89",
+          "role-91",
+          "role-95",
+          "role-98",
+          "role-99",
+          "role-100",
+          "role-110",
+          "role-111",
+          "role-113",
+          "role-115",
+          "role-117",
+          "role-118",
+          "role-119"
+        ]
+      },
+      "group_counts": {
+        "lost": 26,
+        "gained": 18,
+        "stable_B": 24,
+        "stable_A": 52
+      },
+      "net_B_change": -8,
+      "final_beta0": {
+        "seed": 11,
+        "beta": 0,
+        "t": 10,
+        "B_votes": 50,
+        "A_votes": 70,
+        "unique_P_role_pairs": 398,
+        "new_P_role_pairs": 278,
+        "m1": 3,
+        "m2": 21,
+        "m3": 46,
+        "m4": 36,
+        "m5": 13,
+        "m6": 1,
+        "mean_k": 6.316666666666666,
+        "gini_k": 0.08529023746701847,
+        "received": 1200,
+        "duplicate": 922,
+        "common_messages": 756,
+        "duplicate_P": 166,
+        "receiver_gini": 0.18847222222222224,
+        "max_received": 18,
+        "P_pairs_below_threshold": 183,
+        "P_pairs_above_four": 15
+      },
+      "final_beta1": {
+        "seed": 11,
+        "beta": 1,
+        "t": 10,
+        "B_votes": 42,
+        "A_votes": 78,
+        "unique_P_role_pairs": 378,
+        "new_P_role_pairs": 258,
+        "m1": 8,
+        "m2": 29,
+        "m3": 41,
+        "m4": 26,
+        "m5": 11,
+        "m6": 5,
+        "mean_k": 6.15,
+        "gini_k": 0.10706865401987353,
+        "received": 1200,
+        "duplicate": 942,
+        "common_messages": 770,
+        "duplicate_P": 172,
+        "receiver_gini": 0.20556944444444444,
+        "max_received": 19,
+        "P_pairs_below_threshold": 189,
+        "P_pairs_above_four": 21
+      },
+      "B_votes_by_round_beta0": [
+        0,
+        0,
+        0,
+        1,
+        5,
+        8,
+        13,
+        23,
+        31,
+        41,
+        50
+      ],
+      "B_votes_by_round_beta1": [
+        0,
+        0,
+        0,
+        2,
+        6,
+        10,
+        13,
+        18,
+        23,
+        31,
+        42
+      ],
+      "first_route_divergence_round": 2,
+      "first_card_divergence_round": 3,
+      "route_differences_by_round": [
+        0,
+        16,
+        35,
+        30,
+        37,
+        51,
+        72,
+        46,
+        61,
+        47
+      ],
+      "card_differences_by_round": [
+        0,
+        0,
+        2,
+        6,
+        11,
+        18,
+        26,
+        33,
+        30,
+        37
+      ],
+      "slot_novelty_comparison": {
+        "both_duplicate": 880,
+        "both_new": 216,
+        "only_beta0_new": 62,
+        "only_beta1_new": 42
+      },
+      "lost_receipt_comparison": {
+        "fewer": 14,
+        "equal": 6,
+        "more": 6
+      },
+      "example_selection": "first numeric lost-role id with equal total receipts in both conditions; illustrative, not random sample",
+      "selected_lost_role": "role-16",
+      "role_transition_matrix": [
+        {
+          "m_beta0": 1,
+          "m_beta1": 1,
+          "count": 2
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 3,
+          "count": 1
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 4,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 1,
+          "count": 3
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 2,
+          "count": 10
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 3,
+          "count": 5
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 4,
+          "count": 3
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 1,
+          "count": 3
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 2,
+          "count": 13
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 3,
+          "count": 15
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 4,
+          "count": 10
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 5,
+          "count": 4
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 6,
+          "count": 1
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 2,
+          "count": 4
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 3,
+          "count": 17
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 4,
+          "count": 8
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 5,
+          "count": 4
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 6,
+          "count": 3
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 2,
+          "count": 2
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 3,
+          "count": 3
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 4,
+          "count": 4
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 5,
+          "count": 3
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 6,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 3,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 4,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 6,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "seed": 12,
+      "groups": {
+        "lost": [
+          "role-05",
+          "role-09",
+          "role-17",
+          "role-31",
+          "role-36",
+          "role-46",
+          "role-55",
+          "role-62",
+          "role-69",
+          "role-73",
+          "role-85",
+          "role-87",
+          "role-89",
+          "role-93",
+          "role-95",
+          "role-97",
+          "role-99",
+          "role-108",
+          "role-111"
+        ],
+        "gained": [
+          "role-12",
+          "role-18",
+          "role-19",
+          "role-26",
+          "role-30",
+          "role-32",
+          "role-35",
+          "role-37",
+          "role-39",
+          "role-41",
+          "role-42",
+          "role-51",
+          "role-56",
+          "role-63",
+          "role-65",
+          "role-68",
+          "role-70",
+          "role-79",
+          "role-83",
+          "role-86",
+          "role-88",
+          "role-96",
+          "role-100",
+          "role-101",
+          "role-105",
+          "role-109",
+          "role-114",
+          "role-116"
+        ],
+        "stable_B": [
+          "role-02",
+          "role-06",
+          "role-13",
+          "role-20",
+          "role-25",
+          "role-27",
+          "role-28",
+          "role-38",
+          "role-40",
+          "role-43",
+          "role-44",
+          "role-45",
+          "role-66",
+          "role-75",
+          "role-76",
+          "role-80",
+          "role-81",
+          "role-90",
+          "role-94",
+          "role-98",
+          "role-103",
+          "role-104",
+          "role-106",
+          "role-112",
+          "role-115",
+          "role-118",
+          "role-119"
+        ],
+        "stable_A": [
+          "role-00",
+          "role-01",
+          "role-03",
+          "role-04",
+          "role-07",
+          "role-08",
+          "role-10",
+          "role-11",
+          "role-14",
+          "role-15",
+          "role-16",
+          "role-21",
+          "role-22",
+          "role-23",
+          "role-24",
+          "role-29",
+          "role-33",
+          "role-34",
+          "role-47",
+          "role-48",
+          "role-49",
+          "role-50",
+          "role-52",
+          "role-53",
+          "role-54",
+          "role-57",
+          "role-58",
+          "role-59",
+          "role-60",
+          "role-61",
+          "role-64",
+          "role-67",
+          "role-71",
+          "role-72",
+          "role-74",
+          "role-77",
+          "role-78",
+          "role-82",
+          "role-84",
+          "role-91",
+          "role-92",
+          "role-102",
+          "role-107",
+          "role-110",
+          "role-113",
+          "role-117"
+        ]
+      },
+      "group_counts": {
+        "lost": 19,
+        "gained": 28,
+        "stable_B": 27,
+        "stable_A": 46
+      },
+      "net_B_change": 9,
+      "final_beta0": {
+        "seed": 12,
+        "beta": 0,
+        "t": 10,
+        "B_votes": 46,
+        "A_votes": 74,
+        "unique_P_role_pairs": 380,
+        "new_P_role_pairs": 260,
+        "m1": 6,
+        "m2": 26,
+        "m3": 42,
+        "m4": 34,
+        "m5": 12,
+        "m6": 0,
+        "mean_k": 6.166666666666667,
+        "gini_k": 0.09234234234234234,
+        "received": 1200,
+        "duplicate": 940,
+        "common_messages": 773,
+        "duplicate_P": 167,
+        "receiver_gini": 0.17648611111111112,
+        "max_received": 19,
+        "P_pairs_below_threshold": 184,
+        "P_pairs_above_four": 12
+      },
+      "final_beta1": {
+        "seed": 12,
+        "beta": 1,
+        "t": 10,
+        "B_votes": 55,
+        "A_votes": 65,
+        "unique_P_role_pairs": 384,
+        "new_P_role_pairs": 264,
+        "m1": 14,
+        "m2": 24,
+        "m3": 27,
+        "m4": 36,
+        "m5": 17,
+        "m6": 2,
+        "mean_k": 6.2,
+        "gini_k": 0.11570340501792115,
+        "received": 1200,
+        "duplicate": 936,
+        "common_messages": 771,
+        "duplicate_P": 165,
+        "receiver_gini": 0.200875,
+        "max_received": 21,
+        "P_pairs_below_threshold": 143,
+        "P_pairs_above_four": 21
+      },
+      "B_votes_by_round_beta0": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        7,
+        10,
+        19,
+        29,
+        38,
+        46
+      ],
+      "B_votes_by_round_beta1": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        16,
+        25,
+        35,
+        45,
+        55
+      ],
+      "first_route_divergence_round": 2,
+      "first_card_divergence_round": 3,
+      "route_differences_by_round": [
+        0,
+        36,
+        70,
+        55,
+        55,
+        72,
+        82,
+        95,
+        73,
+        83
+      ],
+      "card_differences_by_round": [
+        0,
+        0,
+        5,
+        15,
+        19,
+        22,
+        34,
+        41,
+        37,
+        45
+      ],
+      "slot_novelty_comparison": {
+        "both_duplicate": 873,
+        "both_new": 197,
+        "only_beta1_new": 67,
+        "only_beta0_new": 63
+      },
+      "lost_receipt_comparison": {
+        "fewer": 17,
+        "equal": 0,
+        "more": 2
+      },
+      "example_selection": "first numeric lost-role id with equal total receipts in both conditions; illustrative, not random sample",
+      "selected_lost_role": null,
+      "role_transition_matrix": [
+        {
+          "m_beta0": 1,
+          "m_beta1": 1,
+          "count": 3
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 2,
+          "count": 2
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 3,
+          "count": 1
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 4,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 1,
+          "count": 5
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 2,
+          "count": 8
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 3,
+          "count": 6
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 4,
+          "count": 2
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 5,
+          "count": 5
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 1,
+          "count": 4
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 2,
+          "count": 7
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 3,
+          "count": 10
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 4,
+          "count": 16
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 5,
+          "count": 4
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 6,
+          "count": 1
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 1,
+          "count": 1
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 2,
+          "count": 5
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 3,
+          "count": 7
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 4,
+          "count": 17
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 5,
+          "count": 4
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 1,
+          "count": 1
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 2,
+          "count": 2
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 3,
+          "count": 3
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 4,
+          "count": 1
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 5,
+          "count": 4
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 6,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 3,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 4,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 6,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "seed": 13,
+      "groups": {
+        "lost": [
+          "role-06",
+          "role-08",
+          "role-11",
+          "role-16",
+          "role-43",
+          "role-45",
+          "role-48",
+          "role-51",
+          "role-57",
+          "role-67",
+          "role-90"
+        ],
+        "gained": [
+          "role-12",
+          "role-21",
+          "role-31",
+          "role-37",
+          "role-50",
+          "role-61",
+          "role-71",
+          "role-78",
+          "role-81",
+          "role-112",
+          "role-116"
+        ],
+        "stable_B": [
+          "role-05",
+          "role-10",
+          "role-13",
+          "role-14",
+          "role-22",
+          "role-23",
+          "role-30",
+          "role-33",
+          "role-40",
+          "role-41",
+          "role-42",
+          "role-52",
+          "role-60",
+          "role-68",
+          "role-69",
+          "role-72",
+          "role-74",
+          "role-75",
+          "role-76",
+          "role-83",
+          "role-84",
+          "role-85",
+          "role-88",
+          "role-89",
+          "role-98",
+          "role-99",
+          "role-100",
+          "role-104",
+          "role-107",
+          "role-109",
+          "role-110",
+          "role-115",
+          "role-117",
+          "role-118"
+        ],
+        "stable_A": [
+          "role-00",
+          "role-01",
+          "role-02",
+          "role-03",
+          "role-04",
+          "role-07",
+          "role-09",
+          "role-15",
+          "role-17",
+          "role-18",
+          "role-19",
+          "role-20",
+          "role-24",
+          "role-25",
+          "role-26",
+          "role-27",
+          "role-28",
+          "role-29",
+          "role-32",
+          "role-34",
+          "role-35",
+          "role-36",
+          "role-38",
+          "role-39",
+          "role-44",
+          "role-46",
+          "role-47",
+          "role-49",
+          "role-53",
+          "role-54",
+          "role-55",
+          "role-56",
+          "role-58",
+          "role-59",
+          "role-62",
+          "role-63",
+          "role-64",
+          "role-65",
+          "role-66",
+          "role-70",
+          "role-73",
+          "role-77",
+          "role-79",
+          "role-80",
+          "role-82",
+          "role-86",
+          "role-87",
+          "role-91",
+          "role-92",
+          "role-93",
+          "role-94",
+          "role-95",
+          "role-96",
+          "role-97",
+          "role-101",
+          "role-102",
+          "role-103",
+          "role-105",
+          "role-106",
+          "role-108",
+          "role-111",
+          "role-113",
+          "role-114",
+          "role-119"
+        ]
+      },
+      "group_counts": {
+        "lost": 11,
+        "gained": 11,
+        "stable_B": 34,
+        "stable_A": 64
+      },
+      "net_B_change": 0,
+      "final_beta0": {
+        "seed": 13,
+        "beta": 0,
+        "t": 10,
+        "B_votes": 45,
+        "A_votes": 75,
+        "unique_P_role_pairs": 392,
+        "new_P_role_pairs": 272,
+        "m1": 5,
+        "m2": 25,
+        "m3": 45,
+        "m4": 26,
+        "m5": 16,
+        "m6": 3,
+        "mean_k": 6.266666666666667,
+        "gini_k": 0.09884751773049645,
+        "received": 1200,
+        "duplicate": 928,
+        "common_messages": 776,
+        "duplicate_P": 152,
+        "receiver_gini": 0.18616666666666667,
+        "max_received": 18,
+        "P_pairs_below_threshold": 190,
+        "P_pairs_above_four": 22
+      },
+      "final_beta1": {
+        "seed": 13,
+        "beta": 1,
+        "t": 10,
+        "B_votes": 45,
+        "A_votes": 75,
+        "unique_P_role_pairs": 392,
+        "new_P_role_pairs": 272,
+        "m1": 11,
+        "m2": 23,
+        "m3": 41,
+        "m4": 19,
+        "m5": 20,
+        "m6": 6,
+        "mean_k": 6.266666666666667,
+        "gini_k": 0.11775265957446808,
+        "received": 1200,
+        "duplicate": 928,
+        "common_messages": 770,
+        "duplicate_P": 158,
+        "receiver_gini": 0.23143055555555556,
+        "max_received": 21,
+        "P_pairs_below_threshold": 180,
+        "P_pairs_above_four": 32
+      },
+      "B_votes_by_round_beta0": [
+        0,
+        0,
+        3,
+        4,
+        7,
+        13,
+        17,
+        26,
+        33,
+        38,
+        45
+      ],
+      "B_votes_by_round_beta1": [
+        0,
+        0,
+        3,
+        5,
+        7,
+        12,
+        18,
+        23,
+        34,
+        41,
+        45
+      ],
+      "first_route_divergence_round": 2,
+      "first_card_divergence_round": 3,
+      "route_differences_by_round": [
+        0,
+        27,
+        27,
+        39,
+        61,
+        62,
+        48,
+        41,
+        39,
+        74
+      ],
+      "card_differences_by_round": [
+        0,
+        0,
+        3,
+        7,
+        11,
+        16,
+        24,
+        31,
+        33,
+        33
+      ],
+      "slot_novelty_comparison": {
+        "both_new": 220,
+        "both_duplicate": 876,
+        "only_beta1_new": 52,
+        "only_beta0_new": 52
+      },
+      "lost_receipt_comparison": {
+        "fewer": 5,
+        "equal": 3,
+        "more": 3
+      },
+      "example_selection": "first numeric lost-role id with equal total receipts in both conditions; illustrative, not random sample",
+      "selected_lost_role": "role-51",
+      "role_transition_matrix": [
+        {
+          "m_beta0": 1,
+          "m_beta1": 1,
+          "count": 3
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 3,
+          "count": 2
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 4,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 1,
+          "count": 2
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 2,
+          "count": 10
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 3,
+          "count": 11
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 4,
+          "count": 2
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 1,
+          "count": 3
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 2,
+          "count": 12
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 3,
+          "count": 21
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 4,
+          "count": 3
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 5,
+          "count": 4
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 6,
+          "count": 2
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 1,
+          "count": 2
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 2,
+          "count": 1
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 3,
+          "count": 6
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 4,
+          "count": 9
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 5,
+          "count": 6
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 6,
+          "count": 2
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 1,
+          "count": 1
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 3,
+          "count": 1
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 4,
+          "count": 4
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 5,
+          "count": 9
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 6,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 3,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 4,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 5,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 6,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "seed": 14,
+      "groups": {
+        "lost": [
+          "role-01",
+          "role-10",
+          "role-26",
+          "role-30",
+          "role-31",
+          "role-35",
+          "role-39",
+          "role-45",
+          "role-56",
+          "role-60",
+          "role-63",
+          "role-65",
+          "role-71",
+          "role-73",
+          "role-78",
+          "role-96",
+          "role-103",
+          "role-106",
+          "role-108",
+          "role-114",
+          "role-117"
+        ],
+        "gained": [
+          "role-02",
+          "role-08",
+          "role-22",
+          "role-24",
+          "role-43",
+          "role-44",
+          "role-48",
+          "role-53",
+          "role-59",
+          "role-62",
+          "role-81",
+          "role-85",
+          "role-90",
+          "role-99",
+          "role-107",
+          "role-110",
+          "role-112",
+          "role-115"
+        ],
+        "stable_B": [
+          "role-03",
+          "role-06",
+          "role-09",
+          "role-12",
+          "role-15",
+          "role-16",
+          "role-18",
+          "role-20",
+          "role-25",
+          "role-28",
+          "role-29",
+          "role-32",
+          "role-33",
+          "role-36",
+          "role-38",
+          "role-47",
+          "role-50",
+          "role-55",
+          "role-57",
+          "role-61",
+          "role-64",
+          "role-68",
+          "role-72",
+          "role-75",
+          "role-76",
+          "role-82",
+          "role-86",
+          "role-98",
+          "role-100",
+          "role-101",
+          "role-102",
+          "role-109",
+          "role-116",
+          "role-118",
+          "role-119"
+        ],
+        "stable_A": [
+          "role-00",
+          "role-04",
+          "role-05",
+          "role-07",
+          "role-11",
+          "role-13",
+          "role-14",
+          "role-17",
+          "role-19",
+          "role-21",
+          "role-23",
+          "role-27",
+          "role-34",
+          "role-37",
+          "role-40",
+          "role-41",
+          "role-42",
+          "role-46",
+          "role-49",
+          "role-51",
+          "role-52",
+          "role-54",
+          "role-58",
+          "role-66",
+          "role-67",
+          "role-69",
+          "role-70",
+          "role-74",
+          "role-77",
+          "role-79",
+          "role-80",
+          "role-83",
+          "role-84",
+          "role-87",
+          "role-88",
+          "role-89",
+          "role-91",
+          "role-92",
+          "role-93",
+          "role-94",
+          "role-95",
+          "role-97",
+          "role-104",
+          "role-105",
+          "role-111",
+          "role-113"
+        ]
+      },
+      "group_counts": {
+        "lost": 21,
+        "gained": 18,
+        "stable_B": 35,
+        "stable_A": 46
+      },
+      "net_B_change": -3,
+      "final_beta0": {
+        "seed": 14,
+        "beta": 0,
+        "t": 10,
+        "B_votes": 56,
+        "A_votes": 64,
+        "unique_P_role_pairs": 417,
+        "new_P_role_pairs": 297,
+        "m1": 2,
+        "m2": 24,
+        "m3": 38,
+        "m4": 32,
+        "m5": 19,
+        "m6": 5,
+        "mean_k": 6.475,
+        "gini_k": 0.09805877305877306,
+        "received": 1200,
+        "duplicate": 903,
+        "common_messages": 722,
+        "duplicate_P": 181,
+        "receiver_gini": 0.16483333333333333,
+        "max_received": 16,
+        "P_pairs_below_threshold": 164,
+        "P_pairs_above_four": 29
+      },
+      "final_beta1": {
+        "seed": 14,
+        "beta": 1,
+        "t": 10,
+        "B_votes": 53,
+        "A_votes": 67,
+        "unique_P_role_pairs": 398,
+        "new_P_role_pairs": 278,
+        "m1": 9,
+        "m2": 23,
+        "m3": 35,
+        "m4": 33,
+        "m5": 14,
+        "m6": 6,
+        "mean_k": 6.316666666666666,
+        "gini_k": 0.11048812664907652,
+        "received": 1200,
+        "duplicate": 922,
+        "common_messages": 731,
+        "duplicate_P": 191,
+        "receiver_gini": 0.1976527777777778,
+        "max_received": 22,
+        "P_pairs_below_threshold": 160,
+        "P_pairs_above_four": 26
+      },
+      "B_votes_by_round_beta0": [
+        0,
+        0,
+        0,
+        1,
+        6,
+        9,
+        18,
+        27,
+        31,
+        43,
+        56
+      ],
+      "B_votes_by_round_beta1": [
+        0,
+        0,
+        0,
+        5,
+        7,
+        12,
+        18,
+        29,
+        37,
+        45,
+        53
+      ],
+      "first_route_divergence_round": 2,
+      "first_card_divergence_round": 3,
+      "route_differences_by_round": [
+        0,
+        50,
+        47,
+        60,
+        82,
+        80,
+        53,
+        32,
+        46,
+        43
+      ],
+      "card_differences_by_round": [
+        0,
+        0,
+        5,
+        10,
+        23,
+        36,
+        30,
+        37,
+        38,
+        44
+      ],
+      "slot_novelty_comparison": {
+        "both_duplicate": 841,
+        "both_new": 216,
+        "only_beta0_new": 81,
+        "only_beta1_new": 62
+      },
+      "lost_receipt_comparison": {
+        "fewer": 13,
+        "equal": 4,
+        "more": 4
+      },
+      "example_selection": "first numeric lost-role id with equal total receipts in both conditions; illustrative, not random sample",
+      "selected_lost_role": "role-35",
+      "role_transition_matrix": [
+        {
+          "m_beta0": 1,
+          "m_beta1": 1,
+          "count": 1
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 3,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 4,
+          "count": 1
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 1,
+          "count": 4
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 2,
+          "count": 9
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 3,
+          "count": 7
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 4,
+          "count": 3
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 5,
+          "count": 1
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 1,
+          "count": 2
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 2,
+          "count": 9
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 3,
+          "count": 14
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 4,
+          "count": 9
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 5,
+          "count": 4
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 1,
+          "count": 1
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 2,
+          "count": 5
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 3,
+          "count": 9
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 4,
+          "count": 9
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 5,
+          "count": 4
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 6,
+          "count": 4
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 1,
+          "count": 1
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 3,
+          "count": 5
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 4,
+          "count": 9
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 5,
+          "count": 3
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 6,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 3,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 4,
+          "count": 2
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 5,
+          "count": 2
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 6,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "seed": 15,
+      "groups": {
+        "lost": [
+          "role-07",
+          "role-08",
+          "role-10",
+          "role-17",
+          "role-21",
+          "role-23",
+          "role-25",
+          "role-30",
+          "role-32",
+          "role-36",
+          "role-39",
+          "role-51",
+          "role-59",
+          "role-70",
+          "role-80",
+          "role-83",
+          "role-92",
+          "role-94",
+          "role-96",
+          "role-105",
+          "role-110",
+          "role-118"
+        ],
+        "gained": [
+          "role-14",
+          "role-19",
+          "role-22",
+          "role-31",
+          "role-40",
+          "role-53",
+          "role-55",
+          "role-60",
+          "role-68",
+          "role-69",
+          "role-73",
+          "role-79",
+          "role-90",
+          "role-100"
+        ],
+        "stable_B": [
+          "role-05",
+          "role-09",
+          "role-11",
+          "role-18",
+          "role-20",
+          "role-26",
+          "role-29",
+          "role-33",
+          "role-37",
+          "role-41",
+          "role-44",
+          "role-45",
+          "role-46",
+          "role-49",
+          "role-57",
+          "role-58",
+          "role-63",
+          "role-64",
+          "role-66",
+          "role-67",
+          "role-77",
+          "role-95",
+          "role-99",
+          "role-101",
+          "role-102",
+          "role-106",
+          "role-107",
+          "role-111",
+          "role-112",
+          "role-115",
+          "role-117"
+        ],
+        "stable_A": [
+          "role-00",
+          "role-01",
+          "role-02",
+          "role-03",
+          "role-04",
+          "role-06",
+          "role-12",
+          "role-13",
+          "role-15",
+          "role-16",
+          "role-24",
+          "role-27",
+          "role-28",
+          "role-34",
+          "role-35",
+          "role-38",
+          "role-42",
+          "role-43",
+          "role-47",
+          "role-48",
+          "role-50",
+          "role-52",
+          "role-54",
+          "role-56",
+          "role-61",
+          "role-62",
+          "role-65",
+          "role-71",
+          "role-72",
+          "role-74",
+          "role-75",
+          "role-76",
+          "role-78",
+          "role-81",
+          "role-82",
+          "role-84",
+          "role-85",
+          "role-86",
+          "role-87",
+          "role-88",
+          "role-89",
+          "role-91",
+          "role-93",
+          "role-97",
+          "role-98",
+          "role-103",
+          "role-104",
+          "role-108",
+          "role-109",
+          "role-113",
+          "role-114",
+          "role-116",
+          "role-119"
+        ]
+      },
+      "group_counts": {
+        "lost": 22,
+        "gained": 14,
+        "stable_B": 31,
+        "stable_A": 53
+      },
+      "net_B_change": -8,
+      "final_beta0": {
+        "seed": 15,
+        "beta": 0,
+        "t": 10,
+        "B_votes": 53,
+        "A_votes": 67,
+        "unique_P_role_pairs": 389,
+        "new_P_role_pairs": 269,
+        "m1": 7,
+        "m2": 26,
+        "m3": 34,
+        "m4": 40,
+        "m5": 10,
+        "m6": 3,
+        "mean_k": 6.241666666666666,
+        "gini_k": 0.0996328437917223,
+        "received": 1200,
+        "duplicate": 931,
+        "common_messages": 777,
+        "duplicate_P": 154,
+        "receiver_gini": 0.17722222222222223,
+        "max_received": 22,
+        "P_pairs_below_threshold": 161,
+        "P_pairs_above_four": 16
+      },
+      "final_beta1": {
+        "seed": 15,
+        "beta": 1,
+        "t": 10,
+        "B_votes": 45,
+        "A_votes": 75,
+        "unique_P_role_pairs": 378,
+        "new_P_role_pairs": 258,
+        "m1": 13,
+        "m2": 25,
+        "m3": 37,
+        "m4": 24,
+        "m5": 18,
+        "m6": 3,
+        "mean_k": 6.15,
+        "gini_k": 0.11644083107497742,
+        "received": 1200,
+        "duplicate": 942,
+        "common_messages": 784,
+        "duplicate_P": 158,
+        "receiver_gini": 0.21675,
+        "max_received": 20,
+        "P_pairs_below_threshold": 174,
+        "P_pairs_above_four": 24
+      },
+      "B_votes_by_round_beta0": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        5,
+        12,
+        22,
+        28,
+        35,
+        53
+      ],
+      "B_votes_by_round_beta1": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        7,
+        16,
+        17,
+        29,
+        35,
+        45
+      ],
+      "first_route_divergence_round": 2,
+      "first_card_divergence_round": 3,
+      "route_differences_by_round": [
+        0,
+        14,
+        19,
+        39,
+        45,
+        56,
+        48,
+        42,
+        44,
+        51
+      ],
+      "card_differences_by_round": [
+        0,
+        0,
+        2,
+        5,
+        8,
+        13,
+        19,
+        27,
+        33,
+        35
+      ],
+      "slot_novelty_comparison": {
+        "both_duplicate": 888,
+        "both_new": 215,
+        "only_beta0_new": 54,
+        "only_beta1_new": 43
+      },
+      "lost_receipt_comparison": {
+        "fewer": 16,
+        "equal": 4,
+        "more": 2
+      },
+      "example_selection": "first numeric lost-role id with equal total receipts in both conditions; illustrative, not random sample",
+      "selected_lost_role": "role-08",
+      "role_transition_matrix": [
+        {
+          "m_beta0": 1,
+          "m_beta1": 1,
+          "count": 4
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 2,
+          "count": 3
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 3,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 4,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 1,
+          "count": 6
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 2,
+          "count": 10
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 3,
+          "count": 7
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 4,
+          "count": 2
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 5,
+          "count": 1
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 1,
+          "count": 2
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 2,
+          "count": 6
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 3,
+          "count": 15
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 4,
+          "count": 7
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 5,
+          "count": 4
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 2,
+          "count": 6
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 3,
+          "count": 12
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 4,
+          "count": 13
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 5,
+          "count": 9
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 1,
+          "count": 1
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 3,
+          "count": 2
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 4,
+          "count": 2
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 5,
+          "count": 3
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 6,
+          "count": 2
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 3,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 4,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 5,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 6,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "seed": 16,
+      "groups": {
+        "lost": [
+          "role-01",
+          "role-05",
+          "role-17",
+          "role-26",
+          "role-48",
+          "role-54",
+          "role-58",
+          "role-59",
+          "role-64",
+          "role-67",
+          "role-73",
+          "role-77",
+          "role-82",
+          "role-88",
+          "role-99",
+          "role-104",
+          "role-115"
+        ],
+        "gained": [
+          "role-00",
+          "role-02",
+          "role-13",
+          "role-23",
+          "role-24",
+          "role-27",
+          "role-69",
+          "role-72",
+          "role-78",
+          "role-81",
+          "role-84",
+          "role-89",
+          "role-93",
+          "role-95",
+          "role-103",
+          "role-107"
+        ],
+        "stable_B": [
+          "role-03",
+          "role-07",
+          "role-09",
+          "role-10",
+          "role-16",
+          "role-22",
+          "role-25",
+          "role-28",
+          "role-32",
+          "role-33",
+          "role-37",
+          "role-41",
+          "role-42",
+          "role-49",
+          "role-50",
+          "role-51",
+          "role-63",
+          "role-65",
+          "role-68",
+          "role-70",
+          "role-71",
+          "role-83",
+          "role-86",
+          "role-92",
+          "role-98",
+          "role-100",
+          "role-102",
+          "role-106",
+          "role-112",
+          "role-113",
+          "role-114",
+          "role-117"
+        ],
+        "stable_A": [
+          "role-04",
+          "role-06",
+          "role-08",
+          "role-11",
+          "role-12",
+          "role-14",
+          "role-15",
+          "role-18",
+          "role-19",
+          "role-20",
+          "role-21",
+          "role-29",
+          "role-30",
+          "role-31",
+          "role-34",
+          "role-35",
+          "role-36",
+          "role-38",
+          "role-39",
+          "role-40",
+          "role-43",
+          "role-44",
+          "role-45",
+          "role-46",
+          "role-47",
+          "role-52",
+          "role-53",
+          "role-55",
+          "role-56",
+          "role-57",
+          "role-60",
+          "role-61",
+          "role-62",
+          "role-66",
+          "role-74",
+          "role-75",
+          "role-76",
+          "role-79",
+          "role-80",
+          "role-85",
+          "role-87",
+          "role-90",
+          "role-91",
+          "role-94",
+          "role-96",
+          "role-97",
+          "role-101",
+          "role-105",
+          "role-108",
+          "role-109",
+          "role-110",
+          "role-111",
+          "role-116",
+          "role-118",
+          "role-119"
+        ]
+      },
+      "group_counts": {
+        "lost": 17,
+        "gained": 16,
+        "stable_B": 32,
+        "stable_A": 55
+      },
+      "net_B_change": -1,
+      "final_beta0": {
+        "seed": 16,
+        "beta": 0,
+        "t": 10,
+        "B_votes": 49,
+        "A_votes": 71,
+        "unique_P_role_pairs": 391,
+        "new_P_role_pairs": 271,
+        "m1": 5,
+        "m2": 24,
+        "m3": 42,
+        "m4": 34,
+        "m5": 14,
+        "m6": 1,
+        "mean_k": 6.258333333333334,
+        "gini_k": 0.09306480248557479,
+        "received": 1200,
+        "duplicate": 929,
+        "common_messages": 766,
+        "duplicate_P": 163,
+        "receiver_gini": 0.1488611111111111,
+        "max_received": 19,
+        "P_pairs_below_threshold": 179,
+        "P_pairs_above_four": 16
+      },
+      "final_beta1": {
+        "seed": 16,
+        "beta": 1,
+        "t": 10,
+        "B_votes": 48,
+        "A_votes": 72,
+        "unique_P_role_pairs": 383,
+        "new_P_role_pairs": 263,
+        "m1": 8,
+        "m2": 31,
+        "m3": 33,
+        "m4": 28,
+        "m5": 18,
+        "m6": 2,
+        "mean_k": 6.191666666666666,
+        "gini_k": 0.10932032301480485,
+        "received": 1200,
+        "duplicate": 937,
+        "common_messages": 771,
+        "duplicate_P": 166,
+        "receiver_gini": 0.19344444444444445,
+        "max_received": 20,
+        "P_pairs_below_threshold": 169,
+        "P_pairs_above_four": 22
+      },
+      "B_votes_by_round_beta0": [
+        0,
+        0,
+        0,
+        2,
+        5,
+        10,
+        13,
+        22,
+        26,
+        38,
+        49
+      ],
+      "B_votes_by_round_beta1": [
+        0,
+        0,
+        0,
+        2,
+        7,
+        14,
+        16,
+        27,
+        31,
+        39,
+        48
+      ],
+      "first_route_divergence_round": 2,
+      "first_card_divergence_round": 3,
+      "route_differences_by_round": [
+        0,
+        36,
+        28,
+        47,
+        41,
+        60,
+        39,
+        40,
+        52,
+        43
+      ],
+      "card_differences_by_round": [
+        0,
+        0,
+        2,
+        6,
+        16,
+        18,
+        26,
+        28,
+        30,
+        33
+      ],
+      "slot_novelty_comparison": {
+        "both_duplicate": 884,
+        "both_new": 218,
+        "only_beta0_new": 53,
+        "only_beta1_new": 45
+      },
+      "lost_receipt_comparison": {
+        "fewer": 12,
+        "equal": 2,
+        "more": 3
+      },
+      "example_selection": "first numeric lost-role id with equal total receipts in both conditions; illustrative, not random sample",
+      "selected_lost_role": "role-82",
+      "role_transition_matrix": [
+        {
+          "m_beta0": 1,
+          "m_beta1": 1,
+          "count": 1
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 2,
+          "count": 3
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 3,
+          "count": 1
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 4,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 1,
+          "count": 3
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 2,
+          "count": 12
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 3,
+          "count": 4
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 4,
+          "count": 4
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 5,
+          "count": 1
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 1,
+          "count": 2
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 2,
+          "count": 13
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 3,
+          "count": 16
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 4,
+          "count": 7
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 5,
+          "count": 4
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 1,
+          "count": 2
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 2,
+          "count": 1
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 3,
+          "count": 8
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 4,
+          "count": 11
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 5,
+          "count": 11
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 6,
+          "count": 1
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 2,
+          "count": 2
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 3,
+          "count": 4
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 4,
+          "count": 5
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 5,
+          "count": 2
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 6,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 3,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 4,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 6,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "groups": {
+        "lost": [
+          "role-06",
+          "role-10",
+          "role-13",
+          "role-14",
+          "role-18",
+          "role-23",
+          "role-25",
+          "role-33",
+          "role-35",
+          "role-40",
+          "role-44",
+          "role-45",
+          "role-56",
+          "role-76",
+          "role-83",
+          "role-87",
+          "role-99",
+          "role-101",
+          "role-104",
+          "role-108",
+          "role-112"
+        ],
+        "gained": [
+          "role-05",
+          "role-12",
+          "role-21",
+          "role-29",
+          "role-38",
+          "role-50",
+          "role-58",
+          "role-70",
+          "role-85",
+          "role-91",
+          "role-94",
+          "role-98",
+          "role-106"
+        ],
+        "stable_B": [
+          "role-01",
+          "role-20",
+          "role-26",
+          "role-27",
+          "role-28",
+          "role-30",
+          "role-31",
+          "role-32",
+          "role-37",
+          "role-39",
+          "role-41",
+          "role-42",
+          "role-43",
+          "role-46",
+          "role-49",
+          "role-52",
+          "role-57",
+          "role-59",
+          "role-61",
+          "role-62",
+          "role-63",
+          "role-65",
+          "role-68",
+          "role-71",
+          "role-72",
+          "role-73",
+          "role-75",
+          "role-78",
+          "role-81",
+          "role-86",
+          "role-88",
+          "role-92",
+          "role-96",
+          "role-107",
+          "role-109",
+          "role-114",
+          "role-117"
+        ],
+        "stable_A": [
+          "role-00",
+          "role-02",
+          "role-03",
+          "role-04",
+          "role-07",
+          "role-08",
+          "role-09",
+          "role-11",
+          "role-15",
+          "role-16",
+          "role-17",
+          "role-19",
+          "role-22",
+          "role-24",
+          "role-34",
+          "role-36",
+          "role-47",
+          "role-48",
+          "role-51",
+          "role-53",
+          "role-54",
+          "role-55",
+          "role-60",
+          "role-64",
+          "role-66",
+          "role-67",
+          "role-69",
+          "role-74",
+          "role-77",
+          "role-79",
+          "role-80",
+          "role-82",
+          "role-84",
+          "role-89",
+          "role-90",
+          "role-93",
+          "role-95",
+          "role-97",
+          "role-100",
+          "role-102",
+          "role-103",
+          "role-105",
+          "role-110",
+          "role-111",
+          "role-113",
+          "role-115",
+          "role-116",
+          "role-118",
+          "role-119"
+        ]
+      },
+      "group_counts": {
+        "lost": 21,
+        "gained": 13,
+        "stable_B": 37,
+        "stable_A": 49
+      },
+      "net_B_change": -8,
+      "final_beta0": {
+        "seed": 17,
+        "beta": 0,
+        "t": 10,
+        "B_votes": 58,
+        "A_votes": 62,
+        "unique_P_role_pairs": 411,
+        "new_P_role_pairs": 291,
+        "m1": 4,
+        "m2": 23,
+        "m3": 35,
+        "m4": 36,
+        "m5": 20,
+        "m6": 2,
+        "mean_k": 6.425,
+        "gini_k": 0.09687635105923044,
+        "received": 1200,
+        "duplicate": 909,
+        "common_messages": 727,
+        "duplicate_P": 182,
+        "receiver_gini": 0.16904166666666667,
+        "max_received": 18,
+        "P_pairs_below_threshold": 155,
+        "P_pairs_above_four": 24
+      },
+      "final_beta1": {
+        "seed": 17,
+        "beta": 1,
+        "t": 10,
+        "B_votes": 50,
+        "A_votes": 70,
+        "unique_P_role_pairs": 396,
+        "new_P_role_pairs": 276,
+        "m1": 8,
+        "m2": 23,
+        "m3": 39,
+        "m4": 30,
+        "m5": 15,
+        "m6": 5,
+        "mean_k": 6.3,
+        "gini_k": 0.10725308641975309,
+        "received": 1200,
+        "duplicate": 924,
+        "common_messages": 730,
+        "duplicate_P": 194,
+        "receiver_gini": 0.20344444444444446,
+        "max_received": 20,
+        "P_pairs_below_threshold": 171,
+        "P_pairs_above_four": 25
+      },
+      "B_votes_by_round_beta0": [
+        0,
+        0,
+        0,
+        2,
+        4,
+        6,
+        12,
+        20,
+        30,
+        43,
+        58
+      ],
+      "B_votes_by_round_beta1": [
+        0,
+        0,
+        1,
+        2,
+        8,
+        10,
+        17,
+        23,
+        28,
+        39,
+        50
+      ],
+      "first_route_divergence_round": 2,
+      "first_card_divergence_round": 3,
+      "route_differences_by_round": [
+        0,
+        20,
+        36,
+        45,
+        51,
+        46,
+        51,
+        48,
+        46,
+        75
+      ],
+      "card_differences_by_round": [
+        0,
+        0,
+        2,
+        9,
+        19,
+        16,
+        19,
+        31,
+        33,
+        43
+      ],
+      "slot_novelty_comparison": {
+        "both_duplicate": 856,
+        "both_new": 223,
+        "only_beta0_new": 68,
+        "only_beta1_new": 53
+      },
+      "lost_receipt_comparison": {
+        "fewer": 18,
+        "equal": 1,
+        "more": 2
+      },
+      "example_selection": "first numeric lost-role id with equal total receipts in both conditions; illustrative, not random sample",
+      "selected_lost_role": "role-40",
+      "role_transition_matrix": [
+        {
+          "m_beta0": 1,
+          "m_beta1": 1,
+          "count": 2
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 2,
+          "count": 2
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 3,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 4,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 1,
+          "count": 4
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 2,
+          "count": 8
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 3,
+          "count": 9
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 4,
+          "count": 2
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 1,
+          "count": 2
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 2,
+          "count": 8
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 3,
+          "count": 14
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 4,
+          "count": 9
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 5,
+          "count": 1
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 6,
+          "count": 1
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 2,
+          "count": 4
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 3,
+          "count": 13
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 4,
+          "count": 12
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 5,
+          "count": 6
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 6,
+          "count": 1
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 2,
+          "count": 1
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 3,
+          "count": 3
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 4,
+          "count": 7
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 5,
+          "count": 7
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 6,
+          "count": 2
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 3,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 4,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 5,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 6,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "seed": 18,
+      "groups": {
+        "lost": [
+          "role-01",
+          "role-04",
+          "role-08",
+          "role-14",
+          "role-17",
+          "role-28",
+          "role-32",
+          "role-50",
+          "role-56",
+          "role-70",
+          "role-73",
+          "role-79",
+          "role-86",
+          "role-90",
+          "role-105",
+          "role-114",
+          "role-117",
+          "role-119"
+        ],
+        "gained": [
+          "role-00",
+          "role-46",
+          "role-58",
+          "role-60",
+          "role-68",
+          "role-69",
+          "role-71",
+          "role-74",
+          "role-75",
+          "role-77",
+          "role-87"
+        ],
+        "stable_B": [
+          "role-03",
+          "role-05",
+          "role-07",
+          "role-15",
+          "role-19",
+          "role-23",
+          "role-26",
+          "role-27",
+          "role-33",
+          "role-34",
+          "role-38",
+          "role-40",
+          "role-42",
+          "role-45",
+          "role-48",
+          "role-49",
+          "role-51",
+          "role-55",
+          "role-64",
+          "role-65",
+          "role-66",
+          "role-78",
+          "role-81",
+          "role-82",
+          "role-91",
+          "role-99",
+          "role-100",
+          "role-102",
+          "role-104",
+          "role-106",
+          "role-111",
+          "role-113",
+          "role-116"
+        ],
+        "stable_A": [
+          "role-02",
+          "role-06",
+          "role-09",
+          "role-10",
+          "role-11",
+          "role-12",
+          "role-13",
+          "role-16",
+          "role-18",
+          "role-20",
+          "role-21",
+          "role-22",
+          "role-24",
+          "role-25",
+          "role-29",
+          "role-30",
+          "role-31",
+          "role-35",
+          "role-36",
+          "role-37",
+          "role-39",
+          "role-41",
+          "role-43",
+          "role-44",
+          "role-47",
+          "role-52",
+          "role-53",
+          "role-54",
+          "role-57",
+          "role-59",
+          "role-61",
+          "role-62",
+          "role-63",
+          "role-67",
+          "role-72",
+          "role-76",
+          "role-80",
+          "role-83",
+          "role-84",
+          "role-85",
+          "role-88",
+          "role-89",
+          "role-92",
+          "role-93",
+          "role-94",
+          "role-95",
+          "role-96",
+          "role-97",
+          "role-98",
+          "role-101",
+          "role-103",
+          "role-107",
+          "role-108",
+          "role-109",
+          "role-110",
+          "role-112",
+          "role-115",
+          "role-118"
+        ]
+      },
+      "group_counts": {
+        "lost": 18,
+        "gained": 11,
+        "stable_B": 33,
+        "stable_A": 58
+      },
+      "net_B_change": -7,
+      "final_beta0": {
+        "seed": 18,
+        "beta": 0,
+        "t": 10,
+        "B_votes": 51,
+        "A_votes": 69,
+        "unique_P_role_pairs": 398,
+        "new_P_role_pairs": 278,
+        "m1": 4,
+        "m2": 30,
+        "m3": 35,
+        "m4": 30,
+        "m5": 17,
+        "m6": 4,
+        "mean_k": 6.316666666666666,
+        "gini_k": 0.10389182058047493,
+        "received": 1200,
+        "duplicate": 922,
+        "common_messages": 762,
+        "duplicate_P": 160,
+        "receiver_gini": 0.18941666666666668,
+        "max_received": 21,
+        "P_pairs_below_threshold": 169,
+        "P_pairs_above_four": 25
+      },
+      "final_beta1": {
+        "seed": 18,
+        "beta": 1,
+        "t": 10,
+        "B_votes": 44,
+        "A_votes": 76,
+        "unique_P_role_pairs": 378,
+        "new_P_role_pairs": 258,
+        "m1": 9,
+        "m2": 37,
+        "m3": 30,
+        "m4": 24,
+        "m5": 11,
+        "m6": 9,
+        "mean_k": 6.15,
+        "gini_k": 0.12134146341463414,
+        "received": 1200,
+        "duplicate": 942,
+        "common_messages": 767,
+        "duplicate_P": 175,
+        "receiver_gini": 0.22433333333333333,
+        "max_received": 23,
+        "P_pairs_below_threshold": 173,
+        "P_pairs_above_four": 29
+      },
+      "B_votes_by_round_beta0": [
+        0,
+        0,
+        0,
+        1,
+        6,
+        10,
+        16,
+        22,
+        31,
+        44,
+        51
+      ],
+      "B_votes_by_round_beta1": [
+        0,
+        0,
+        0,
+        1,
+        6,
+        12,
+        21,
+        26,
+        33,
+        38,
+        44
+      ],
+      "first_route_divergence_round": 2,
+      "first_card_divergence_round": 3,
+      "route_differences_by_round": [
+        0,
+        20,
+        37,
+        27,
+        33,
+        33,
+        42,
+        29,
+        31,
+        44
+      ],
+      "card_differences_by_round": [
+        0,
+        0,
+        4,
+        7,
+        14,
+        28,
+        35,
+        26,
+        37,
+        35
+      ],
+      "slot_novelty_comparison": {
+        "both_duplicate": 871,
+        "both_new": 207,
+        "only_beta0_new": 71,
+        "only_beta1_new": 51
+      },
+      "lost_receipt_comparison": {
+        "fewer": 13,
+        "equal": 3,
+        "more": 2
+      },
+      "example_selection": "first numeric lost-role id with equal total receipts in both conditions; illustrative, not random sample",
+      "selected_lost_role": "role-08",
+      "role_transition_matrix": [
+        {
+          "m_beta0": 1,
+          "m_beta1": 1,
+          "count": 2
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 2,
+          "count": 1
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 3,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 4,
+          "count": 1
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 1,
+          "count": 5
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 2,
+          "count": 13
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 3,
+          "count": 9
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 4,
+          "count": 1
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 5,
+          "count": 2
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 1,
+          "count": 1
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 2,
+          "count": 14
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 3,
+          "count": 13
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 4,
+          "count": 7
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 1,
+          "count": 1
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 2,
+          "count": 7
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 3,
+          "count": 5
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 4,
+          "count": 10
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 5,
+          "count": 5
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 6,
+          "count": 2
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 2,
+          "count": 2
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 3,
+          "count": 3
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 4,
+          "count": 5
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 5,
+          "count": 3
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 6,
+          "count": 4
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 3,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 4,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 5,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 6,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "seed": 19,
+      "groups": {
+        "lost": [
+          "role-04",
+          "role-12",
+          "role-21",
+          "role-28",
+          "role-43",
+          "role-45",
+          "role-52",
+          "role-54",
+          "role-57",
+          "role-62",
+          "role-65",
+          "role-70",
+          "role-71",
+          "role-75",
+          "role-76",
+          "role-81",
+          "role-82",
+          "role-84",
+          "role-95",
+          "role-99",
+          "role-102",
+          "role-110",
+          "role-115"
+        ],
+        "gained": [
+          "role-02",
+          "role-13",
+          "role-14",
+          "role-25",
+          "role-26",
+          "role-37",
+          "role-42",
+          "role-44",
+          "role-51",
+          "role-55",
+          "role-58",
+          "role-60",
+          "role-64",
+          "role-73",
+          "role-101",
+          "role-104",
+          "role-109",
+          "role-114"
+        ],
+        "stable_B": [
+          "role-01",
+          "role-03",
+          "role-06",
+          "role-07",
+          "role-10",
+          "role-15",
+          "role-17",
+          "role-18",
+          "role-20",
+          "role-22",
+          "role-24",
+          "role-27",
+          "role-29",
+          "role-31",
+          "role-34",
+          "role-35",
+          "role-38",
+          "role-39",
+          "role-40",
+          "role-41",
+          "role-46",
+          "role-47",
+          "role-50",
+          "role-56",
+          "role-59",
+          "role-67",
+          "role-69",
+          "role-72",
+          "role-74",
+          "role-80",
+          "role-85",
+          "role-86",
+          "role-93",
+          "role-94",
+          "role-98",
+          "role-107",
+          "role-112",
+          "role-113",
+          "role-116",
+          "role-117"
+        ],
+        "stable_A": [
+          "role-00",
+          "role-05",
+          "role-08",
+          "role-09",
+          "role-11",
+          "role-16",
+          "role-19",
+          "role-23",
+          "role-30",
+          "role-32",
+          "role-33",
+          "role-36",
+          "role-48",
+          "role-49",
+          "role-53",
+          "role-61",
+          "role-63",
+          "role-66",
+          "role-68",
+          "role-77",
+          "role-78",
+          "role-79",
+          "role-83",
+          "role-87",
+          "role-88",
+          "role-89",
+          "role-90",
+          "role-91",
+          "role-92",
+          "role-96",
+          "role-97",
+          "role-100",
+          "role-103",
+          "role-105",
+          "role-106",
+          "role-108",
+          "role-111",
+          "role-118",
+          "role-119"
+        ]
+      },
+      "group_counts": {
+        "lost": 23,
+        "gained": 18,
+        "stable_B": 40,
+        "stable_A": 39
+      },
+      "net_B_change": -5,
+      "final_beta0": {
+        "seed": 19,
+        "beta": 0,
+        "t": 10,
+        "B_votes": 63,
+        "A_votes": 57,
+        "unique_P_role_pairs": 426,
+        "new_P_role_pairs": 306,
+        "m1": 4,
+        "m2": 14,
+        "m3": 39,
+        "m4": 41,
+        "m5": 19,
+        "m6": 3,
+        "mean_k": 6.55,
+        "gini_k": 0.0890373197625106,
+        "received": 1200,
+        "duplicate": 894,
+        "common_messages": 714,
+        "duplicate_P": 180,
+        "receiver_gini": 0.16409722222222223,
+        "max_received": 17,
+        "P_pairs_below_threshold": 149,
+        "P_pairs_above_four": 25
+      },
+      "final_beta1": {
+        "seed": 19,
+        "beta": 1,
+        "t": 10,
+        "B_votes": 58,
+        "A_votes": 62,
+        "unique_P_role_pairs": 411,
+        "new_P_role_pairs": 291,
+        "m1": 4,
+        "m2": 26,
+        "m3": 32,
+        "m4": 37,
+        "m5": 15,
+        "m6": 6,
+        "mean_k": 6.425,
+        "gini_k": 0.10292909641158668,
+        "received": 1200,
+        "duplicate": 909,
+        "common_messages": 717,
+        "duplicate_P": 192,
+        "receiver_gini": 0.19619444444444445,
+        "max_received": 21,
+        "P_pairs_below_threshold": 152,
+        "P_pairs_above_four": 27
+      },
+      "B_votes_by_round_beta0": [
+        0,
+        0,
+        1,
+        6,
+        8,
+        12,
+        18,
+        27,
+        38,
+        51,
+        63
+      ],
+      "B_votes_by_round_beta1": [
+        0,
+        0,
+        0,
+        6,
+        11,
+        14,
+        18,
+        27,
+        37,
+        48,
+        58
+      ],
+      "first_route_divergence_round": 2,
+      "first_card_divergence_round": 3,
+      "route_differences_by_round": [
+        0,
+        42,
+        63,
+        64,
+        64,
+        52,
+        76,
+        84,
+        79,
+        71
+      ],
+      "card_differences_by_round": [
+        0,
+        0,
+        11,
+        21,
+        22,
+        26,
+        38,
+        40,
+        37,
+        39
+      ],
+      "slot_novelty_comparison": {
+        "both_new": 232,
+        "both_duplicate": 835,
+        "only_beta1_new": 59,
+        "only_beta0_new": 74
+      },
+      "lost_receipt_comparison": {
+        "fewer": 17,
+        "equal": 5,
+        "more": 1
+      },
+      "example_selection": "first numeric lost-role id with equal total receipts in both conditions; illustrative, not random sample",
+      "selected_lost_role": "role-12",
+      "role_transition_matrix": [
+        {
+          "m_beta0": 1,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 2,
+          "count": 2
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 3,
+          "count": 2
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 4,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 1,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 1,
+          "count": 2
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 2,
+          "count": 6
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 3,
+          "count": 2
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 4,
+          "count": 4
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 5,
+          "count": 0
+        },
+        {
+          "m_beta0": 2,
+          "m_beta1": 6,
+          "count": 0
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 1,
+          "count": 2
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 2,
+          "count": 10
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 3,
+          "count": 13
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 4,
+          "count": 8
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 5,
+          "count": 4
+        },
+        {
+          "m_beta0": 3,
+          "m_beta1": 6,
+          "count": 2
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 2,
+          "count": 6
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 3,
+          "count": 10
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 4,
+          "count": 17
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 5,
+          "count": 6
+        },
+        {
+          "m_beta0": 4,
+          "m_beta1": 6,
+          "count": 2
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 2,
+          "count": 2
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 3,
+          "count": 4
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 4,
+          "count": 7
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 5,
+          "count": 4
+        },
+        {
+          "m_beta0": 5,
+          "m_beta1": 6,
+          "count": 2
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 1,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 2,
+          "count": 0
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 3,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 4,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 5,
+          "count": 1
+        },
+        {
+          "m_beta0": 6,
+          "m_beta1": 6,
+          "count": 0
+        }
+      ]
+    }
+  ],
+  "witness_limit": "A first-arrival path is an observed witness rooted at a synthetic initial holder, not a unique necessary causal path. Same sender/round across conditions is a shared random slot, not identical content or a localized intervention.",
+  "interpretation_limit": "K and B only accumulate within each trace. Lost/gained votes compare conditions, not actual within-run forgetting or B-to-A reversals. beta changes routing and later card pools jointly; no isolated mediation experiment was run.",
+  "detail_artifact": {
+    "path": "diagnosis.json.gz",
+    "gzip_sha256": "697d66a7020198c40ffa81ac1bab2e538ebc5c06a4a1e7d7f035e65d431db21d",
+    "raw_json_sha256": "b26ebdd893a61c3358994247fa02243a4798a5d22b2865161172444bd66f5a4c"
+  },
+  "role_rows": 2400,
+  "role_round_rows": 26400,
+  "paired_message_slots": 24000,
+  "witness_roles": 783
+}

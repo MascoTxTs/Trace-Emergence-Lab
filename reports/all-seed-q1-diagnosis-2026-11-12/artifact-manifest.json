@@ -1,0 +1,78 @@
+{
+  "artifacts": {
+    "assess_all_seed_diagnosis.py": {
+      "bytes": 6408,
+      "sha256": "4dd6ec4c21ff4f617e31fc35e3e3ec7acfdd4f3cb098be1c5db05a5537676166"
+    },
+    "diagnose_all_q1_seeds.py": {
+      "bytes": 16302,
+      "sha256": "1be766767b8452d9d9061b59383084c6544a1fa746f712d84875026a68b41824"
+    },
+    "diagnosis.json.gz": {
+      "bytes": 188886,
+      "sha256": "697d66a7020198c40ffa81ac1bab2e538ebc5c06a4a1e7d7f035e65d431db21d",
+      "raw_bytes": 4037613,
+      "raw_sha256": "b26ebdd893a61c3358994247fa02243a4798a5d22b2865161172444bd66f5a4c",
+      "gzip_mtime": 0
+    },
+    "execution-record.json": {
+      "bytes": 1892,
+      "sha256": "be1c1d1bb188f2773ddd4f6b703d53b5a8b6d06844c1989c019fc1ddffc09327"
+    },
+    "independent-check.json": {
+      "bytes": 719,
+      "sha256": "290ba730a94a7ed4d2d51e8781f8af40fcd698843775394b553edd11c792a370"
+    },
+    "message-slot-comparison.csv.gz": {
+      "bytes": 531048,
+      "sha256": "5f952b2b2a94e8a21641af6f1542755544cd9f297ae0912be3b477a5a0b6e8a7",
+      "raw_bytes": 3278374,
+      "raw_sha256": "92ce37bb85b047c094ae3c189d557db3548b448ee7fecdfc7cde362d2340b239",
+      "gzip_mtime": 0
+    },
+    "pre-document-tracked-hashes.json": {
+      "bytes": 74775,
+      "sha256": "17ac4da4595f1310a9037eb4ec326a3fcb790efd7d94e477388565c05268a02f"
+    },
+    "preservation-check.json": {
+      "bytes": 474,
+      "sha256": "4f5bf30915c6d3d321e46a242ce74a41db4a4f433ae7fd5131d3b1902e3d5c0b"
+    },
+    "README.md": {
+      "bytes": 2776,
+      "sha256": "637b700a99d5f3ab687d6fdd4ba4b114e57fe5e5f56ca1eedce1abb33148d8c8"
+    },
+    "representativeness.json": {
+      "bytes": 39806,
+      "sha256": "c8ab0eca166768855cad7f30e0086dd89ab668555bac49d10d0a9a48045d471f"
+    },
+    "role-comparison.csv": {
+      "bytes": 229082,
+      "sha256": "c3192933007246d2e5222402441f50b157ba9eb07861dc8b14af02715bf88343"
+    },
+    "role-rounds.csv.gz": {
+      "bytes": 129629,
+      "sha256": "cf06e3264f346d644244b0365247f63a6ee90c37de3408e609fe0917e0c7f78a",
+      "raw_bytes": 1147723,
+      "raw_sha256": "2ad59cb83e8bd67ad861936df09387f5d312e6404cb1f950b9948390941b0a8f",
+      "gzip_mtime": 0
+    },
+    "round-summary.csv": {
+      "bytes": 48234,
+      "sha256": "2314a26fd0669a680b3f5798dca3c4d567ded6817fba51c0a16208b8aece9129"
+    },
+    "seed-comparison.csv": {
+      "bytes": 2333,
+      "sha256": "e19174026a851bb5d882246a42fe93f44ec1c6b3fe207fdec71f78d831d414ce"
+    },
+    "summary.json": {
+      "bytes": 190914,
+      "sha256": "40cd8a62eab885c579da7ea30d4c69d05de29551d65aae8e19c5d94c3751ba01"
+    },
+    "verify_all_seed_diagnosis.py": {
+      "bytes": 8369,
+      "sha256": "c23359bf4d5da6b79967dbc7a8c7299b8f414285afc6e77937ad016523cd40a4"
+    }
+  },
+  "note": "Manifest excludes itself and publication check; gzip and uncompressed byte hashes both retained."
+}

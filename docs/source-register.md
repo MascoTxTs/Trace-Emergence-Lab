@@ -1,5 +1,9 @@
 # 资料来源与使用边界
 
+## 2026-11-12：全20個既有q1種子的只讀分析
+
+我引用相同q敏感性復驗results索引中的40份q1 trace，原JSON／gzip hash與凍結配置逐一核對。新增 [整批摘要與輸入hash](../reports/all-seed-q1-diagnosis-2026-11-12/summary.json)、[原2／其他18／全20描述](../reports/all-seed-q1-diagnosis-2026-11-12/representativeness.json)及[獨立核對](../reports/all-seed-q1-diagnosis-2026-11-12/independent-check.json)。既有資料、原兩例診斷與凍結協議未改，沒有新增現實來源、外部API或DeepWorks新執行。
+
 ## 2026-11-12：seed2/19只讀診斷來源
 
 我只引用既有q敏感性復驗results索引中的四份q1 trace（seed2/19、β0/1），gzip/raw JSON hash逐一核對，原件不變；沒有新增現實資料、外部API或模型運行。[新診斷資料與來源hash](../reports/seed-2-19-q1-diagnosis-2026-11-12/diagnosis.json) · [說明](seed-2-19-vote-diagnosis.md)。本輪未操作DeepWorks新會話，沒有把會話外只讀分析記成平台執行。

@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "source_commit": "4afac9ebcf88129884d6c506e5efa6ef8d4f04fe",
+  "prior_tracked_files": 485,
+  "expected_document_updates": [
+    "README.md",
+    "docs/architecture.md",
+    "docs/development-log.md",
+    "docs/project-brief.md",
+    "docs/research-notes.md",
+    "docs/source-register.md"
+  ],
+  "all_other_prior_files_unchanged": true,
+  "new_simulation_runs": 0,
+  "old_trace_count": 40,
+  "seed_pairs": 20,
+  "independent_check_passed": true,
+  "original_two_case_details_unchanged": true,
+  "doc_links_checked": 155,
+  "remote_private": true
+}
