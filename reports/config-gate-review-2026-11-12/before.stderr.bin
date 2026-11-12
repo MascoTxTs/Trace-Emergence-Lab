@@ -1,0 +1,37 @@
+test_audit_failure_never_publishes (test_gate_regressions.GateReviewRegressions.test_audit_failure_never_publishes) ... config-gate: error: cannot write audit record C:\Users\lenovo\AppData\Local\Temp\tmpaddnr30x\result\execution.json: simulated disk failure
+ok
+test_no_audit_write_after_commit (test_gate_regressions.GateReviewRegressions.test_no_audit_write_after_commit) ... config-gate: error: admitted config published, but final audit update failed: simulated audit failure after publication
+FAIL
+test_numeric_overflow_is_protocol_error (test_gate_regressions.GateReviewRegressions.test_numeric_overflow_is_protocol_error) ... FAIL
+test_real_cli_relative_output_from_different_cwd (test_gate_regressions.GateReviewRegressions.test_real_cli_relative_output_from_different_cwd) ... FAIL
+test_rename_failure_never_publishes (test_gate_regressions.GateReviewRegressions.test_rename_failure_never_publishes) ... config-gate: error: cannot publish admitted config: simulated rename failure
+ok
+
+======================================================================
+FAIL: test_no_audit_write_after_commit (test_gate_regressions.GateReviewRegressions.test_no_audit_write_after_commit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\lenovo\Desktop\s\Trace-Emergence-Lab\tests\test_gate_regressions.py", line 38, in test_no_audit_write_after_commit
+    self.assertEqual(code,0,'All audit writes must precede publication')
+AssertionError: 2 != 0 : All audit writes must precede publication
+
+======================================================================
+FAIL: test_numeric_overflow_is_protocol_error (test_gate_regressions.GateReviewRegressions.test_numeric_overflow_is_protocol_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\lenovo\Desktop\s\Trace-Emergence-Lab\tests\test_gate_regressions.py", line 58, in test_numeric_overflow_is_protocol_error
+    self.assertEqual(gate.run_gate(self.candidate,self.out,30),2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_real_cli_relative_output_from_different_cwd (test_gate_regressions.GateReviewRegressions.test_real_cli_relative_output_from_different_cwd)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\lenovo\Desktop\s\Trace-Emergence-Lab\tests\test_gate_regressions.py", line 27, in test_real_cli_relative_output_from_different_cwd
+    self.assertEqual(p.returncode,0,p.stderr)
+AssertionError: 1 != 0 : b''
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.437s
+
+FAILED (failures=3)

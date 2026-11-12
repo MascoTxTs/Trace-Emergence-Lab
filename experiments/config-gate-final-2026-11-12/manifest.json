@@ -1,0 +1,140 @@
+{
+  "generated_at": "2026-11-12T04:00:27+00:00",
+  "python": {
+    "executable": "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "version": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "root": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab",
+  "final_dir": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\config-gate-final-2026-11-12",
+  "unittest": {
+    "command": [
+      "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-t",
+      ".",
+      "-v"
+    ],
+    "cwd": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab",
+    "exit_code": 0,
+    "env": {
+      "PYTHONUTF8": "1",
+      "PYTHONIOENCODING": "utf-8"
+    },
+    "stdout_saved_to": "unittest.stdout.log",
+    "stderr_saved_to": "unittest.stderr.log",
+    "stdout_bytes": 0,
+    "stderr_bytes": 4270
+  },
+  "normal_cli": {
+    "command": [
+      "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\src\\config_gate.py",
+      "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\e06\\candidate.json",
+      "--output-dir",
+      "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\config-gate-final-2026-11-12\\normal-run-20261112-120024",
+      "--timeout",
+      "30"
+    ],
+    "cwd": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab",
+    "exit_code": 0,
+    "stdout_saved_to": "normal.cli.stdout.bin",
+    "stderr_saved_to": "normal.cli.stderr.bin",
+    "output_dir": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\config-gate-final-2026-11-12\\normal-run-20261112-120024",
+    "admitted_config_exists": true,
+    "admitted_values": {
+      "door_opened_at": "09:12",
+      "pickup_deadline": "10:30"
+    }
+  },
+  "fault_cli": {
+    "command": [
+      "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\src\\config_gate.py",
+      "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\config-gate-final-2026-11-12\\fault-input-20261112-120024.json",
+      "--output-dir",
+      "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\config-gate-final-2026-11-12\\fault-run-20261112-120024",
+      "--timeout",
+      "30"
+    ],
+    "cwd": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab",
+    "exit_code": 1,
+    "stdout_saved_to": "fault.cli.stdout.bin",
+    "stderr_saved_to": "fault.cli.stderr.bin",
+    "output_dir": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\config-gate-final-2026-11-12\\fault-run-20261112-120024",
+    "fault_input": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\config-gate-final-2026-11-12\\fault-input-20261112-120024.json",
+    "admitted_config_absent": true,
+    "cli_stdout_empty": true
+  },
+  "sha256": {
+    "src/config_gate.py": "6eb4a685b74a6b30227ac6c9506cfdcb6ab7dc31244eeb2417175f51ea096d73",
+    "tests/test_config_gate.py": "f5ac109186cc84d3c65a8c72a295820c438267a3662792ad582a28bf2bd8a998",
+    "tests/test_gate_regressions.py": "b5f57ef519cbd291747e10732a96de6675ad8cdb2a52ba502b225555d6bf6a81"
+  },
+  "originals": {
+    "before": {
+      "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\e06\\candidate.json": "86b2c1740d30cee4965457db0b4edd2d903fdeb88a1c6c1f727d5d23ab6fb1b0",
+      "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\e06\\validate_candidate.py": "d4c7ecad1e498297864967e790dd501ac1c5833fbd54b89644ec32a5eb6f4653",
+      "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\data\\synthetic-evidence-e06.md": "f17e50ed4c2f788fbfc98621fb1f9c80db17aa6721f88b15b44ad686ac5a5f2c"
+    },
+    "after": {
+      "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\e06\\candidate.json": "86b2c1740d30cee4965457db0b4edd2d903fdeb88a1c6c1f727d5d23ab6fb1b0",
+      "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\e06\\validate_candidate.py": "d4c7ecad1e498297864967e790dd501ac1c5833fbd54b89644ec32a5eb6f4653",
+      "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\data\\synthetic-evidence-e06.md": "f17e50ed4c2f788fbfc98621fb1f9c80db17aa6721f88b15b44ad686ac5a5f2c"
+    },
+    "unchanged": true
+  },
+  "checks": [
+    {
+      "name": "unittest.exit_code_zero",
+      "ok": true,
+      "detail": "exit code: 0; stderr bytes: 4270"
+    },
+    {
+      "name": "normal.exit_code_zero",
+      "ok": true,
+      "detail": "exit code: 0"
+    },
+    {
+      "name": "normal.admitted_exists",
+      "ok": true,
+      "detail": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\config-gate-final-2026-11-12\\normal-run-20261112-120024\\admitted-config.json"
+    },
+    {
+      "name": "normal.cli_stdout_equals_admitted",
+      "ok": true,
+      "detail": "stdout 57 bytes vs admitted 57 bytes"
+    },
+    {
+      "name": "normal.admitted_two_values",
+      "ok": true,
+      "detail": "{\"door_opened_at\": \"09:12\", \"pickup_deadline\": \"10:30\"}"
+    },
+    {
+      "name": "fault.exit_code_one",
+      "ok": true,
+      "detail": "exit code: 1"
+    },
+    {
+      "name": "fault.cli_stdout_empty",
+      "ok": true,
+      "detail": "stdout bytes: 0"
+    },
+    {
+      "name": "fault.no_admitted_config",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "originals_unchanged",
+      "ok": true,
+      "detail": "diff: []"
+    }
+  ],
+  "failed_checks": [],
+  "overall": "pass",
+  "record_script_exit_code": 0
+}

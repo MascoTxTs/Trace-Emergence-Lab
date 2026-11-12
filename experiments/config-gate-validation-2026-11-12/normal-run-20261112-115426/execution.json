@@ -1,0 +1,49 @@
+{
+  "schema": "config-gate-audit/0.1.0",
+  "gate_name": "config-gate",
+  "gate_version": "0.1.0",
+  "started_at": "2026-11-12T03:54:27+00:00",
+  "ended_at": "2026-11-12T03:54:27+00:00",
+  "command": [
+    "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\e06\\validate_candidate.py",
+    "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\config-gate-validation-2026-11-12\\normal-run-20261112-115426\\candidate.json"
+  ],
+  "cwd": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab",
+  "shell": false,
+  "python": {
+    "executable": "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "version": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "timeout_seconds": 30,
+  "candidate": {
+    "path": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\e06\\candidate.json",
+    "sha256": "86b2c1740d30cee4965457db0b4edd2d903fdeb88a1c6c1f727d5d23ab6fb1b0"
+  },
+  "snapshot": {
+    "path": "candidate.json",
+    "sha256": "86b2c1740d30cee4965457db0b4edd2d903fdeb88a1c6c1f727d5d23ab6fb1b0"
+  },
+  "validator": {
+    "path": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\e06\\validate_candidate.py",
+    "sha256_before": "d4c7ecad1e498297864967e790dd501ac1c5833fbd54b89644ec32a5eb6f4653",
+    "sha256_after": "d4c7ecad1e498297864967e790dd501ac1c5833fbd54b89644ec32a5eb6f4653",
+    "unchanged": true
+  },
+  "fixture": {
+    "path": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\data\\synthetic-evidence-e06.md",
+    "sha256_before": "f17e50ed4c2f788fbfc98621fb1f9c80db17aa6721f88b15b44ad686ac5a5f2c",
+    "sha256_after": "f17e50ed4c2f788fbfc98621fb1f9c80db17aa6721f88b15b44ad686ac5a5f2c",
+    "unchanged": true
+  },
+  "validator_exit_code": 0,
+  "timeout_expired": false,
+  "gate_exit_code": 0,
+  "status": "admitted",
+  "reason": "validator exited 0 with a strict JSON object payload",
+  "validator_stdout_saved_to": "stdout.txt",
+  "validator_stderr_saved_to": "stderr.txt",
+  "admitted_config_path": "admitted-config.json",
+  "admitted_published": true,
+  "output_dir": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\config-gate-validation-2026-11-12\\normal-run-20261112-115426"
+}

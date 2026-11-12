@@ -1,0 +1,14 @@
+{
+  "branch": "success",
+  "command": [
+    "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\e06\\validate_candidate.py",
+    "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\e06\\platform-probe-2026-11-12-2\\success\\candidate.json"
+  ],
+  "cwd": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab",
+  "timeout_seconds": 60,
+  "exit_code": 0,
+  "duration_seconds": 0.172,
+  "stdout_saved_to": "stdout.txt",
+  "stderr_saved_to": "stderr.txt"
+}

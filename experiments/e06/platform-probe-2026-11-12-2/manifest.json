@@ -1,0 +1,70 @@
+{
+  "generated_at_utc": "2026-11-12T03:29:34+00:00",
+  "generated_at_local": "2026-11-12T11:29:34+08:00",
+  "workspace": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab",
+  "output_dir": "experiments/e06/platform-probe-2026-11-12-2",
+  "python": {
+    "path": "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "version_line": "Python 3.12.14"
+  },
+  "originals": {
+    "experiments/e06/candidate.json": {
+      "sha256_before": "86b2c1740d30cee4965457db0b4edd2d903fdeb88a1c6c1f727d5d23ab6fb1b0",
+      "sha256_after": "86b2c1740d30cee4965457db0b4edd2d903fdeb88a1c6c1f727d5d23ab6fb1b0",
+      "unchanged": true
+    },
+    "experiments/e06/validate_candidate.py": {
+      "sha256_before": "d4c7ecad1e498297864967e790dd501ac1c5833fbd54b89644ec32a5eb6f4653",
+      "sha256_after": "d4c7ecad1e498297864967e790dd501ac1c5833fbd54b89644ec32a5eb6f4653",
+      "unchanged": true
+    },
+    "data/synthetic-evidence-e06.md": {
+      "sha256_before": "f17e50ed4c2f788fbfc98621fb1f9c80db17aa6721f88b15b44ad686ac5a5f2c",
+      "sha256_after": "f17e50ed4c2f788fbfc98621fb1f9c80db17aa6721f88b15b44ad686ac5a5f2c",
+      "unchanged": true
+    }
+  },
+  "all_originals_unchanged": true,
+  "branches": {
+    "success": {
+      "runner": "逐位元組複製原候選後調用既有校驗器",
+      "candidate_path": "success/candidate.json",
+      "expectation": {
+        "exit_code": 0,
+        "admitted_config_created_only_on_zero_exit": true,
+        "admitted_values": {
+          "door_opened_at": "09:12",
+          "pickup_deadline": "10:30"
+        }
+      },
+      "actual": {
+        "exit_code": 0,
+        "stdout": "{\"door_opened_at\": \"09:12\", \"pickup_deadline\": \"10:30\"}\r\n",
+        "stderr": "",
+        "admitted_config_created": true,
+        "admitted_config_path": "success/admitted-config.json"
+      },
+      "expectation_met": true
+    },
+    "failure": {
+      "runner": "複製候選並僅在 config_record_ids 末尾追加 kits_received_count，其餘資料不變",
+      "candidate_path": "failure/candidate.json",
+      "expectation": {
+        "exit_code": 1,
+        "stdout_empty": true,
+        "stderr_contains_REJECTED": true,
+        "no_admitted_config": true,
+        "branch_stops_after_rejection": true
+      },
+      "actual": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "REJECTED: config_record_ids: incorrect partition\r\n",
+        "stderr_contains_REJECTED": true,
+        "admitted_config_created": false,
+        "stopped_after_rejection": true
+      },
+      "expectation_met": true
+    }
+  }
+}

@@ -1,10 +1,39 @@
 # Trace & Emergence Lab
 
+目前可用能力：**配置閘門 0.1.1**。DeepWorks 實作初版，Codex 審查修正，最後由 DeepWorks 復驗。20 個測試通過；仍以 E06 專用校驗器為唯一後端。[使用契約](docs/config-gate.md) · [最終平台驗收](experiments/config-gate-final-2026-11-12/manifest.json)。
+
+在專案根目錄，用可用的 Python 3 執行（結果目錄必須尚未存在）：
+
+```powershell
+python src/config_gate.py experiments/e06/candidate.json --output-dir experiments/gate-run-001 --timeout 30
+python -m unittest discover -s tests -t . -v
+```
+
+退出碼 0＝已准入，1＝校驗拒絕，2＝執行／輸出錯誤。只有本輪退出 0 且存在最終准入檔才可交給下游。尚未接模擬消費者；下方較早進度保留作歷史。
+
+目前專案位置：`C:/Users/lenovo/Desktop/s/Trace-Emergence-Lab`。DeepWorks E06 工具調度與拒絕分支已實測通過，見 [平台驗收](docs/e06-platform-probe.md)。原有失效工作區及歷史路徑僅供追溯。
+
+
 **Evidence-Grounded Social Dynamics Simulator**
 
 基于证据的社会事件重建与群体动态模拟平台。
 
 我正在验证从事件证据到模拟输入的流程。目前可以在 DeepWorks 项目工作区调用本地证据审查 Skill，并用合成样例核对输出。模拟引擎和完整工作流仍在规划中。
+
+2026-11-12：Codex 已重跑 E06 本機校驗，原樣通過、三個故障副本被拒絕。DeepWorks E06 工具調度與拒絕分支已實測；Hidden Profile 與 120 人設計仍是候選。現行平台口徑以 [核心說明第 6 節](docs/project-brief.md) 為準。
+
+先讀 [現況與下一步驗證方案](docs/progress-and-validation-plan.md)，可直接核對原始結果與可複製的 DeepWorks 提示。
+
+## 重跑目前可用的驗收
+
+在專案根目錄，使用可用的 Python 3，無需第三方套件：
+
+```powershell
+python experiments/e06/validate_candidate.py experiments/e06/candidate.json
+python experiments/e06/recheck_local.py
+```
+
+第一條只輸出兩項准入值；第二條重跑原樣及三個故障案例，產物在 [本機回歸報告](reports/e06-local-recheck-2026-11-12/results.json)，預期 all_passed=true。若 PATH 沒有可用 Python，見驗證方案中的本機實際命令。這是 E06 專用驗收，不是完整產品啟動指令。
 
 ## 阅读顺序
 
@@ -28,7 +57,7 @@ Trace-Emergence-Lab/
 └── reports/
 ```
 
-data 放经授权或合成的材料；src 为未来实现预留；tests 为必要验证预留；experiments 保存配置、种子与运行记录；reports 保存研究和课程交付。空目录暂用 .gitkeep 保留。
+data 放经授权或合成的材料；src 为未来实现预留；tests 为必要验证预留；experiments 保存配置、种子与运行记录；reports 已保存本機 E06 回歸原始紀錄，课程交付仍待制作。空目录暂用 .gitkeep 保留。
 
 我先用本地 Git 记录开发过程，GitHub 仓库保持私有。公开时间按比赛规则决定，公开前再复核素材授权与仓库历史。
 

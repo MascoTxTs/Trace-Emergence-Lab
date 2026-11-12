@@ -1,0 +1,7 @@
+# Preserve raw artifacts and implementation hashes across Git checkouts.
+/data/** -text -whitespace
+/experiments/** -text -whitespace
+/reports/** -text -whitespace
+/src/** -text whitespace=trailing-space,space-before-tab,cr-at-eol,-blank-at-eof
+/tests/** -text whitespace=trailing-space,space-before-tab,cr-at-eol,-blank-at-eof
+**/*.bin -text -diff

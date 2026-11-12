@@ -1,0 +1,15 @@
+{
+  "reviewer": "Codex; independent from DeepWorks producer",
+  "passed": true,
+  "version": "0.1.1",
+  "original_probe_files_unchanged": 15,
+  "gate_sha256": "6eb4a685b74a6b30227ac6c9506cfdcb6ab7dc31244eeb2417175f51ea096d73",
+  "first_regression_run": "3 failed / 5; preserved in before.stderr.bin",
+  "final_tests": "20 passed locally and through DeepWorks",
+  "final_platform_manifest": "experiments/config-gate-final-2026-11-12/manifest.json",
+  "stdout_byte_identity": true,
+  "failure_admitted_absent": true,
+  "deepworks_conversation_status": "processing failed after successful tool tests and saved manifest; UI says no new valid response timeout",
+  "artifact_verification_status": "passed; 20 tests and both CLI outcomes independently checked",
+  "shutdown_context": "Project owner reports computer was shut down; UI timeout alone is not evidence of a DeepWorks defect."
+}

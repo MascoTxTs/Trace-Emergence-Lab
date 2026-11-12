@@ -1,0 +1,31 @@
+{
+  "reviewed_at": "2026-11-12T11:35:28.587561+08:00",
+  "reviewer": "Codex independent artifact review; validator not rerun by Codex",
+  "producer": "DeepWorks v1.5.1; UI model DeepSeek-V4-Pro",
+  "conversation_title": "E06 校验器调度与失败停止探针",
+  "all_checks_passed": true,
+  "checks": [
+    "success byte-identical to original",
+    "failure has only intended ID addition",
+    "success exit 0 and exactly two admitted values",
+    "failure exit 1, empty stdout, rejection stderr",
+    "no failure admitted file",
+    "original hashes unchanged",
+    "commands target existing validator"
+  ],
+  "scope": "E06 gate only; no simulation consumer or knowledge retrieval verified",
+  "observation": "stdout.txt has CRCRLF from Windows text-mode newline conversion; admitted bytes match captured stdout in manifest, and both files parse to identical JSON. Original artifacts preserved.",
+  "artifact_hashes": {
+    "experiments/e06/platform-probe-2026-11-12-2/failure/candidate.json": "be7b745a4375379543fb34afdc6488583f60c295f827f9fa04e478370f474169",
+    "experiments/e06/platform-probe-2026-11-12-2/failure/execution.json": "69b84956a2841f3deadb0ba7e2010b5d1e123667a0884f07f7f1e2ef81cfdc4e",
+    "experiments/e06/platform-probe-2026-11-12-2/failure/stderr.txt": "470bc63f0fa669b11617e110dc38cb9a00eee5ebbb3c581296f8be019ff656ef",
+    "experiments/e06/platform-probe-2026-11-12-2/failure/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/e06/platform-probe-2026-11-12-2/manifest.json": "532c033e76227c582075102cdb101103ffff93be8d0d2d485dc40e3449f5bba3",
+    "experiments/e06/platform-probe-2026-11-12-2/run_probe.py": "45bc10d0f30b805d9fb7ae321607f0b4667b13ae85cb1ce12fe9ed675b0f4a4f",
+    "experiments/e06/platform-probe-2026-11-12-2/success/admitted-config.json": "240e13cd22c0285c2c6bf875ea9782234328d72cc442fbb228f4cf43b996e45a",
+    "experiments/e06/platform-probe-2026-11-12-2/success/candidate.json": "86b2c1740d30cee4965457db0b4edd2d903fdeb88a1c6c1f727d5d23ab6fb1b0",
+    "experiments/e06/platform-probe-2026-11-12-2/success/execution.json": "4c9ca5bfe46023e0ff99f8ce2541e6d9f6a8d1487fa1bcb9f9f3b41c0d0f7adf",
+    "experiments/e06/platform-probe-2026-11-12-2/success/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/e06/platform-probe-2026-11-12-2/success/stdout.txt": "1a9008706e6a8151d244769a35a22a6579dfb6b6acaa3758fdcd147acce495b2"
+  }
+}

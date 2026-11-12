@@ -1,5 +1,10 @@
 # E06 结构化输出验收
 
+2026-11-12 接續驗收：DeepWorks 已實際調用 E06 校驗器，正常退出碼 0 且只放行兩值，故障退出碼 1、無准入檔；Codex 獨立產物複核通過。[完整紀錄](e06-platform-probe.md)。知識庫與模擬消費者仍未驗證。下方較早的待驗狀態保留作歷史。
+
+
+2026-11-12 本機複核：原樣與三個故障副本均符合既有判據。[可重跑腳本](../experiments/e06/recheck_local.py) · [原始結果](../reports/e06-local-recheck-2026-11-12/results.json) · [下一平台探針](progress-and-validation-plan.md)。本輪由 Codex 本機執行，未新增 DeepWorks 任務。下方保留原始驗收與歷史失敗。
+
 我用一份新材料检查 Skill 的 config-json 模式。以下判据在任务提交前固定，DeepWorks 只读材料。
 
 | 字段 | 状态 | 值 | 事件时间 | 依据 |

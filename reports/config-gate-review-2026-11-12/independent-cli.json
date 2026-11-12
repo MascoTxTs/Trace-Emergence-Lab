@@ -1,0 +1,90 @@
+{
+  "reviewed_at": "2026-11-12T11:58:47.950151+08:00",
+  "executor": "Codex independent CLI review; separate from DeepWorks executions",
+  "checks_passed": true,
+  "original_files_unchanged": 15,
+  "cases": [
+    {
+      "name": "success",
+      "command": [
+        "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\src\\config_gate.py",
+        "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\e06\\candidate.json",
+        "--output-dir",
+        "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\gate-review-20261112-115846\\success",
+        "--timeout",
+        "30"
+      ],
+      "cwd": "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab",
+      "exit_code": 0,
+      "stdout": "{\"door_opened_at\": \"09:12\", \"pickup_deadline\": \"10:30\"}\r\n",
+      "stderr": ""
+    },
+    {
+      "name": "rejected",
+      "command": [
+        "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\src\\config_gate.py",
+        "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\gate-review-20261112-115846\\bad-candidate.json",
+        "--output-dir",
+        "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\gate-review-20261112-115846\\rejected",
+        "--timeout",
+        "30"
+      ],
+      "cwd": "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "missing_candidate",
+      "command": [
+        "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\src\\config_gate.py",
+        "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\gate-review-20261112-115846\\missing.json",
+        "--output-dir",
+        "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\gate-review-20261112-115846\\missing_candidate",
+        "--timeout",
+        "30"
+      ],
+      "cwd": "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "config-gate: error: candidate not found or not a file: C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\gate-review-20261112-115846\\missing.json\r\n"
+    },
+    {
+      "name": "existing_directory",
+      "command": [
+        "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\src\\config_gate.py",
+        "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\e06\\candidate.json",
+        "--output-dir",
+        "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\gate-review-20261112-115846\\existing",
+        "--timeout",
+        "30"
+      ],
+      "cwd": "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "config-gate: error: output directory already exists, refusing to reuse or overwrite: C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\gate-review-20261112-115846\\existing\r\n"
+    },
+    {
+      "name": "invalid_timeout",
+      "command": [
+        "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\src\\config_gate.py",
+        "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\e06\\candidate.json",
+        "--output-dir",
+        "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\gate-review-20261112-115846\\invalid_timeout",
+        "--timeout",
+        "30",
+        "--timeout",
+        "nan"
+      ],
+      "cwd": "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: config-gate [-h] --output-dir OUTPUT_DIR [--timeout TIMEOUT] candidate\r\nconfig-gate: error: argument --timeout: invalid int value: 'nan'\r\n"
+    }
+  ]
+}

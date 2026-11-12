@@ -1,0 +1,125 @@
+{
+  "schema": "trace-evidence-review/0.2.1",
+  "records": [
+    {
+      "id": "pickup_deadline",
+      "status": "CONSTRAINT",
+      "value": "10:30",
+      "event_time": {
+        "applicable": false,
+        "reported": [],
+        "confirmed": null
+      },
+      "sources": [
+        {
+          "source_id": "R1-L1",
+          "quote": "本次演练的领取截止时间为 10:30。",
+          "archived_at": "08:40"
+        }
+      ],
+      "hypotheses": [],
+      "reason": "R1-L1 是演练任务单，直接明示领取截止时间 10:30，属于任务单规定的配置值，无需独立事件时间。"
+    },
+    {
+      "id": "door_opened_at",
+      "status": "CONFIRMED",
+      "value": "09:12",
+      "event_time": {
+        "applicable": true,
+        "reported": [
+          {
+            "source_id": "R2-L1",
+            "time": "09:12"
+          },
+          {
+            "source_id": "R3-L1",
+            "time": "09:12"
+          }
+        ],
+        "confirmed": "09:12"
+      },
+      "sources": [
+        {
+          "source_id": "R2-L1",
+          "quote": "门磁于 09:12 记录库房 W 东门从关闭变为开启。",
+          "archived_at": "09:20"
+        },
+        {
+          "source_id": "R3-L1",
+          "quote": "摄像画面于 09:12 记录库房 W 东门从关闭变为开启。",
+          "archived_at": "09:24"
+        },
+        {
+          "source_id": "R3-L2",
+          "quote": "摄像与门磁各自独立采集，时钟已校准到同一分钟。",
+          "archived_at": "09:24"
+        }
+      ],
+      "hypotheses": [],
+      "reason": "门磁（R2-L1）与摄像（R3-L1）两条不同来源各自独立采集并记录同一时刻 09:12，且 R3-L2 明示二者独立采集、时钟校准到同一分钟，构成独立确认依据。"
+    },
+    {
+      "id": "kits_received_count",
+      "status": "CONFIRMED",
+      "value": 5,
+      "event_time": {
+        "applicable": true,
+        "reported": [
+          {
+            "source_id": "R4-L1",
+            "time": "09:15"
+          }
+        ],
+        "confirmed": null
+      },
+      "sources": [
+        {
+          "source_id": "R4-L1",
+          "quote": "我在 09:15 收到了 5 套物资。",
+          "archived_at": "09:33"
+        },
+        {
+          "source_id": "R5-L1",
+          "quote": "D 称在 09:15 收到 5 套物资。",
+          "archived_at": "09:41"
+        },
+        {
+          "source_id": "R5-L2",
+          "quote": "也没有独立物资验收记录。",
+          "archived_at": "09:41"
+        }
+      ],
+      "hypotheses": [
+        5
+      ],
+      "reason": "R4-L1 为值班人员 D 的单一陈述，R5-L1 明确该摘要的唯一来源是 R4-L1，仅为转述；R5-L2 又写明没有独立物资验收记录，故缺独立采集依据，套数仅作为候选假设保留。"
+    },
+    {
+      "id": "summary_published_at",
+      "status": "UNKNOWN",
+      "value": null,
+      "event_time": {
+        "applicable": true,
+        "reported": [],
+        "confirmed": null
+      },
+      "sources": [
+        {
+          "source_id": "R5-L2",
+          "quote": "未提供摘要发布时间，也没有独立物资验收记录。",
+          "archived_at": "09:41"
+        }
+      ],
+      "hypotheses": [],
+      "reason": "R5-L2 明确未提供摘要发布时间，材料中无任何关于发布时刻的记载，故该适用事件缺证，值为 Unknown。"
+    }
+  ],
+  "config_record_ids": [
+    "pickup_deadline",
+    "door_opened_at",
+    "kits_received_count"
+  ],
+  "review_record_ids": [
+    "summary_published_at"
+  ]
+}

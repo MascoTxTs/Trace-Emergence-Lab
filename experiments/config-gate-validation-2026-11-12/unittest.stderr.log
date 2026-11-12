@@ -1,0 +1,37 @@
+test_invalid_timeout_value_exit2 (tests.test_config_gate.MockedErrorPathTests.test_invalid_timeout_value_exit2)
+[MOCK-\u65e0\u5173] 非正 timeout 直接退出 2，不\u521b建\u8f93出目\u5f55。 ... config-gate: error: timeout must be a positive integer number of seconds, got: 0
+config-gate: error: timeout must be a positive integer number of seconds, got: -5
+ok
+test_mock_crlf_bytes_preserved_admit (tests.test_config_gate.MockedErrorPathTests.test_mock_crlf_bytes_preserved_admit)
+[MOCK] 原始 CRLF 字\u8282保存：准入\u6863与 stdout.txt 与校\u9a8c器 stdout 完全一致。 ... ok
+test_mock_rejected_exit1 (tests.test_config_gate.MockedErrorPathTests.test_mock_rejected_exit1)
+[MOCK] 校\u9a8c器退出 1：\u95f8\u95e8返回 1、\u65e0准入\u6863、\u5ba1\u8ba1\u72b6\u6001 rejected。 ... ok
+test_mock_validator_cannot_start_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_validator_cannot_start_exit2)
+[MOCK] 校\u9a8c器\u65e0法\u542f\u52a8（OSError）：退出 2。 ... ok
+test_mock_validator_timeout_exit2_and_null_exit_code (tests.test_config_gate.MockedErrorPathTests.test_mock_validator_timeout_exit2_and_null_exit_code)
+[MOCK] 子\u8fdb程超\u65f6：退出 2、validator_exit_code \u4e3a null、\u65e0准入\u6863。 ... ok
+test_mock_validator_unexpected_exit_code_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_validator_unexpected_exit_code_exit2)
+[MOCK] 校\u9a8c器崩\u6e83/意外退出（如 3）：退出 2。 ... ok
+test_mock_zero_but_duplicate_keys_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_zero_but_duplicate_keys_exit2)
+[MOCK] 返回 0 但 stdout 含重复\u952e：退出 2。 ... ok
+test_mock_zero_but_invalid_json_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_zero_but_invalid_json_exit2)
+[MOCK] 校\u9a8c器返回 0 但 stdout 不是 JSON：\u8f93出\u534f\u8bae\u9519\u8bef，退出 2。 ... ok
+test_mock_zero_but_invalid_utf8_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_zero_but_invalid_utf8_exit2)
+[MOCK] 返回 0 但 stdout 是非法 UTF-8 字\u8282：退出 2。 ... ok
+test_mock_zero_but_nan_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_zero_but_nan_exit2)
+[MOCK] 返回 0 但 stdout 含 NaN：退出 2。 ... ok
+test_mock_zero_but_non_object_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_zero_but_non_object_exit2)
+[MOCK] 返回 0 但 stdout \u9876\u5c42不是\u5bf9象：退出 2。 ... ok
+test_existing_output_dir_is_preserved_and_exit2 (tests.test_config_gate.RealCliTests.test_existing_output_dir_is_preserved_and_exit2)
+[REAL CLI] \u8f93出目\u5f55已存在：退出 2、stdout 空、\u65e7\u5185容原\u6837保留。 ... ok
+test_missing_candidate_exit2 (tests.test_config_gate.RealCliTests.test_missing_candidate_exit2)
+[REAL CLI] 候\u9009缺失：退出 2、stdout 空、不\u521b建\u8f93出目\u5f55。 ... ok
+test_real_cli_admits_original_candidate (tests.test_config_gate.RealCliTests.test_real_cli_admits_original_candidate)
+[REAL CLI] 正常\u8f93入只放行 door_opened_at=09:12 与 pickup_deadline=10:30。 ... ok
+test_real_cli_rejects_unknown_id_in_admit_list (tests.test_config_gate.RealCliTests.test_real_cli_rejects_unknown_id_in_admit_list)
+[REAL CLI] 把 UNKNOWN 物\u8d44\u6570 ID 加\u8fdb准入列表：退出 1、stdout 空、\u65e0准入\u6863。 ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.410s
+
+OK

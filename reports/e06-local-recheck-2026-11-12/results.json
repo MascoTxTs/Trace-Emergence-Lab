@@ -1,0 +1,67 @@
+{
+  "recorded_at": "2026-11-12T10:35:29.395453+08:00",
+  "executor": "Codex local Python; not DeepWorks",
+  "python": "3.12.14",
+  "scope": "E06 fixture-specific regression; no accuracy or simulation claims",
+  "hashes": {
+    "experiments\\e06\\candidate.json": "86b2c1740d30cee4965457db0b4edd2d903fdeb88a1c6c1f727d5d23ab6fb1b0",
+    "experiments\\e06\\validate_candidate.py": "d4c7ecad1e498297864967e790dd501ac1c5833fbd54b89644ec32a5eb6f4653",
+    "data\\synthetic-evidence-e06.md": "f17e50ed4c2f788fbfc98621fb1f9c80db17aa6721f88b15b44ad686ac5a5f2c",
+    "experiments\\e06\\recheck_local.py": "59b708b7bad9786afea86a0d3f83943e3865d5800e3452e09005f1dbf2ddc6ed"
+  },
+  "results": [
+    {
+      "case": "original",
+      "command": [
+        "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "C:\\Users\\lenovo\\Desktop\\s\\个人项目\\Trace-Emergence-Lab\\experiments\\e06\\validate_candidate.py",
+        "C:\\Users\\lenovo\\Desktop\\s\\个人项目\\Trace-Emergence-Lab\\reports\\e06-local-recheck-2026-11-12\\original.json"
+      ],
+      "input_sha256": "86b2c1740d30cee4965457db0b4edd2d903fdeb88a1c6c1f727d5d23ab6fb1b0",
+      "exit_code": 0,
+      "stdout": "{\"door_opened_at\": \"09:12\", \"pickup_deadline\": \"10:30\"}\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "case": "nonliteral_quote",
+      "command": [
+        "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "C:\\Users\\lenovo\\Desktop\\s\\个人项目\\Trace-Emergence-Lab\\experiments\\e06\\validate_candidate.py",
+        "C:\\Users\\lenovo\\Desktop\\s\\个人项目\\Trace-Emergence-Lab\\reports\\e06-local-recheck-2026-11-12\\nonliteral_quote.json"
+      ],
+      "input_sha256": "56438b36866d4c1894f735932a3c145ba06d190168e9c1b605441e0e8fbbec6b",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "REJECTED: kits_received_count: nonliteral quote R5-L1\n",
+      "passed": true
+    },
+    {
+      "case": "unknown_admitted",
+      "command": [
+        "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "C:\\Users\\lenovo\\Desktop\\s\\个人项目\\Trace-Emergence-Lab\\experiments\\e06\\validate_candidate.py",
+        "C:\\Users\\lenovo\\Desktop\\s\\个人项目\\Trace-Emergence-Lab\\reports\\e06-local-recheck-2026-11-12\\unknown_admitted.json"
+      ],
+      "input_sha256": "930151fa2b10f14bde3aee76ed341ffe9d025d111a8c784e3b0359905f0097b3",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "REJECTED: config_record_ids: incorrect partition\n",
+      "passed": true
+    },
+    {
+      "case": "false_confirmation",
+      "command": [
+        "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "C:\\Users\\lenovo\\Desktop\\s\\个人项目\\Trace-Emergence-Lab\\experiments\\e06\\validate_candidate.py",
+        "C:\\Users\\lenovo\\Desktop\\s\\个人项目\\Trace-Emergence-Lab\\reports\\e06-local-recheck-2026-11-12\\false_confirmation.json"
+      ],
+      "input_sha256": "caec7208775fefab155067eed3df9add317c7985f106435ee61e57d90264e19b",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "REJECTED: kits_received_count: incorrect status or value\n",
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

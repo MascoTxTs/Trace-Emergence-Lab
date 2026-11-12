@@ -1,0 +1,44 @@
+test_invalid_timeout_value_exit2 (tests.test_config_gate.MockedErrorPathTests.test_invalid_timeout_value_exit2)
+[MOCK-无关] 非正 timeout 直接退出 2，不创建输出目录。 ... config-gate: error: timeout must be a positive integer number of seconds, got: 0
+config-gate: error: timeout must be a positive integer number of seconds, got: -5
+ok
+test_mock_crlf_bytes_preserved_admit (tests.test_config_gate.MockedErrorPathTests.test_mock_crlf_bytes_preserved_admit)
+[MOCK] 原始 CRLF 字节保存：准入档与 stdout.txt 与校验器 stdout 完全一致。 ... ok
+test_mock_rejected_exit1 (tests.test_config_gate.MockedErrorPathTests.test_mock_rejected_exit1)
+[MOCK] 校验器退出 1：闸门返回 1、无准入档、审计状态 rejected。 ... ok
+test_mock_validator_cannot_start_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_validator_cannot_start_exit2)
+[MOCK] 校验器无法启动（OSError）：退出 2。 ... ok
+test_mock_validator_timeout_exit2_and_null_exit_code (tests.test_config_gate.MockedErrorPathTests.test_mock_validator_timeout_exit2_and_null_exit_code)
+[MOCK] 子进程超时：退出 2、validator_exit_code 为 null、无准入档。 ... ok
+test_mock_validator_unexpected_exit_code_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_validator_unexpected_exit_code_exit2)
+[MOCK] 校验器崩溃/意外退出（如 3）：退出 2。 ... ok
+test_mock_zero_but_duplicate_keys_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_zero_but_duplicate_keys_exit2)
+[MOCK] 返回 0 但 stdout 含重复键：退出 2。 ... ok
+test_mock_zero_but_invalid_json_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_zero_but_invalid_json_exit2)
+[MOCK] 校验器返回 0 但 stdout 不是 JSON：输出协议错误，退出 2。 ... ok
+test_mock_zero_but_invalid_utf8_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_zero_but_invalid_utf8_exit2)
+[MOCK] 返回 0 但 stdout 是非法 UTF-8 字节：退出 2。 ... ok
+test_mock_zero_but_nan_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_zero_but_nan_exit2)
+[MOCK] 返回 0 但 stdout 含 NaN：退出 2。 ... ok
+test_mock_zero_but_non_object_exit2 (tests.test_config_gate.MockedErrorPathTests.test_mock_zero_but_non_object_exit2)
+[MOCK] 返回 0 但 stdout 顶层不是对象：退出 2。 ... ok
+test_existing_output_dir_is_preserved_and_exit2 (tests.test_config_gate.RealCliTests.test_existing_output_dir_is_preserved_and_exit2)
+[REAL CLI] 输出目录已存在：退出 2、stdout 空、旧内容原样保留。 ... ok
+test_missing_candidate_exit2 (tests.test_config_gate.RealCliTests.test_missing_candidate_exit2)
+[REAL CLI] 候选缺失：退出 2、stdout 空、不创建输出目录。 ... ok
+test_real_cli_admits_original_candidate (tests.test_config_gate.RealCliTests.test_real_cli_admits_original_candidate)
+[REAL CLI] 正常输入只放行 door_opened_at=09:12 与 pickup_deadline=10:30。 ... ok
+test_real_cli_rejects_unknown_id_in_admit_list (tests.test_config_gate.RealCliTests.test_real_cli_rejects_unknown_id_in_admit_list)
+[REAL CLI] 把 UNKNOWN 物资数 ID 加进准入列表：退出 1、stdout 空、无准入档。 ... ok
+test_audit_failure_never_publishes (tests.test_gate_regressions.GateReviewRegressions.test_audit_failure_never_publishes) ... config-gate: error: cannot write audit record C:\Users\lenovo\AppData\Roaming\com.deepexi.deepworks\managed-opencode-workdir\tmp\tmp3iiqxvcf\result\execution.json: simulated disk failure
+ok
+test_no_audit_write_after_commit (tests.test_gate_regressions.GateReviewRegressions.test_no_audit_write_after_commit) ... ok
+test_numeric_overflow_is_protocol_error (tests.test_gate_regressions.GateReviewRegressions.test_numeric_overflow_is_protocol_error) ... ok
+test_real_cli_relative_output_from_different_cwd (tests.test_gate_regressions.GateReviewRegressions.test_real_cli_relative_output_from_different_cwd) ... ok
+test_rename_failure_never_publishes (tests.test_gate_regressions.GateReviewRegressions.test_rename_failure_never_publishes) ... config-gate: error: cannot publish admitted config: simulated rename failure
+ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.804s
+
+OK
