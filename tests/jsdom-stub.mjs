@@ -114,7 +114,9 @@ export function makeDom() {
     querySelector(sel) { return findOne(this, sel); }
     querySelectorAll(sel) { return findAll(this, sel); }
     scrollIntoView() {}
-    focus() {}
+    focus() { if (document) document._lastFocus = this; }
+    setPointerCapture() {}
+    releasePointerCapture() {}
     getBoundingClientRect() { return { width: 800, height: 600, left: 0, top: 0, right: 800, bottom: 600 }; }
     getScreenCTM() { return null; }
     createSVGPoint() { return { x: 0, y: 0, matrixTransform: () => ({ x: 0, y: 0 }) }; }
@@ -134,11 +136,18 @@ export function makeDom() {
   const byId = new Map();
   const document = {
     documentElement: new El("html"),
+    body: new El("body"),
+    _lastFocus: null,
     createElement: (tag) => new El(tag),
     createElementNS: (ns, tag) => new El(tag),
     createTextNode: (text) => { const n = new El("#text"); n._text = String(text); return n; },
     getElementById: (id) => byId.get(id) || null,
     addEventListener(type, fn) { (listeners[type] = listeners[type] || []).push(fn); },
+    removeEventListener(type, fn) {
+      const arr = listeners[type] || [];
+      const i = arr.indexOf(fn);
+      if (i >= 0) arr.splice(i, 1);
+    },
     dispatch(type, ev) { (listeners[type] || []).forEach((fn) => fn(ev)); },
     querySelectorAll: (sel) => {
       const out = [];
@@ -162,11 +171,30 @@ export function makeDom() {
    "set-theme-label", "set-text-label"].forEach((id) => document.registerId(id));
 
   const window = {
-    matchMedia: () => ({ matches: false, addEventListener() {} }),
+    matchMedia: () => ({
+      get matches() { return !!window._reducedMotion; },
+      addEventListener(type, fn) {
+        (window._mqHandlers = window._mqHandlers || []).push(fn);
+      },
+    }),
+    _reducedMotion: false,
+    _mqHandlers: [],
     innerWidth: 1200,
+    scrollY: 0,
     addEventListener(type, fn) { (listeners[type] = listeners[type] || []).push(fn); },
-    scrollTo() {},
+    dispatch(type, ev) { (listeners[type] || []).forEach((fn) => fn(ev)); },
+    scrollTo(x, y) { this.scrollY = typeof y === "number" ? y : x; },
     location: { hash: "" },
+    history: {
+      stack: [null],
+      pushState(state) { this.stack.push(state); },
+      back() {
+        if (this.stack.length > 1) {
+          this.stack.pop();
+          window.dispatch("popstate", { state: this.stack[this.stack.length - 1] || null });
+        }
+      },
+    },
   };
 
   const storage = new Map();
@@ -177,10 +205,22 @@ export function makeDom() {
 
   let intervalId = 0;
   const timers = new Map();
+  let rafId = 0;
+  const rafQueue = new Map();
   const globalObj = {
     setInterval: (fn, ms) => { timers.set(++intervalId, fn); return intervalId; },
     clearInterval: (id) => { timers.delete(id); },
     timers,
+    requestAnimationFrame: (fn) => { rafQueue.set(++rafId, fn); return rafId; },
+    cancelAnimationFrame: (id) => { rafQueue.delete(id); },
+    rafQueue,
+    stepRaf(ts) {
+      const due = [...rafQueue.values()];
+      rafQueue.clear();
+      due.forEach((fn) => fn(ts === undefined ? 0 : ts));
+      return due.length;
+    },
+    pendingRafCount() { return rafQueue.size; },
   };
 
   return { document, window, localStorage, globalObj, El };
@@ -291,8 +331,9 @@ function mockPayload(url) {
     };
   }
   if (url.includes("/api/snapshot")) {
+    const t = Number((url.match(/t=(\d+)/) || [])[1] || 10);
     return {
-      seed: 2, role: "role-01", t: 10,
+      seed: 2, role: "role-01", t,
       conditions: {
         beta0: { k: 7, b: 7, m: 4, scores: { A: 10, B: 11, C: 4 }, vote: "B", received: 1, new_distinct: 1, duplicates: 0, adopted_new: 1, K: ["C1-L1", "P2-L1"], B: ["C1-L1", "P2-L1"], trace_location: "x.gz" },
         beta1: { k: 6, b: 6, m: 3, scores: { A: 10, B: 9, C: 4 }, vote: "A", received: 0, new_distinct: 0, duplicates: 1, adopted_new: 0, K: ["C1-L1"], B: ["C1-L1"], trace_location: "x.gz" },

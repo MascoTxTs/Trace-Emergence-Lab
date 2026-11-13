@@ -413,3 +413,157 @@ UI 模块与新测试与维护文档及两个实验目录（排除 .opencode、�
 密钥/个人数据扫描、原始证据 staged 字节一致核对、产品代码与维护文档 diff 空白检查
 （原始日志/快照不因空白而清洗），随后实际提交并推送 origin main。真实 commit hash 与 push
 结果留在 Git 与会话，不写入本文件。提交前未重启服务、未操作浏览器/CDP、未变更研究规则。
+
+## 2026-11-13（第六轮）：星图弹性拖动与页内沉浸详情（最小可运行版）
+
+我的方向决定（不是赛事官方公告）：120 人星图→弹性拖动→单击聚焦→圆形遮罩扩张→页内沉浸式
+角色详情→退出反向还原。保持蓝色、明暗/跟随系统、简中、轻量 SVG、零新依赖、只读冻结数据；
+页内全屏不调用浏览器 Fullscreen；原始证据/历史文字保持原文；外部只读检查与浏览器核对另行进行。
+
+DeepWorks 工具本轮实际完成（首版实现后，外部审查主动暂停并交回具体问题清单；问题非平台错误、
+非我取消。逐项修正后重跑真实测试，修正历史记录于
+[round-record.json](../experiments/starmap-motion-platform-2026-11-13/round-record.json)）：
+- 新增零依赖模块 src/viewer_static/motion.js：纯物理引擎（锚点弹簧+邻接增量牵引（传播拖动偏移、
+  多跳衰减、保留相对布局、零偏移零聚拢）+软排斥+阻尼；牵引/阻尼活读滑杆；dt 上限+子步；
+  速度阈值停止后 snap 回锚点，不永久抖动）；转场协调（generation 统一取消、防重入、popstate 退出、
+  inert+Tab 约束、Esc/按钮/浏览器返回、focus 快照与反向还原、旧请求不落新页）；
+  性能采样（10 秒真实 rAF 采样，p50/p95/max、>32ms 帧数、布局单帧耗时含 physics+DOM 更新、
+  样本数与条件；未采样/采样中/已采样；采样不自动持续）。
+- starmap.js 弹性拖动（Pointer Events+capture；拖动阈值区分 click；非主按钮/多指针/pointercancel/
+  页面隐藏清理；触屏仅节点占用指针、空白可滚动）、聚焦/还原（fill-box 中心缩放，起点用实时坐标
+  连续靠近，不跳回锚点）、折叠参数区（动态/静止、牵引 0–1、阻尼 0.1–0.95、转场时长 120–800ms、
+  恢复默认、重置布局）与性能采样控件（动画状态：拖动中/回弹中/静止）。
+- role/card 视图支持 opts（seed/role/t/card）；详情初始时点=进入时所选轮；进入停止轮次播放；
+  卡片路由在详情内可用、返回角色后 shown 重加；沉浸详情继承明暗主题。
+- 后端静态白名单加入 motion.js（src/trace_viewer.py 与静态文件测试同步）。
+- 真实执行：Python 130 项 exit 0（Ran 130 tests OK）；js-bootstrap 26、js-channel 78、js-motion 96
+  全部 exit 0（ok 行独立核算；含外部审查要求新增的物理/拖动/转场/清理/参数/采样用例）。
+  真实命令/exit/stdout/stderr 在
+  [checks](../experiments/starmap-motion-platform-2026-11-13/checks/)。
+- 服务：旧 8766 进程未动（旧白名单无 motion.js，实测 /motion.js 404——不把 404 当可用）；
+  以相同只读方式新起 8767（隐藏窗口），/ 与 /motion.js 均 200，未杀旧进程、未改绑定边界。
+
+待外部核对（我本人也尚未验收）：真实鼠标拖动/弹性手感、真实手机触摸（触屏未实测标待验证）、
+真实 120 节点页面的性能采样实测、焦点 transform 视觉。Node 物理只标 Node，不冒充浏览器实测。
+本轮尚未提交 Git：等外部验收反馈修正后，再由 DeepWorks 按既有授权实际提交推送 origin main。
+未发生的测试不写为已通过；不预写已提交。
+
+### 第六轮外部真实浏览器第一轮反馈（2026-11-13，验收未通过 → 已修复待重载核对）
+
+外部验收者实际操作浏览器：8767 可用；120 节点 120 边无横溢；role01 键盘简介与进入正常；
+沉浸角色累计 12/12、m4/3、B/A；P2 第二条边 sender84、@t6 对照 C3；原 JSON/hash 保留；
+卡片返回角色 shown 正常；Esc/按钮退出释放 overlay/inert/imm-lock 并聚焦原 role01；重新进入+back 退出正常。
+但发现必须修复的真实缺陷（如实记录）：进入过一次沉浸详情再退出后，首页条件按钮能切 class on、
+轮次滑杆显示 t0，星图却仍 120 条 t10 边、legend 仍 t10、点击进入仍 t10，且无错误提示。
+只读根因（经代码核对属实）：overlay 复用 TV.newContext() 递增全局 pageSession，
+使保留的源页 this.ctx 永远 stale，network 成功/错误回覆全被丢弃。
+
+修复（DeepWorks 本轮实际执行）：
+- 拆分「真正切页生命周期」与「同页 overlay 数据通道」：每个 ctx 独立即时 closed 标志 + liveCtxs 注册；
+  render() 关闭全部存活 ctx；overlay 用 newContext(pageSession) 建同会话 ctx（不递增、不关源页）；
+  ctx.api 校验改比 ctx.closed 与同 key 重发，不再比全局 pageSession。
+- 沉浸期间源页旧在途请求不落地：enter 时作废源页 ctx 现有通道；overlay 自身 token/通道仍有效；
+  退出 removeOverlay 关闭 overlay ctx。
+- 首页 beta 按钮 aria-pressed 与 class 同步。
+- 切轮网络在途时禁止从旧地图进入新时点（锁定显示旧时点，legend 提示「轮次/条件切换中，请稍候再点星点」）。
+- role 详情滑杆/徽标初始值＝进入时所选轮（修复「控件 t10 而详情 t≠10」的反向不一致）。
+- 新增回归 js-channel 1e：进入→卡片→回角色→退出→切 beta+t0→网络实际 0 边/正确时点→再次进入为 t0，
+  且 aria-pressed、滚动、布局（节点 transform）保留、在途点击被禁；不只测 DOM 没消失。
+- 真实重跑：Python 130 exit 0；js-bootstrap/channel（含 1e）/motion 全部 exit 0；
+  8767 未重启，静态热读取已实测含修复代码。仍未提交 Git。
+
+### 第六轮外部真实鼠标实测第二轮（2026-11-13，验收未通过 → 已修复待重测）
+
+外部验收者（Edge 窗口连接两次过期未取得 Edge 结果，改为在 DeepWorks 内嵌 8767 预览用真实原生
+鼠标 drag 实测；原始 AX 与截图已原样归档 browser-round2/，外部操作非 DeepWorks 执行、非本人体验）。
+复验通过：源页面生命周期修复成立（进入 role01→P2→回角色→退出→beta1+t0，aria-pressed 正确、
+0 边、重新进入 t0 两组 m1/票A）。
+新缺陷（如实记录）：275x679 预览、seed2 beta0 t10 120 节点，点「开始采样10秒」后从可见星点
+(1068,357) 拖到 (1020,400)：节点获得焦点、未误进详情，但只记录 1 步、布局未形成持续回弹；
+采样 rAF p50/p95/max=4.2/4.4/32.9ms、>32ms 1/2395 样本、含 physics+DOM 单步 4.3ms、
+step_samples=1——不是拖动性能通过。另窄屏展开性能面板后采样条件 JSON 长串致整页横向溢出。
+只读根因（代码核对属实）：_dragTo 只 setDrag 不立即更新坐标，native 快速 drag 的 move/up
+落在同一 rAF 前；_endDrag 先清 dragging，首帧 dt=0 且 x/v 全初始、速度 0 → 立即停止，整次拖动被丢弃。
+
+修复（DeepWorks 本轮实际执行）：
+- physics 新增 moveTo：同步写位置与有界速度，不等 rAF。
+- pointermove 同步跟随（指针增量估计速度，Δt 下限 4ms 防爆炸，VMAX 500 封顶）并立即上屏；
+  松手按停顿时间指数衰减保留初速度（封顶 160），首帧速度非零，回弹实际持续到稳定。
+- 锚点弹簧/邻接牵引同比例调大（8→26 / 14→45.5，邻居跟随比例不变）：回弹更快；
+  默认阻尼过阻尼无振荡、低阻尼为有限振幅衰减振荡，均不无限抖动、不大幅弹跳。
+- 窄屏溢出：条件串与结果 pre 加 overflow-wrap/word-break/min-width（未用 body overflow:hidden 掩盖）。
+- 新增回归 js-motion 2g：pointerdown→超过阈值 move→pointerup 均在首个 rAF 前（不人为先跑帧），
+  断言同步跟随、无导航、首帧后循环继续、回弹多帧才稳定、锚点收尾。
+- 真实重跑：Python 130 exit 0；js-bootstrap 26、js-channel 97、js-motion 101 全部 exit 0；
+  8767 未重启已热读取。仍未提交 Git，等外部重测拖动/性能与窄屏。
+
+
+### 第六轮外部第三轮复验（2026-11-14，拖动/性能通过 → 剩 header 极小视觉缺陷已修待核对）
+
+外部验收者（真实内嵌预览 8767 + 原生鼠标/AX，非 DeepWorks 执行、非本人体验）复验：
+- 快速拖动修复通过：275x679、seed2 beta0 t10、120 节点、zoom1，原生鼠标 (1068,359)→(1020,400)
+  已产生实际位移/连线伸缩与回弹，未误进详情；10 秒采样 rAF p50/p95/max=4.2/8.6/29.2ms、
+  >32ms=0、1995 帧；布局单帧（含 physics+DOM）p50/p95/max=0.6/0.8/1.7ms、步样本 792；
+  随后动画状态「静止」；再单击原星点进入 role41 成功、Esc 退出正常。
+  结论仅代表该次本机内嵌预览，不宣称全设备/真实手机流畅。
+- 其它外部实测通过：静止模式+双击仅 1 个 overlay、文字 filter none；亮主题背景
+  rgb(245,245,247)/暗主题 rgb(22,22,24) 正确继承；role100 搜索匹配 1；群组流失+补入匹配 34、
+  全选 120 与排序正常；探索 beta1/t5 role100 进入详情 t5，退出后搜索 role-100/轮次5/
+  scroll247.3333282470703、全部 120 节点 transform 一致；390x844 窄屏角色详情
+  docWidth390=scroll390、dialog375=scroll375、内容375=scroll375；真实非法角色 role-999
+  显示 unknown role 错误两处、可回种子探索。
+- 口径标注：故意错误的控制台 HTTP 错误标注为预期；HTTP500 沉浸失败与减少动态 pref
+  仅自动化模拟测试覆盖；真实 OS 偏好切换与真实手机触摸均未实测，不冒称浏览器端已测。
+
+剩 1 项极小视觉缺陷：275 宽沉浸 header 固定星点盖住右侧「角色41」标题（标题未给星点留空位），
+且标题「角色 角色41」重复。修复（DeepWorks 本轮实际执行）：
+- header 新增 .imm-star-lot（26px 固定 flex 槽位，位于退出按钮与标题之间）：标题自进入起
+  就为星点预留独立空间；星点保留从原点飞到退出按钮旁的动画，飞行结束（transitionend 或
+  380ms 回退）收进槽位（relative、left/top 0），不再盖标题；flyStarBack 先按当前视口坐标
+  重新 fixed 再飞回原点（兼容星点已落槽位状态）。
+- .imm-title：flex:1 1 auto + min-width:0 + overflow-wrap:anywhere + word-break:break-word，
+  窄屏换行不重叠不溢出。
+- 展示层去重：新增 TV.roleTitle（文字模式「角色41」、数据模式「角色 role-41」），角色详情 h2
+  与沉浸 header 标题均改用；不改 ID/证据。
+- 新增/更新回归：js-motion 断言槽位存在且在标题前（head 子序 exitBtn/slot/star/title）、标题去重、
+  触发 placeStarFly 后星点收进槽位；js-channel 3 处标题断言随去重更新。
+- 真实重跑：Python 130 项（本轮未改 Python，沿用刚通过结果，未重跑）；js-bootstrap 26、
+  js-channel 97、js-motion 104 全部 exit 0；8767 未重启已热读取（含槽位/去重修复）。
+
+外部第三轮原始文件（修复前+修复后）已原样归档 browser-round3/（与 round2 分开，不替换历史图），
+files.json 记录来源路径与 SHA256：
+starmap-motion-external-round2.json、starmap-motion-native-perf-fixed.txt、
+starmap-motion-native-settled.txt、starmap-motion-native-drag-fixed.png、
+starmap-motion-native-post-drag-enter.png、starmap-motion-role-first.png、
+starmap-motion-mobile-role.png（来源目录 C:/Users/lenovo/Documents/ChatGPT/Lab/）。
+
+起点 733 保护核对本轮重跑：716 逐字节一致、17 变更（全部为产品源码/测试/文档）、0 缺失——
+研究数据与旧证据零变更（protection-check-round3.json）；产品来源 hash 快照
+product-source-hashes-round3.json。仍未提交 Git：等外部最终窄屏与标题/溢出核对后，再按既有授权
+提交推送 origin main。本人审美验收仍待进行。
+
+
+### 第六轮外部最终核对（2026-11-14，header/窄屏通过 → select.ctl 纯 CSS 收尾 → 提交推送）
+
+外部验收者最终核对（真实内嵌预览 8767，非 DeepWorks 执行、非本人体验）：
+- 275 视口新 header 已实测无重叠：退出按钮 right≈114.9、星点/槽位 left≈124.9–right≈150.9、
+  标题 left≈160.9；名称「角色01 · 种子2」已去重；沉浸 dialog260=scroll260。
+- 390 下展开参数+实际性能结果：doc375=scroll375、perf295=scroll295，性能 JSON 换行修复有效。
+- 剩一个旧控件：275 底层探索页 select.ctl（数值条件筛选）right348、docWidth260/scroll348，
+  是唯一明显越界元素。修复（DeepWorks 本轮实际执行）：select.ctl 加 max-width:100%+min-width:0
+  缩进父容器；不用 body overflow 隐藏；选项内容不变；桌面不受损；纯 CSS、不重跑研究实验、不加功能。
+- 外部独立保护核对已完成（起点 733 份：716 未变、17 允许产品/测试/维护文档变更、0 意外、0 缺失），
+  与我的本地保护核对一致（protection-check-final.json 另存）。
+- 口径边界：120 节点自动化 JS 单元用 bigNetwork 最近 4 邻居合成 fixture，不是冻结 trace 的
+  真实消息网；真实 120 节点/真实当轮边的拖动性能依据外部内嵌预览采样（browser-round3、
+  browser-final）。性能采样发生在 header 小修之前；结论仅代表该次本机内嵌预览，不宣称每种设备
+  每次版本都测过。技术核对与本人审美验收仍分开。
+- 最终两张外部截图原样归档 browser-final/（starmap-motion-final-275.png、
+  starmap-motion-final-390-panels.png，SHA 与来源见 files.json）；性能 AX/停止状态两份
+  已在 browser-round3/ 且与 Lab 原始字节一致（files.json 标注阶段与 byte_identical）。
+- 真实重跑（exit 全 0）：Python 130、js-bootstrap 26、js-channel 97、js-motion 104；
+  8767 未重启已热读取（含 select.ctl 约束）。随后按既有授权由 DeepWorks 精确 git add 本轮
+  代码/测试/维护文档与 experiments/starmap-motion-platform-2026-11-13（排除 .deepworks/
+  .opencode/uploads/.env/未归档 runtime），核对无凭证/个人资料、原始证据 staged 字节一致、
+  产品代码与维护文档 diff 空白检查通过、原始日志/快照未为通过检查而清洗，实际 commit 并
+  push origin main 成功（真实 hash 留 Git 与会话，不写进日志）。

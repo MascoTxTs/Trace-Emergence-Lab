@@ -1,0 +1,60 @@
+{
+  "actor": "External UI verification tooling; not DeepWorks execution or owner experience",
+  "browser_entry": "http://127.0.0.1:8767/",
+  "observed_passes": [
+    "120 nodes and 120 t10 edges",
+    "role01 keyboard tooltip and enter; cumulative12/12 m4/3 B/A",
+    "P2 second edge sender84 t6 counterpartC3 and original trace/hash retained",
+    "card return role shown",
+    "Esc/button exits with overlay/inert/imm-lock removed and focus role01",
+    "reenter then browser back exits",
+    "after lifecycle fix: role/card/return/exit then beta1 t0 gives0edges and reenter shows t0 m1 votesA"
+  ],
+  "failures": [
+    {
+      "case": "source_context_invalidated_after_overlay",
+      "status": "fixed and externally rechecked"
+    },
+    {
+      "case": "native_fast_drag_before_first_raf",
+      "status": "awaiting fix",
+      "observed": "pointer drag recognized, one layout step, displacement discarded",
+      "conditions": {
+        "seed": 2,
+        "beta": 0,
+        "t": 10,
+        "nodes": 120,
+        "viewport": "275x679"
+      },
+      "raf_ms": {
+        "p50": 4.2,
+        "p95": 4.4,
+        "max": 32.9,
+        "over32": 1,
+        "samples": 2395
+      },
+      "layout_ms": {
+        "p50": 4.3,
+        "p95": 4.3,
+        "max": 4.3,
+        "samples": 1
+      }
+    },
+    {
+      "case": "narrow_perf_expansion_overflow",
+      "status": "awaiting fix"
+    }
+  ],
+  "limitations": [
+    "Edge native window connection expired twice; no Edge drag result",
+    "Real phone touch and owner aesthetic acceptance pending",
+    "No browser reduced-motion emulation yet",
+    "No sustained-drag performance conclusion from one-step sample"
+  ],
+  "artifacts": [
+    "starmap-motion-role-first.png",
+    "starmap-motion-native-perf-idle.txt",
+    "starmap-motion-native-perf-fast-drag.txt",
+    "starmap-motion-native-fast-drag.png"
+  ]
+}

@@ -1,0 +1,374 @@
+{
+  "generated_at": "2026-11-13T11:35:41.069524+00:00",
+  "git_head_before_this_round": "8e770567320fbd25c57cf9e34a09152e1a62f51b",
+  "test_runs": {
+    "python_unittest": {
+      "exit": 0,
+      "ran": 130,
+      "result": "OK"
+    },
+    "js_bootstrap": {
+      "exit": 0,
+      "ok_count": 26
+    },
+    "js_channel": {
+      "exit": 0,
+      "ok_count": 78
+    },
+    "js_motion": {
+      "exit": 0,
+      "ok_count": 96
+    }
+  },
+  "server": {
+    "port_8766": "旧进程未动，/ 仍 200，但 /motion.js 404（旧白名单，如外部审查所述）",
+    "port_8767": "本轮以相同只读方式新起（python -m src.trace_viewer --port 8767，隐藏窗口）；/ 200 且 lang=zh-CN，/motion.js 200 且含 TV.motion；未杀旧进程、未改绑定边界"
+  },
+  "review_fix_history": [
+    "PULL_K 未乘 params.pull → 牵引/阻尼改为 substep 活读 params，滑杆即时生效；牵引改为传播拖动偏移（保留相对布局，零偏移零牵引）",
+    "锚定/软排斥非零平衡导致 maxOffset 永不满足 → 停止条件改为纯速度阈值，停止时 snap 回锚点",
+    "dampRate 仅在 create 时读取 → 每 substep 活读",
+    "endFocus dimG.children.slice()（HTMLCollection 无 slice）→ 按索引收集再移动",
+    "beginFocus physics.reset 丢失进入前布局 → 只 cancelLoop 保留偏移；焦点起点用实时坐标，CSS transform 起点 translate(px,py) scale(1)、终点 translate(180,180) scale(1.55)（fill-box 中心缩放，防跳回锚点/误中心）",
+    "popstate 检查 ev.state.imm 但源条目为 null → 沉浸期间任何 popstate 即退出；按钮/Esc 退出后 history.back() 清理条目",
+    "退出反向：starFly 从左上回原位置；endFocus 反向连续还原背景节点",
+    "renderRoleInto 去掉 shown 未重加 → token 判定后双 rAF 重加",
+    "所有 setTimeout/双 rAF 加 generation 统一取消；Esc 聚焦阶段可取消；旧 phaseB 不复活遮罩",
+    "背景 inert + Tab 焦点约束在沉浸详情",
+    "页面隐藏清指针拖动与物理拖动，回来不永远 running",
+    "一次拖动只抑制一次合成 click；pointerdown 清残留；非主按钮/多指针/pointercancel 处理",
+    "性能采样：单帧耗时含 physics + DOM 节点/边更新；面板显示动画 拖动中/回弹中/静止 与 未采样/采样中/已采样；cleanup 停止采样并清 onDone",
+    "localStorage 读写 try/catch，禁用存储不崩页",
+    "沉浸详情继承明暗主题（移除强制深色覆写）",
+    "详情初始时点 = 进入时所选轮（role.render 支持 opts.t）；进入时 stopPlayback + newContext 使旧回复作废",
+    "perf.begin 直接调用 _raf 记录 dt=0 伪样本 → 改为 raf(perf._raf) 注册"
+  ],
+  "browser_pending_items": [
+    "真实鼠标拖动/弹性手感（Node 仅物理逻辑与状态机，不冒充浏览器实测）",
+    "真实手机触摸（窄屏与触屏分列；触屏未实测则标待验证）",
+    "性能采样请在真实 120 节点页面点「性能采样」采集 rAF 实测",
+    "本环境图片读取不可用：截图类证据未做视觉核对",
+    "焦点 transform（fill-box 缩放）在真实浏览器 SVG 的视觉核对"
+  ],
+  "files_changed_this_round": [
+    "src/viewer_static/motion.js（新增）",
+    "src/viewer_static/starmap.js",
+    "src/viewer_static/app.js",
+    "src/viewer_static/role.js",
+    "src/viewer_static/card.js",
+    "src/viewer_static/index.html",
+    "src/viewer_static/style.css",
+    "src/trace_viewer.py（静态白名单 + provenance）",
+    "tests/jsdom-stub.mjs",
+    "tests/js-motion-test.mjs（新增）",
+    "tests/js-channel-test.mjs",
+    "tests/js-bootstrap-test.mjs",
+    "tests/test_trace_viewer_network.py"
+  ],
+  "external_browser_round1": {
+    "date": "2026-11-13",
+    "executor": "外部验收者（真实浏览器操作，非 DeepWorks、非本人观感验收）",
+    "result": "不通过（发现必须修复的真实缺陷；其余项首轮核对通过）",
+    "pass_items": [
+      "8767 入口可用；120 节点 120 边、无横溢",
+      "role01 键盘简介与进入正常",
+      "沉浸角色累计 12/12、m4/3、B/A 显示正确",
+      "P2 第二条边 sender84；@t6 对照 C3",
+      "原 JSON/hash 保留",
+      "卡片返回角色 shown 正常",
+      "Esc/按钮退出释放 overlay/inert/imm-lock 并聚焦原 role01",
+      "重新进入 + 浏览器 back 最终退出正常"
+    ],
+    "defect": "进入过一次沉浸详情再退出后，首页条件按钮能切 class on、轮次滑杆能显示 t0，但星图仍 120 条 t10 边、legend 仍 t10、点击进入仍 t10，且没有错误。",
+    "defect_root_cause": "app.js newContext() 执行 session:++pageSession；motion.renderRoleInto/openCard 调用 TV.newContext() 使全局 pageSession 递增，源页面保留 DOM 但 this.ctx 永远 stale，之后 network 成功/错误回覆都被丢弃。"
+  },
+  "round2_fix": {
+    "date": "2026-11-13",
+    "files": [
+      "src/viewer_static/app.js",
+      "src/viewer_static/motion.js",
+      "src/viewer_static/role.js",
+      "tests/jsdom-stub.mjs",
+      "tests/js-channel-test.mjs"
+    ],
+    "changes": [
+      "ctx 生命周期拆分：每个 ctx 有独立 closed 标志并注册进 liveCtxs；render() 关闭所有存活 ctx（真正切页）；overlay 经 newContext(pageSession) 建「同会话」ctx——不递增 pageSession、不关源页 ctx；ctx.api 校验改为 ctx.closed/同 key 重发，不再比全局 pageSession",
+      "motion：overlay 专用 ovCtx（ensureOvCtx/closeOvCtx）；退出 removeOverlay 时关闭 ovCtx；enter 时 invalidateCtxChannels 作废源页在途请求（沉浸期间旧请求不落地改布局），源页未来请求照常有效",
+      "home beta 按钮 aria-pressed 与 class 同步切换",
+      "home _loadNetwork 记录 _pendingNetwork；在途目标与已渲染 map 不符时 onSelect 禁止进入（锁定显示旧时点，legend 提示「轮次/条件切换中，请稍候再点星点」），避免控件 t0 而详情 t10",
+      "role.js 沉浸滑杆/徽标初始值改为 this.t（进入时所选轮），不再固定 t10",
+      "测试 stub：window.scrollY 跟踪（scrollTo 写入）；snapshot mock 回显 URL 的 t 参数"
+    ],
+    "new_regression": "js-channel-test 1e 全流程：进入→卡片→回角色→退出→切 beta+t0→网络实际 0 边/正确时点→再次进入为 t0；aria-pressed 同步；滚动/布局保留（节点 transform 前后一致）；切轮在途点击被禁止（锁定旧时点）；覆盖「不只测 DOM 没消失」",
+    "test_runs_round2": {
+      "python_unittest": {
+        "exit": 0,
+        "ran": 130,
+        "result": "OK"
+      },
+      "js_bootstrap": {
+        "exit": 0,
+        "result": "ALL JS BOOTSTRAP TESTS PASSED"
+      },
+      "js_channel": {
+        "exit": 0,
+        "result": "ALL CHANNEL TESTS PASSED（含 1e 新增回归）"
+      },
+      "js_motion": {
+        "exit": 0,
+        "result": "ALL MOTION TESTS PASSED"
+      }
+    },
+    "server": "8767 未重启；静态文件按请求热读取，已实测 app.js/motion.js/role.js 均含本轮修复代码",
+    "note": "未提交 Git；等待外部浏览器重载核对。"
+  },
+  "external_browser_round2": {
+    "date": "2026-11-13",
+    "executor": "外部验收者（Edge 窗口连接两次过期，未取得 Edge 结果；改为 DeepWorks 内嵌 8767 预览用真实原生鼠标 drag 实测）",
+    "result": "部分通过、发现新缺陷（本轮验收不通过，待修复后重测）",
+    "pass_items": [
+      "源页面生命周期修复已复验：进入 role01→P2→回角色→退出→beta1+t0，aria-pressed 正确、0 边、重新进入 t0 两组 m1/票A"
+    ],
+    "defect": "内嵌预览 275x679、seed2 beta0 t10 120 节点，点「开始采样10秒」后真实鼠标从可见星点 (1068,357) 拖到 (1020,400)：节点获得焦点、没有误进详情，但只记录 1 步、布局未形成持续回弹。采样 rAF p50/p95/max=4.2/4.4/32.9ms、>32ms 1/2395 样本；含 physics+DOM 单步 4.3ms、step_samples=1——不是拖动性能通过。窄屏展开性能面板后，采样条件 JSON 长串导致整页横向溢出（预览底部横条）。",
+    "defect_root_cause_verified": "_dragTo 只 setDrag 不立即更新坐标；快速 native drag 的 move/up 落在同一 rAF 前；_endDrag 先清 dragging，_ensureLoop 首帧 dt=0，此时 x/v 全初始、速度 0 → 立即停止，整次拖动被丢弃（代码核对属实）。",
+    "fix": {
+      "files": [
+        "src/viewer_static/motion.js",
+        "src/viewer_static/starmap.js",
+        "src/viewer_static/style.css",
+        "tests/js-motion-test.mjs"
+      ],
+      "changes": [
+        "physics 新增 moveTo(idx,x,y,vx,vy)：同步写位置与有界速度（VMAX 500），不等 rAF/子步",
+        "starmap 拖动：pointerdown 记录 lastPt/lastT；pointermove 用指针增量估计速度（Δt 下限 4ms 防爆炸）并 moveTo+setDrag+_applyLive 立即上屏",
+        "starmap 松手 _endDrag：按距最后 move 的停顿时间指数衰减保留初速度，封顶 FING_MAX=160，再解除拖点；首帧速度非零、回弹实际持续到稳定",
+        "锚点弹簧/邻接牵引同比例调大（ANCHOR_K 8→26、PULL_K 14→45.5）：邻居跟随比例 46.7% 不变，回弹慢根约 2/s（默认阻尼过阻尼无振荡，低阻尼为有限振幅衰减振荡，均不无限抖动、不大幅弹跳）",
+        "窄屏溢出：.faint 与 .perf-out 加 overflow-wrap:anywhere + word-break + min-width:0；map-panels/map-details/pd-body/pd-row 加 min-width:0/max-width:100%，未用 body overflow:hidden 掩盖"
+      ],
+      "new_tests": "js-motion-test 2g 快速拖动：pointerdown→超过阈值 move→pointerup 均在首个 rAF 前（不人为先跑帧），断言节点同步跟随、无导航、首帧后循环继续（非 1 步停）、回弹实际多帧（346 帧）才稳定、锚点收尾且 rAF 停止"
+    },
+    "test_runs_round2fix": {
+      "python_unittest": {
+        "exit": 0,
+        "ran": 130,
+        "result": "OK"
+      },
+      "js_bootstrap": {
+        "exit": 0,
+        "ok_count": 26
+      },
+      "js_channel": {
+        "exit": 0,
+        "ok_count": 97
+      },
+      "js_motion": {
+        "exit": 0,
+        "ok_count": 101
+      }
+    },
+    "server": "8767 未重启；已实测 motion.js/starmap.js/style.css 均含本轮修复代码",
+    "archived_raw": [
+      "browser-round2/external-feedback-round2.txt",
+      "browser-round2/starmap-motion-native-perf-idle.txt（step0 静态采样，不能当拖动性能）",
+      "browser-round2/starmap-motion-native-perf-fast-drag.txt（step1 实际快速拖动 AX）",
+      "browser-round2/starmap-motion-native-fast-drag.png（截图；本环境图片读取不可用，未做视觉核对）"
+    ],
+    "note": "未提交 Git；等待外部重测拖动/性能与窄屏。外部操作未记为 DeepWorks 执行或本人体验。"
+  },
+  "external_browser_round3": {
+    "date": "2026-11-14",
+    "executor": "外部验收者（真实内嵌预览 127.0.0.1:8767 + 原生鼠标/AX；非 DeepWorks 执行、非本人观感验收）",
+    "result": "快速拖动修复通过；性能采样通过；其余外部核对通过；剩 1 项极小视觉缺陷（已修，待外部最终窄屏/标题核对）",
+    "drag_recheck": {
+      "conditions": {
+        "seed": 2,
+        "beta": 0,
+        "t": 10,
+        "nodes": 120,
+        "zoom": 1,
+        "viewport": "275x679"
+      },
+      "action": "原生鼠标 (1068,359) -> (1020,400)",
+      "observed": "产生实际位移/连线伸缩与回弹，未误进详情；随后动画状态「静止」；再正常单击原星点进入 role41 成功、Esc 退出正常",
+      "perf_10s": {
+        "raf_ms": {
+          "p50": 4.2,
+          "p95": 8.6,
+          "max": 29.2,
+          "over32": 0,
+          "frames": 1995
+        },
+        "layout_ms": {
+          "p50": 0.6,
+          "p95": 0.8,
+          "max": 1.7,
+          "step_samples": 792
+        }
+      },
+      "scope_note": "仅代表该次本机内嵌预览，不宣称全设备/真实手机流畅"
+    },
+    "other_external_passes": [
+      "静止模式 + 双击仅 1 个 overlay；文字 filter none",
+      "亮主题背景 rgb(245,245,247)/暗主题 rgb(22,22,24) 正确继承",
+      "role100 搜索匹配 1",
+      "群组流失+补入匹配 34、全选 120 与排序正常",
+      "探索 beta1/t5 role100 进入详情 t5；退出后搜索 role-100/轮次5/scroll247.3333282470703、全部 120 节点 transform 一致",
+      "390x844 窄屏角色详情 docWidth390=scroll390、dialog375=scroll375、内容375=scroll375",
+      "真实非法角色 role-999 显示 unknown role 错误两处、可回种子探索",
+      "故意错误的控制台 HTTP 错误标注为预期；HTTP500 沉浸失败与减少动态 pref 仅自动化模拟测试覆盖；真实 OS 偏好切换与真实手机触摸均未实测"
+    ],
+    "remaining_defect": "275 宽沉浸 header：固定星点盖住右侧「角色41」标题，标题未给星点留空位；且标题「角色 角色41」重复",
+    "header_fix": {
+      "files": [
+        "src/viewer_static/motion.js",
+        "src/viewer_static/style.css",
+        "src/viewer_static/app.js",
+        "src/viewer_static/role.js",
+        "tests/js-motion-test.mjs",
+        "tests/js-channel-test.mjs"
+      ],
+      "changes": [
+        "header 新增 .imm-star-lot（26px 固定 flex 槽位，退出按钮与标题之间）：标题从进入起就为星点预留独立空间",
+        "星点保留从原点飞行动画：placeStarFly 目标改为槽位坐标；飞行结束（transitionend 或 380ms 回退）snapStarIntoLot 收进槽位（relative、left/top 0），不再盖标题",
+        "flyStarBack：先按当前视口坐标重新 fixed 再飞回原点（兼容星点已落槽位 relative 状态）",
+        ".imm-title：flex:1 1 auto + min-width:0 + overflow-wrap:anywhere + word-break:break-word，窄屏换行不溢出",
+        "展示层去重：新增 TV.roleTitle（文字模式「角色41」、数据模式「角色 role-41」），role 详情 h2 与沉浸 header 标题都改用；不改 ID/证据",
+        "兼容 stub：transitionend 清理加 removeEventListener 存在性守卫"
+      ],
+      "new_tests": "js-motion-test：槽位存在且在标题前（head 子序 exitBtn=0/slot=1/star=2/title=3）；标题去重（角色01 · 种子）；触发 placeStarFly 后 440ms 星点已收进槽位（parentNode === slot）"
+    },
+    "archived_raw_round3": {
+      "source_dir": "C:/Users/lenovo/Documents/ChatGPT/Lab/",
+      "dest": "browser-round3/（与先前失败 round2 分开，不替换历史图）",
+      "files_sha256": {
+        "starmap-motion-external-round2.json": {
+          "sha256": "b99c0c890f3cad66f3e557c83594ad3da8daf1bf120729228e03f93285877ddd",
+          "size": 1863,
+          "source": "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\starmap-motion-external-round2.json"
+        },
+        "starmap-motion-native-perf-fixed.txt": {
+          "sha256": "4868c53c0d46df6f8b259c82371c084833d9d5c20b4cfeac2b388e32c3086f77",
+          "size": 15306,
+          "source": "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\starmap-motion-native-perf-fixed.txt"
+        },
+        "starmap-motion-native-settled.txt": {
+          "sha256": "cf543564c5dd795b6d8796fb7126bc834501d667de3026301cfa82e1324058c0",
+          "size": 15662,
+          "source": "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\starmap-motion-native-settled.txt"
+        },
+        "starmap-motion-native-drag-fixed.png": {
+          "sha256": "451647449628c3f935ba4f168b576b54f37eddd99a8fc3cbf722fc98b9be5913",
+          "size": 130666,
+          "source": "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\starmap-motion-native-drag-fixed.png"
+        },
+        "starmap-motion-native-post-drag-enter.png": {
+          "sha256": "775d335b11dc2d3cb7c5ab506865efff29d4f61d809feaabe8aa4802fced9c01",
+          "size": 130631,
+          "source": "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\starmap-motion-native-post-drag-enter.png"
+        },
+        "starmap-motion-role-first.png": {
+          "sha256": "e6a3c530a2f2dc2b19fa948ccc0b3c240049fd23c7488fe54948164616ff704f",
+          "size": 64764,
+          "source": "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\starmap-motion-role-first.png"
+        },
+        "starmap-motion-mobile-role.png": {
+          "sha256": "b5fd843c9818aca54c29e4c2f842560dfadefd5908e04b032c0f2ec4b728e795",
+          "size": 35346,
+          "source": "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\starmap-motion-mobile-role.png"
+        }
+      }
+    },
+    "protection_round3": {
+      "check_time_utc": "2026-11-13T16:02:44.325786+00:00",
+      "baseline": "start-tracked-hashes.json",
+      "baseline_tracked": 733,
+      "matched": 716,
+      "changed": 17,
+      "missing": 0,
+      "changed_files": [
+        "README.md",
+        "docs/architecture.md",
+        "docs/development-log.md",
+        "docs/local-viewer.md",
+        "docs/ui-design-contract.md",
+        "src/trace_viewer.py",
+        "src/viewer_static/app.js",
+        "src/viewer_static/card.js",
+        "src/viewer_static/index.html",
+        "src/viewer_static/role.js",
+        "src/viewer_static/starmap.js",
+        "src/viewer_static/style.css",
+        "src/viewer_static/table.js",
+        "tests/js-bootstrap-test.mjs",
+        "tests/js-channel-test.mjs",
+        "tests/jsdom-stub.mjs",
+        "tests/test_trace_viewer_network.py"
+      ],
+      "missing_files": [],
+      "verdict": "FAIL",
+      "changed_are_product_sources_only": true,
+      "research_data_old_evidence_unchanged": true,
+      "note": "变更仅限产品源码/测试/文档（星图运动平台工作文件）；全部研究/实验数据与旧证据 716 个文件逐字节一致，0 缺失"
+    },
+    "product_source_hashes_round3": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\starmap-motion-platform-2026-11-13\\product-source-hashes-round3.json",
+    "test_runs_round3": {
+      "python_unittest": {
+        "exit": 0,
+        "ran": 130,
+        "result": "OK（本轮未改 Python，沿用刚通过结果；未重跑）"
+      },
+      "js_bootstrap": {
+        "exit": 0,
+        "ok_count": 26
+      },
+      "js_channel": {
+        "exit": 0,
+        "ok_count": 97
+      },
+      "js_motion": {
+        "exit": 0,
+        "ok_count": 104
+      }
+    },
+    "server": "8767 未重启；静态热读取已实测含 header 槽位/去重修复",
+    "note": "未提交 Git；等外部最终窄屏与标题/溢出核对后再提交推送。外部操作未记为 DeepWorks 执行或本人体验；本人审美验收仍待进行。"
+  },
+  "external_browser_final": {
+    "date": "2026-11-14",
+    "executor": "外部验收者（真实内嵌预览 8767；非 DeepWorks 执行、非本人观感验收）",
+    "result": "header/窄屏核对通过；select.ctl 旧控件横溢已纯 CSS 修复；技术核对通过，本人审美验收仍待进行",
+    "header_final": {
+      "viewport_275": {
+        "exit_btn_right": "≈114.9",
+        "star_slot_left_right": "≈124.9 – ≈150.9",
+        "title_left": "≈160.9",
+        "title_text": "「角色01 · 种子2」（已去重）",
+        "imm_dialog": "260=scroll260（无重叠无横溢）"
+      },
+      "viewport_390": {
+        "doc": "375=scroll375",
+        "perf_panel": "295=scroll295（性能 JSON 换行修复有效）"
+      }
+    },
+    "remaining_defect": "275 底层探索页 select.ctl（数值条件筛选）right348、docWidth260/scroll348，唯一明显越界元素",
+    "select_ctl_fix": {
+      "file": "src/viewer_static/style.css",
+      "changes": "select.ctl 加 max-width:100% + min-width:0 缩进父容器；未用 body overflow 隐藏；选项内容不变；桌面宽度充足时自然宽度不受损；纯 CSS、未重跑研究实验、未加功能"
+    },
+    "external_protection": "外部独立保护核对已完成：本轮起点 733 份，716 未变、17 允许产品/测试/维护文档变更、0 意外变更、0 缺失；核心/冻结数据/旧实验与证据未改（与本地 protection-check-final.json 一致）",
+    "fixture_boundary": "120 节点自动化 JS 单元（js-motion 2g/bigNetwork）用最近 4 邻居合成 fixture，不是冻结 trace 的真实消息网；真实 120 节点/真实当轮边的拖动性能依据外部内嵌预览采样（browser-round3、browser-final）。性能采样发生在 header 小修之前；结论仅代表该次本机内嵌预览，不宣称每种设备每次版本都测过",
+    "archived_final": {
+      "dir": "browser-final/",
+      "files": [
+        "starmap-motion-final-275.png",
+        "starmap-motion-final-390-panels.png"
+      ],
+      "perf_txts_already_in_round3_byte_identical": [
+        "starmap-motion-native-perf-fixed.txt",
+        "starmap-motion-native-settled.txt"
+      ],
+      "record": "browser-final/files.json（来源路径 + SHA256 + 验证阶段）"
+    },
+    "note": "按既有授权由 DeepWorks 实际 commit 并 push origin main（真实 hash 留 Git 与会话，不写进记录）；旧服务未杀未重启；源站入口仅 http://127.0.0.1:8767/"
+  }
+}

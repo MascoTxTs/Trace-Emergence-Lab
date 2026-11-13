@@ -1,0 +1,17 @@
+外部真实浏览器第一轮结果（2026-11-13，外部验收者执行，非 DeepWorks 执行）
+
+PASS（首轮核对通过项）：
+- 8767 入口可用；120 节点 120 边、无横溢
+- role01 键盘简介与进入正常
+- 沉浸角色累计 12/12、m4/3、B/A 显示正确
+- P2 第二条边 sender84；@t6 对照 C3
+- 原 JSON/hash 保留
+- 卡片返回角色 shown 正常
+- Esc/按钮退出释放 overlay/inert/imm-lock 并聚焦原 role01
+- 重新进入 + 浏览器 back 最终退出正常
+
+FAIL（必须修复，本轮验收不通过）：
+- 进入沉浸详情再退出后，首页条件按钮切 class on、轮次滑杆显示 t0，但星图仍 120 条 t10 边、legend 仍 t10、点击进入仍 t10，无错误提示。
+- 只读根因：app.js newContext() 的 pageSession 递增被 overlay（motion.renderRoleInto/openCard）触发，源页面 this.ctx 变 stale，network 成功/错误回覆被丢弃。
+
+待外部继续核对：真实鼠标拖动/弹性手感、性能采样、窄屏、减少动态（prefers-reduced-motion）。

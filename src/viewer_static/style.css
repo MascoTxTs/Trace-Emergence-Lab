@@ -75,7 +75,7 @@ h2 { font-size: 16px; margin: 0 0 8px; font-weight: 600; }
 h3 { font-size: 14px; margin: 14px 0 6px; font-weight: 600; }
 p { margin: 4px 0 8px; }
 .muted { color: var(--muted); }
-.faint { color: var(--faint); font-size: 12px; }
+.faint { color: var(--faint); font-size: 12px; overflow-wrap: anywhere; word-break: break-word; min-width: 0; }
 .mono { font-family: ui-monospace, Consolas, "Courier New", monospace; font-size: 12.5px; }
 
 a, button { color: inherit; }
@@ -365,6 +365,9 @@ select.ctl {
   background: var(--panel);
   color: var(--ink);
   font: inherit;
+  /* 窄屏下随父容器收缩，不横向溢出；桌面宽度充足时保持自然宽度不受损 */
+  max-width: 100%;
+  min-width: 0;
 }
 .match-count { color: var(--muted); font-size: 12.5px; }
 .no-match {
@@ -404,8 +407,10 @@ select.ctl {
   overflow: hidden;
   position: relative;
 }
-.starmap-canvas svg { display: block; width: 100%; height: 100%; touch-action: none; }
-.star-node { cursor: pointer; }
+.starmap-canvas svg { display: block; width: 100%; height: 100%; touch-action: auto; }
+.star-node { cursor: grab; touch-action: none; }
+.starmap-canvas.dragging .star-node { cursor: grabbing; }
+.starmap-canvas.dragging { user-select: none; }
 .star-node circle { transition: r 120ms ease-out; }
 .star-node:hover circle, .star-node:focus circle { r: 7; }
 .star-node.focus-self circle { stroke: #ffffff; stroke-width: 1.5; }
@@ -630,3 +635,118 @@ dialog.pref-dialog::backdrop { background: rgba(0, 0, 0, 0.4); }
 .prov-item .bad-mark { color: var(--neg); font-weight: 700; }
 
 .footer-note { color: var(--muted); font-size: 12px; padding: 12px 0 4px; }
+
+/* ---------- 星图动态与沉浸转场 ---------- */
+.star-edge { transition: opacity 0.36s ease; }
+.starmap-canvas.focusing .star-edge { opacity: 0.16; }
+.star-node.focus-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  z-index: 2;
+}
+.starmap-canvas .focus-dim {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  opacity: 1;
+  transform: scale(1);
+}
+.starmap-canvas .focus-dim.focus-dim-applied {
+  opacity: 0.3;
+  transform: scale(0.82);
+}
+
+/* 参数与性能采样折叠区 */
+.map-panels { margin-top: 6px; min-width: 0; max-width: 100%; }
+.map-details {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 6px 0 0;
+  padding: 4px 10px;
+  font-size: 12.5px;
+  background: var(--panel);
+  min-width: 0;
+  max-width: 100%;
+}
+.map-details summary { cursor: pointer; color: var(--accent); padding: 3px 0; }
+.map-details .pd-body { padding: 4px 0 8px; min-width: 0; }
+.pd-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; flex-wrap: wrap; min-width: 0; }
+.pd-label { color: var(--muted); }
+.pd-value { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 46px; }
+.map-details input[type="range"] { width: 120px; accent-color: var(--accent); }
+.perf-status { color: var(--muted); }
+/* 采样条件 JSON 与数值结果为长串：任意处换行，窄屏不横向溢出（不用 body overflow:hidden 掩盖） */
+.perf-out {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  min-width: 0;
+  max-width: 100%;
+  font-family: ui-monospace, Consolas, "Courier New", monospace;
+  font-size: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px;
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+/* 沉浸式角色详情（页内全屏；不用浏览器 Fullscreen API；继承明暗/跟随系统主题） */
+.imm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--bg);
+  overflow-y: auto;
+  transition: clip-path 0.38s ease;
+}
+.imm-overlay.instant { transition: none; }
+.imm-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.imm-exit {
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  flex: 0 0 auto;
+}
+.imm-exit:hover { background: var(--accent-weak); border-color: var(--accent); }
+.imm-star-lot {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+}
+.imm-star {
+  position: fixed;
+  z-index: 4;
+  border-radius: 50%;
+  box-shadow: 0 0 14px rgba(127, 178, 245, 0.85);
+  pointer-events: none;
+}
+.imm-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.imm-content {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 14px 20px 48px;
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+.imm-content.shown { opacity: 1; }
+.imm-overlay.instant .imm-content { transition: none; opacity: 1; }
+body.imm-lock { overflow: hidden; }

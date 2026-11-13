@@ -202,7 +202,7 @@ class StaticWhitelistTestCase(unittest.TestCase):
         html = (ROOT / "src" / "viewer_static" / "index.html").read_text(encoding="utf-8")
         names = sorted(set(tv.STATIC_WHITELIST))
         self.assertIn("index.html", names)
-        for name in ("style.css", "app.js", "starmap.js", "table.js", "role.js", "card.js", "sources.js"):
+        for name in ("style.css", "app.js", "starmap.js", "table.js", "role.js", "card.js", "sources.js", "motion.js"):
             self.assertIn(name, names)
             status, body = self.request("GET", "/" + name)
             self.assertEqual(status, 200, name)

@@ -15,7 +15,7 @@ import { makeDom, mockPayload } from "./jsdom-stub.mjs";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
 const STATIC = join(ROOT, "src", "viewer_static");
-const scripts = ["app.js", "starmap.js", "table.js", "role.js", "card.js", "sources.js"];
+const scripts = ["app.js", "starmap.js", "table.js", "role.js", "card.js", "sources.js", "motion.js"];
 
 /* ---------- 延遲 fetch：可控制 resolve 順序/內容/錯誤 ---------- */
 function makeDelayedFetch() {
@@ -191,21 +191,155 @@ fetch.resolveOne("/api/network");
 await tick(); await tick();
 check("home: round badge shows t6", /t6/.test(textAll(view().querySelector(".round-badge"))));
 
-/* 1d. 首頁點星點 → 進該角色路由 */
-const firstNode = view().querySelector(".star-node");
+/* 1d. 首頁點星點 → 页内沉浸转场（hash 不变；overlay 出现；退出还原） */
+TV.motion.params.ms = 120; /* 加速测试转场 */
+const hashBefore = location.hash; /* 进入前后 hash 不变（原首页无 hash 时为空串） */
+const firstNode = document.querySelectorAll(".star-node")
+  .filter((n) => n.dataset.role === "role-01")[0];
+check("home: target role-01 node present for immersive test", !!firstNode);
 click(firstNode);
-check("home: clicking star node navigates to role route",
-  /^#\/seed\/\d+\/role\/role-/.test(location.hash));
-/* 回到首頁繼續 */
+await new Promise((r) => setTimeout(r, 260)); /* focus + phaseB(ms+40) */
+check("home: star click opens immersive overlay WITHOUT hash change",
+  TV.motion.active() === true && location.hash === hashBefore &&
+  document.body.querySelector(".imm-overlay") !== null);
+fetch.resolveOne("/api/role");
+fetch.resolveOne("/api/snapshot");
+await tick(); await tick();
+check("home: overlay renders role detail content (two-condition + cumulative)",
+  /角色01 · 种子/.test(textAll(document.body)) && /累计收件/.test(textAll(document.body)));
+TV.motion.exit(true);
+await new Promise((r) => setTimeout(r, 420));
+check("home: exit removes overlay, unlocks, restores star map and hash",
+  document.body.querySelector(".imm-overlay") === null &&
+  TV.motion.active() === false && TV.motion.busy() === false &&
+  location.hash === hashBefore &&
+  view().querySelectorAll(".star-node").length === 120);
+/* 回到首頁乾淨狀態繼續 */
 TV.setHash("#/");
 document.dispatch("hashchange", {});
 await tick();
-fetch.pending.splice(0); /* 清掉切頁殘留（模擬 resolve 前切走） */
+fetch.pending.splice(0); /* 清掉切頁殘留（模擬 resolve 前切走；splice(0) 無 deleteCount 即全清） */
 while (fetch.pending.length) {
   const p = fetch.pending[0];
   fetch._settle(p, JSON.parse(JSON.stringify(p.payload)));
 }
 await tick(); await tick();
+
+/* ========== 1e. 全流程回归（外部浏览器首轮缺陷修复验证）：
+   进入→卡片→回角色→退出→切 beta+t0→网络实际生效（0 边/正确时点）→再次进入为 t0；
+   aria-pressed 同步；滚动/布局保留；切轮在途禁止进入（锁定旧时点）。 ========== */
+TV.motion.params.ms = 120;
+/* 上面的重置块用 splice(0) 有意弃置了首页 network；这里真正重渲染并完整 drain */
+TV.setHash("#/");
+await tick();
+while (fetch.pending.length) {
+  const p = fetch.pending[0];
+  fetch._settle(p, JSON.parse(JSON.stringify(p.payload)));
+}
+await tick(); await tick();
+window.scrollY = 240; /* 进入/退出不得重置滚动 */
+const flowMap = TV.views.home.map;
+check("1e: home map rendered t10 with 120 edges before flow",
+  !!flowMap && flowMap.network && flowMap.network.t === 10 &&
+  view().querySelectorAll(".star-edge").length === 120);
+const snapTransforms = {};
+["role-01", "role-02", "role-60"].forEach((r) => {
+  const n = document.querySelectorAll(".star-node").filter((x) => x.dataset.role === r)[0];
+  snapTransforms[r] = n ? n.getAttribute("transform") : null;
+});
+function findStar(role) {
+  return document.querySelectorAll(".star-node").filter((n) => n.dataset.role === role)[0];
+}
+/* 进入 */
+click(findStar("role-01"));
+await new Promise((r) => setTimeout(r, 260));
+check("1e: enter opens overlay", TV.motion.active() === true &&
+  document.body.querySelector(".imm-overlay") !== null);
+fetch.resolveOne("/api/role");
+fetch.resolveOne("/api/snapshot");
+await tick(); await tick();
+check("1e: overlay role detail rendered", /角色01 · 种子/.test(textAll(document.body)));
+/* 进入卡片（overlay 在 body 子树，用 body 作用域查询） */
+const chipP2 = document.body.querySelectorAll(".card-chip").filter((c) => c._text === "P2-L1")[0];
+check("1e: card chip P2-L1 present in overlay", !!chipP2);
+click(chipP2);
+await tick();
+fetch.resolveOne("/api/card");
+await tick(); await tick();
+check("1e: overlay card view rendered (P2 chain edges)",
+  document.body.querySelectorAll(".chain-edge").length === 2);
+/* 回角色 */
+const backToRoleBtn = document.body.querySelectorAll("button").filter((b) => b._text === "← 回角色")[0];
+check("1e: card back button present", !!backToRoleBtn);
+click(backToRoleBtn);
+await tick();
+fetch.resolveOne("/api/role");
+fetch.resolveOne("/api/snapshot");
+await tick(); await tick();
+check("1e: back to role renders role detail again (shown restored)",
+  /角色01 · 种子/.test(textAll(document.body)));
+/* 退出：overlay 生命周期不得作废源页 */
+TV.motion.exit(true);
+await new Promise((r) => setTimeout(r, 420));
+check("1e: exit cleans overlay", document.body.querySelector(".imm-overlay") === null &&
+  TV.motion.active() === false && TV.motion.busy() === false);
+check("1e: scroll preserved after enter/exit", window.scrollY === 240);
+check("1e: node transforms preserved after enter/exit",
+  snapTransforms["role-01"] !== null &&
+  ["role-01", "role-02", "role-60"].every((r) => {
+    const n = findStar(r);
+    return !!n && n.getAttribute("transform") === snapTransforms[r];
+  }));
+/* 切 beta=1：必须实际生效（核心缺陷回归：源页 ctx 不得被 overlay 作废） */
+const flowBetaBtns = view().querySelectorAll(".seg-btn");
+click(flowBetaBtns[1]);
+check("1e: beta switch syncs aria-pressed on both buttons",
+  flowBetaBtns[1].getAttribute("aria-pressed") === "true" &&
+  flowBetaBtns[0].getAttribute("aria-pressed") === "false" &&
+  flowBetaBtns[1].classList.contains("on") && !flowBetaBtns[0].classList.contains("on"));
+await tick();
+fetch.resolveOne("/api/network");
+await tick(); await tick();
+check("1e: beta1 network actually applied to rendered map",
+  TV.views.home.map.network.beta === 1);
+/* 切 t0：在途时禁止进入；落地后 0 边 + legend t0 */
+const flowSlider = view().querySelectorAll("input").filter((r) => r.type === "range")[0];
+flowSlider.value = "0";
+flowSlider.dispatch("input", { target: flowSlider, preventDefault() {}, stopPropagation() {} });
+await tick();
+check("1e: t0 network request issued", fetch.pending.some((p) => p.url.includes("t=0")));
+click(findStar("role-01"));
+check("1e: entering during round-switch in flight is blocked (locked to old map)",
+  TV.motion.active() === false && TV.motion.busy() === false &&
+  /轮次\/条件切换中/.test(textAll(view())));
+fetch.resolveOne("/api/network");
+await tick(); await tick();
+check("1e: t0 network applied: 0 edges + legend t0",
+  TV.views.home.map.network.t === 0 &&
+  view().querySelectorAll(".star-edge").length === 0 &&
+  /t0 该轮实际消息/.test(textAll(view())));
+/* 再次进入：详情必须为 t0（与所见地图一致），overlay 滑杆/徽标同步 t0 */
+click(findStar("role-01"));
+await new Promise((r) => setTimeout(r, 260));
+check("1e: re-enter after t0 opens overlay", TV.motion.active() === true);
+const flowSnapReq = fetch.findPending("/api/snapshot");
+check("1e: re-enter snapshot request uses t=0",
+  !!flowSnapReq && flowSnapReq.url.includes("t=0"));
+fetch.resolveOne("/api/role");
+fetch.resolveOne("/api/snapshot");
+await tick(); await tick();
+const overlayPlaybar = document.body.querySelectorAll(".playbar")[0];
+const overlaySlider = overlayPlaybar
+  ? overlayPlaybar.querySelectorAll("input").filter((i) => i.type === "range")[0]
+  : null;
+check("1e: overlay round slider + badge show t0 (no t10 mismatch)",
+  !!overlaySlider && overlaySlider.value === "0" &&
+  /查看时点： t0/.test(textAll(document.body.querySelector(".imm-overlay")).replace(/\s+/g, " ")));
+TV.motion.exit(true);
+await new Promise((r) => setTimeout(r, 420));
+check("1e: final exit clean with scroll preserved",
+  document.body.querySelector(".imm-overlay") === null &&
+  TV.motion.active() === false && window.scrollY === 240);
 
 /* ========== 2. 探索：seed+network 並行、亂序完成 ========== */
 TV.setHash("#/seed/2");

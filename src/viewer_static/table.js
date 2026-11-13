@@ -539,7 +539,9 @@
     }
     this.map = TV.StarMap.create(this.mapWrap, {
       onSelect: function (role) {
-        TV.setHash("#/seed/" + TV.state.seed + "/role/" + role);
+        /* 星图单击：页内沉浸转场；表格行仍是直接路由（简短淡入，不造原点） */
+        if (TV.motion && TV.motion.enter) { TV.motion.enter(self.map, role); }
+        else { TV.setHash("#/seed/" + TV.state.seed + "/role/" + role); }
       },
     });
     this.map.render(this.network, this._filterRolesOption());

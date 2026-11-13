@@ -57,6 +57,7 @@ STATIC_WHITELIST = {
     "role.js": "application/javascript; charset=utf-8",
     "card.js": "application/javascript; charset=utf-8",
     "sources.js": "application/javascript; charset=utf-8",
+    "motion.js": "application/javascript; charset=utf-8",
 }
 
 SEED_KEYS = ("seed", "B_votes_beta0", "B_votes_beta1", "net_B_votes", "lost", "gained",
@@ -710,7 +711,7 @@ class DataStore:
             "viewer": {"path": "src/trace_viewer.py", "mode": "read-only",
                        "model_calls": 0, "new_simulation_runs": 0,
                        "static_files": ["src/viewer_static/index.html", "src/viewer_static/app.js",
-                                        "src/viewer_static/style.css"]},
+                                        "src/viewer_static/style.css", "src/viewer_static/motion.js"]},
             "config": {"sha256": self.checked_files["experiments/configs/information-feedback-q-sensitivity-v1.json"],
                        "frozen_anchor": FROZEN_CONFIG_SHA256,
                        "freeze_commit": FROZEN_COMMIT,

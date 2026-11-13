@@ -1,0 +1,241 @@
+Window: "DeepWorks", App: DeepWorks.exe.
+	0 pane (窗格) DeepWorks Secondary Actions: Raise
+		222 document (文档) Trace & Emergence Lab — 只读查看 Value: http://127.0.0.1:8767/ ID: 30235664
+			223 group (导航) 主要导航 ID: sidebar
+				224 text (文本) Trace & Emergence Lab
+				225 text (文本) 合成 q=1 固定批次 · 只读
+				226 list (列表) ID: nav-list
+					227 list item (列表项目) (selectable)
+						228 hyperlink (链接) (settable, string) 总览 20 对 Value: http://127.0.0.1:8767/#/
+							229 text (文本) 总览
+							230 text (文本) 20 对
+					231 list item (列表项目) (selectable)
+						232 hyperlink (链接) (settable, string) 种子探索 120 人 Value: http://127.0.0.1:8767/#/seed/2
+							233 text (文本) 种子探索
+							234 text (文本) 120 人
+					235 list item (列表项目) (selectable)
+						236 hyperlink (链接) (settable, string) 来源与验证 Value: http://127.0.0.1:8767/#/sources
+				237 group (导航) 20 个种子索引 ID: seed-nav
+					238 text (文本) 20 个种子（单选）
+					266 radio button (单选按钮) (selectable) 种子 0
+					267 text (文本) 0
+					268 text (文本) 60 → 57
+					269 text (文本) -3
+					270 radio button (单选按钮) (selectable) 种子 1
+					271 text (文本) 1
+					272 text (文本) 55 → 53
+					273 text (文本) -2
+					274 radio button (单选按钮) (selectable) 种子 2
+					275 text (文本) 2
+					276 text (文本) 64 → 56
+					277 text (文本) -8
+					278 radio button (单选按钮) (selectable) 种子 3
+					279 text (文本) 3
+					280 text (文本) 54 → 46
+					281 text (文本) -8
+					282 radio button (单选按钮) (selectable) 种子 4
+					283 text (文本) 4
+					284 text (文本) 56 → 46
+					285 text (文本) -10
+					286 radio button (单选按钮) (selectable) 种子 5
+					287 text (文本) 5
+					288 text (文本) 49 → 57
+					289 text (文本) +8
+					290 radio button (单选按钮) (selectable) 种子 6
+					291 text (文本) 6
+					292 text (文本) 52 → 58
+					293 text (文本) +6
+					294 radio button (单选按钮) (selectable) 种子 7
+					295 text (文本) 7
+					296 text (文本) 54 → 54
+					297 text (文本) 0
+					298 radio button (单选按钮) (selectable) 种子 8
+					299 text (文本) 8
+					300 text (文本) 51 → 45
+					301 text (文本) -6
+					302 radio button (单选按钮) (selectable) 种子 9
+					303 text (文本) 9
+					304 text (文本) 47 → 47
+					305 text (文本) 0
+					306 radio button (单选按钮) (selectable) 种子 10
+					307 text (文本) 10
+					308 text (文本) 48 → 49
+					309 text (文本) +1
+					310 radio button (单选按钮) (selectable) 种子 11
+					311 text (文本) 11
+					312 text (文本) 50 → 42
+					313 text (文本) -8
+					314 radio button (单选按钮) (selectable) 种子 12
+					315 text (文本) 12
+					316 text (文本) 46 → 55
+					317 text (文本) +9
+					318 radio button (单选按钮) (selectable) 种子 13
+					319 text (文本) 13
+					320 text (文本) 45 → 45
+					321 text (文本) 0
+					322 radio button (单选按钮) (selectable) 种子 14
+					323 text (文本) 14
+					324 text (文本) 56 → 53
+					325 text (文本) -3
+					326 radio button (单选按钮) (selectable) 种子 15
+					327 text (文本) 15
+					328 text (文本) 53 → 45
+					329 text (文本) -8
+					330 radio button (单选按钮) (selectable) 种子 16
+					331 text (文本) 16
+					332 text (文本) 49 → 48
+					333 text (文本) -1
+					334 radio button (单选按钮) (selectable) 种子 17
+					335 text (文本) 17
+					336 text (文本) 58 → 50
+					337 text (文本) -8
+					338 radio button (单选按钮) (selectable) 种子 18
+					339 text (文本) 18
+					340 text (文本) 51 → 44
+					341 text (文本) -7
+					342 radio button (单选按钮) (selectable) 种子 19
+					343 text (文本) 19
+					344 text (文本) 63 → 58
+					345 text (文本) -5
+					346 text (文本) 正 4
+					347 text (文本) /
+					348 text (文本) 零 3
+					349 text (文本) /
+					350 text (文本) 负 13
+				240 text (文本) 120 人 · 0 LLM 角色 · 10 轮 · 只读
+				241 button (按钮) 显示设置 ID: open-settings
+			242 group (横幅)
+				243 button (按钮) 开启导航 ID: menu-toggle
+				244 text (文本) Trace & Emergence Lab
+				245 button (按钮) 显示设置 ID: topbar-settings
+			246 group (主要) ID: view
+				247 group (组)
+					248 text (文本) 20 个种子对的冻结只读总览
+					249 text (文本)
+						250 text (文本) 120 个规则角色在 10 轮内交换 9 张卡；比较均等获取与信息反馈两种条件。q=1 是合成假设：收到新卡一律采纳，不等于现实相信。本页只读既有 20 个种子对的冻结结果，不重新运行模拟。
+				251 group (组)
+					252 text (文本) 所选 seed 的角色消息网（真实 trace）
+					253 button (按钮) 均等获取
+					254 button (按钮) 信息反馈
+					255 slider (滑块) (settable, float) 首页轮次滑杆 t0..t10 Value: 10
+					256 text (文本) t10
+					257 text (文本) 点星点进该角色详情
+					351 group (组)
+						352 group (组)
+							353 image (图像) 120 人星图；节点位置仅排版，连线是所选轮实际消息；节点可拖动（触屏仅节点占用指针，空白可滚动页面）
+						354 group (组)
+							355 text (文本) 节点位置仅排版；连线是该轮实际消息，不代表社交关系。蓝点＝该轮投 B，灰点＝投 A；可拖动节点（相邻节点柔和牵引，松手回弹）。点节点看角色详情。
+						356 group (组)
+							357 button (按钮) 布局与转场
+						358 group (组)
+							359 button (按钮) 性能采样
+							446 text (文本) 已采样（10 秒）
+							447 button (按钮) 开始采样（10 秒）
+							445 text (文本) 采样条件：{"seed":2,"beta":0,"t":10,"layout":"dynamic","reducedMotion":false,"zoom":1,"nodes":120,"viewport":"275x679","seconds":10}
+							448 group (组)
+								449 text (文本) rAF 间隔 p50/p95/max：4.2 / 8.6 / 29.2 ms >32ms 帧数：0，样本数：1995 布局单帧耗时（含 physics 与 DOM 节点/边更新）p50/p95/max：0.6 / 0.8 / 1.7 ms（步样本 792） 条件：{"seed":2,"beta":0,"t":10,"layout":"dynamic","reducedMotion":false,"zoom":1,"nodes":120,"viewport":"275x679","seconds":10} 浏览器实测（真实页面 rAF 采样）；布局单帧耗时含 physics 与 DOM 节点/边更新；Node 物理基准仅标 Node。
+					258 group (组)
+						360 text (文本) 节点位置仅排版；连线是 t10 该轮实际消息，不代表社交关系。蓝点＝该轮投 B，灰点＝投 A。
+					260 text (文本) B 票对照（t10 末轮，不随上方时点变动）
+					361 text (文本) seed 2（t10）
+					362 text (文本) 64 → 56 B 票
+					363 group (组)
+						364 text (文本) -8
+					365 text (文本) 均等获取
+					366 group (组) 均等获取 64 票
+					367 text (文本) 64
+					368 text (文本) 信息反馈
+					369 group (组) 信息反馈 56 票
+					370 text (文本) 56
+					371 text (文本) 0
+					372 text (文本) 30
+					373 text (文本) 60
+					374 text (文本) 90
+					375 text (文本) 120
+					376 text (文本)
+						377 text (文本) 两条灰阶条各自独立、对齐同一 0–120 尺度；差值红绿只辨方向，不代表现实好坏。
+				261 group (组)
+					262 text (文本) 快捷入口
+					378 hyperlink (链接) (settable, string) 正差 · seed 5 seed 5 49 → 57 B 票 +8 Value: http://127.0.0.1:8767/#/seed/5
+						379 group (组)
+							380 text (文本) 正差 · seed 5
+						381 group (组)
+							382 text (文本) seed 5
+						383 group (组)
+							384 text (文本) 49 → 57 B 票
+						385 group (组)
+							386 text (文本) +8
+					387 hyperlink (链接) (settable, string) 零差 · seed 13 seed 13 45 → 45 B 票 0 Value: http://127.0.0.1:8767/#/seed/13
+						388 group (组)
+							389 text (文本) 零差 · seed 13
+						390 group (组)
+							391 text (文本) seed 13
+						392 group (组)
+							393 text (文本) 45 → 45 B 票
+						394 group (组)
+							395 text (文本) 0
+					396 hyperlink (链接) (settable, string) 负差 · seed 2 seed 2 64 → 56 B 票 -8 Value: http://127.0.0.1:8767/#/seed/2
+						397 group (组)
+							398 text (文本) 负差 · seed 2
+						399 group (组)
+							400 text (文本) seed 2
+						401 group (组)
+							402 text (文本) 64 → 56 B 票
+						403 group (组)
+							404 text (文本) -8
+					405 text (文本) 案例角色：
+					406 button (按钮) seed 2 · 角色01 负差案例
+						407 text (文本) seed 2 · 角色01
+						408 custom 
+						409 text (文本) 负差案例
+					410 button (按钮) seed 5 · 角色02 正差案例
+						411 text (文本) seed 5 · 角色02
+						412 custom 
+						413 text (文本) 正差案例
+					414 button (按钮) seed 13 · 角色06 零差案例
+						415 text (文本) seed 13 · 角色06
+						416 custom 
+						417 text (文本) 零差案例
+					418 button (按钮) seed 19 · 角色12 seed19 案例
+						419 text (文本) seed 19 · 角色12
+						420 custom 
+						421 text (文本) seed19 案例
+				263 group (组)
+					264 button (按钮) 20 对总表（正 4 / 零 3 / 负 13）— 点行进种子探索
+			265 text (文本) 收到不等于现实相信；q=1 收到新卡皆采纳是合成模型假设。节点位置仅排版，连线是该轮实际消息，不代表社交关系。
+		1 pane (窗格) (disabled)
+		2 pane (窗格)
+			3 pane (窗格)
+				4 pane (窗格)
+					5 pane (窗格)
+						6 pane (窗格)
+							7 pane (窗格)
+							8 pane (窗格)
+								9 pane (窗格)
+
+Document text: ```
+Trace & Emergence Lab 合成 q=1 固定批次 · 只读 总览20 对  种子探索120 人  来源与验证   20 个种子（单选）  060 → 57 -3   155 → 53 -2   264 → 56 -8   354 → 46 -8   456 → 46 -10   549 → 57 +8   652 → 58 +6   754 → 54 0   851 → 45 -6   947 → 47 0   1048 → 49 +1   1150 → 42 -8   1246 → 55 +9   1345 → 45 0   1456 → 53 -3   1553 → 45 -8   1649 → 48 -1   1758 → 50 -8   1851 → 44 -7   1963 → 58 -5   正 4 / 零 3 / 负 13  120 人 · 0 LLM 角色 · 10 轮 · 只读
+ 显示设置   ☰ Trace & Emergence Lab 显示设置  20 个种子对的冻结只读总览 120 个规则角色在 10 轮内交换 9 张卡；比较均等获取与信息反馈两种条件。q=1 是合成假设：收到新卡一律采纳，不等于现实相信。本页只读既有 20 个种子对的冻结结果，不重新运行模拟。  所选 seed 的角色消息网（真实 trace） 均等获取 信息反馈  t10点星点进该角色详情  节点位置仅排版；连线是该轮实际消息，不代表社交关系。蓝点＝该轮投 B，灰点＝投 A；可拖动节点（相邻节点柔和牵引，松手回弹）。点节点看角色详情。 布局与转场 动画状态：静止布局： 动态 静止 拖动有弹性回弹；与轮次播放互不影响。牵引：  0.5阻尼：  0.86转场时长：  360 ms 恢复默认 重置布局  性能采样 已采样（10 秒） 开始采样（10 秒） 采样条件：{"seed":2,"beta":0,"t":10,"layout":"dynamic","reducedMotion":false,"zoom":1,"nodes":120,"viewport":"275x679","seconds":10} rAF 间隔 p50/p95/max：4.2 / 8.6 / 29.2 ms
+>32ms 帧数：0，样本数：1995
+布局单帧耗时（含 physics 与 DOM 节点/边更新）p50/p95/max：0.6 / 0.8 / 1.7 ms（步样本 792）
+条件：{"seed":2,"beta":0,"t":10,"layout":"dynamic","reducedMotion":false,"zoom":1,"nodes":120,"viewport":"275x679","seconds":10}
+浏览器实测（真实页面 rAF 采样）；布局单帧耗时含 physics 与 DOM 节点/边更新；Node 物理基准仅标 Node。   节点位置仅排版；连线是 t10 该轮实际消息，不代表社交关系。蓝点＝该轮投 B，灰点＝投 A。 B 票对照（t10 末轮，不随上方时点变动） seed 2（t10）64 → 56 B 票 -8 均等获取  64信息反馈  560306090120 两条灰阶条各自独立、对齐同一 0–120 尺度；差值红绿只辨方向，不代表现实好坏。  快捷入口 正差 · seed 5 seed 5 49 → 57 B 票 +8 零差 · seed 13 seed 13 45 → 45 B 票 0 负差 · seed 2 seed 2 64 → 56 B 票 -8 案例角色： seed 2 · 角色01
+负差案例 seed 5 · 角色02
+正差案例 seed 13 · 角色06
+零差案例 seed 19 · 角色12
+seed19 案例  20 对总表（正 4 / 零 3 / 负 13）— 点行进种子探索   收到不等于现实相信；q=1 收到新卡皆采纳是合成模型假设。节点位置仅排版，连线是该轮实际消息，不代表社交关系。
+```
+
+Focused element: 222 document (文档) Trace & Emergence Lab — 只读查看 Value: http://127.0.0.1:8767/ ID: 30235664
+
+Document text:
+Trace & Emergence Lab 合成 q=1 固定批次 · 只读 总览20 对  种子探索120 人  来源与验证   20 个种子（单选）  060 → 57 -3   155 → 53 -2   264 → 56 -8   354 → 46 -8   456 → 46 -10   549 → 57 +8   652 → 58 +6   754 → 54 0   851 → 45 -6   947 → 47 0   1048 → 49 +1   1150 → 42 -8   1246 → 55 +9   1345 → 45 0   1456 → 53 -3   1553 → 45 -8   1649 → 48 -1   1758 → 50 -8   1851 → 44 -7   1963 → 58 -5   正 4 / 零 3 / 负 13  120 人 · 0 LLM 角色 · 10 轮 · 只读
+ 显示设置   ☰ Trace & Emergence Lab 显示设置  20 个种子对的冻结只读总览 120 个规则角色在 10 轮内交换 9 张卡；比较均等获取与信息反馈两种条件。q=1 是合成假设：收到新卡一律采纳，不等于现实相信。本页只读既有 20 个种子对的冻结结果，不重新运行模拟。  所选 seed 的角色消息网（真实 trace） 均等获取 信息反馈  t10点星点进该角色详情  节点位置仅排版；连线是该轮实际消息，不代表社交关系。蓝点＝该轮投 B，灰点＝投 A；可拖动节点（相邻节点柔和牵引，松手回弹）。点节点看角色详情。 布局与转场 动画状态：静止布局： 动态 静止 拖动有弹性回弹；与轮次播放互不影响。牵引：  0.5阻尼：  0.86转场时长：  360 ms 恢复默认 重置布局  性能采样 已采样（10 秒） 开始采样（10 秒） 采样条件：{"seed":2,"beta":0,"t":10,"layout":"dynamic","reducedMotion":false,"zoom":1,"nodes":120,"viewport":"275x679","seconds":10} rAF 间隔 p50/p95/max：4.2 / 8.6 / 29.2 ms
+>32ms 帧数：0，样本数：1995
+布局单帧耗时（含 physics 与 DOM 节点/边更新）p50/p95/max：0.6 / 0.8 / 1.7 ms（步样本 792）
+条件：{"seed":2,"beta":0,"t":10,"layout":"dynamic","reducedMotion":false,"zoom":1,"nodes":120,"viewport":"275x679","seconds":10}
+浏览器实测（真实页面 rAF 采样）；布局单帧耗时含 physics 与 DOM 节点/边更新；Node 物理基准仅标 Node。   节点位置仅排版；连线是 t10 该轮实际消息，不代表社交关系。蓝点＝该轮投 B，灰点＝投 A。 B 票对照（t10 末轮，不随上方时点变动） seed 2（t10）64 → 56 B 票 -8 均等获取  64信息反馈  560306090120 两条灰阶条各自独立、对齐同一 0–120 尺度；差值红绿只辨方向，不代表现实好坏。  快捷入口 正差 · seed 5 seed 5 49 → 57 B 票 +8 零差 · seed 13 seed 13 45 → 45 B 票 0 负差 · seed 2 seed 2 64 → 56 B 票 -8 案例角色： seed 2 · 角色01
+负差案例 seed 5 · 角色02
+正差案例 seed 13 · 角色06
+零差案例 seed 19 · 角色12
+seed19 案例  20 对总表（正 4 / 零 3 / 负 13）— 点行进种子探索   收到不等于现实相信；q=1 收到新卡皆采纳是合成模型假设。节点位置仅排版，连线是该轮实际消息，不代表社交关系。

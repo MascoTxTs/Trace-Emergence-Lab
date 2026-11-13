@@ -1,0 +1,37 @@
+{
+  "starmap-motion-external-round2.json": {
+    "sha256": "b99c0c890f3cad66f3e557c83594ad3da8daf1bf120729228e03f93285877ddd",
+    "size": 1863,
+    "source": "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\starmap-motion-external-round2.json"
+  },
+  "starmap-motion-native-perf-fixed.txt": {
+    "sha256": "4868c53c0d46df6f8b259c82371c084833d9d5c20b4cfeac2b388e32c3086f77",
+    "size": 15306,
+    "source": "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\starmap-motion-native-perf-fixed.txt"
+  },
+  "starmap-motion-native-settled.txt": {
+    "sha256": "cf543564c5dd795b6d8796fb7126bc834501d667de3026301cfa82e1324058c0",
+    "size": 15662,
+    "source": "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\starmap-motion-native-settled.txt"
+  },
+  "starmap-motion-native-drag-fixed.png": {
+    "sha256": "451647449628c3f935ba4f168b576b54f37eddd99a8fc3cbf722fc98b9be5913",
+    "size": 130666,
+    "source": "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\starmap-motion-native-drag-fixed.png"
+  },
+  "starmap-motion-native-post-drag-enter.png": {
+    "sha256": "775d335b11dc2d3cb7c5ab506865efff29d4f61d809feaabe8aa4802fced9c01",
+    "size": 130631,
+    "source": "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\starmap-motion-native-post-drag-enter.png"
+  },
+  "starmap-motion-role-first.png": {
+    "sha256": "e6a3c530a2f2dc2b19fa948ccc0b3c240049fd23c7488fe54948164616ff704f",
+    "size": 64764,
+    "source": "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\starmap-motion-role-first.png"
+  },
+  "starmap-motion-mobile-role.png": {
+    "sha256": "b5fd843c9818aca54c29e4c2f842560dfadefd5908e04b032c0f2ec4b728e795",
+    "size": 35346,
+    "source": "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\starmap-motion-mobile-role.png"
+  }
+}

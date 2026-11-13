@@ -6,12 +6,17 @@
   var CARD_IDS = ["C1-L1", "C2-L1", "C3-L1", "P1-L1", "P2-L1", "P3-L1", "P4-L1", "P5-L1", "P6-L1"];
 
   TV.views.role = {
-    render: function (viewEl, ctx) {
+    render: function (viewEl, ctx, opts) {
       viewEl.classList.add("fade-in");
       this.ctx = ctx;
       this.roleData = null;
       this.snap = null;
-      this.t = 10;
+      opts = opts || {};
+      /* 沉浸模式（TV.motion）传入明确 seed/role/t；普通路由沿用全局状态。
+         初始时点与进入时所选轮一致，不固定 t10。 */
+      this.seed = opts.seed !== undefined && opts.seed !== null ? opts.seed : TV.state.seed;
+      this.role = opts.role !== undefined && opts.role !== null ? opts.role : TV.state.role;
+      this.t = opts.t !== undefined && opts.t !== null ? opts.t : 10;
       this._build(viewEl);
     },
   };
@@ -20,24 +25,28 @@
 
   V._build = function (viewEl) {
     var self = this;
-    var seed = TV.state.seed;
-    var role = TV.state.role;
+    var seed = this.seed;
+    var role = this.role;
     if (seed === null || role === null) { TV.setHash("#/"); return; }
 
     var back = TV.el("button", "ghost", "← 回种子探索");
     back.type = "button";
-    back.addEventListener("click", function () { TV.setHash("#/seed/" + seed); });
+    back.addEventListener("click", function () {
+      if (TV.motion && TV.motion.active()) { TV.motion.exit(false); }
+      else { TV.setHash("#/seed/" + seed); }
+    });
 
-    var title = TV.el("h2", null, "角色 " + TV.roleShort(role) + " · 种子 " + seed);
+    var title = TV.el("h2", null, TV.roleTitle(role) + " · 种子 " + seed);
     var badge = TV.el("div", "note-line", "加载中…");
 
     var tRow = TV.el("div", "playbar");
     tRow.appendChild(TV.el("span", "muted", "查看时点："));
     var tSlider = document.createElement("input");
     tSlider.type = "range";
-    tSlider.min = "0"; tSlider.max = "10"; tSlider.step = "1"; tSlider.value = "10";
+    tSlider.min = "0"; tSlider.max = "10"; tSlider.step = "1";
+    tSlider.value = String(this.t); /* 初始时点＝进入时所选轮（沉浸）或 t10（普通路由） */
     tSlider.setAttribute("aria-label", "时点滑杆 t0..t10");
-    var tBadge = TV.el("span", "round-badge", "t10");
+    var tBadge = TV.el("span", "round-badge", "t" + this.t);
     tSlider.addEventListener("input", function () {
       self.t = parseInt(tSlider.value, 10);
       tBadge.textContent = "t" + self.t;
@@ -97,7 +106,8 @@
       var btn = TV.el("button", "card-chip", sourceId);
       btn.type = "button";
       btn.addEventListener("click", function () {
-        TV.setHash("#/seed/" + seed + "/role/" + role + "/" + sourceId);
+        if (TV.motion && TV.motion.active()) { TV.motion.openCard(sourceId); }
+        else { TV.setHash("#/seed/" + seed + "/role/" + role + "/" + sourceId); }
       });
       cardPicker.appendChild(btn);
     });
@@ -115,9 +125,9 @@
   V._loadRole = function () {
     var self = this;
     var ctx = this.ctx;
-    ctx.api("/api/role?seed=" + encodeURIComponent(TV.state.seed) +
-      "&role=" + encodeURIComponent(TV.state.role), "role",
-      { seed: TV.state.seed, role: TV.state.role },
+    ctx.api("/api/role?seed=" + encodeURIComponent(this.seed) +
+      "&role=" + encodeURIComponent(this.role), "role",
+      { seed: this.seed, role: this.role },
       function (data) {
         self.roleData = data;
         self._renderBadge();
@@ -133,9 +143,9 @@
   V._loadSnapshot = function () {
     var self = this;
     var ctx = this.ctx;
-    ctx.api("/api/snapshot?seed=" + encodeURIComponent(TV.state.seed) +
-      "&role=" + encodeURIComponent(TV.state.role) + "&t=" + this.t, "snapshot",
-      { seed: TV.state.seed, role: TV.state.role, t: this.t },
+    ctx.api("/api/snapshot?seed=" + encodeURIComponent(this.seed) +
+      "&role=" + encodeURIComponent(this.role) + "&t=" + this.t, "snapshot",
+      { seed: this.seed, role: this.role, t: this.t },
       function (data) {
         self.snap = data;
         self._renderCondCols();

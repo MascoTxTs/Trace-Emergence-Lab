@@ -13,10 +13,15 @@
   }
 
   TV.views.card = {
-    render: function (viewEl, ctx) {
+    render: function (viewEl, ctx, opts) {
       viewEl.classList.add("fade-in");
       this.ctx = ctx;
       this.data = null;
+      opts = opts || {};
+      /* 沉浸模式（TV.motion）传入明确 seed/role/card；普通路由沿用全局状态 */
+      this.seed = opts.seed !== undefined && opts.seed !== null ? opts.seed : TV.state.seed;
+      this.role = opts.role !== undefined && opts.role !== null ? opts.role : TV.state.role;
+      this.card = opts.card !== undefined && opts.card !== null ? opts.card : TV.state.card;
       this._build(viewEl);
     },
   };
@@ -25,9 +30,9 @@
 
   V._build = function (viewEl) {
     var self = this;
-    var seed = TV.state.seed;
-    var role = TV.state.role;
-    var card = TV.state.card;
+    var seed = this.seed;
+    var role = this.role;
+    var card = this.card;
     if (seed === null || role === null || card === null) {
       TV.setHash("#/seed/" + (seed || "2"));
       return;
@@ -36,7 +41,8 @@
     var back = TV.el("button", "ghost", "← 回角色");
     back.type = "button";
     back.addEventListener("click", function () {
-      TV.setHash("#/seed/" + seed + "/role/" + role);
+      if (TV.motion && TV.motion.active()) { TV.motion.backToRole(); }
+      else { TV.setHash("#/seed/" + seed + "/role/" + role); }
     });
 
     var title = TV.el("h2", null, "卡片 " + card + " · " + TV.roleShort(role) + " · 种子 " + seed);
@@ -54,7 +60,8 @@
       var btn = TV.el("button", "card-chip" + (sourceId === card ? " sel" : ""), sourceId);
       btn.type = "button";
       btn.addEventListener("click", function () {
-        TV.setHash("#/seed/" + seed + "/role/" + role + "/" + sourceId);
+        if (TV.motion && TV.motion.active()) { TV.motion.openCard(sourceId); }
+        else { TV.setHash("#/seed/" + seed + "/role/" + role + "/" + sourceId); }
       });
       picker.appendChild(btn);
     });
@@ -66,10 +73,10 @@
   V._load = function () {
     var self = this;
     var ctx = this.ctx;
-    ctx.api("/api/card?seed=" + encodeURIComponent(TV.state.seed) +
-      "&role=" + encodeURIComponent(TV.state.role) +
-      "&source_id=" + encodeURIComponent(TV.state.card), "card",
-      { seed: TV.state.seed, role: TV.state.role, source_id: TV.state.card },
+    ctx.api("/api/card?seed=" + encodeURIComponent(this.seed) +
+      "&role=" + encodeURIComponent(this.role) +
+      "&source_id=" + encodeURIComponent(this.card), "card",
+      { seed: this.seed, role: this.role, source_id: this.card },
       function (data) {
         self.data = data;
         self._render();

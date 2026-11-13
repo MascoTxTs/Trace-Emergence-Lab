@@ -1,0 +1,25 @@
+外部真实鼠标实测第二轮反馈（2026-11-13）
+
+来源：外部验收者（Edge 窗口连接两次过期，未取得 Edge 测试结果；改为在 DeepWorks 内嵌 8767 预览用真实原生鼠标 drag 实测）。外部操作非 DeepWorks 执行、非本人观感验收。
+
+复验通过项：
+- 源页面生命周期修复已复验：进入 role01→P2→回角色→退出→beta1+t0，aria-pressed 正确、0 边、重新进入 t0 两组 m1/票A，成功。
+
+新发现实际缺陷（如实记录，本轮验收不通过）：
+1. 拖动性能缺陷：内嵌预览 275x679、seed2 beta0 t10 120 节点，点击「开始采样10秒」后，真实鼠标从可见星点 (1068,357) 拖到 (1020,400)。节点确实获得焦点、没有误进详情；但只记录 1 步，布局未形成持续回弹。采样：rAF p50/p95/max=4.2/4.4/32.9ms，>32ms 1/2395 样本；含 physics+DOM 单步 4.3ms，step_samples=1。这不是拖动性能通过。
+2. 只读根因（待代码核对）：_dragTo 仅 setDrag 而不立即更新节点坐标，native 快速 drag 的 move/up 可能在同一 rAF 前；_endDrag 先 clear dragging，_ensureLoop 首帧 dt0，此时 x/v 仍全初始，速度 0 就立即停止，整次拖动被丢弃。
+3. 窄屏溢出：窄屏展开性能面板后，采样条件 JSON 长串导致整页横向溢出（预览底部出现横条）。
+
+修复要求：
+1. 被拖节点在 pointermove 同步跟随（含位置/有限速度）；松手保留最后位移/非零首帧；松手后运动实际持续到稳定。
+2. 覆盖「pointerdown→超过阈值 move→pointerup 均在首个 rAF 前」测试，不用人为先跑一帧规避。
+3. 参数默认或低阻尼不应无限抖动或大幅弹跳。
+4. 修复条件字符串/数字结果的 min-width、wrap/overflow-wrap；不用 body overflow:hidden 掩盖。
+5. 最小修正 + 针对性测试 + 保留失败记录；8767 纯前端热读取不重启；不提交；不重跑研究实验；不加依赖。
+
+外部原始 AX 与截图已归档（browser-round2/）：
+- starmap-motion-native-perf-idle.txt（step0 静态采样，不能当拖动性能）
+- starmap-motion-native-perf-fast-drag.txt（step1 实际快速拖动）
+- starmap-motion-native-fast-drag.png（截图；本环境图片读取不可用，未做视觉核对）
+
+后续：外部重测拖动/性能与窄屏。

@@ -2,24 +2,26 @@
 
 我把既有 q=1、20 個配對種子的診斷接成可點選的本機頁面。這一輪只增加查閱能力，不改研究規則、不新增正式模擬。人口為120、LLM角色為0、10輪；頁面讀取既有 β0／β1 結果。完整產品的事件重建、通用場景准入及模擬執行流程仍未接通。自 2026-11-13 起，網站全部用戶可見界面統一為簡體中文；後端只讀 API 返回的傳統中文說明（provenance limits、卡片未接觸說明等）按「原文照顯並標註原始記錄／已知串顯示層映射」處理，原始 JSON、逐字引文與路徑保留原文。
 
+2026-11-13 新增星图弹性拖动与沉浸转场；2026-11-14 外部第三轮复验通过（真实内嵌预览 275x679、seed2 beta0 t10、120 节点、原生鼠标 (1068,359)→(1020,400)）：快速拖动产生实际位移/连线伸缩与回弹、未误进详情；10 秒采样 rAF p50/p95/max 4.2/8.6/29.2ms、>32ms=0、1995 帧，布局单帧（含 physics+DOM）0.6/0.8/1.7ms、步样本 792，随后动画状态「静止」；单击原星点进入 role41、Esc 退出正常。另外部通过：静止双击仅 1 overlay、明暗主题背景 rgb(245,245,247)/rgb(22,22,24) 继承、role100 搜索匹配 1、群组流失+补入匹配 34、全选/排序、beta1/t5 进入详情 t5 与退出搜索/轮次/scroll/120 节点 transform 一致、390x844 窄屏角色详情 docWidth390=scroll390、dialog375=scroll375、内容375=scroll375、role-999 错误两处可回、故意错误控制台 HTTP 标注预期。同日外部最终核对：275 视口新 header 无重叠（退出按钮 right≈114.9、星点/槽位 left≈124.9–right≈150.9、标题 left≈160.9）、标题「角色01 · 种子2」已去重、沉浸 dialog260=scroll260；390 下展开参数+实际性能结果 doc375=scroll375、perf295=scroll295（性能 JSON 换行修复有效）；275 下探索页 select.ctl（数值条件筛选）横溢已用纯 CSS 修复（max-width:100%+min-width:0 缩进父容器，未用 body overflow 隐藏、选项内容不变）。性能采样发生在 header 小修之前；性能结论仅代表该次本机内嵌预览，不宣称每种设备/每次版本都测过。未实测项：真实 OS 偏好切换与真实手机触摸（HTTP500 沉浸失败与减少动态 pref 仅自动化模拟测试覆盖）。口径边界：自动化 120 节点 JS 单元用 bigNetwork 最近 4 邻居合成 fixture，不是冻结 trace 的真实消息网；真实 120 节点/真实当轮边的拖动性能依据外部内嵌预览采样。外部三轮证据与最终截图（AX/截图/性能样本）原样归档 [experiments/starmap-motion-platform-2026-11-13/](../experiments/starmap-motion-platform-2026-11-13/)（browser-round2/、browser-round3/、browser-final/ 分目录，files.json 含来源路径与 SHA256 及验证阶段）；733 个起点受保护文件保护核对已重跑（716 逐字节一致、17 变更全为产品源码/测试/文档、研究数据与旧证据零变更、0 缺失）。研究者本人审美验收仍待进行；暂未提交 Git。星图可弹性拖动（拖动节点、邻接柔和牵引、松手回弹；触屏仅节点占用指针、空白可滚动页面）；单击星点→聚焦放大→圆形遮罩扩张→页内沉浸式角色详情（复用两组对照/时点/卡片路径；初始时点=进入时所选轮）→退出按钮/Esc/浏览器返回反向还原。星图下方折叠区「布局与转场」（动态/静止、牵引 0–1、阻尼 0.1–0.95、转场时长 120–800ms、恢复默认、重置布局）与「性能采样」（手动开启 10 秒真实 rAF 采样，显示未采样/已采样与 p50/p95/max 等结果）。全部参数只存 localStorage 显示偏好，不写研究数据；尊重 prefers-reduced-motion；零新增依赖。
+
 UI 自第二輪起按真實瀏覽器逐輪重做：第二輪資料鍵通道／首頁重排／星圖／灰階雙條，第三輪首頁角色星雲、群組多選隔離、卡片邊綁定、過期守門（真實瀏覽器核對通過，[核對檔](../experiments/ui-redesign-platform-2026-11-12/browser-round-3/ui-redesign-round3-browser.json)），第四輪種子索引移入全局側欄、首頁星圖與 B 票並排、窄頁橫溢修正與文件整理（研究資料不變；真實瀏覽器技術/版面驗收通過，證據 [browser-final](../experiments/ui-redesign-platform-2026-11-12/browser-final/ui-redesign-final-browser-qa.json) 含桌面/深色/手機三張實拍，由外部驗收工具實際操作），第五輪界面簡體中文化。第五輪簡中界面技術驗收已由外部工具通過（[核對檔](../experiments/ui-simplified-platform-2026-11-13/browser-final/ui-zh-cn-browser-qa.json) 與桌面/手機/DeepWorks 會話內嵌預覽三張截圖，原樣歸檔；通過結論來自外部驗收報告），研究者本人審美驗收仍待進行。瀏覽器驗收為外部工具操作，不冒稱 DeepWorks 執行。設計契約見 [ui-design-contract.md](ui-design-contract.md)；各輪實際執行記錄在 [experiments/ui-redesign-platform-2026-11-12/](../experiments/ui-redesign-platform-2026-11-12/) 與 [experiments/ui-simplified-platform-2026-11-13/](../experiments/ui-simplified-platform-2026-11-13/)。
 
 ## 開啟與重啟
 
-本機服務運行時可開啟 [總覽](http://127.0.0.1:8766/)。關機或停止服務後，在專案根目錄執行：
+本機服務運行時可開啟 [總覽](http://127.0.0.1:8767/)。關機或停止服務後，在專案根目錄執行：
 
 ```powershell
-python -m src.trace_viewer --port 8766
+python -m src.trace_viewer --port 8767
 ```
 
 只使用 Python 標準庫，不需要安裝網頁框架、模型套件或前端依賴。若 PATH 沒有 Python，本機已驗證的命令是：
 
 ```powershell
 Set-Location C:/Users/lenovo/Desktop/s/Trace-Emergence-Lab
-& C:/Users/lenovo/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe -m src.trace_viewer --port 8766
+& C:/Users/lenovo/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe -m src.trace_viewer --port 8767
 ```
 
-前景服務以 Ctrl+C 停止。端口已被使用時，先查看原服務，或指定另一個端口並開啟相同端口的網址。服務僅綁定127.0.0.1；不對區域網路發布。舊 8765 是更早的後端，不具 overview／network／snapshot／card 等新檢視 API，不能作為現行入口。
+端口已被使用時，先查看原服務，或指定另一個端口並開啟相同端口的網址。服務僅綁定127.0.0.1；不對區域網路發布。舊 8765 是更早的後端，不具 overview／network／snapshot／card 等新檢視 API，不能作為現行入口。注意：已運行的舊 8766 進程是上一輪代碼（靜態白名單沒有 motion.js，/motion.js 會 404），需要重啟後才生效；本輪新起的 8767 進程為現行入口。
 
 ## 可以核對什麼
 

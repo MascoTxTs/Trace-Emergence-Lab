@@ -37,6 +37,10 @@
   function roleShort(role) {
     return textMode === "data" ? role : "角色" + role.replace(/^role-/, "");
   }
+  function roleTitle(role) {
+    /* 标题用名称（展示层去重，不改 ID/证据）：文字模式「角色41」，数据模式「角色 role-41」 */
+    return textMode === "data" ? "角色 " + role : roleShort(role);
+  }
 
   function applyTheme() {
     var effective = theme;
@@ -74,9 +78,21 @@
   }
 
   /* ---------- 頁面會話與資料鍵通道 ---------- */
-  function newContext() {
+  /* 每個 ctx 有獨立即時的 closed 生命週期；render() 關閉所有存活 ctx（真正切頁）。
+     overlay（沉浸詳情）用 newContext(pageSession) 建「同會話」ctx：不遞增 pageSession、
+     不關閉源頁 ctx——源頁保留 DOM，其後續請求照常有效；overlay 自身 token/通道仍有效。
+     沉浸期間源頁在途請求由 motion 在 enter 時逐通道作廢，不會偷偷改布局。 */
+  var liveCtxs = [];
+
+  function closeAllCtxs() {
+    liveCtxs.forEach(function (c) { c.closed = true; });
+    liveCtxs = [];
+  }
+
+  function newContext(sessionOverride) {
     var ctx = {
-      session: ++pageSession,
+      session: (sessionOverride === undefined || sessionOverride === null) ? ++pageSession : sessionOverride,
+      closed: false,
       channels: {},
       api: function (path, key, expect, ok, fail) {
         if (!key) throw new Error("ctx.api requires a data key");
@@ -92,9 +108,9 @@
           }
           return resp.json();
         }).then(function (data) {
-          /* 真正校驗當前頁面生命週期：與全域 pageSession 比較，
-             而不是與捕獲的舊 session 比（render 令 pageSession++ 即作廢）。 */
-          if (!ch.valid || ch.session !== pageSession) throw new Error("stale");
+          /* 真正校驗當前頁面生命週期：ctx 被切頁/退出關閉，或同 key 已重發，即作廢 */
+          if (ctx.closed) throw new Error("stale");
+          if (!ch.valid || ch.session !== ctx.session) throw new Error("stale");
           if (expect) {
             for (var k in expect) {
               if (data[k] === undefined) {
@@ -108,11 +124,12 @@
           return data;
         }).then(ok).catch(function (err) {
           if (err.message === "stale") return;
-          /* 失敗也同樣只落到當前頁面 */
-          if (ch.valid && ch.session === pageSession && fail) fail(err);
+          /* 失敗也同樣只落到當前存活 ctx */
+          if (!ctx.closed && ch.valid && ch.session === ctx.session && fail) fail(err);
         });
       },
     };
+    liveCtxs.push(ctx);
     return ctx;
   }
 
@@ -200,7 +217,9 @@
   /* ---------- 渲染 ---------- */
   function render() {
     stopPlayback();
-    pageSession++; /* 舊頁面所有在途回覆全部作廢 */
+    if (TV.motion) { try { TV.motion.cleanup(); } catch (e) { /* 忽略 */ } }
+    closeAllCtxs(); /* 舊頁面（含 overlay ctx）所有在途回覆全部作廢 */
+    pageSession++; /* 真正切頁生命週期 */
     var viewEl = document.getElementById("view");
     clear(viewEl);
     var view = TV.views[state.view] || TV.views.home;
@@ -291,11 +310,25 @@
     label: label,
     roleLabel: roleLabel,
     roleShort: roleShort,
+    roleTitle: roleTitle,
     textMode: function () { return textMode; },
     theme: function () { return theme; },
     el: el, clear: clear, show: show,
     diffEl: diffEl,
     api: api,
+    newContext: newContext,
+    sessionNow: function () { return pageSession; },
+    closeContext: function (ctx) {
+      if (!ctx) return;
+      ctx.closed = true;
+      var i = liveCtxs.indexOf(ctx);
+      if (i >= 0) liveCtxs.splice(i, 1);
+    },
+    invalidateCtxChannels: function (ctx) {
+      if (!ctx || !ctx.channels) return;
+      for (var k in ctx.channels) ctx.channels[k].valid = false;
+    },
+    stopPlayback: stopPlayback,
     createChannel: createChannel,
     invalidateChannels: invalidateChannels,
     setHash: setHash,
@@ -463,7 +496,11 @@
       btn.setAttribute("aria-pressed", b === homeState.beta ? "true" : "false");
       btn.addEventListener("click", function () {
         homeState.beta = b;
-        betaBtns.forEach(function (x) { x.classList.toggle("on", x === btn); });
+        betaBtns.forEach(function (x) {
+          var on = x === btn;
+          x.classList.toggle("on", on);
+          x.setAttribute("aria-pressed", on ? "true" : "false");
+        });
         self._loadNetwork();
       });
       betaBtns.push(btn);
@@ -549,10 +586,13 @@
   H._loadNetwork = function () {
     var self = this;
     var ctx = this.ctx;
+    var want = { seed: homeState.seed, beta: homeState.beta, t: homeState.t };
+    /* 在途目标：与已渲染 map 不符时禁止进入，防「控件 t0 而旧地图进 t0」 */
+    self._pendingNetwork = want;
     ctx.api("/api/network?seed=" + encodeURIComponent(homeState.seed) +
-      "&beta=" + homeState.beta + "&t=" + homeState.t, "network",
-      { seed: homeState.seed, beta: homeState.beta, t: homeState.t },
+      "&beta=" + homeState.beta + "&t=" + homeState.t, "network", want,
       function (data) {
+        if (self._pendingNetwork === want) self._pendingNetwork = null;
         self.network = data;
         self._ensureMap();
         self.map.render(data, {});
@@ -560,6 +600,7 @@
           "节点位置仅排版；连线是 t" + data.t + " 该轮实际消息，不代表社交关系。" +
           "蓝点＝该轮投 B，灰点＝投 A。";
       }, function (err) {
+        if (self._pendingNetwork === want) self._pendingNetwork = null;
         self.elements.mapLegend.textContent = "";
         TV.showErrorLine(self.elements.mapBox, err.message);
       });
@@ -572,7 +613,21 @@
     this.elements.mapBox.appendChild(this.mapWrap);
     this.map = TV.StarMap.create(this.mapWrap, {
       onSelect: function (role) {
-        TV.setHash("#/seed/" + homeState.seed + "/role/" + role);
+        /* 星图单击：页内沉浸转场（motion 协调）；无 motion 时退回普通路由 */
+        if (TV.motion && TV.motion.enter) {
+          var pending = self._pendingNetwork;
+          var rendered = self.map && self.map.network;
+          if (pending && rendered &&
+              (String(pending.seed) !== String(rendered.seed) ||
+               String(pending.beta) !== String(rendered.beta) ||
+               String(pending.t) !== String(rendered.t))) {
+            /* 切轮/切条件网络在途：禁止从旧地图错误进入新时点（锁定显示旧时点） */
+            self.elements.mapLegend.textContent = "轮次/条件切换中，请稍候再点星点。";
+            return;
+          }
+          TV.motion.enter(self.map, role);
+        }
+        else { TV.setHash("#/seed/" + homeState.seed + "/role/" + role); }
       },
     });
   };

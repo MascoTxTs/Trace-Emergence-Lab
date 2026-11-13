@@ -1,0 +1,28 @@
+{
+  "starmap-motion-final-275.png": {
+    "sha256": "4490f3954be669710bf9149330be7cb0aef5fa3bcbd87ad7448846af0d0fbf84",
+    "size": 26179,
+    "source": "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\starmap-motion-final-275.png",
+    "stage": "最终核对（header 修复后）"
+  },
+  "starmap-motion-final-390-panels.png": {
+    "sha256": "d2847b16f3ca6eff7896a0fb165cb20b39502b3c93e8298979a5cb73f5715bf5",
+    "size": 46856,
+    "source": "C:\\Users\\lenovo\\Documents\\ChatGPT\\Lab\\starmap-motion-final-390-panels.png",
+    "stage": "最终核对（header 修复后）"
+  },
+  "starmap-motion-native-perf-fixed.txt": {
+    "stage": "性能采样（发生在 header 小修之前，属第三轮复验阶段）",
+    "already_archived_in": "browser-round3/",
+    "lab_sha256": "4868c53c0d46df6f8b259c82371c084833d9d5c20b4cfeac2b388e32c3086f77",
+    "round3_sha256": "4868c53c0d46df6f8b259c82371c084833d9d5c20b4cfeac2b388e32c3086f77",
+    "byte_identical": true
+  },
+  "starmap-motion-native-settled.txt": {
+    "stage": "性能采样（发生在 header 小修之前，属第三轮复验阶段）",
+    "already_archived_in": "browser-round3/",
+    "lab_sha256": "cf543564c5dd795b6d8796fb7126bc834501d667de3026301cfa82e1324058c0",
+    "round3_sha256": "cf543564c5dd795b6d8796fb7126bc834501d667de3026301cfa82e1324058c0",
+    "byte_identical": true
+  }
+}
