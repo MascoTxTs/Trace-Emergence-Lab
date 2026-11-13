@@ -4,6 +4,10 @@
 
 我沿用全20種子診斷及原復驗索引中的40份q1 trace，不新增現實資料或正式模擬。新增 [DeepWorks實際任務](../reports/viewer-review-2026-11-12/deepworks-viewer-task.txt)、[平台初版執行](../experiments/viewer-platform-2026-11-12/execution.json)、[初版來源快照](../reports/viewer-review-2026-11-12/platform-initial/)、[最終測試](../reports/viewer-review-2026-11-12/final-unittest.json)、[獨立HTTP核對](../reports/viewer-review-2026-11-12/final-http/live-http-audit.json)與[瀏覽器記錄](../reports/viewer-review-2026-11-12/viewer-browser-qa.json)。修正前失敗及來源原件保留，後續本機修正沒有冒充DeepWorks重驗。自動產生的uploads貼文副本留在本地，實際任務正文另存至報告並版本化。[功能與來源限制](local-viewer.md)。
 
+UI 重做輪次的證據另存於 [experiments/ui-redesign-platform-2026-11-12/](../experiments/ui-redesign-platform-2026-11-12/)：各輪修改前快照（round-2/3/4-pre-fix-snapshot 含需求原文）、各輪實際執行與 exit/stdout（round-2/3/4-fix）、研究者第二／三輪真實瀏覽器核對檔（browser-round-2/、browser-round-3/，外部操作原檔歸檔）與第四輪最終驗收（browser-final/ 四個檔案，外部驗收工具實際操作）。第三輪 UI 修復與第四輪排版由 DeepWorks 工具完成；研究核心、參數、資料與後端（src/trace_viewer.py 等）在 UI 重做期間 hash 未變（[source-provenance-final.json](../experiments/ui-redesign-platform-2026-11-12/source-provenance-final.json)、568 起點核對 [pre-release-check-final.json](../experiments/ui-simplified-platform-2026-11-13/pre-release-check-final.json)）。
+
+2026-11-13 界面简体中文化輪次的快照、需求原文、測試輸出與前後 hash 另存於 [experiments/ui-simplified-platform-2026-11-13/](../experiments/ui-simplified-platform-2026-11-13/)；後端、data、研究配置與原始 trace 未變。該輪外部工具技術驗收已通過（[browser-final/ui-zh-cn-browser-qa.json](../experiments/ui-simplified-platform-2026-11-13/browser-final/ui-zh-cn-browser-qa.json) 與三張截圖原樣歸檔，不重繪不替換；通過結論來自外部驗收報告），研究者本人審美驗收仍待進行。CDP 嘗試（fix-round/cdp_check.py、browser-cdp-check.json）僅作未驗證歷史歸檔，不再執行、不當重跑入口。
+
 ## 2026-11-12：全20個既有q1種子的只讀分析
 
 我引用相同q敏感性復驗results索引中的40份q1 trace，原JSON／gzip hash與凍結配置逐一核對。新增 [整批摘要與輸入hash](../reports/all-seed-q1-diagnosis-2026-11-12/summary.json)、[原2／其他18／全20描述](../reports/all-seed-q1-diagnosis-2026-11-12/representativeness.json)及[獨立核對](../reports/all-seed-q1-diagnosis-2026-11-12/independent-check.json)。既有資料、原兩例診斷與凍結協議未改，沒有新增現實來源、外部API或DeepWorks新執行。

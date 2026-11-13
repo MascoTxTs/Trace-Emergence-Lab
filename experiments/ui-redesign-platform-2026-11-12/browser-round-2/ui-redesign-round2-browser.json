@@ -1,0 +1,36 @@
+{
+  "at": "2026-11-12T14:17:55.161Z",
+  "issues": [
+    "homepage maps20seeds instead of role network",
+    "literal object HTMLHeadingElement appears",
+    "group filter checkbox rerender/bubbling",
+    "card chain child-delivery binding"
+  ],
+  "observedPage": "← 回角色\n卡片 P2-L1 · 角色01 · 種子 2\n卡片 P2-L1（clue-05，向量 A0/B2/C0）。初始持有人 20 人。首次到達鏈是一條觀察見證，根是合成初始化持有人，不是唯一必要因果鏈。\nC1-L1\nC2-L1\nC3-L1\nP1-L1\nP2-L1\nP3-L1\nP4-L1\nP5-L1\nP6-L1\n載入失敗：Cannot read properties of undefined (reading 'replace')\n只畫當前卡與選中角色的首次到達鏈（兩條件分開）；點箭頭/邊看同輪同 sender 另一條件對照。",
+  "console": [],
+  "passedCases": [
+    {
+      "case": "explore_initial",
+      "passed": true,
+      "seed": 2,
+      "nodes": 120,
+      "edges": 120,
+      "round": 10
+    },
+    {
+      "case": "search_role100",
+      "passed": true,
+      "observed": "one result role-100; receipt8/7,m3/3,A/A"
+    },
+    {
+      "case": "numeric_sort",
+      "passed": true,
+      "count": 120
+    },
+    {
+      "case": "role01_final_comparison",
+      "passed": true,
+      "observed": "t10 current receipts0/0 cumulative12/12 m4/3 votesB/A"
+    }
+  ]
+}

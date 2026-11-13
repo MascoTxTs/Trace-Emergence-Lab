@@ -1,0 +1,9 @@
+................................config-gate: error: timeout must be a positive integer number of seconds, got: 0
+config-gate: error: timeout must be a positive integer number of seconds, got: -5
+....................config-gate: error: cannot write audit record C:\Users\lenovo\AppData\Roaming\com.deepexi.deepworks\managed-opencode-workdir\tmp\tmp381kbjw7\result\execution.json: simulated disk failure
+....config-gate: error: cannot publish admitted config: simulated rename failure
+..........................................................................
+----------------------------------------------------------------------
+Ran 130 tests in 13.152s
+
+OK

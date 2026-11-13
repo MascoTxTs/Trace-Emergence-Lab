@@ -1,0 +1,7 @@
+﻿{
+  "page": "http://127.0.0.1:8766/",
+  "target_id": "94AECFDD7ACA72D8E786CB8C2EDB1761",
+  "runtime_exceptions": [],
+  "console_errors": [],
+  "evaluation": "{\"tv\":\"object\",\"views\":[\"home\",\"explore\",\"role\",\"card\",\"sources\"],\"viewChildren\":3,\"trCount\":21,\"title\":\"Trace & Emergence Lab — 只讀檢視\",\"hasScrimHidden\":true}"
+}

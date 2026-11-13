@@ -1,0 +1,177 @@
+{
+  "unittest": {
+    "command": [
+      "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-t",
+      "."
+    ],
+    "cwd": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab",
+    "exit_code": 0,
+    "stdout_saved": "unittest.stdout.log",
+    "stderr_saved": "unittest.stderr.log"
+  },
+  "js_bootstrap": {
+    "command": [
+      "node",
+      "tests/js-bootstrap-test.mjs"
+    ],
+    "cwd": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab",
+    "exit_code": 0,
+    "stdout_saved": "js_bootstrap.stdout.log",
+    "stderr_saved": "js_bootstrap.stderr.log"
+  },
+  "js_channel": {
+    "command": [
+      "node",
+      "tests/js-channel-test.mjs"
+    ],
+    "cwd": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab",
+    "exit_code": 0,
+    "stdout_saved": "js_channel.stdout.log",
+    "stderr_saved": "js_channel.stderr.log"
+  },
+  "http_smoke_8766": {
+    "/": 200,
+    "/app.js": 200,
+    "/style.css": 200,
+    "/starmap.js": 200,
+    "/table.js": 200,
+    "/role.js": 200,
+    "/card.js": 200,
+    "/sources.js": 200,
+    "/api/overview": 200,
+    "/api/network?seed=2&beta=0&t=6": 200,
+    "/api/snapshot?seed=2&role=role-01&t=6": 200,
+    "/api/card?seed=2&role=role-01&source_id=P2-L1": 200,
+    "/api/seed?seed=2": 200,
+    "/api/role?seed=2&role=role-01": 200,
+    "/api/provenance": 200
+  },
+  "changed_files": {
+    "src/viewer_static/app.js": {
+      "after_sha256": "db0ac1657e6fe8bfb8bd260258848779e40f8a4f729bd091c2f1a9739ce2c782",
+      "before_sha256": null
+    },
+    "src/viewer_static/card.js": {
+      "after_sha256": "00722748050207a8c06070c052c9d99c85441ef42b86a605697f31db21176432",
+      "before_sha256": null
+    },
+    "src/viewer_static/index.html": {
+      "after_sha256": "1af1c5a0f023e2e32818507e790aed4569ff068048ca6b6bdbb23a155ac446be",
+      "before_sha256": null
+    },
+    "src/viewer_static/role.js": {
+      "after_sha256": "10328a498e0bf8cbf4639689c8fbb65488e4aa3c4bad48d1c79274e56d09bb3e",
+      "before_sha256": null
+    },
+    "src/viewer_static/sources.js": {
+      "after_sha256": "6dcdc2dc242d5da2aaa222fcef1d281d4a1c74d188b8f8f1aca2cd7878afa148",
+      "before_sha256": null
+    },
+    "src/viewer_static/starmap.js": {
+      "after_sha256": "ed4bb6395f13429e5ac4fb51638fc1ece803b086445a4786ec05a3a6b19dde51",
+      "before_sha256": null
+    },
+    "src/viewer_static/style.css": {
+      "after_sha256": "8da889d027d6a00fd0ddd27649b1c74923d3e5f0462810664a93a7869eca87d1",
+      "before_sha256": null
+    },
+    "src/viewer_static/table.js": {
+      "after_sha256": "83af420bf2849491da2f6c748db9b5285a34b89daa6c387355223a4312058648",
+      "before_sha256": null
+    },
+    "tests/js-bootstrap-test.mjs": {
+      "after_sha256": "d959e095d3136d98a7cf0f1413ab9dbef4384ccc345ed83086e9d8f0ed3ce27e",
+      "before_sha256": null
+    },
+    "tests/js-channel-test.mjs": {
+      "after_sha256": "78031ac7022d51e048857bc238249848bb043436d33242f0bd7247e0256cd4bb",
+      "before_sha256": null
+    },
+    "tests/jsdom-stub.mjs": {
+      "after_sha256": "6d65ccc94df1d7a9d100834cc71369ae9d5a5c054115b640e241998bfab4f6b1",
+      "before_sha256": null
+    }
+  },
+  "browser_check_note": "本轮未操作任何浏览器/CDP；真实浏览器简中界面核对由外部工具执行。",
+  "generated_at": "2026-11-13T07:43:03.610122+00:00",
+  "docs_changed": {
+    "README.md": {
+      "after_sha256": "4c91a4eb781355ec9025fbd90ea79d92633fcf7e407c364ee2334f52f03a2b6c",
+      "before_sha256": "ecf443233ea4264da5bafb7304b485d438a25b372e0cacbf61155b252ca4b8b0"
+    },
+    "docs/local-viewer.md": {
+      "after_sha256": "3e6078ad533c296c20f9a7f2f14e0bf92995651e145c3983d32e64542da623d2",
+      "before_sha256": null
+    },
+    "docs/project-brief.md": {
+      "after_sha256": "039985aea11ef6b8a556287003595d9e19bd1362301ba9581aacde30d658f986",
+      "before_sha256": null
+    },
+    "docs/research-notes.md": {
+      "after_sha256": "8e7bea1472366e9a1b4d417bee8bdaf4072a02675a55b223e2a33d03d6ffaae7",
+      "before_sha256": null
+    },
+    "docs/architecture.md": {
+      "after_sha256": "d8016aef84cde55b233515c3e4cf0af0cf79338bcd38486cb732bd557108aca9",
+      "before_sha256": null
+    },
+    "docs/source-register.md": {
+      "after_sha256": "c7adc776c3c55a4eead0cdd66eebcb36d3b2442fa31d0c1571a0d24968e887cd",
+      "before_sha256": null
+    },
+    "docs/development-log.md": {
+      "after_sha256": "8ce4717eef944ee9f2c80a0d1450fd2fd0ecf8e160f9237662e936840d86098f",
+      "before_sha256": null
+    },
+    "docs/ui-design-contract.md": {
+      "after_sha256": "4928b64ec5ec541ff603451be3b8b255cf97b68f30c9ef19ee43c10044fe45c3",
+      "before_sha256": null
+    }
+  },
+  "live_server_check": {
+    "/": {
+      "status": 200,
+      "lang_zh_CN": true,
+      "nav_总览": true,
+      "nav_繁体残留": false
+    },
+    "/app.js": {
+      "status": 200,
+      "简中命中": true,
+      "可见繁体残留": false
+    },
+    "/role.js": {
+      "status": 200,
+      "简中命中": true,
+      "可见繁体残留": true
+    },
+    "/table.js": {
+      "status": 200,
+      "简中命中": true,
+      "可见繁体残留": false
+    },
+    "/card.js": {
+      "status": 200,
+      "简中命中": true,
+      "可见繁体残留": false
+    },
+    "/sources.js": {
+      "status": 200,
+      "简中命中": true,
+      "可见繁体残留": true
+    },
+    "/starmap.js": {
+      "status": 200,
+      "简中命中": true,
+      "可见繁体残留": false
+    }
+  },
+  "live_note": "8766 服务未重启、后端未变，直接提供新前端文件。残留繁体仅存在于 JS 源码注释（非用户可见界面）。",
+  "updated_at": "2026-11-13T07:58:56.825141+00:00"
+}

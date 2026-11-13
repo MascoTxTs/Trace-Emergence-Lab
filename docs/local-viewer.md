@@ -1,23 +1,25 @@
 # 本機只讀檢視頁 0.1.1
 
-我把既有 q=1、20 個配對種子的診斷接成可點選的本機頁面。這一輪只增加查閱能力，不改研究規則、不新增正式模擬。人口為120、LLM角色為0、10輪；頁面讀取既有 β0／β1 結果。完整產品的事件重建、通用場景准入及模擬執行流程仍未接通。
+我把既有 q=1、20 個配對種子的診斷接成可點選的本機頁面。這一輪只增加查閱能力，不改研究規則、不新增正式模擬。人口為120、LLM角色為0、10輪；頁面讀取既有 β0／β1 結果。完整產品的事件重建、通用場景准入及模擬執行流程仍未接通。自 2026-11-13 起，網站全部用戶可見界面統一為簡體中文；後端只讀 API 返回的傳統中文說明（provenance limits、卡片未接觸說明等）按「原文照顯並標註原始記錄／已知串顯示層映射」處理，原始 JSON、逐字引文與路徑保留原文。
+
+UI 自第二輪起按真實瀏覽器逐輪重做：第二輪資料鍵通道／首頁重排／星圖／灰階雙條，第三輪首頁角色星雲、群組多選隔離、卡片邊綁定、過期守門（真實瀏覽器核對通過，[核對檔](../experiments/ui-redesign-platform-2026-11-12/browser-round-3/ui-redesign-round3-browser.json)），第四輪種子索引移入全局側欄、首頁星圖與 B 票並排、窄頁橫溢修正與文件整理（研究資料不變；真實瀏覽器技術/版面驗收通過，證據 [browser-final](../experiments/ui-redesign-platform-2026-11-12/browser-final/ui-redesign-final-browser-qa.json) 含桌面/深色/手機三張實拍，由外部驗收工具實際操作），第五輪界面簡體中文化。第五輪簡中界面技術驗收已由外部工具通過（[核對檔](../experiments/ui-simplified-platform-2026-11-13/browser-final/ui-zh-cn-browser-qa.json) 與桌面/手機/DeepWorks 會話內嵌預覽三張截圖，原樣歸檔；通過結論來自外部驗收報告），研究者本人審美驗收仍待進行。瀏覽器驗收為外部工具操作，不冒稱 DeepWorks 執行。設計契約見 [ui-design-contract.md](ui-design-contract.md)；各輪實際執行記錄在 [experiments/ui-redesign-platform-2026-11-12/](../experiments/ui-redesign-platform-2026-11-12/) 與 [experiments/ui-simplified-platform-2026-11-13/](../experiments/ui-simplified-platform-2026-11-13/)。
 
 ## 開啟與重啟
 
-本機服務運行時可開啟 [總覽](http://127.0.0.1:8765/)。關機或停止服務後，在專案根目錄執行：
+本機服務運行時可開啟 [總覽](http://127.0.0.1:8766/)。關機或停止服務後，在專案根目錄執行：
 
 ```powershell
-python -m src.trace_viewer --port 8765
+python -m src.trace_viewer --port 8766
 ```
 
 只使用 Python 標準庫，不需要安裝網頁框架、模型套件或前端依賴。若 PATH 沒有 Python，本機已驗證的命令是：
 
 ```powershell
 Set-Location C:/Users/lenovo/Desktop/s/Trace-Emergence-Lab
-& C:/Users/lenovo/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe -m src.trace_viewer --port 8765
+& C:/Users/lenovo/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe -m src.trace_viewer --port 8766
 ```
 
-前景服務以 Ctrl+C 停止。端口已被使用時，先查看原服務，或指定另一個端口並開啟相同端口的網址。服務僅綁定127.0.0.1；不對區域網路發布。
+前景服務以 Ctrl+C 停止。端口已被使用時，先查看原服務，或指定另一個端口並開啟相同端口的網址。服務僅綁定127.0.0.1；不對區域網路發布。舊 8765 是更早的後端，不具 overview／network／snapshot／card 等新檢視 API，不能作為現行入口。
 
 ## 可以核對什麼
 
@@ -27,7 +29,7 @@ Set-Location C:/Users/lenovo/Desktop/s/Trace-Emergence-Lab
 
 九張卡均可點選。首次到達鏈追至合成初始化持有人；每一條送達邊可展開另一條件同輪、同發送者的訊息與輪初持卡池，再查看原訊息、trace相對位置、JSON定位及SHA256。未接觸的卡明確顯示沒有路徑，不生成替代故事。初始已持有的卡顯示t0，不把重複收件當首次到達。
 
-例子：輸入 [seed2／role-01／P2](http://127.0.0.1:8765/#/seed/2/role/role-01/P2-L1) → 讀取已核對的原軌跡及角色診斷 → 顯示兩組同收12則，但不同P為4／3、末輪票B／A；均等組P2路徑為role-36@t0→84@t5→01@t6，回饋組未到達。展開第6輪可核對同一sender84在回饋條件寄給01的是已知C3。這是可定位的路徑見證，不是唯一必要因果鏈。
+例子：輸入 [seed2／role-01／P2](http://127.0.0.1:8766/#/seed/2/role/role-01/P2-L1) → 讀取已核對的原軌跡及角色診斷 → 顯示兩組同收12則，但不同P為4／3、末輪票B／A；均等組P2路徑為role-36@t0→84@t5→01@t6，回饋組未到達。展開第6輪可核對同一sender84在回饋條件寄給01的是已知C3。這是可定位的路徑見證，不是唯一必要因果鏈。
 
 零差也能下鑽：seed13雖然票數45→45，仍有11人流失與11人補入，不能把淨差零解釋為每個角色都不變。
 

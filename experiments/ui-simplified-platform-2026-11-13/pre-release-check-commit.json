@@ -1,0 +1,69 @@
+{
+  "generated_at": "2026-11-13T08:24:38.260751+00:00",
+  "baseline": "experiments/ui-redesign-platform-2026-11-12/start-tracked-hashes.json",
+  "baseline_git_head": "c14eab6e4f13aa7f2fedb01ef2ce4f7db8104476",
+  "baseline_file_count": 568,
+  "summary": {
+    "unchanged": 557,
+    "changed_allowed": 11,
+    "changed_NOT_allowed": 0,
+    "missing": 0
+  },
+  "allowed_changed_paths": [
+    "README.md",
+    "docs/architecture.md",
+    "docs/development-log.md",
+    "docs/local-viewer.md",
+    "docs/project-brief.md",
+    "docs/research-notes.md",
+    "docs/source-register.md",
+    "src/trace_viewer.py",
+    "src/viewer_static/app.js",
+    "src/viewer_static/index.html",
+    "src/viewer_static/style.css"
+  ],
+  "changed_allowed": [
+    "README.md",
+    "docs/architecture.md",
+    "docs/development-log.md",
+    "docs/local-viewer.md",
+    "docs/project-brief.md",
+    "docs/research-notes.md",
+    "docs/source-register.md",
+    "src/trace_viewer.py",
+    "src/viewer_static/app.js",
+    "src/viewer_static/index.html",
+    "src/viewer_static/style.css"
+  ],
+  "changed_NOT_allowed": [],
+  "missing": [],
+  "browser_final_archive": {
+    "ui-zh-cn-browser-qa.json": {
+      "dest_sha256": "284d146fd6fc091d81b2f4c6b6063f1d2869e2d8ffa87e3b02bc274b7235c9af",
+      "source_sha256": "284d146fd6fc091d81b2f4c6b6063f1d2869e2d8ffa87e3b02bc274b7235c9af",
+      "byte_identical": true,
+      "bytes": 1529
+    },
+    "ui-zh-cn-desktop.png": {
+      "dest_sha256": "c903e596ae9e704933abb7428c5ca3afe3e36d12d60785a10d5bdfe9be6cbf24",
+      "source_sha256": "c903e596ae9e704933abb7428c5ca3afe3e36d12d60785a10d5bdfe9be6cbf24",
+      "byte_identical": true,
+      "bytes": 67824
+    },
+    "ui-zh-cn-mobile.png": {
+      "dest_sha256": "083985c758659b2ba9585caa4c94ee38f7545f9fda26cb37544ad4beb4c9bc6b",
+      "source_sha256": "083985c758659b2ba9585caa4c94ee38f7545f9fda26cb37544ad4beb4c9bc6b",
+      "byte_identical": true,
+      "bytes": 83106
+    },
+    "ui-zh-cn-deepworks-preview.png": {
+      "dest_sha256": "dafec80d91e4c329d5d64e3aefde2f9ea233016d243d3dc65ce70b849e64502f",
+      "source_sha256": "dafec80d91e4c329d5d64e3aefde2f9ea233016d243d3dc65ce70b849e64502f",
+      "byte_identical": true,
+      "bytes": 118374
+    }
+  },
+  "archive_note": "验收文件由用户授权的 C:/Users/lenovo/Documents/ChatGPT/Lab/ 原样复制；截图不重绘、不替换原内容；QA 记录原样保存。sha256 逐对核对 byte-identical。",
+  "origin_remote_check": "git remote get-url origin == https://github.com/MascoTxTs/Trace-Emergence-Lab.git（由 DeepWorks 工具实际执行核对；private/archived 状态由外部 GitHub API 核对，不冒称本工具验证）",
+  "test_counts_note": "按测试输出 ok 行独立核算：Python 130、JS 启动 26、交互 75；旧 27/80 为含尾行摘要的行数误计，不再沿用；原始日志保留于 checks/ 与 round-*-fix/。"
+}

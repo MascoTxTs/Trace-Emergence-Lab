@@ -1,0 +1,110 @@
+{
+  "unittest": {
+    "command": [
+      "C:\\Users\\lenovo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-t",
+      "."
+    ],
+    "cwd": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab",
+    "exit_code": 0,
+    "stdout_saved": "unittest.stdout.log",
+    "stderr_saved": "unittest.stderr.log"
+  },
+  "js_bootstrap": {
+    "command": [
+      "node",
+      "tests/js-bootstrap-test.mjs"
+    ],
+    "cwd": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab",
+    "exit_code": 0,
+    "stdout_saved": "js-bootstrap.stdout.log",
+    "stderr_saved": "js-bootstrap.stderr.log"
+  },
+  "js_channel": {
+    "command": [
+      "node",
+      "tests/js-channel-test.mjs"
+    ],
+    "cwd": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab",
+    "exit_code": 0,
+    "stdout_saved": "js-channel.stdout.log",
+    "stderr_saved": "js-channel.stderr.log"
+  },
+  "http_smoke_8766": {
+    "/": 200,
+    "/app.js": 200,
+    "/style.css": 200,
+    "/starmap.js": 200,
+    "/table.js": 200,
+    "/role.js": 200,
+    "/card.js": 200,
+    "/sources.js": 200,
+    "/api/overview": 200,
+    "/api/network?seed=2&beta=0&t=6": 200,
+    "/api/snapshot?seed=2&role=role-01&t=6": 200,
+    "/api/card?seed=2&role=role-01&source_id=P2-L1": 200,
+    "/api/seed?seed=2": 200,
+    "/api/role?seed=2&role=role-01": 200
+  },
+  "changed_files": {
+    "src/viewer_static/index.html": {
+      "current_sha256": "d0f0f392a656709414ebcf57e080d5c06b61dade4f4b8b761952f514d05dbc05",
+      "pre_fix_sha256": "d0f0f392a656709414ebcf57e080d5c06b61dade4f4b8b761952f514d05dbc05"
+    },
+    "src/viewer_static/style.css": {
+      "current_sha256": "308a4bdd43090ce3a113fd3878cc312d0116c53e9668518c020a10c07f2705c0",
+      "pre_fix_sha256": "04cbdf9517a19baad8b7ea7741084d4b81ba7710d6b39b1e5b26b0999b67f95d"
+    },
+    "src/viewer_static/app.js": {
+      "current_sha256": "a125bdc106d9b19f1ab4ab9c0195edeffb3d94b030b5c386aaff9ae0c774e94a",
+      "pre_fix_sha256": "815372eb2d3ddd05e460daf5275cb6320ca896ff94c5d0c5c5b6f01df74a0803"
+    },
+    "src/viewer_static/starmap.js": {
+      "current_sha256": "f20018b519f401d46e64e5767afe904037993f08b3364fa060d0f54f69c69403",
+      "pre_fix_sha256": "e791acb0dff8922f16fb3ef130732c06c8ddf6688e8f7876154a35e7f69bc8e8"
+    },
+    "src/viewer_static/table.js": {
+      "current_sha256": "e0f90515bda74024f6fd4ff2a7634bf8d570908698117f8294b29d0d08088ed2",
+      "pre_fix_sha256": "1b101624734e3e9f22bb194b22f113a6a8994f4e429cdf2aecb8e086a6fdfa34"
+    },
+    "src/viewer_static/role.js": {
+      "current_sha256": "a65ad499961267bdc0b16bdd517d61eacffb1f35c85d853e327189f444a19ca7",
+      "pre_fix_sha256": "325a6e66263b563e1c1400b39988ebb20f84be9d89bf89240bd787cc3da2b032"
+    },
+    "src/viewer_static/card.js": {
+      "current_sha256": "60436bc5f55cbfe48660616397c52166b0b0adc3ab4d858d9a85e8ab36c90dd4",
+      "pre_fix_sha256": "bf28fbdffe6fe5084faba164287f25c1eaaeb3bf36374b2096a20beef379d7c5"
+    },
+    "src/viewer_static/sources.js": {
+      "current_sha256": "4b8bc0bf5819218082b0d2c40922d434a46eb5cf8148b24e1615b1864c3d6f17",
+      "pre_fix_sha256": "c1a617887e784a95a50f7e94add84d9afc3c70150c4566909ab9d769dc6cf235"
+    },
+    "src/trace_viewer.py": {
+      "current_sha256": "0f31a25f54d3ba226e6c5efd11530af2c5815e33c60628c85780edde981f5161",
+      "pre_fix_sha256": null
+    },
+    "tests/test_trace_viewer_network.py": {
+      "current_sha256": "601d22f18feaf04932ce5ac961461285086a6cd5eed0f9f741e4d9eddd6f6a7f",
+      "pre_fix_sha256": "601d22f18feaf04932ce5ac961461285086a6cd5eed0f9f741e4d9eddd6f6a7f"
+    },
+    "tests/js-bootstrap-test.mjs": {
+      "current_sha256": "d959e095d3136d98a7cf0f1413ab9dbef4384ccc345ed83086e9d8f0ed3ce27e",
+      "pre_fix_sha256": "d959e095d3136d98a7cf0f1413ab9dbef4384ccc345ed83086e9d8f0ed3ce27e"
+    },
+    "tests/jsdom-stub.mjs": {
+      "current_sha256": "9619cd2eaf43cafb5b89f491da684186a9233ac7ecdeeacd45809e0de1a00eff",
+      "pre_fix_sha256": "2ee1d7a180945775dab1ec341576d62ead9b2d6d488f32c7b2fc45dc46ed1a57"
+    },
+    "tests/js-channel-test.mjs": {
+      "current_sha256": "d8f6654add017b4b4c59e1ee11a6d180996d01422b04a28951cc9b89fe9c3c7c",
+      "pre_fix_sha256": null
+    }
+  },
+  "generated_at": "2026-11-12T14:05:22.498794+00:00",
+  "note": "本輪未操作任何瀏覽器/CDP；真實瀏覽器互動驗證由研究者以既有工具執行，尚未回報。"
+}

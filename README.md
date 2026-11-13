@@ -1,8 +1,8 @@
 # Trace & Emergence Lab
 
-最新可用能力：**本機只讀檢視頁0.1.1已跑通**。可查全部20個q1種子，並列正差seed5、零差seed13、負差seed2，從120位角色下鑽至逐輪資訊、九張卡首次到達路徑及另一條件原訊息。沒有修改研究參數或新增正式模擬。
+最新可用能力：**本机只读查看页已跑通，界面自 2026-11-13 起统一为简体中文**。UI 逐轮由真实浏览器核对：第三轮互动、第四轮技术/版面、第五轮简中界面技术验收均已通过，验收由外部验收工具实际操作（浏览器操作非 DeepWorks 执行；我尚未亲自完成审美验收）。可查全部 20 个 q1 种子（侧栏单选索引），首页并排所选 seed 的角色消息网与末轮 B 票对照；从 120 位角色下钻至逐轮信息、九张卡首次到达路径及另一条件原始消息。这是合成只读实验（0 LLM 角色；q=1 收到新卡一律采纳是合成假设），不是现实真相；没有修改研究参数或新增正式模拟。
 
-[開啟本機頁面](http://127.0.0.1:8765/) · [使用／重啟與驗證](docs/local-viewer.md)。在專案根目錄執行 `python -m src.trace_viewer --port 8765`；僅Python標準庫、127.0.0.1、無編輯／執行端點。DeepWorks實際建構並跑初版104項測試／28次HTTP；獨立修正後112項通過，118次HTTP核對及瀏覽器三類案例操作通過。原失敗另存，不把初版冒煙測試等同最終頁面驗收。
+[打开本机页面](http://127.0.0.1:8766/) · [使用／重启与验证](docs/local-viewer.md)。在项目根目录执行 `python -m src.trace_viewer --port 8766`；仅 Python 标准库、127.0.0.1、无编辑／执行端点。旧 8765 后端不具新查看 API，不列为现行入口。第三、四轮 UI 修复与第五轮简体中文化由 DeepWorks 工具在本 E06 会话实际完成：Python 130 项回归、JS 启动 26 项 + 交互 75 项全过（检查数以测试输出的 ok 行独立核算；先前 27/80 为含尾行摘要的行数误计，原始日志保留，不再沿用）、8766 上 HTTP 静态/API 全部 200（[round-4-fix](experiments/ui-redesign-platform-2026-11-12/round-4-fix/round-4-fix.json)、[ui-simplified-check](experiments/ui-simplified-platform-2026-11-13/checks/ui-simplified-check.json)）。第四轮真实浏览器验收证据（[核对档](experiments/ui-redesign-platform-2026-11-12/browser-final/ui-redesign-final-browser-qa.json) 与桌面/深色/手机三张实拍）与第五轮简中界面外部工具技术验收（[核对档](experiments/ui-simplified-platform-2026-11-13/browser-final/ui-zh-cn-browser-qa.json) 与三张截图：桌面/手机/DeepWorks 会话内嵌预览）均由外部验收工具提供并原样归档，通过结论来自该外部报告；本人审美验收仍待进行。平台测试（Python/JS/HTTP 由 DeepWorks 工具执行）与外部浏览器验收分界保留，不把外部核对冒称 DeepWorks 跑过。初版建构与后续独立修正的历史另存，不把初版冒烟测试等同最终页面验收。
 
 最新只讀進展：其餘18個既有q1種子已完成同樣逐人分解，合併20對核對通過。其餘18對B票11減／4增／3不變，群體均A→A；原seed2/19是僅有2次B→A。全20對均收件更不均，但仍有4對B票增加。兩例能展示常見方向與門檻路徑，翻轉結果屬被挑出的個案。[整批診斷與代表性](docs/all-seed-q1-diagnosis.md) · [20對CSV](reports/all-seed-q1-diagnosis-2026-11-12/seed-comparison.csv)。沒有新模擬或參數變更。
 

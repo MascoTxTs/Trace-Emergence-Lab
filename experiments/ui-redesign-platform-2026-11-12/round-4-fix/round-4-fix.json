@@ -1,0 +1,131 @@
+{
+  "unittest": {
+    "exit_code": 0,
+    "stdout_saved": "unittest.stdout.log",
+    "stderr_saved": "unittest.stderr.log"
+  },
+  "js_bootstrap": {
+    "exit_code": 0,
+    "stdout_saved": "js_bootstrap.stdout.log",
+    "stderr_saved": "js_bootstrap.stderr.log"
+  },
+  "js_channel": {
+    "exit_code": 0,
+    "stdout_saved": "js_channel.stdout.log",
+    "stderr_saved": "js_channel.stderr.log"
+  },
+  "http_smoke_8766": {
+    "/": 200,
+    "/app.js": 200,
+    "/style.css": 200,
+    "/starmap.js": 200,
+    "/table.js": 200,
+    "/role.js": 200,
+    "/card.js": 200,
+    "/sources.js": 200,
+    "/api/overview": 200,
+    "/api/network?seed=2&beta=0&t=6": 200,
+    "/api/snapshot?seed=2&role=role-01&t=6": 200,
+    "/api/card?seed=2&role=role-01&source_id=P2-L1": 200,
+    "/api/seed?seed=2": 200,
+    "/api/role?seed=2&role=role-01": 200
+  },
+  "changed_files": {
+    "src/viewer_static/index.html": {
+      "current_sha256": "5aad43e903706c54394189561464fc66e088393c30c19d09bd241b5c2c02eff9",
+      "pre_fix_sha256": null
+    },
+    "src/viewer_static/style.css": {
+      "current_sha256": "8da889d027d6a00fd0ddd27649b1c74923d3e5f0462810664a93a7869eca87d1",
+      "pre_fix_sha256": null
+    },
+    "src/viewer_static/app.js": {
+      "current_sha256": "bb889fef50bd1a0f880425129244753297cd22387f91e40f799e2fb2f710515c",
+      "pre_fix_sha256": null
+    },
+    "src/viewer_static/starmap.js": {
+      "current_sha256": "f20018b519f401d46e64e5767afe904037993f08b3364fa060d0f54f69c69403",
+      "pre_fix_sha256": null
+    },
+    "src/viewer_static/table.js": {
+      "current_sha256": "4472e21679bbc9caccba55ee22ee03547c592091a52e3f1abf8d4fee922ce473",
+      "pre_fix_sha256": null
+    },
+    "src/viewer_static/role.js": {
+      "current_sha256": "a65ad499961267bdc0b16bdd517d61eacffb1f35c85d853e327189f444a19ca7",
+      "pre_fix_sha256": null
+    },
+    "src/viewer_static/card.js": {
+      "current_sha256": "f1bc41ce120da3da1d2a6226339014991769b6022f9a62cac485f51223f68c3b",
+      "pre_fix_sha256": null
+    },
+    "src/viewer_static/sources.js": {
+      "current_sha256": "4b8bc0bf5819218082b0d2c40922d434a46eb5cf8148b24e1615b1864c3d6f17",
+      "pre_fix_sha256": null
+    },
+    "tests/js-bootstrap-test.mjs": {
+      "current_sha256": "d959e095d3136d98a7cf0f1413ab9dbef4384ccc345ed83086e9d8f0ed3ce27e",
+      "pre_fix_sha256": "d959e095d3136d98a7cf0f1413ab9dbef4384ccc345ed83086e9d8f0ed3ce27e"
+    },
+    "tests/jsdom-stub.mjs": {
+      "current_sha256": "6d65ccc94df1d7a9d100834cc71369ae9d5a5c054115b640e241998bfab4f6b1",
+      "pre_fix_sha256": "74e72e6012fff85a925562a0cbda4b66938d5466102ae602039d081d430a06fa"
+    },
+    "tests/js-channel-test.mjs": {
+      "current_sha256": "f17d1f8ad94a2fe19644590452c8679e99bd805251331109bd22c06e81f2317a",
+      "pre_fix_sha256": "c7ac2c7955adf4c980b5c862e810c8f5059ce914e43b60c86e0fade3c491ad31"
+    },
+    "docs/development-log.md": {
+      "current_sha256": "a2527b23fa326af824672690ce736c70e0eb207a1b3ae69bbe8093cec9557c89",
+      "pre_fix_sha256": "ed96573e32b45e21e625499b996ca89f0f179068c142cf7176d06f939c759bb4"
+    },
+    "docs/ui-design-contract.md": {
+      "current_sha256": "d2cee84c3ae808c2c423a4b3fa9d8da0e4f47ac127027407a4d37d1eb113067a",
+      "pre_fix_sha256": "53d5edb2d8812276d770d60533b3f56d89cfa5a3abe7b44594eb44e596630e9b"
+    },
+    "docs/local-viewer.md": {
+      "current_sha256": "6b964f18d9d9a989292b5d846e55555d9d04ef3b324abf5e676e1ec359d2c7e6",
+      "pre_fix_sha256": "375702c06c557813c3e8740f4d70321de2daf2d06a3b3f8a8b6fb803cf862201"
+    },
+    "docs/architecture.md": {
+      "current_sha256": "5d6c77d156f62512eee6f3b34181c6dde9b5dce4cfcb6ccf4e07d5f6efd279af",
+      "pre_fix_sha256": null
+    },
+    "docs/project-brief.md": {
+      "current_sha256": "4c82943086e19529564fc8303b6bb48f41757a65428cfa737b72a09f682d7b34",
+      "pre_fix_sha256": null
+    },
+    "docs/research-notes.md": {
+      "current_sha256": "e48e8a07faa51f320aa63f8af2edd15dde5a086369187ffaa1fc4899996ae32f",
+      "pre_fix_sha256": null
+    },
+    "docs/source-register.md": {
+      "current_sha256": "ae1fbd56199d57424347df53def09f82bff3b7e8fd1b150d5744a9fb9c660225",
+      "pre_fix_sha256": null
+    },
+    "README.md": {
+      "current_sha256": "ecf443233ea4264da5bafb7304b485d438a25b372e0cacbf61155b252ca4b8b0",
+      "pre_fix_sha256": "47222d21683612db74570cc6f67fe8a7bc16015791e6bde207c7300e4d488dd6"
+    }
+  },
+  "research_sources_unchanged": {
+    "hashes_now": {
+      "src/information_feedback.py": "2f907f9a4657d1fa664e532e3e0e49ea501642d322ba6aa072ca70663d1116f5",
+      "src/trace_viewer.py": "0f31a25f54d3ba226e6c5efd11530af2c5815e33c60628c85780edde981f5161",
+      "src/config_gate.py": "6eb4a685b74a6b30227ac6c9506cfdcb6ab7dc31244eeb2417175f51ea096d73",
+      "src/config_consumer.py": "6b93be9dff757e0a54103de4042c93e1df8ea13cd3d0fae7938cd3cba38e28c2",
+      "src/__init__.py": "0dc7b0519e2ccc1b771b986d154af3d4bf724a01c75dffbc97622786365f3f80",
+      "tests/test_trace_viewer_network.py": "601d22f18feaf04932ce5ac961461285086a6cd5eed0f9f741e4d9eddd6f6a7f"
+    },
+    "src_trace_viewer_matches_round3_record": true,
+    "tests_test_trace_viewer_network_matches_round3_record": true
+  },
+  "browser_round3_archived": {
+    "json": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\ui-redesign-platform-2026-11-12\\browser-round-3\\ui-redesign-round3-browser.json",
+    "json_sha256": "b233d78b0b9f215921675383f9834301cb5eee2b0163738dd7701bf0f6aceda3",
+    "png": "C:\\Users\\lenovo\\Desktop\\s\\Trace-Emergence-Lab\\experiments\\ui-redesign-platform-2026-11-12\\browser-round-3\\ui-redesign-mobile-round3.png",
+    "png_sha256": "08f91cc8369a83ded820bdf9e2489ade1e03963cf594c68bba7f6124ff0790d3"
+  },
+  "generated_at": "2026-11-12T15:11:04.834736+00:00",
+  "note": "本輪未操作任何瀏覽器/CDP；第三輪為研究者外部瀏覽器驗證。修改僅 UI 排版與交付整理。"
+}

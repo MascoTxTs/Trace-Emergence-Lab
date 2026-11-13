@@ -1,0 +1,28 @@
+ok - home: overview request issued
+ok - home: seed index has 20 items
+ok - home: index total shows 4/3/13
+ok - home: map svg rendered
+ok - home: B-vote dual bars present
+ok - home: 20-row table collapsed inside details
+ok - home: only one data key was used
+ok - explore: seed AND network issued in parallel (2 distinct keys)
+ok - explore: map rendered even before seed data
+ok - explore: table has 120 rows after seed arrives (late data still lands)
+ok - explore: viewSwitch holds 星圖/表格 buttons (appended into DOM)
+ok - explore: mapToolbar holds 3 zoom buttons
+ok - explore: match count 120/120
+ok - explore: 0-match shows table no-match row
+ok - explore: 0-match shows match count 0/120
+ok - explore: starmap 0-match badge visible
+ok - explore: 0-match legend explains dimmed background
+ok - role: role AND snapshot issued in parallel
+ok - role: after snapshot only, cumulative shows placeholder (not 0)
+ok - role: after role arrives cumulative redraws to 11 (both columns)
+ok - role: badge shows group (lost)
+ok - stale: explore issued seed+network again
+ok - stale: home overview re-issued
+ok - stale: old explore responses did NOT render into home view
+ok - stale: home still renders own overview
+ok - mismatch: error line shown for wrong-seed network response
+ok - mismatch: seed data (correct) still renders table
+ALL CHANNEL TESTS PASSED

@@ -1,0 +1,38 @@
+第四輪需求原文（研究人員 2026-11-12 提供，歸檔用；範圍：最後排版與交付整理）
+
+背景：第三輪真實瀏覽器主要功能已通過（外部操作，非 DeepWorks 執行）。完整核對檔已歸檔
+browser-round-3/。本輪只做排版與交付整理，不改已驗證的產品資料邏輯、不重做測試框架。
+
+1. 桌面現況仍不符減少垂直堆疊：1440×900 請求視窗（實際 CSS innerWidth1309/client1295/height818），
+   全局 sidebar 約 208，再有 home-main 240px seed index；home-right 是 flex column，星圖後才是 B 票
+   比較，B 票 64→56 被擠到首屏下方。
+   → 把 20 種子索引移入現有全局 #sidebar 的導航下方（單一左索引，長列表獨立可捲動），不要在右內容
+     再加第二根左欄。
+   → 主內容 home-main 改為「角色星圖｜當前 seed 末輪 B 票比較」桌面左右並排，只有窄頁才上下堆。
+   → 短說明約兩三行，星圖高度約 360–420px。
+   → 實際 CSS 寬 ≥1100、height 約 800 時，在不滾動下同時看到完整星圖、選中 seed2 的 64→56、差 −8
+     與兩條灰階條。
+   → 少量角色與正零負入口可克制放下方；20 表保持預設收起。
+   → 導航 seed 索引在首頁切 seed 同步圖/票，其他頁可進對應探索；切頁不留下錯 seed 高亮。
+
+2. 手機/窄欄實測有 8px 整頁橫溢：390×844 請求對應 innerWidth354/client340 但 document.scrollWidth348；
+   表格內部橫滑正常 client283/scroll830，不應靠裁掉 table 內容修整頁。
+   → 檢查 .content/.content-inner 最小寬、padding、grid minmax(0,1fr) 與圖容器；主體 scrollWidth 應
+     不超過 clientWidth。
+   → 移到 sidebar 後手機種子列表隨導航開/關，點選後收起，遮罩關閉時不得擋點擊。
+   → 保持主題/易讀/資料設定可用；臨時圖表寬度測試不用改研究資料。
+   → 不要把「overflow-x:hidden」掩蓋被截斷內容當作唯一修正。
+
+3. 圖表與控制項維持藍強調/灰階兩組/紅綠差值；維持 14px、10px 圓角、細線、150ms/reduced-motion。
+   不要再改圖意或加入新的研究功能。
+
+4. 更新 README 頂部、docs/local-viewer.md，以及 project-brief/research-notes/architecture/
+   source-register/development-log 必要最新狀態，入口改為當前 8766，重啟
+   python -m src.trace_viewer --port 8766；舊 8765 後端不具新 API，不能把它列現行入口。
+   保留舊歷史記錄，不能把先前外部修改冒稱 DeepWorks 產生。本輪 UI 新碼與修正確實由 DeepWorks 工具
+   完成，真實會話仍此 E06 標題，說清內容範圍。
+
+5. 保存 round-4 前快照、需求、實際執行記錄、最終來源 hash 與不變研究來源核對。已有 130 Python、
+   27+71 JS 通過是上輪證據，不覆寫；這輪跑與修改相關的 JS 與必要完整檢查，另外落盤。只做本輪安全
+   必要檢查，不新增不必要依賴/框架。不自行操作瀏覽器、不寫 CDP，不重新啟動後端或阻塞服務，
+   不提交 Git。

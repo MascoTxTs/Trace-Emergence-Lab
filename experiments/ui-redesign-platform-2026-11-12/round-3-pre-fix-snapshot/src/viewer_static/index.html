@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace &amp; Emergence Lab — 只讀檢視</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="sidebar" id="sidebar" aria-label="主要導航">
+    <div class="brand">
+      <div class="lab">Trace &amp; Emergence Lab</div>
+      <div class="sub">合成 q=1 固定批次 · 只讀</div>
+    </div>
+    <ul class="nav" id="nav-list">
+      <li><a href="#/" data-view="home">總覽<span class="badge-num">20 對</span></a></li>
+      <li><a href="#/seed/2" data-view="explore">種子探索<span class="badge-num">120 人</span></a></li>
+      <li><a href="#/sources" data-view="sources">來源與驗證</a></li>
+    </ul>
+    <div class="sidebar-foot">
+      120 人 · 0 LLM 角色 · 10 輪 · 只讀<br>
+      <button type="button" class="ghost" id="open-settings" style="padding:3px 8px;margin-top:6px;">顯示設定</button>
+    </div>
+  </nav>
+  <div class="scrim hidden" id="scrim" aria-hidden="true"></div>
+
+  <div class="content">
+    <div class="content-inner">
+      <header class="topbar">
+        <button type="button" class="menu-toggle ghost" id="menu-toggle" aria-label="開啟導航">☰</button>
+        <span class="crumb" id="crumb"></span>
+        <span class="spacer"></span>
+        <button type="button" class="ghost" id="topbar-settings">顯示設定</button>
+      </header>
+      <main id="view" aria-live="polite"></main>
+      <div class="footer-note" id="footer-note"></div>
+    </div>
+  </div>
+</div>
+
+<dialog class="pref-dialog" id="pref-dialog">
+  <h2 style="margin-top:0;">顯示設定</h2>
+  <div class="setting-block">
+    <span class="set-label" id="set-theme-label">主題</span>
+    <div class="settings-row" id="theme-row">
+      <button type="button" class="seg-btn" data-theme="system">跟隨系統</button>
+      <button type="button" class="seg-btn" data-theme="light">亮</button>
+      <button type="button" class="seg-btn" data-theme="dark">暗</button>
+    </div>
+  </div>
+  <div class="setting-block">
+    <span class="set-label" id="set-text-label">文字</span>
+    <div class="settings-row" id="text-row">
+      <button type="button" class="seg-btn" data-text="readable">易讀版</button>
+      <button type="button" class="seg-btn" data-text="data">資料版</button>
+    </div>
+  </div>
+  <p class="faint">偏好只存於本機 localStorage（tv.theme、tv.textMode），不保存或修改研究資料。</p>
+  <div style="display:flex;gap:8px;justify-content:flex-end;">
+    <button type="button" class="primary" id="pref-close">關閉</button>
+  </div>
+</dialog>
+
+<script src="/app.js"></script>
+<script src="/starmap.js"></script>
+<script src="/table.js"></script>
+<script src="/role.js"></script>
+<script src="/card.js"></script>
+<script src="/sources.js"></script>
+</body>
+</html>

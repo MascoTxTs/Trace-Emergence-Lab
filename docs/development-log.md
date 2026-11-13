@@ -259,3 +259,157 @@ Codex 重新查閱六項競品的一手頁面／README，記下確認範圍與�
 我已提出的首選候選是單一 120 人網絡的 Hidden Profile。Codex 建議先以兩個溝通條件和 120 個規則 Agent 比較集體決策品質，等我確認再定實驗。新查的 MiroFish 已能從文件建圖再運行模擬，所以我會以來源、待審理由和配置准入能否逐條核查來衡量產品差異。Codex 也確認既有 GitHub origin 配置。這輪的文件更新留在本機。
 
 書面提交期限是 11/24 18:00，11/28 是決賽與頒獎。公開資料未找到更新的賽事公告。下一個可驗收的技術問題是 DeepWorks 能否實際呼叫既有校驗器，在錯誤配置時停止，再驗證知識庫原文定位。
+
+## 2026-11-12：檢視頁第二輪修復（資料鍵通道、首頁重排、星圖散布、灰階雙條）
+
+我在瀏覽器實測檢視頁後，獨立只讀核對 seed2 role01 的 timeline 逐輪收件 β0/β1 皆為
+[0,3,1,0,1,2,2,2,1,0,0]（sum 12），t10 當輪 0、累計 12/12，t0 累計 0/0；另外對 8766
+後端做 22 次獨立只讀請求，核對 seed2 雙條件全部 11 時點共 5040 筆節點/訊息與原 trace 一致。
+這些是我的外部核對，不是 DeepWorks 執行。
+
+我停止了 DeepWorks 嘗試的自寫 WebSocket/CDP 驗證，並要求它只做產品實作與 Python/Node/HTTP
+測試；真實瀏覽器互動由我用既有工具核對，結果尚未回報，不算已驗證。
+
+DeepWorks 本輪實際修改（純前端，未改資料/核心/配置/舊報告，未動 Git、未啟新服務）：
+- 通道隔離重做：每次 render 建立頁面會話；同頁不同資料各持資料鍵並行互不取消，同鍵重複
+  只留最新，舊頁會話的成功與錯誤回覆都不落地；每條響應核對 seed/role/card/beta/t。
+- 探索頁把星圖/表格切換與縮放按鈕真正掛進 DOM；群組 0 匹配時星圖整圖淡化並顯示
+  「0 匹配」標記，不當成全量。
+- 首頁重排：短說明置頂、左欄 20 種子索引（差值与 4/3/13）、種子散布圖與所選種子 B 票
+  比較並排且同步，三案例與四個固定案例角色（標 seed）做快捷入口，20 對總表預設收起。
+- B 票比較改為 0–120 共用尺度的兩條獨立灰階條（各帶條件名/票數），選中藍、差紅綠。
+- 星圖改 phyllotaxis 自然散布（黃金角＋平方根半徑＋互質步長），深色底、無紫光暈/大漸變。
+- 角色頁快照與 timeline 並行載入，timeline 到達後重繪累計收件；資料未到顯示「—」不補 0。
+
+已執行並落盤（真實 exit/stdout/stderr 在
+[round-2-fix](../experiments/ui-redesign-platform-2026-11-12/round-2-fix/)）：Python unittest
+130 項全過（exit 0）；Node 測試 js-bootstrap 26 項、js-channel 26 項全過（exit 0；涵蓋同頁
+並行 seed+network、role+snapshot、亂序完成、切頁舊回覆不落地、群組 0 匹配標記、響應參數
+不符報錯）；8766 上 14 個 HTTP 路徑全部 200（既有服務直接提供新前端檔，未重啟）。修改前
+快照在 [round-2-pre-fix-snapshot](../experiments/ui-redesign-platform-2026-11-12/round-2-pre-fix-snapshot/)。
+
+尚待我執行：真實瀏覽器重新載入 8766 後的互動驗證（首屏、並行載入、按鈕、0 匹配、灰階條、
+星圖、角色累計值）。在拿到該驗證前，不把 Node DOM stub 當瀏覽器通過。
+
+## 2026-11-12（第三輪）：首頁角色星圖、彈窗隔離、卡片邊綁定、過期守門
+
+我第二輪真實瀏覽器核對後列出 5 個問題（原樣歸檔於
+[browser-round-2](../experiments/ui-redesign-platform-2026-11-12/browser-round-2/) 的
+ui-redesign-round2-browser.json 與 ui-redesign-round2-card.png）。通過項保留：探索頁 120
+節點/120 邊同時載入、表格搜尋 role-100 與角色數字序正反排序、角色 01 t10 收件 0/0、
+累計 12/12、m4/3、B/A、來源頁載入。
+
+DeepWorks 本輪實際修改（純前端 + 測試，未改資料/核心/配置/舊報告，未動 Git、未啟新服務）：
+- 首頁星雲改回所選 seed 的角色訊息網：直接復用 StarMap + /api/network 真實資料（120
+  節點、該輪真實邊），點星點進該角色；可切 β/t 並顯示所選時點；B 票對照固定 t10 並標明；
+  20 種子改為原生 radio 單選索引（可捲動、差值、4/3/13），不再造種子間連線。
+- 修掉兩處「[object HTMLHeadingElement]」（DOM 節點誤作 text 參數），並以測試守住所有
+  視圖不出現 [object]/undefined/NaN。
+- 群組多選彈窗改持久控件（掛表格外層，不隨表頭重繪重建），與排序事件隔離；以真實 DOM
+  事件驗證 清除→lost(21)→gained(合計 34)→全選(120)、圖表切換保持、0 匹配淡化+標記。
+- 卡片鏈每條邊改綁 child（to）節點的投遞記錄；根 t0 初始化不建投遞 details；click 與
+  Enter 開對照，易讀/資料兩模式渲染測試通過（t5 角色36→84、t6 角色84→01、t6 對照 C3、
+  雙 hash 與定位）。
+- 過期回應守門改用全局當前頁面會話比較（成功與失敗皆然），期望欄位缺失亦報錯；測試經
+  真實 render/路由切頁後釋放 deferred fetch（成功與錯誤兩種）驗證不落地。
+
+已執行並落盤（真實 exit/stdout/stderr 在
+[round-3-fix](../experiments/ui-redesign-platform-2026-11-12/round-3-fix/)）：Python unittest
+130 項全過（exit 0）；Node 測試 js-bootstrap 27 項、js-channel 71 項全過（exit 0）；
+8766 上 14 個 HTTP 路徑全部 200（既有服務直接提供新前端檔，未重啟）。修改前快照在
+[round-3-pre-fix-snapshot](../experiments/ui-redesign-platform-2026-11-12/round-3-pre-fix-snapshot/)
+（含本輪需求原文 task-instruction-round-3.txt）。
+
+尚待我執行：第三輪真實瀏覽器互動驗證（首頁角色星圖與 radio、β/t 切換、群組彈窗勾選、
+卡片邊展開、切頁守門）。拿到該驗證前，不預寫「瀏覽器通過」。
+
+## 2026-11-12（第四輪）：種子索引入側欄、首頁圖/票並排、窄頁橫溢、文件與入口
+
+我第三輪真實瀏覽器核對已通過：首頁 120 節點/120 條當輪訊息、focus 浮窗與相鄰邊高亮、
+點星進角色；seed2/P2 兩箭頭分別 t5 sender36 與 t6 sender84、對照 C3、原訊息/雙 hash；
+seed19/P6 第四條展開 sender44@t6、對照 P4；兩條件都有路徑時 β1 箭頭展開 β1 自己的
+details；篩選清除→流失21→加補入34→全選120、數值 39/77 正確；零匹配背景明示；t0 為
+120 點 0 邊；播放到 t1 可暫停且切 seed13 停止並重設 t10；seed5 補入28、seed13 流失11+
+補入11；來源可載入；角色累計 12/12 正確。完整核對檔與手機實拍已歸檔
+[browser-round-3](../experiments/ui-redesign-platform-2026-11-12/browser-round-3/)
+（外部瀏覽器操作，非 DeepWorks 執行）。
+
+DeepWorks 本輪實際修改（最後排版與交付整理，不改已驗證產品資料邏輯、不重做測試框架；
+未動資料/核心/配置/舊報告，未動 Git、未重啟服務、未操作瀏覽器/CDP）：
+- 20 種子索引移入全局 #sidebar 導航下方（單一左索引、長列表獨立可捲動），主內容不再有
+  第二根左欄；首頁切 seed 同步圖/票（homeState），其他頁點選進對應探索；每次 render 依
+  當前頁面/種子同步高亮（home=homeState.seed，其餘=state.seed，來源頁無高亮），切頁不
+  留下錯 seed；/api/overview 改為全局只取一次、首頁與側欄共用。
+- 桌面 home-main 改「角色星圖｜當前 seed 末輪 B 票比較」左右並排（minmax(0,1fr) 兩欄，
+  寬 ≥1100 並排、更窄才上下堆）；星圖高 400（360–420 內）、短說明壓到兩三行，1440×900
+  首屏可同時見完整星圖與 seed2 64→56/−8 與兩條灰階條；快捷入口與 20 對總表（預設收起）
+  留下方。
+- 窄頁橫溢根因排查：全部 1fr 網格改 minmax(0,1fr)（home-main、cond-grid、case-row、
+  bar-row-dual、dl 明細）、.content-inner/#view/.topbar/.crumb 加 min-width:0 與
+  overflow-wrap、search-input 窄屏 100%、卡片鏈 SVG 改由 .table-scroll 內部橫滑（不再把
+  整頁撐開/不裁內容）；未用 overflow-x:hidden 掩蓋。手機種子列表隨側欄抽屜開/關，點選後
+  收起，遮罩關閉立即 display:none 不擋後續點擊。
+- 圖表與控件維持藍強調/灰階兩組/紅綠差值、14px、10px 圓角、細線、150ms/reduced-motion；
+  未改圖意、未加新研究功能。主題/易讀/資料設定保持可用。
+
+已執行並落盤（真實 exit/stdout/stderr 在
+[round-4-fix](../experiments/ui-redesign-platform-2026-11-12/round-4-fix/)）：Python unittest
+130 項全過（exit 0，與 round-3 同基線不覆寫）；Node 測試 js-bootstrap 27 項、js-channel
+80 項全過（exit 0；新增側欄高亮/跨頁導航/共享 overview 守門斷言）；8766 上 14 個 HTTP
+路徑全部 200。修改前快照在
+[round-4-pre-fix-snapshot](../experiments/ui-redesign-platform-2026-11-12/round-4-pre-fix-snapshot/)
+（含需求原文 task-instruction-round-4.txt）。round-4-fix.json 內含變更檔前後 hash 與不變
+研究來源核對：src/trace_viewer.py 等本輪未動，與 round-3 記錄 hash 一致。
+
+文件更新：README 頂部、local-viewer、project-brief、research-notes、architecture、
+source-register、ui-design-contract（入口改 8766、重啟 `python -m src.trace_viewer --port
+8766`；舊 8765 後端不具新檢視 API，不列現行入口）。歷史記錄保留，不把先前外部修改冒稱
+DeepWorks 產生；本輪 UI 新碼與修正確由 DeepWorks 工具在本 E06 會話完成。
+
+尚待我執行：第四輪桌面（1440×900 首屏圖/票並排）與窄頁（390×844 無整頁橫溢、抽屜與遮罩）
+的真實瀏覽器驗證。拿到該驗證前，不預寫「瀏覽器通過」。
+
+## 2026-11-13（第五輪）：界面简体中文化、语言规则、上轮归档收尾
+
+我的新执行偏好（不是赛事官方公告）：以后与 DeepWorks 的交流统一使用简体中文，网站界面改为
+简体中文；网站产品码、后续修正、测试及文档由 DeepWorks 实际工具执行，我授权外部协作者负责
+需求整理、指挥与只读核对，不直接代写产品码。真实浏览器验收由外部验收工具实际操作，我尚未
+亲自完成审美验收，也不写成我亲自跑过测试。
+
+DeepWorks 本轮实际完成（只做语言与收尾，不改实验参数、不运行新模拟、不 import 模拟核心；
+未动 data/研究配置/原始 trace/旧 experiments 与 reports/旧 tests，未操作浏览器/CDP，未提交 Git）：
+- 8 个前端文件全部用户可见文案转简：html lang=zh-CN、标题/导航/种子索引/首页说明/星图图例/
+  节点浮窗/角色详情/已知与采纳与投票说明/表格搜索排序筛选/多选弹窗/播放暂停/显示设置
+  （亮暗跟随系统、易读数据版）/卡片路径/来源页/加载失败空状态/aria-label 与 title；保留英文
+  产品名与 role/seed/source_id/β/K/B 等技术标识。
+- 后端只读 API 的传统中文说明选展示层本地化：来源页 limits 与 original_batch.note 原文照显并
+  标注「原始记录（未做繁简转换）」；卡片未接触说明的已知串做单条显示层映射；原始 JSON、逐字
+  引文、路径保留原文，API 字段与 hash 不变。
+- 测试文案断言更新为简中；Python 130 项回归 exit 0；js-bootstrap 26 项、js-channel 75 项全过
+  （比上轮 +1：新增后端 note 显示层映射断言；先前记的 27/80 是含尾行摘要的行数，检查数按
+  26/75 记录）；8766 上 15 个 HTTP 路径全部 200。实际命令/exit/stdout/stderr 与源码前后 hash 在
+  [checks](../experiments/ui-simplified-platform-2026-11-13/checks/ui-simplified-check.json)，
+  修改前快照与需求原文在 [ui-simplified-platform-2026-11-13](../experiments/ui-simplified-platform-2026-11-13/)。
+- 完成上轮暂停的归档：browser-final 四个验收文件与原件字节一致；
+  [source-provenance-final.json](../experiments/ui-redesign-platform-2026-11-12/source-provenance-final.json)
+  按 round-4-pre-fix-snapshot 实际位置补算 pre_fix hash（快照无该文件者标 unknown 并注明原因，
+  不补造）；[pre-release-check-final.json](../experiments/ui-simplified-platform-2026-11-13/pre-release-check-final.json)
+  核对 568 个起点文件：557 未变、11 允许变更（viewer 后端 + 3 个原前端 + 7 份进度文档）、
+  0 违规、0 缺失，与 git ls-files 交叉一致；研究核心/数据/配置/旧实验旧报告/旧 tests 全部未变。
+  CDP 尝试（fix-round/cdp_check.py 与 browser-cdp-check.json）仅作未验证历史，不再执行。
+
+外部工具技术验收已通过（2026-11-13，外部验收工具实际操作，非 DeepWorks 执行，也非我本人审美验收）：
+home 120 节点/120 条当轮边、设置与搜索简中、群组筛选 21+13=34、角色01 累计12/12 m4/3 B/A、
+P2 第二条箭头 t6 sender84 对照 C3 且原消息/hash 保留、来源页简中且原始后端说明标为原文、
+手机 client340=scroll340 无横溢且 120 节点正常、验证期间新增控制台 error 为 0、临时 viewport 已重置；
+证据 [browser-final](../experiments/ui-simplified-platform-2026-11-13/browser-final/ui-zh-cn-browser-qa.json)
+与桌面/手机/DeepWorks 会话内嵌预览三张截图原样归档（截图不重绘、不替换原内容）。我本人审美验收仍待进行。
+测试数按 ok 行独立核算为 Python 130、JS 启动 26、交互 75，不再沿用旧 27/80 的行数误计；原始日志保留。
+
+收尾（本 E06 会话由 DeepWorks 工具实际执行）：保存本轮真实指令原文
+（task-instruction-finalize-2026-11-13.txt）、归档截图与 QA、更新最终来源 hash 与发布前检查
+（pre-release-check-commit.json，568 起点仍 557 未变/11 预期变更/0 违规/0 缺失）、精确 git add
+UI 模块与新测试与维护文档及两个实验目录（排除 .opencode、环境文件、uploads 与未归档 runtime）、
+密钥/个人数据扫描、原始证据 staged 字节一致核对、产品代码与维护文档 diff 空白检查
+（原始日志/快照不因空白而清洗），随后实际提交并推送 origin main。真实 commit hash 与 push
+结果留在 Git 与会话，不写入本文件。提交前未重启服务、未操作浏览器/CDP、未变更研究规则。

@@ -1,0 +1,47 @@
+【round-3 需求原文（2026-11-12 第三輪）】
+
+第二輪已做實際瀏覽器驗證，仍未通過，請修正這5個具體問題。不重做已正常的後端，
+不使用CDP/自寫瀏覽器自動化；不提交Git。先保存round-3-pre-fix-snapshot及真實本段需求，再修改。
+
+已通過可保留：探索頁能同時載入120節點/120條當輪訊息；表格可搜尋role-100並按角色數字序
+正/反排序；角色01 t10當輪收件0/0、累計12/12、m4/3、B/A正確；來源頁能載入。
+
+1. 首頁方向誤解：我要求星雲是所選seed內「角色」與真實訊息網，不是20個seed散點。你新首頁圖
+   現在只有20個seed點，找不到.star-node；失去原需求核心。請保留20個seed作真正左導航索引
+   （附差值/選中，長列表區可捲動），在右側主內容放所選seed的角色StarMap（可用完整120但首頁
+   只列少量角色），與當前seed兩組B票/差並排同屏。直接復用已修好StarMap＋/api/network的真實
+   資料，不自行造種子之間的連線。首頁點星點進該seed角色；首頁能切β/t，並清楚顯示所選時點，
+   B票對照若是固定末輪須標明t10避免與當前播放時點混淆。短實驗說明和4正3零13負保留，20行
+   總表可收起，不能再次堆成長報告。
+
+2. 首頁有兩處明顯的「[object HTMLHeadingElement]」文字，源於把DOM節點傳進TV.el的text參數而被
+   字串化。請正確插入標題節點，檢查所有視圖沒有[object...]、undefined、NaN。主頁現在20個
+   種子radio也用了像checkbox的語意，單選要有正確可存取狀態。
+
+3. 群組篩選實際不能正常勾選：在表格→群組篩選→清除後，checkbox「群組 lost」點選時彈窗被
+   表頭重繪/關閉，狀態仍false、匹配0。清除/全選也會誤觸群組表頭排序，原先角色倒序變成群組
+   排序。請隔離彈窗事件與表頭排序，保持多選操作期間彈窗穩定；點外面或明確關閉才關。請用
+   實際DOM事件驗證清除→lost(21)→再選gained(合計34)→全選120，不只是呼叫filter predicate；
+   圖表切換保持這個狀態與匹配數，0匹配允許淡化120背景星且明示。
+
+4. 卡片頁核心錯誤：易讀版打開 #/seed/2/role/role-01/P2-L1 後顯示「載入失敗：Cannot read
+   properties of undefined (reading 'replace')」。_chainSvg用from節點建立_detailsForNode，第一個
+   from是初始化根，沒有sender；邊的投遞記錄在child/to節點。資料版不throw但出現空白details和
+   錯邊。請根保持t0初始化不創建投遞details，每條箭頭正確綁定其child投遞記錄、條件與自己的
+   details。seed2/P2兩條邊應各打開t5 sender36→84、t6 sender84→01；t6對照C3，均有原始message
+   JSON+兩種hash與定位。seed19/P6四條邊可逐一點開；同時兩條件都有路徑時不串邊。請易讀/資料
+   兩模式都實際渲染並測試點擊與Enter，不只API測試或views註冊。
+
+5. 頁面過期回應守門還有缺口：newContext的判斷目前比較ch.session與捕獲session，兩者都固定在
+   舊ctx裡，render讓全域pageSession++不會使舊ctx失效，可能把舊回應寫到已重用self.elements。
+   請真正校驗當前頁面生命週期（成功及失敗均適用），並要求expect欄位存在且匹配，不是缺少欄位
+   就跳過檢查。測試須經真實render/路由切頁後再釋放deferred fetch（成功及錯誤兩種），驗證沒有
+   舊內容/錯誤進新頁；不要只在測試手動改ch.valid。
+
+第二輪實際核對記錄 C:/Users/lenovo/Documents/ChatGPT/Lab/ui-redesign-round2-browser.json 和卡片
+失敗畫面 ui-redesign-round2-card.png，請原樣歸檔；可讀才copy，不捏造檔案。先前實測頁面文字已存
+record。累計12的修正與來源通過是真實觀察，不代表所有互動已過。
+
+請在DeepWorks完成以上修改、相關測試並保存actual exit/stdout/stderr和本輪前後來源hash。根據真實
+已測狀態更新docs，不預寫「瀏覽器通過」。告知可重載的8766，不需啟新服務、不阻塞等待，不另行
+操作瀏覽器。保持原核心、配置、材料與歷史實驗/報告不變。

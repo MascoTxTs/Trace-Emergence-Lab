@@ -1,0 +1,17 @@
+简中界面已完成真实浏览器核对，可以由你收尾并实际提交/推送。请继续只用简体中文交流。
+
+外部工具实际观察（不是你执行，也不是我本人审美验收）：html lang=zh-CN、标题“只读查看”；简中首页120节点/120条当轮边；显示设置/跟随系统/易读版/数据版/关闭；搜索role-100匹配1；群组筛选清除→lost21→再选gained合计34；角色01累计12/12、m4/3、B/A；P2第二条箭头t6 sender84对照C3且原消息/hash保留；来源页简中标题/操作，原始后端说明明确标为原文；手机client340=scroll340，选择种子13后导航收起、120节点正常；验证期间新增控制台error为0。临时viewport已重置。
+请原样复制这些已授权的验收文件到 experiments/ui-simplified-platform-2026-11-13/browser-final/：
+C:/Users/lenovo/Documents/ChatGPT/Lab/ui-zh-cn-browser-qa.json
+C:/Users/lenovo/Documents/ChatGPT/Lab/ui-zh-cn-desktop.png
+C:/Users/lenovo/Documents/ChatGPT/Lab/ui-zh-cn-mobile.png
+C:/Users/lenovo/Documents/ChatGPT/Lab/ui-zh-cn-deepworks-preview.png
+最后一张是真实DeepWorks会话与内嵌简中预览。截图不重绘、不替换原内容，QA记录原样保存。用户偏好与制作规则继续写在项目文档，不要写成官方公告。
+
+将README、local-viewer、development-log/source-register等必要最新状态由“简中验收待核对”更新为“外部工具技术验收已通过；本人审美验收仍待进行”，链接真实新记录，分清平台Python/JS/HTTP与外部浏览器。实际测试数已独立按ok行核对为Python130、JS启动26、交互75，不沿用旧27/80的行数误计，原日志保留。只改最后文档/证据，不再改产品功能或重跑已过且源码未变的全套测试。
+
+外部只读发布前核对已通过：568个起点文件中，11个预期变更，其他557全部原样；核心/研究配置/数据/旧实验报告/旧测试未变。origin精确为 https://github.com/MascoTxTs/Trace-Emergence-Lab.git，刚通过GitHub API核对private=true、archived=false。这是外部核对，不冒称你验证过；你再用git remote get-url确保目标相同，不改可见性，不打印/落盘凭据。
+
+请直接完成：保存本段真实指令、归档截图/QA、更新最终来源hash与发布前检查（旧原件不覆写）；精确git add本轮UI模块/新测试/维护文档及两个本轮实验目录，排除.opencode、环境文件、uploads与未归档runtime。检查无密钥/个人数据，原始证据staged字节一致；diff空白检查用于产品代码和维护文档，原始日志/快照不能为凑通过而清洗。然后由你实际commit并push origin main，用户已授权每轮提交，无需再问。提交消息用我的第一人称，例如“按我的蓝色星图设计重做只读界面并统一为简体中文”。不要循环追写自己commit hash；真实hash/push结果留会话与Git即可。
+
+最后报告实际commit hash、push是否成功、git status是否干净、HEAD与origin/main是否一致、8766是否HTTP200。若失败如实保留原因并修复已授权的普通问题，不预写成功。不要操作浏览器/CDP，不重启服务器、不杀进程，不变更研究规则。所有文件修改和Git操作由你在DeepWorks实际工具执行。

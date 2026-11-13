@@ -1,0 +1,76 @@
+ok - home: overview AND network issued in parallel (2 keys)
+ok - home: sidebar seed index has 20 radio items
+ok - home: 20 native radios with shared name + exactly one checked
+ok - home: index total shows 4/3/13
+ok - home: B-vote dual bars present (t10 fixed)
+ok - home: 20-row table collapsed inside details
+ok - home: no [object]/undefined/NaN in rendered text
+ok - home: StarMap rendered 120 real star nodes
+ok - home: no fake seed-scatter dots
+ok - home: all requests settled
+ok - home: radio select triggers new network request for seed5
+ok - home: B-vote header now shows seed 5 (t10)
+ok - home: exactly one radio still checked after select
+ok - home: sidebar highlight follows seed 5
+ok - home: beta switch issues network with beta=1
+ok - home: map legend shows t10 round
+ok - home: t slider issues network t=6
+ok - home: round badge shows t6
+ok - home: clicking star node navigates to role route
+ok - explore: seed AND network issued in parallel (2 distinct keys)
+ok - explore: map rendered even before seed data
+ok - explore: table has 120 rows after seed arrives (late data still lands)
+ok - explore: viewSwitch holds 星图/表格 buttons (appended into DOM)
+ok - explore: mapToolbar holds 3 zoom buttons
+ok - explore: match count 120/120
+ok - sidebar: explore highlights seed 2
+ok - group: trigger opens persistent popup
+ok - group: 清除 → match 0/120
+ok - group: popup stays open after 清除 (no rebuild/close)
+ok - group: 清除 did NOT trigger group-header sort (role col still aria-sort ascending)
+ok - group: popup has 4 checkboxes
+ok - group: lost(21) → match 21/120
+ok - group: popup still open after checkbox change
+ok - group: lost+gained → match 34/120
+ok - group: 全選 → match 120/120
+ok - group: popup still open after 全選
+ok - group: switch to table keeps match 120/120
+ok - group: switch back to map keeps match 120/120
+ok - group: 0-match shows starmap badge + dimmed background
+ok - group: 0-match match count
+ok - group: click outside closes popup
+ok - role: role AND snapshot issued in parallel
+ok - role: after snapshot only, cumulative shows placeholder (not 0)
+ok - role: after role arrives cumulative redraws to 11 (both columns)
+ok - role: badge shows group (lost)
+ok - role: no [object]/undefined/NaN in rendered text
+ok - card: card request issued
+ok - card: no [object]/undefined/NaN in rendered text
+ok - card: P2 chain has 2 edges
+ok - card: backend never-contacted note localized to simplified at display layer
+ok - card: both edges bind their child delivery record
+ok - card: click edge0 opens its own details (t5 sender 角色36 → 角色84)
+ok - card: Enter on edge1 opens its own details (t6 sender 角色84 → 角色01)
+ok - card: edge0 details carry counterpart + dual hashes
+ok - card: edge1 (t6) counterpart is C3 with dual hashes
+ok - card: root t0 has no delivery details (no sender replace crash)
+ok - card-data-mode: no [object]/undefined/NaN in rendered text
+ok - card data-mode: 2 edges again
+ok - card data-mode: click edge0 opens details with raw message JSON
+ok - stale: explore issued seed+network again
+ok - stale: home network re-issued (global overview shared, no refetch)
+ok - stale: old explore responses did NOT render into home view
+ok - stale: home still renders own map + sidebar index intact
+ok - err-stale: explore issued seed
+ok - err-stale: old error did NOT land on home (no error-line)
+ok - err-stale: home renders cleanly after own responses
+ok - mismatch: error line shown for wrong-seed network response
+ok - mismatch: correct seed data still renders table
+ok - mismatch: missing field reported as error
+ok - sidebar: role page highlights seed 2
+ok - sidebar: 20 radios persist on role page
+ok - sidebar: picking seed 13 on role page navigates to explore seed13
+ok - sidebar: explore seed13 highlights seed 13
+ok - sidebar: home highlights seed 2 again (no stale seed13)
+ok - sidebar: 20 radios persist across page switches
+ALL CHANNEL TESTS PASSED

@@ -1,0 +1,38 @@
+[
+  {
+    "level": "error",
+    "message": "ReferenceError: TV is not defined\n    at http://127.0.0.1:8766/app.js:236:3\n    at http://127.0.0.1:8766/app.js:462:3",
+    "timestamp": "2026-11-12T13:27:45.835Z",
+    "url": "http://127.0.0.1:8766/app.js"
+  },
+  {
+    "level": "error",
+    "message": "ReferenceError: TV is not defined\n    at http://127.0.0.1:8766/starmap.js:204:3\n    at http://127.0.0.1:8766/starmap.js:207:3",
+    "timestamp": "2026-11-12T13:27:45.836Z",
+    "url": "http://127.0.0.1:8766/starmap.js"
+  },
+  {
+    "level": "error",
+    "message": "ReferenceError: TV is not defined\n    at http://127.0.0.1:8766/table.js:267:3\n    at http://127.0.0.1:8766/table.js:496:3",
+    "timestamp": "2026-11-12T13:27:45.846Z",
+    "url": "http://127.0.0.1:8766/table.js"
+  },
+  {
+    "level": "error",
+    "message": "ReferenceError: TV is not defined\n    at http://127.0.0.1:8766/role.js:7:3\n    at http://127.0.0.1:8766/role.js:252:3",
+    "timestamp": "2026-11-12T13:27:45.851Z",
+    "url": "http://127.0.0.1:8766/role.js"
+  },
+  {
+    "level": "error",
+    "message": "ReferenceError: TV is not defined\n    at http://127.0.0.1:8766/card.js:14:3\n    at http://127.0.0.1:8766/card.js:261:3",
+    "timestamp": "2026-11-12T13:27:45.852Z",
+    "url": "http://127.0.0.1:8766/card.js"
+  },
+  {
+    "level": "error",
+    "message": "ReferenceError: TV is not defined\n    at http://127.0.0.1:8766/sources.js:5:3\n    at http://127.0.0.1:8766/sources.js:72:3",
+    "timestamp": "2026-11-12T13:27:45.852Z",
+    "url": "http://127.0.0.1:8766/sources.js"
+  }
+]

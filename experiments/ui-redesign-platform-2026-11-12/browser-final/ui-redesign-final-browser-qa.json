@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "checked_at": "2026-11-12T15:14:16.247Z",
+  "url": "http://127.0.0.1:8766/#/",
+  "cases": [
+    {
+      "case": "homepage_role_network",
+      "passed": true,
+      "nodes": 120,
+      "edges": 120,
+      "seed": 2,
+      "round": 10
+    },
+    {
+      "case": "seed2_P2_edges",
+      "passed": true,
+      "observed": "first arrow t5sender36→84; second via Enter t6sender84→01, counterpart C3 and raw messages/hashes visible"
+    },
+    {
+      "case": "group_multiselect",
+      "passed": true,
+      "observed": "clear→lost21→lost+gained34 without popup closing"
+    },
+    {
+      "case": "numeric_filters_and_t0",
+      "passed": true,
+      "observed": "all120,Pdecreased39,threshold77,no-match background stated,t0 120nodes0edges"
+    },
+    {
+      "case": "playback_and_seed_navigation",
+      "passed": true,
+      "observed": "t0→t1 playback paused; 120 real edges; seed13 route updates and resets t10/play button"
+    },
+    {
+      "case": "card_paths_long_and_both_conditions",
+      "passed": true,
+      "observed": "seed19 P6 fourth arrow sender44 t6 counterpartP4; seed2 P4 beta1 arrow opens beta1 detail, not beta0"
+    },
+    {
+      "case": "positive_and_zero_groups",
+      "passed": true,
+      "observed": "seed5 gained28; seed13 lost11 and lost+gained22"
+    },
+    {
+      "case": "hover_keyboard_and_role_values",
+      "passed": true,
+      "observed": "keyboard focus role01 tooltip k7/m4/receipts0/voteB/t10 and adjacent-edge highlight; role t10 cumulative12/12 confirmed"
+    },
+    {
+      "case": "final_layout_and_preferences",
+      "passed": true,
+      "observed": "desktop1295CSSclient has map/vote comparison side-by-side; mobile340client=340scroll; navigation seed13 closes drawer; dark/data survive reload; restored system/readable; rapid13→5→2 leaves correct seed2"
+    }
+  ],
+  "final_console_new_errors": [],
+  "screenshots": [
+    "ui-redesign-final-desktop.png",
+    "ui-redesign-final-dark.png",
+    "ui-redesign-final-mobile.png"
+  ],
+  "scope": "Observed browser checks; not exhaustive all seeds/timings/browser engines. Product code and fixes written by DeepWorks; reviewer only directed and verified."
+}

@@ -1,0 +1,207 @@
+/* 星圖元件：SVG 節點+邊。位置僅排版（同 seed 佈局不變）；邊是所選輪實際訊息。 */
+(function () {
+  "use strict";
+
+  var NS = "http://www.w3.org/2000/svg";
+
+  function svgEl(tag, attrs) {
+    var node = document.createElementNS(NS, tag);
+    for (var k in attrs) node.setAttribute(k, attrs[k]);
+    return node;
+  }
+
+  function layoutPositions(count) {
+    /* 12 環 x 10 點，role i 的位置只依賴 i，不隨 seed/輪次改變。 */
+    var positions = [];
+    var perRing = 10;
+    var rings = Math.ceil(count / perRing);
+    for (var i = 0; i < count; i++) {
+      var ring = Math.floor(i / perRing);
+      var slot = i % perRing;
+      var r = 44 + (ring / Math.max(rings - 1, 1)) * 132;
+      var angle = (slot / perRing) * Math.PI * 2 + ring * 0.32;
+      positions.push({
+        x: 180 + r * Math.cos(angle - Math.PI / 2),
+        y: 180 + r * Math.sin(angle - Math.PI / 2),
+      });
+    }
+    return positions;
+  }
+
+  function StarMap(container, opts) {
+    opts = opts || {};
+    this.container = container;
+    this.zoom = 1;
+    this.selectedRole = null;
+    this.onSelect = opts.onSelect || null;
+    this.onHover = opts.onHover || null;
+    this.positions = layoutPositions(120);
+    this._buildDom();
+  }
+
+  StarMap.prototype._buildDom = function () {
+    this.container.classList.add("starmap-wrap");
+    var canvas = TV.el("div", "starmap-canvas");
+    this.canvas = canvas;
+    this.svg = svgEl("svg", {
+      viewBox: "0 0 360 360",
+      preserveAspectRatio: "xMidYMid meet",
+      role: "img",
+      "aria-label": "120 人星圖；節點位置僅排版，連線是所選輪實際訊息",
+    });
+    this.layer = svgEl("g");
+    this.svg.appendChild(this.layer);
+    this.tip = TV.el("div", "star-tip hidden");
+    this.tip.setAttribute("role", "status");
+    canvas.appendChild(this.svg);
+    canvas.appendChild(this.tip);
+    this.container.appendChild(canvas);
+    this.legend = TV.el("div", "map-legend", "");
+    this.container.appendChild(this.legend);
+
+    this._bindWheel();
+  };
+
+  StarMap.prototype._applyTransform = function () {
+    var z = this.zoom;
+    this.layer.setAttribute("transform",
+      "translate(180 180) scale(" + z + ") translate(-180 -180)");
+  };
+
+  StarMap.prototype._bindWheel = function () {
+    var self = this;
+    this.canvas.addEventListener("wheel", function (ev) {
+      ev.preventDefault();
+      var factor = ev.deltaY < 0 ? 1.12 : 1 / 1.12;
+      self.setZoom(Math.max(0.55, Math.min(3.2, self.zoom * factor)));
+    }, { passive: false });
+  };
+
+  StarMap.prototype.setZoom = function (z) {
+    this.zoom = z;
+    this._applyTransform();
+  };
+
+  StarMap.prototype.render = function (network) {
+    var self = this;
+    clearLayer(this.layer);
+    this.network = network;
+    this._edges = {};
+    var nodeIndex = {};
+    network.nodes.forEach(function (n, i) { nodeIndex[n.role] = i; });
+
+    /* 邊在節點下方 */
+    network.edges.forEach(function (edge) {
+      var a = self.positions[nodeIndex[edge.sender]];
+      var b = self.positions[nodeIndex[edge.receiver]];
+      var line = svgEl("line", {
+        class: "star-edge",
+        x1: a.x, y1: a.y, x2: b.x, y2: b.y,
+      });
+      line.dataset.from = edge.sender;
+      line.dataset.to = edge.receiver;
+      self._edges[edge.sender + ">" + edge.receiver] = line;
+      self.layer.appendChild(line);
+    });
+
+    /* 節點 */
+    network.nodes.forEach(function (node, i) {
+      var pos = self.positions[i];
+      var isB = node.vote === "B";
+      var color = isB ? "var(--star-node-b)" : "var(--star-node-a)";
+      var r = 3.2 + Math.min(node.m, 8) * 0.35;
+      var g = svgEl("g", {
+        class: "star-node" + (node.role === self.selectedRole ? " focus-self" : ""),
+        tabindex: "0",
+        role: "button",
+        "aria-label": node.role + "，" + TV.label("m") + " " + node.m +
+          "，收件 " + node.received + "，票 " + node.vote,
+        transform: "translate(" + pos.x + " " + pos.y + ")",
+      });
+      g.dataset.role = node.role;
+      g.appendChild(svgEl("circle", { r: r, fill: color, "fill-opacity": 0.92 }));
+      g.appendChild(svgEl("title", null));
+      g.querySelector("title").textContent =
+        node.role + " · m " + node.m + " · 收件 " + node.received + " · 票 " + node.vote;
+      g.addEventListener("mouseenter", function () { self._showTip(node, pos); });
+      g.addEventListener("mouseleave", function () { self._hideTip(); });
+      g.addEventListener("focus", function () { self._showTip(node, pos); });
+      g.addEventListener("blur", function () { self._hideTip(); });
+      g.addEventListener("click", function () {
+        if (self.onSelect) self.onSelect(node.role);
+      });
+      g.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          if (self.onSelect) self.onSelect(node.role);
+        }
+      });
+      self.layer.appendChild(g);
+    });
+
+    this._applyTransform();
+    if (this.selectedRole) this.highlightRole(this.selectedRole);
+    this.legend.textContent =
+      "節點位置僅排版；連線是該輪實際訊息，不代表社交關係。藍點＝該輪投 B，灰點＝投 A；點節點看角色詳情。";
+  };
+
+  function clearLayer(layer) {
+    while (layer.firstChild) layer.removeChild(layer.firstChild);
+  }
+
+  StarMap.prototype.highlightRole = function (role) {
+    this.selectedRole = role;
+    var self = this;
+    this.layer.querySelectorAll(".star-node").forEach(function (g) {
+      g.classList.toggle("focus-self", g.dataset.role === role);
+    });
+    this.layer.querySelectorAll(".star-edge").forEach(function (line) {
+      var on = line.dataset.from === role || line.dataset.to === role;
+      line.classList.toggle("hi", on);
+      line.setAttribute("stroke-opacity", on ? "1" : "0.55");
+    });
+  };
+
+  StarMap.prototype._tipContent = function (node) {
+    var tip = this.tip;
+    TV.clear(tip);
+    tip.appendChild(TV.el("div", "tip-role", TV.roleShort(node.role)));
+    var dl = document.createElement("dl");
+    var rows = [
+      ["已接觸不同資訊（k）", String(node.k)],
+      [TV.label("m"), String(node.m)],
+      ["當輪收件", String(node.received)],
+      ["票", node.vote],
+      ["輪次 / 條件", "t" + (this.network ? this.network.t : "?") + " · " + TV.label("beta" + (this.network ? this.network.beta : "?"))],
+    ];
+    rows.forEach(function (pair) {
+      dl.appendChild(TV.el("dt", null, pair[0]));
+      dl.appendChild(TV.el("dd", null, pair[1]));
+    });
+    tip.appendChild(dl);
+  };
+
+  StarMap.prototype._showTip = function (node, pos) {
+    this._tipContent(node);
+    var tip = this.tip;
+    tip.classList.remove("hidden");
+    var canvasRect = this.canvas.getBoundingClientRect();
+    var px = (pos.x / 360) * canvasRect.width;
+    var py = (pos.y / 360) * canvasRect.height;
+    var left = px + 10;
+    var top = py - 40;
+    if (left + 250 > canvasRect.width) left = px - 260;
+    if (top < 4) top = 4;
+    if (top + 120 > canvasRect.height) top = canvasRect.height - 124;
+    tip.style.left = Math.max(4, left) + "px";
+    tip.style.top = Math.max(4, top) + "px";
+  };
+
+  StarMap.prototype._hideTip = function () {
+    this.tip.classList.add("hidden");
+  };
+
+  TV.StarMap = {
+    create: function (container, opts) { return new StarMap(container, opts); },
+  };
+})();

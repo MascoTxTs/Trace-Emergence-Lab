@@ -48,9 +48,16 @@ CARD_WHITELIST = tuple(
     ["C%d-L1" % i for i in (1, 2, 3)] + ["P%d-L1" % i for i in (1, 2, 3, 4, 5, 6)]
 )
 ROLE_RE = re.compile(r"^role-(\d{2})$")
-STATIC_WHITELIST = {"index.html": "text/html; charset=utf-8",
-                    "app.js": "application/javascript; charset=utf-8",
-                    "style.css": "text/css; charset=utf-8"}
+STATIC_WHITELIST = {
+    "index.html": "text/html; charset=utf-8",
+    "style.css": "text/css; charset=utf-8",
+    "app.js": "application/javascript; charset=utf-8",
+    "starmap.js": "application/javascript; charset=utf-8",
+    "table.js": "application/javascript; charset=utf-8",
+    "role.js": "application/javascript; charset=utf-8",
+    "card.js": "application/javascript; charset=utf-8",
+    "sources.js": "application/javascript; charset=utf-8",
+}
 
 SEED_KEYS = ("seed", "B_votes_beta0", "B_votes_beta1", "net_B_votes", "lost", "gained",
              "stable_B", "stable_A", "choice_beta0", "choice_beta1", "delta_new_P",
@@ -317,6 +324,7 @@ class DataStore:
         if set(meta) != set(CARD_WHITELIST):
             raise SourceIntegrityError("clue source ids != whitelist")
         self.clue_meta = meta
+        self.source_by_clue = {info["clue_id"]: src for src, info in meta.items()}
         # t0 初始化持有人
         self.initial_holders = {}
         t0 = first["t0"]["states"]
@@ -604,6 +612,99 @@ class DataStore:
             "witness_note": "首次到達鏈是一條觀察見證，根是合成初始化持有人，不是唯一必要因果鏈。",
         }
 
+    def _states_at(self, trace, t):
+        return trace["t0"]["states"] if t == 0 else trace["rounds"][t - 1]["states"]
+
+    @staticmethod
+    def _p_count(state, source_by_clue):
+        return sum(1 for clue_id in state["B"] if not source_by_clue[clue_id].startswith("C"))
+
+    def network(self, seed, beta, t):
+        """選定 seed/beta/t 的 120 人狀態與當輪 120 條真實訊息（t0 為 0 條）。"""
+        if int(t) not in range(N_ROUNDS + 1):
+            raise ParameterError("t out of range: %s" % t)
+        trace = self.load_trace(seed, beta)
+        entry = self.q1_entries[(int(seed), float(beta))]
+        states = self._states_at(trace, int(t))
+        nodes = []
+        for role in ALL_ROLES:
+            state = states[role]
+            nodes.append({
+                "role": role,
+                "k": int(state["k"]),
+                "b": int(state["b"]),
+                "m": self._p_count(state, self.source_by_clue),
+                "vote": state["vote"],
+                "received": int(state.get("received", 0)),
+                "new_distinct": int(state.get("new_distinct", 0)),
+                "duplicates": int(state.get("duplicates", 0)),
+                "adopted_new": int(state.get("adopted_new", 0)),
+                "scores": {k: int(v) for k, v in state["scores"].items()},
+            })
+        edges = []
+        if int(t) > 0:
+            for mi, message in enumerate(trace["rounds"][int(t) - 1]["messages"]):
+                edges.append({
+                    "sender": message["sender"],
+                    "receiver": message["receiver"],
+                    "source_id": self.source_by_clue[message["clue_id"]],
+                    "clue_id": message["clue_id"],
+                    "k_sender": int(message["k_sender"]),
+                    "k_receiver": int(message["k_receiver"]),
+                    "p_selected": float(message["p_selected"]),
+                    "was_new": bool(message["was_new_at_round_start"]),
+                    "is_first": bool(message["is_first_delivery_this_round"]),
+                    "adopt_outcome": message.get("adopt_outcome"),
+                    "message_index": mi,
+                    "trace_location": entry["source_trace_path"],
+                    "trace_pointer": "rounds[%d].messages[%d]" % (int(t) - 1, mi),
+                })
+        return {
+            "seed": int(seed),
+            "beta": int(beta),
+            "t": int(t),
+            "population": N_PEOPLE,
+            "rounds": N_ROUNDS,
+            "nodes": nodes,
+            "edges": edges,
+            "B_votes": sum(1 for node in nodes if node["vote"] == "B"),
+            "position_note": "節點位置僅排版；連線是該輪實際訊息，不代表社交關係。",
+            "trace_location": entry["source_trace_path"],
+        }
+
+    def snapshot(self, seed, role, t):
+        """單一角色在 t 時點的兩條件狀態快照（逐欄明示）。"""
+        if int(t) not in range(N_ROUNDS + 1):
+            raise ParameterError("t out of range: %s" % t)
+        if role not in ALL_ROLES:
+            raise ParameterError("unknown role: %s" % role)
+        conditions = {}
+        for beta in (0.0, 1.0):
+            trace = self.load_trace(seed, beta)
+            entry = self.q1_entries[(int(seed), float(beta))]
+            state = self._states_at(trace, int(t))[role]
+            conditions["beta%d" % int(beta)] = {
+                "k": int(state["k"]),
+                "b": int(state["b"]),
+                "m": self._p_count(state, self.source_by_clue),
+                "scores": {k: int(v) for k, v in state["scores"].items()},
+                "vote": state["vote"],
+                "received": int(state.get("received", 0)),
+                "new_distinct": int(state.get("new_distinct", 0)),
+                "duplicates": int(state.get("duplicates", 0)),
+                "adopted_new": int(state.get("adopted_new", 0)),
+                "K": sorted(self.source_by_clue[c] for c in state["K"]),
+                "B": sorted(self.source_by_clue[c] for c in state["B"]),
+                "trace_location": entry["source_trace_path"],
+            }
+        return {
+            "seed": int(seed),
+            "role": role,
+            "t": int(t),
+            "conditions": conditions,
+            "note": "同步輪時點快照；不混 t-1 與 t；q=1 收到新卡皆採納是合成假設。",
+        }
+
     def provenance(self):
         return {
             "viewer": {"path": "src/trace_viewer.py", "mode": "read-only",
@@ -679,10 +780,8 @@ class ViewerHandler(BaseHTTPRequestHandler):
             query = parse_qs(parsed.query, keep_blank_values=True)
             if path in ("/", "/index.html"):
                 self._static("index.html")
-            elif path == "/app.js":
-                self._static("app.js")
-            elif path == "/style.css":
-                self._static("style.css")
+            elif path.startswith("/") and path.lstrip("/") in STATIC_WHITELIST and path != "/index.html":
+                self._static(path.lstrip("/"))
             elif path == "/api/overview":
                 self._api_overview(query)
             elif path == "/api/seed":
@@ -691,6 +790,10 @@ class ViewerHandler(BaseHTTPRequestHandler):
                 self._api_role(query)
             elif path == "/api/card":
                 self._api_card(query)
+            elif path == "/api/network":
+                self._api_network(query)
+            elif path == "/api/snapshot":
+                self._api_snapshot(query)
             elif path == "/api/provenance":
                 self._api_provenance(query)
             else:
@@ -770,6 +873,41 @@ class ViewerHandler(BaseHTTPRequestHandler):
             self._error(400, "provenance takes no parameters", "bad_request")
             return
         self._json(self.store().provenance())
+
+    def _api_network(self, query):
+        try:
+            seed = self._parse_seed(self._single(query, "seed"))
+            beta = self._parse_beta(self._single(query, "beta"))
+            t = self._parse_t(self._single(query, "t"))
+        except ParameterError as exc:
+            self._error(400, str(exc), "bad_request")
+            return
+        self._json(self.store().network(seed, beta, t))
+
+    def _api_snapshot(self, query):
+        try:
+            seed = self._parse_seed(self._single(query, "seed"))
+            role = self._parse_role(self._single(query, "role"))
+            t = self._parse_t(self._single(query, "t"))
+        except ParameterError as exc:
+            self._error(400, str(exc), "bad_request")
+            return
+        self._json(self.store().snapshot(seed, role, t))
+
+    @staticmethod
+    def _parse_beta(value):
+        if value not in ("0", "1"):
+            raise ParameterError("invalid beta: %s" % value)
+        return int(value)
+
+    @staticmethod
+    def _parse_t(value):
+        if not re.fullmatch(r"\d{1,2}", value):
+            raise ParameterError("invalid t: %s" % value)
+        t = int(value)
+        if t < 0 or t > N_ROUNDS:
+            raise ParameterError("t out of range: %s" % value)
+        return t
 
     @staticmethod
     def _parse_seed(value):

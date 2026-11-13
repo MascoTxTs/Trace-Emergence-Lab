@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "checked_at": "2026-11-13T07:54:41.951Z",
+  "checks": [
+    {
+      "case": "home",
+      "passed": true,
+      "lang": "zh-CN",
+      "nodes": 120,
+      "edges": 120
+    },
+    {
+      "case": "settings_and_search",
+      "passed": true,
+      "observed": "显示设置/跟随系统/易读版/数据版/关闭 all simplified; role100 matches1"
+    },
+    {
+      "case": "filter_role_and_card",
+      "passed": true,
+      "observed": "lost21+gained13=34; role01 cumulative12/12,m4/3,B/A; P2 t6sender84 counterpartC3, simplified detail labels"
+    },
+    {
+      "case": "sources",
+      "passed": true,
+      "observed": "simplified headings and labels; original backend note explicitly marked as unconverted original record; hashes preserved"
+    },
+    {
+      "case": "mobile",
+      "passed": true,
+      "observed": {
+        "sidebar": "sidebar",
+        "widths": {
+          "client": 340,
+          "scroll": 340
+        },
+        "nodes": 120
+      }
+    }
+  ],
+  "new_console_errors": [],
+  "language": "zh-CN",
+  "original_records": "Raw source notes/JSON are preserved and explicitly labelled; visible UI labels use simplified Chinese.",
+  "actor": "External browser verification tooling; not a DeepWorks execution or owner hands-on acceptance.",
+  "screenshots": [
+    "ui-zh-cn-desktop.png",
+    "ui-zh-cn-mobile.png",
+    "ui-zh-cn-deepworks-preview.png"
+  ],
+  "viewport_override": "reset",
+  "scope": "Representative observed flows, not exhaustive all-seed/all-browser verification."
+}

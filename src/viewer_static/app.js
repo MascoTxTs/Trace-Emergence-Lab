@@ -1,247 +1,724 @@
-/* Local read-only trace browser. No simulation, external services, or saved settings. */
-(() => {
-  'use strict';
-  const $ = id => document.getElementById(id);
-  const cards = ['C1-L1','C2-L1','C3-L1','P1-L1','P2-L1','P3-L1','P4-L1','P5-L1','P6-L1'];
-  const groupNames = {lost:'流失 B→A', gained:'補入 A→B', stable_B:'兩組投 B', stable_A:'兩組投 A'};
-  const controllers = new Map();
-  let generation = 0;
-  let current = {seed:null,role:null,card:null};
-  let seedData = null;
-  let roleData = null;
+/* Trace & Emergence Lab — 檢視頁核心：命名空間、狀態、路由、設定、頁面生命週期與資料鍵通道。
+   通道語義：
+   - 每次 render()（含切頁/換種子路由重建）建立新頁面會話（pageSession）。
+   - 每個視圖經 ctx.api(path, key, expect, ok, fail) 取資料：
+     * 同一頁內不同 key 並行，互不取消；
+     * 同一 key 重複呼叫時舊請求作廢（例如滑桿快速拖動、播放換輪）；
+     * 舊頁面（session 不符）的回覆一律丟棄，錯誤也不落地；
+     * expect 逐欄核對 seed/role/card/beta/t，不符視為錯誤。 */
+(function () {
+  "use strict";
 
-  function node(tag, cls, text) {
-    const e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text !== undefined) e.textContent = String(text);
-    return e;
-  }
-  function clear(e) { e.replaceChildren(); }
-  function tag(text, cls) { return node('span', 'tag ' + (cls || ''), text); }
-  function show(id) {
-    ['overview-panel','seed-panel','role-panel'].forEach(p => $(p).classList.toggle('hidden', p !== id));
-  }
-  function failure(id, error) {
-    if (error.name === 'AbortError') return;
-    $(id).prepend(node('p','error-box','無法讀取：' + error.message));
-  }
-  async function api(channel, path) {
-    controllers.get(channel)?.abort();
-    const controller = new AbortController();
-    controllers.set(channel, controller);
-    const response = await fetch(path, {signal:controller.signal,cache:'no-store'});
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || 'HTTP ' + response.status);
-    return data;
-  }
-  function route(path) {
-    if (location.hash === path) navigate();
-    else location.hash = path;
-  }
-  function parseRoute() {
-    const hash = location.hash.replace(/^#/, '') || '/';
-    if (hash === '/') return {seed:null,role:null,card:null};
-    const m = /^\/seed\/(\d+)(?:\/role\/(role-\d+)(?:\/([CP]\d-L1))?)?$/.exec(hash);
-    if (!m || Number(m[1]) > 19) throw new Error('查閱位置不在既有20個種子內');
-    if (m[2] && !Array.from({length:120},(_,i) => 'role-' + String(i).padStart(2,'0')).includes(m[2])) throw new Error('查無這個角色');
-    if (m[3] && !cards.includes(m[3])) throw new Error('查無這張卡');
-    return {seed:Number(m[1]),role:m[2] || null,card:m[3] || null};
-  }
-  async function navigate() {
-    const version = ++generation;
-    ['seed','role','card'].forEach(k => controllers.get(k)?.abort());
-    document.querySelectorAll('.error-box').forEach(e => e.remove());
-    try { current = parseRoute(); }
-    catch (error) { show('overview-panel'); failure('overview-panel',error); return; }
-    document.querySelectorAll('.case-btn').forEach(b => b.classList.toggle('selected',Number(b.dataset.seed) === current.seed));
-    if (current.seed === null) { show('overview-panel'); return; }
-    if (!current.role) { show('seed-panel'); await loadSeed(current.seed,version); return; }
-    show('role-panel');
-    await loadRole({...current},version);
-  }
+  /* ---------- 全域狀態 ---------- */
+  var state = {
+    seed: null, role: null, card: null,
+    t: 10, beta: 0, view: "home",
+    playing: false, playTimer: null,
+  };
+  var pageSession = 0;
 
-  async function loadOverview() {
-    try {
-      const data = await api('overview','/api/overview');
-      const counts = data.direction_counts;
-      $('verification-status').textContent = '來源一致性已核對 · 20對既有結果';
-      $('direction-line').textContent = `B票差分布：${counts.positive} 正差／${counts.zero} 零差／${counts.negative} 負差。差值＝回饋β1−均等β0；群體選擇另列。`;
-      clear($('limits-list'));
-      data.limits.forEach(text => $('limits-list').append(node('li',null,text)));
-      clear($('seed-tbody'));
-      data.seeds.forEach(row => {
-        const tr = node('tr'); tr.tabIndex = 0; tr.setAttribute('aria-label','seed ' + row.seed);
-        [row.seed,row.B_votes_beta0,row.B_votes_beta1,row.lost,row.gained,
-          (row.net_B_votes > 0 ? '+' : '') + row.net_B_votes,
-          {positive:'正差',zero:'零差',negative:'負差'}[row.direction],
-          row.choice_beta0 + '→' + row.choice_beta1,
-          (row.delta_new_P > 0 ? '+' : '') + row.delta_new_P].forEach((text,i) => {
-            const td=node('td');
-            td.append(i===5 || i===6 ? tag(text,'tag-'+row.direction) : document.createTextNode(String(text)));
-            tr.append(td);
-          });
-        tr.addEventListener('click',() => route('#/seed/'+row.seed));
-        tr.addEventListener('keydown',event => {
-          if (['Enter',' '].includes(event.key)) { event.preventDefault(); route('#/seed/'+row.seed); }
-        });
-        $('seed-tbody').append(tr);
-      });
-    } catch(error) { $('verification-status').textContent='來源未能載入'; failure('overview-panel',error); }
+  /* ---------- 偏好（localStorage） ---------- */
+  function readPref(key, fallback) {
+    try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
   }
-  async function loadSeed(seed,version) {
-    seedData=null;
-    $('seed-title').textContent='正在讀取種子 '+seed;
-    $('seed-summary-line').textContent=''; clear($('role-grid'));
-    $('role-filter').disabled=true;
-    try {
-      const data=await api('seed','/api/seed?seed='+seed);
-      if (version!==generation) return;
-      if (data.seed!==seed) throw new Error('回應的種子不一致');
-      seedData=data;
-      $('seed-title').textContent='種子 '+seed+' · 120 個角色';
-      const s=data.summary;
-      $('seed-summary-line').textContent=`B票 ${s.B_votes_beta0} → ${s.B_votes_beta1}（${s.net_B_votes>0?'+':''}${s.net_B_votes}）；流失 ${s.lost}／補入 ${s.gained}；群體 ${s.choice_beta0} → ${s.choice_beta1}。`;
-      $('role-filter').value='all'; $('role-filter').disabled=false; renderRoles();
-    } catch(error) { if(version===generation) failure('seed-panel',error); }
-  }
-  function renderRoles() {
-    clear($('role-grid'));
-    if (!seedData) return;
-    const filter=$('role-filter').value;
-    seedData.roles.forEach(row => {
-      if (filter!=='all' && row.group!==filter) return;
-      const button=node('button','role-btn'); button.type='button'; button.setAttribute('aria-label',row.role);
-      button.append(node('strong',null,row.role),document.createTextNode(' '),tag(groupNames[row.group],'tag-'+(row.group==='gained'?'positive':row.group==='lost'?'negative':'zero')),
-        node('br'),node('span','vote-pair',`不同P ${row.m_beta0}／${row.m_beta1} · 投票 ${row.vote_beta0}→${row.vote_beta1}`));
-      button.addEventListener('click',() => route('#/seed/'+seedData.seed+'/role/'+row.role));
-      const li=node('li');li.append(button);$('role-grid').append(li);
-    });
-  }
-  function dlPairs(parent,pairs) {
-    const list=node('dl');
-    pairs.forEach(([name,value]) => list.append(node('dt',null,name),node('dd',null,value)));
-    parent.append(list);
-  }
-  async function loadRole(requested,version) {
-    const {seed,role}=requested;
-    const same=roleData && roleData.seed===seed && roleData.role===role;
-    clear($('card-view'));
-    if (!same) {
-      roleData=null;clear($('role-conditions'));clear($('timeline-tbody'));clear($('card-picker'));clear($('role-badge'));
-      $('role-title').textContent='正在讀取種子 '+seed+' · '+role;
+  var textMode = readPref("tv.textMode", "readable");
+  var theme = readPref("tv.theme", "system");
+
+  function label(key) {
+    if (textMode === "data") {
+      return { beta0: "β0", beta1: "β1", m: "m", t: "t" }[key] || key;
     }
-    try {
-      if (!same) {
-        const data=await api('role','/api/role?seed='+seed+'&role='+encodeURIComponent(role));
-        if (version!==generation) return;
-        if (data.seed!==seed || data.role!==role) throw new Error('回應的角色不一致');
-        roleData=data;renderRole(data);
-      }
-      if (version!==generation) return;
-      const rc=roleData.comparison;
-      const selected=requested.card || (rc.present_only_beta0 || rc.present_only_beta1 || 'P1-L1').split(';')[0];
-      current.card=selected;
-      history.replaceState(null,'','#/seed/'+seed+'/role/'+role+'/'+selected);
-      await loadCard(seed,role,selected,version);
-    } catch(error) { if(version===generation) failure('role-panel',error); }
+    return { beta0: "均等获取", beta1: "信息反馈", m: "不同分散信息数", t: "轮" }[key] || key;
   }
-  function renderRole(data) {
-    const rc=data.comparison;
-    $('role-title').textContent='種子 '+data.seed+' · '+data.role;
-    clear($('role-badge'));
-    $('role-badge').append(tag(groupNames[rc.group],'tag-'+(rc.group==='gained'?'positive':rc.group==='lost'?'negative':'zero')),
-      document.createTextNode(' · q=1：新收到的卡皆採納；m包含初始的1張P卡。'));
-    clear($('role-conditions'));
-    [0,1].forEach(beta => {
-      const key='beta'+beta,m=rc['m_'+key];
-      const panel=node('div','cond-card');panel.append(node('h3',null,beta===0?'均等 β0':'回饋 β1'));
-      dlPairs(panel,[['累計收件',rc['received_'+key]],['不同P（含初始）',m],['新增不同P',m-1],
-        ['A／B／C 分數','10／'+(3+2*m)+'／4'],['末輪選票',rc['vote_'+key]]]);
-      $('role-conditions').append(panel);
-    });
-    clear($('timeline-tbody'));
-    data.timeline.forEach(row => {
-      const tr=node('tr');
-      [row.t,row.m_beta0,row.vote_beta0,row.m_beta1,row.vote_beta1,row.received_beta0,row.received_beta1,row.new_P_beta0,row.new_P_beta1].forEach(text=>tr.append(node('td',null,text)));
-      $('timeline-tbody').append(tr);
-    });
-    clear($('card-picker'));
-    cards.forEach(source => {
-      const b=node('button','card-btn',source);b.type='button';
-      b.addEventListener('click',() => route('#/seed/'+data.seed+'/role/'+data.role+'/'+source));
-      $('card-picker').append(b);
+  function roleLabel(role) {
+    if (textMode === "data") return role;
+    return "角色" + role.replace(/^role-/, "") + "（" + role + "）";
+  }
+  function roleShort(role) {
+    return textMode === "data" ? role : "角色" + role.replace(/^role-/, "");
+  }
+
+  function applyTheme() {
+    var effective = theme;
+    if (theme === "system") {
+      effective = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme", effective);
+    document.querySelectorAll("#theme-row [data-theme]").forEach(function (btn) {
+      btn.classList.toggle("on", btn.dataset.theme === theme);
     });
   }
-  async function loadCard(seed,role,card,version) {
-    clear($('card-view'));$('card-view').append(node('p','hint','正在讀取 '+card+' 的首次送達記錄…'));
-    document.querySelectorAll('.card-btn').forEach(b=>b.classList.toggle('selected',b.textContent===card));
-    try {
-      const data=await api('card','/api/card?seed='+seed+'&role='+encodeURIComponent(role)+'&source_id='+encodeURIComponent(card));
-      if (version!==generation) return;
-      if (data.seed!==seed || data.role!==role || data.source_id!==card) throw new Error('回應的卡片不一致');
-      clear($('card-view'));renderCard(data);
-    } catch(error) { if(version===generation) {clear($('card-view'));failure('card-view',error);} }
+  function applyText() {
+    document.documentElement.setAttribute("data-text", textMode);
+    document.querySelectorAll("#text-row [data-text]").forEach(function (btn) {
+      btn.classList.toggle("on", btn.dataset.text === textMode);
+    });
   }
-  function renderCard(data) {
-    const view=$('card-view'),meta=data.card_meta;
-    view.append(node('h4',null,meta.source_id+' · '+(meta.shared?'共同卡':'分散卡')),
-      node('p','hint',`合成點數 A${meta.vector.A}／B${meta.vector.B}／C${meta.vector.C} · ${meta.clue_id} · 初始持有人 ${meta.initial_holder_count} 人。`));
-    const columns=node('div','two-col');
-    [0,1].forEach(beta => {
-      const condition=data.conditions['beta'+beta];
-      const box=node('section','chain-block');box.append(node('h4',null,beta===0?'均等 β0':'回饋 β1'));
-      if (!condition.contacted) box.append(node('p','never-note','10輪內未接觸此卡，沒有送達路徑。'));
-      else {
-        box.append(node('p','hint',condition.first_arrival_t===0?'t0 初始化持有':'第'+condition.first_arrival_t+'輪首次接觸'));
-        const list=node('ol','path-list');
-        condition.path.forEach(n => {
-          const item=node('li');item.append(node('strong',null,n.role),document.createTextNode(n.t===0?' · t0 初始化持有':' · 第'+n.t+'輪，由'+n.sender+'送達'));
-          list.append(item);
-          if (n.kind==='first_delivery') box.append(edge(n));
+
+  /* ---------- DOM 工具 ---------- */
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+  function show(node, on) { if (node) node.classList.toggle("hidden", !on); }
+
+  function diffEl(value, opts) {
+    opts = opts || {};
+    var span = el("span", "diff " + (value > 0 ? "pos" : value < 0 ? "neg" : "zero"),
+      (value > 0 ? "+" : "") + value);
+    span.title = opts.title || "反馈减均等";
+    return span;
+  }
+
+  /* ---------- 頁面會話與資料鍵通道 ---------- */
+  function newContext() {
+    var ctx = {
+      session: ++pageSession,
+      channels: {},
+      api: function (path, key, expect, ok, fail) {
+        if (!key) throw new Error("ctx.api requires a data key");
+        var ch = ctx.channels[key];
+        if (ch) ch.valid = false; /* 同 key 重複請求：舊回覆作廢 */
+        ch = { valid: true, session: ctx.session };
+        ctx.channels[key] = ch;
+        return fetch(path).then(function (resp) {
+          if (!resp.ok) {
+            return resp.json().catch(function () { return {}; }).then(function (j) {
+              throw new Error(j && j.error ? j.error : "HTTP " + resp.status);
+            });
+          }
+          return resp.json();
+        }).then(function (data) {
+          /* 真正校驗當前頁面生命週期：與全域 pageSession 比較，
+             而不是與捕獲的舊 session 比（render 令 pageSession++ 即作廢）。 */
+          if (!ch.valid || ch.session !== pageSession) throw new Error("stale");
+          if (expect) {
+            for (var k in expect) {
+              if (data[k] === undefined) {
+                throw new Error("数据缺少字段：" + k);
+              }
+              if (String(data[k]) !== String(expect[k])) {
+                throw new Error("数据与请求不符：" + k + " 回 " + data[k] + " ≠ 请求 " + expect[k]);
+              }
+            }
+          }
+          return data;
+        }).then(ok).catch(function (err) {
+          if (err.message === "stale") return;
+          /* 失敗也同樣只落到當前頁面 */
+          if (ch.valid && ch.session === pageSession && fail) fail(err);
         });
-        box.insertBefore(list,box.children[2] || null);
+      },
+    };
+    return ctx;
+  }
+
+  /* 舊介面（相容保留）：全域通道表，供外部測試與舊程式使用。
+     新版視圖一律使用 ctx.api。 */
+  var channels = [];
+  function createChannel() {
+    var ch = { token: 0, valid: true };
+    channels.push(ch);
+    return ch;
+  }
+  function invalidateChannels() {
+    channels.forEach(function (ch) { ch.valid = false; ch.token += 1; });
+    channels = [];
+  }
+  function api(path, channel) {
+    if (!channel) throw new Error("api requires a channel");
+    var token = ++channel.token;
+    return fetch(path).then(function (resp) {
+      if (!resp.ok) {
+        return resp.json().catch(function () { return {}; }).then(function (j) {
+          throw new Error(j && j.error ? j.error : "HTTP " + resp.status);
+        });
       }
-      columns.append(box);
+      return resp.json();
+    }).then(function (data) {
+      if (!channel.valid || token !== channel.token) throw new Error("stale");
+      return data;
     });
-    view.append(columns,node('p','hint',data.witness_note));
   }
-  function edge(n) {
-    const details=node('details','edge-details');
-    details.append(node('summary',null,'第'+n.t+'輪 '+n.sender+'：對照另一條件'));
-    const body=node('div','edge-body'),c=n.counterpart;
-    dlPairs(body,[['這條件',n.sender+' → '+n.role+'：'+n.source_id],
-      ['另一條件 β'+c.other_beta,n.sender+' → '+c.receiver+'：'+c.source_id],
-      ['另一條件接收結果',c.new?'個人首次新卡':'接收者已有／同輪重複'],
-      ['發送者輪初持卡',(n.sender_pool || []).join('、')],
-      ['另一條件輪初持卡',(c.sender_pool || []).join('、')]]);
-    body.append(node('p','loc','原記錄：'+n.trace_location+' · '+n.trace_pointer),
-      node('p','loc','另一條件：'+c.trace_location+' · '+c.trace_pointer));
-    const raw=node('details','raw-record');raw.append(node('summary',null,'原始訊息與來源指紋'),
-      node('pre',null,JSON.stringify({current:{message:n.message,gzip_sha256:n.gzip_sha256,raw_json_sha256:n.raw_json_sha256},counterpart:{message:c.message,gzip_sha256:c.gzip_sha256,raw_json_sha256:c.raw_json_sha256}},null,2)));
-    body.append(raw);details.append(body);return details;
+
+  function showErrorLine(container, message) {
+    var box = el("div", "error-line", "加载失败：" + message);
+    container.insertBefore(box, container.firstChild);
   }
-  async function loadProvenance() {
-    const content=$('provenance-content');if(content.dataset.loaded==='1')return;
-    clear(content);content.append(node('p','hint','正在讀取來源核對…'));
-    try {
-      const data=await api('provenance','/api/provenance');clear(content);content.dataset.loaded='1';
-      content.append(node('h3',null,'來源批次與凍結配置'),node('p',null,data.original_batch.note));
-      const config=data.config;
-      dlPairs(content,[['配置SHA256',config.sha256],['凍結commit',config.freeze_commit],['模型SHA256',config.model_sha256],['材料SHA256',config.material_sha256]]);
-      const list=node('ul','prov-list');
-      data.verifications.forEach(v=>list.append(node('li',null,(v.anchored===false?'本機清單：':'hash一致：')+v.path+' · '+v.sha256)));
-      const detail=node('details');detail.append(node('summary',null,'逐檔來源指紋（啟動時核對）'),list);content.append(detail);
-      content.append(node('p','hint','此頁只查閱已核對的來源快照，不執行模擬；首次到達見證不代表唯一必要因果鏈。'));
-    } catch(error) {clear(content);failure('provenance-content',error);}
+
+  /* ---------- 播放 ---------- */
+  function stopPlayback() {
+    if (state.playTimer) { clearInterval(state.playTimer); state.playTimer = null; }
+    state.playing = false;
   }
-  document.addEventListener('DOMContentLoaded',() => {
-    $('back-to-overview').addEventListener('click',()=>route('#/'));
-    $('back-to-seed').addEventListener('click',()=>route('#/seed/'+current.seed));
-    $('home-link').addEventListener('click',event=>{event.preventDefault();route('#/');});
-    $('role-filter').addEventListener('change',renderRoles);
-    document.querySelectorAll('.case-btn').forEach(b=>b.addEventListener('click',()=>route('#/seed/'+b.dataset.seed)));
-    $('provenance-box').addEventListener('toggle',event=>{if(event.target.open)loadProvenance();});
-    window.addEventListener('hashchange',navigate);
-    loadOverview();navigate();
+  function reducedMotion() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  /* ---------- 路由 ---------- */
+  function parseHash() {
+    var hash = (location.hash || "").replace(/^#\/?/, "");
+    var parts = hash.split("/").filter(function (p) { return p.length > 0; });
+    var parsed = { seed: null, role: null, card: null, view: "home" };
+    if (parts[0] === "seed") {
+      parsed.view = "explore";
+      parsed.seed = parts[1] || null;
+    } else if (parts[0] === "sources") {
+      parsed.view = "sources";
+      return parsed;
+    }
+    if (parts[2] === "role") {
+      parsed.view = "role";
+      parsed.role = parts[3] || null;
+    }
+    if (parts[4] && parts[4] !== "overview") {
+      parsed.card = parts[4];
+      parsed.view = "card";
+    }
+    return parsed;
+  }
+
+  function applyHash() {
+    var parsed = parseHash();
+    state.seed = parsed.seed;
+    state.role = parsed.role;
+    state.card = parsed.card;
+    state.view = parsed.view;
+    state.beta = 0;
+    state.t = 10;
+    render();
+  }
+
+  function setHash(h) {
+    if (location.hash === h) { applyHash(); return; }
+    location.hash = h;
+  }
+
+  /* ---------- 渲染 ---------- */
+  function render() {
+    stopPlayback();
+    pageSession++; /* 舊頁面所有在途回覆全部作廢 */
+    var viewEl = document.getElementById("view");
+    clear(viewEl);
+    var view = TV.views[state.view] || TV.views.home;
+    view.render(viewEl, newContext());
+    updateSeedIndexHighlight();
+    updateNav();
+    updateCrumb();
+    window.scrollTo(0, 0);
+  }
+
+  function updateNav() {
+    document.querySelectorAll("#nav-list a").forEach(function (a) {
+      var isActive = false;
+      if (state.view === "home" && a.dataset.view === "home") isActive = true;
+      if ((state.view === "explore" || state.view === "role" || state.view === "card")
+          && a.dataset.view === "explore") isActive = true;
+      if (state.view === "sources" && a.dataset.view === "sources") isActive = true;
+      a.classList.toggle("active", isActive);
+    });
+  }
+
+  function updateCrumb() {
+    var parts = ["Trace & Emergence Lab"];
+    if (state.seed !== null) parts.push("种子 " + state.seed);
+    if (state.role !== null) parts.push(roleShort(state.role));
+    if (state.card !== null) parts.push(state.card);
+    document.getElementById("crumb").textContent = parts.join(" / ");
+  }
+
+  /* ---------- 設定 ---------- */
+  function openSettings() {
+    var dialog = document.getElementById("pref-dialog");
+    applyTheme(); applyText();
+    if (dialog.showModal) { dialog.showModal(); } else { dialog.setAttribute("open", ""); }
+  }
+
+  function bindSettings() {
+    document.getElementById("open-settings").addEventListener("click", openSettings);
+    document.getElementById("topbar-settings").addEventListener("click", openSettings);
+    document.getElementById("pref-close").addEventListener("click", function () {
+      document.getElementById("pref-dialog").close();
+    });
+    document.getElementById("theme-row").addEventListener("click", function (ev) {
+      var btn = ev.target.closest("[data-theme]");
+      if (!btn) return;
+      theme = btn.dataset.theme;
+      try { localStorage.setItem("tv.theme", theme); } catch (e) { /* 忽略 */ }
+      applyTheme();
+    });
+    document.getElementById("text-row").addEventListener("click", function (ev) {
+      var btn = ev.target.closest("[data-text]");
+      if (!btn) return;
+      textMode = btn.dataset.text;
+      try { localStorage.setItem("tv.textMode", textMode); } catch (e) { /* 忽略 */ }
+      applyText();
+      render();
+    });
+  }
+
+  /* ---------- 介面事件 ---------- */
+  function bindChrome() {
+    var sidebar = document.getElementById("sidebar");
+    var scrim = document.getElementById("scrim");
+    document.getElementById("menu-toggle").addEventListener("click", function () {
+      sidebar.classList.toggle("open");
+      scrim.classList.toggle("hidden", !sidebar.classList.contains("open"));
+    });
+    scrim.addEventListener("click", function () {
+      closeMobileNav(); /* 遮罩關閉時立刻隱藏（display:none），不會擋住後續點擊 */
+    });
+    document.getElementById("nav-list").addEventListener("click", function (ev) {
+      var a = ev.target.closest("a");
+      if (a && window.innerWidth <= 780) closeMobileNav();
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stopPlayback();
+    });
+    window.addEventListener("hashchange", applyHash);
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) mq.addEventListener("change", function () {
+      if (theme === "system") applyTheme();
+    });
+  }
+
+  /* ---------- 公共 API（先建立，供本檔後段與後續腳本使用） ---------- */
+  window.TV = {
+    state: state,
+    label: label,
+    roleLabel: roleLabel,
+    roleShort: roleShort,
+    textMode: function () { return textMode; },
+    theme: function () { return theme; },
+    el: el, clear: clear, show: show,
+    diffEl: diffEl,
+    api: api,
+    createChannel: createChannel,
+    invalidateChannels: invalidateChannels,
+    setHash: setHash,
+    stopPlayback: stopPlayback,
+    reducedMotion: reducedMotion,
+    showErrorLine: showErrorLine,
+    views: {},
+    refresh: render,
+  };
+
+  /* ---------- 全局 20 種子索引（側欄，單一左索引） ----------
+     掛在全局 #sidebar 導航下方（長列表獨立可捲動）；/api/overview 只取一次，
+     首頁與側欄共用同一份。首頁點選同步圖/票；其他頁點選進對應探索；
+     每次 render 依當前頁面/種子同步高亮，切頁不留下錯 seed 高亮。 */
+  var overviewState = { data: null, promise: null, error: null };
+
+  function currentSeedHighlight() {
+    if (state.view === "home") return homeState.seed;
+    if (state.seed !== null && state.seed !== undefined && state.seed !== "") return state.seed;
+    return null;
+  }
+
+  function renderSeedIndex() {
+    var list = document.getElementById("seed-index-list");
+    if (!list) return;
+    TV.clear(list);
+    var selSeed = currentSeedHighlight();
+    if (!overviewState.data) {
+      list.appendChild(TV.el("div", "loading-line", "加载中…"));
+      return;
+    }
+    var savedScroll = list.scrollTop || 0;
+    overviewState.data.seeds.forEach(function (s) {
+      var isSel = String(s.seed) === String(selSeed);
+      var lab = TV.el("label", "seed-item" + (isSel ? " sel" : ""));
+      var inp = document.createElement("input");
+      inp.type = "radio";
+      inp.name = "seed-select";
+      inp.value = String(s.seed);
+      inp.checked = isSel;
+      inp.setAttribute("aria-label", "种子 " + s.seed);
+      inp.addEventListener("change", function () {
+        if (!inp.checked) return;
+        onSidebarSeed(String(s.seed));
+      });
+      lab.appendChild(inp);
+      lab.appendChild(TV.el("span", "seed-item-no", String(s.seed)));
+      lab.appendChild(TV.el("span", "seed-item-votes", s.B_votes_beta0 + " → " + s.B_votes_beta1));
+      lab.appendChild(TV.diffEl(s.net_B_votes, { title: "B 票差（β1 − β0）" }));
+      list.appendChild(lab);
+    });
+    if (list.scrollTop !== undefined) list.scrollTop = savedScroll;
+    var total = document.getElementById("seed-index-total");
+    TV.clear(total);
+    var d = overviewState.data.direction_counts;
+    total.appendChild(TV.el("span", "diff pos", "正 " + d.positive));
+    total.appendChild(document.createTextNode(" / "));
+    total.appendChild(TV.el("span", "diff zero", "零 " + d.zero));
+    total.appendChild(document.createTextNode(" / "));
+    total.appendChild(TV.el("span", "diff neg", "负 " + d.negative));
+  }
+
+  function updateSeedIndexHighlight() {
+    if (!overviewState.data) return;
+    var selSeed = currentSeedHighlight();
+    var list = document.getElementById("seed-index-list");
+    if (!list) return;
+    list.querySelectorAll(".seed-item").forEach(function (lab) {
+      var inp = lab.querySelector("input");
+      var isSel = inp && String(inp.value) === String(selSeed);
+      lab.classList.toggle("sel", !!isSel);
+      if (inp) inp.checked = !!isSel;
+    });
+  }
+
+  function loadOverviewGlobal() {
+    if (overviewState.promise) return overviewState.promise;
+    overviewState.error = null;
+    var ch = createChannel();
+    overviewState.promise = api("/api/overview", ch).then(function (data) {
+      overviewState.data = data;
+      renderSeedIndex();
+      return data;
+    }).catch(function (err) {
+      overviewState.error = err;
+      overviewState.promise = null; /* 失敗後可重試 */
+      var list = document.getElementById("seed-index-list");
+      if (list) {
+        TV.clear(list);
+        list.appendChild(TV.el("div", "error-line", "种子索引加载失败：" + err.message));
+      }
+      throw err;
+    });
+    return overviewState.promise;
+  }
+
+  function closeMobileNav() {
+    var sidebar = document.getElementById("sidebar");
+    var scrim = document.getElementById("scrim");
+    if (!sidebar) return;
+    sidebar.classList.remove("open");
+    if (scrim) scrim.classList.add("hidden");
+  }
+
+  function onSidebarSeed(seed) {
+    if (typeof window.innerWidth === "number" && window.innerWidth <= 780) closeMobileNav();
+    if (state.view === "home") {
+      homeState.seed = String(seed);
+      renderSeedIndex();
+      if (TV.views.home._onSeedSelect) TV.views.home._onSeedSelect();
+    } else {
+      TV.setHash("#/seed/" + seed);
+    }
+  }
+
+  /* ---------- 首頁視圖 ----------
+     桌面：短說明（兩三行）置頂；主區「角色星圖｜當前 seed 末輪 B 票比較」左右並排
+     （只有窄頁才上下堆）；下方克制快捷入口（三案例 + 四個固定角色）；20 對總表預設收起。
+     20 種子單選索引在全局 #sidebar（不再在右內容放第二根左欄）。 */
+  var homeState = { seed: "2", beta: 0, t: 10 };
+
+  TV.views.home = {
+    render: function (viewEl, ctx) {
+      viewEl.classList.add("fade-in");
+      homeState.seed = "2";
+      homeState.beta = 0;
+      homeState.t = 10;
+      this.ctx = ctx;
+      this.overview = null;
+      this.network = null;
+      this.map = null;
+      this.mapWrap = null;
+      this._build(viewEl);
+    },
+  };
+
+  var H = TV.views.home;
+
+  H._build = function (viewEl) {
+    var self = this;
+
+    /* 短說明（兩三行） */
+    var hero = TV.el("section", "home-hero");
+    hero.appendChild(TV.el("h2", null, "20 个种子对的冻结只读总览"));
+    hero.appendChild(TV.el("p", "hero-para",
+      "120 个规则角色在 10 轮内交换 9 张卡；比较均等获取与信息反馈两种条件。" +
+      "q=1 是合成假设：收到新卡一律采纳，不等于现实相信。" +
+      "本页只读既有 20 个种子对的冻结结果，不重新运行模拟。"));
+    viewEl.appendChild(hero);
+
+    /* 主區：角色星圖 | 當前 seed 末輪 B 票比較（桌面左右並排） */
+    var main = TV.el("section", "panel home-main");
+
+    /* 角色訊息網卡 */
+    var mapCard = TV.el("div", "home-card");
+    var mapTitleRow = TV.el("div", "panel-title-row");
+    mapTitleRow.appendChild(TV.el("h2", null, "所选 seed 的角色消息网（真实 trace）"));
+    mapCard.appendChild(mapTitleRow);
+
+    var netCtl = TV.el("div", "settings-row");
+    var betaBtns = [];
+    [0, 1].forEach(function (b) {
+      var btn = TV.el("button", "seg-btn" + (b === homeState.beta ? " on" : ""), TV.label("beta" + b));
+      btn.type = "button";
+      btn.setAttribute("aria-pressed", b === homeState.beta ? "true" : "false");
+      btn.addEventListener("click", function () {
+        homeState.beta = b;
+        betaBtns.forEach(function (x) { x.classList.toggle("on", x === btn); });
+        self._loadNetwork();
+      });
+      betaBtns.push(btn);
+      netCtl.appendChild(btn);
+    });
+    var tSlider = document.createElement("input");
+    tSlider.type = "range";
+    tSlider.min = "0"; tSlider.max = "10"; tSlider.step = "1"; tSlider.value = String(homeState.t);
+    tSlider.setAttribute("aria-label", "首页轮次滑杆 t0..t10");
+    tSlider.addEventListener("input", function () {
+      homeState.t = parseInt(tSlider.value, 10);
+      self.elements.netRoundBadge.textContent = "t" + homeState.t;
+      self._loadNetwork();
+    });
+    var netRoundBadge = TV.el("span", "round-badge", "t" + homeState.t);
+    netCtl.appendChild(tSlider);
+    netCtl.appendChild(netRoundBadge);
+    netCtl.appendChild(TV.el("span", "faint", "点星点进该角色详情"));
+    mapCard.appendChild(netCtl);
+
+    var mapBox = TV.el("div", "home-map");
+    mapCard.appendChild(mapBox);
+    mapCard.appendChild(TV.el("div", "map-legend", "加载中…"));
+
+    /* B 票對照卡（固定 t10 末輪） */
+    var votesCard = TV.el("div", "home-card");
+    var votesTitleRow = TV.el("div", "panel-title-row");
+    votesTitleRow.appendChild(TV.el("h2", null, "B 票对照（t10 末轮，不随上方时点变动）"));
+    votesCard.appendChild(votesTitleRow);
+    var votesBox = TV.el("div", "home-votes");
+    votesCard.appendChild(votesBox);
+
+    main.appendChild(mapCard);
+    main.appendChild(votesCard);
+    viewEl.appendChild(main);
+
+    /* 快捷入口（克制）：三案例 + 四個固定角色 */
+    var quick = TV.el("section", "panel home-quick");
+    quick.appendChild(TV.el("h2", null, "快捷入口"));
+    var quickRow = TV.el("div", "quick-row");
+    quick.appendChild(quickRow);
+    viewEl.appendChild(quick);
+
+    /* 20 對總表：預設收起 */
+    var tableWrap = TV.el("details", "collapsible");
+    var summary = TV.el("summary", null, "20 对总表（加载后显示正／零／负统计）");
+    tableWrap.appendChild(summary);
+    var tableBody = TV.el("div", "coll-body");
+    tableWrap.appendChild(tableBody);
+    viewEl.appendChild(tableWrap);
+
+    this.elements = {
+      mapBox: mapBox, votesBox: votesBox, quickRow: quickRow,
+      tableBody: tableBody, tableSummary: summary,
+      netRoundBadge: netRoundBadge, tSlider: tSlider, mapLegend: mapCard.querySelector(".map-legend"),
+    };
+    this._loadOverview();
+    this._loadNetwork();
+  };
+
+  /* 首頁與側欄共用全局 overview（只取一次）；頁面已切走時只保留側欄、不渲染已卸載 DOM */
+  H._loadOverview = function () {
+    var self = this;
+    var session = this.ctx.session;
+    loadOverviewGlobal().then(function (data) {
+      if (session !== pageSession) return;
+      self.overview = data;
+      self._renderVotes();
+      self._renderQuick();
+      self._renderTable();
+    }).catch(function (err) {
+      if (session !== pageSession) return;
+      TV.showErrorLine(self.elements.votesBox, err.message);
+    });
+  };
+
+  /* 側欄點選種子（首頁路徑）：同步 B 票對照 + 重新取真實 network */
+  H._onSeedSelect = function () {
+    this._renderVotes();
+    this._loadNetwork();
+  };
+
+  H._loadNetwork = function () {
+    var self = this;
+    var ctx = this.ctx;
+    ctx.api("/api/network?seed=" + encodeURIComponent(homeState.seed) +
+      "&beta=" + homeState.beta + "&t=" + homeState.t, "network",
+      { seed: homeState.seed, beta: homeState.beta, t: homeState.t },
+      function (data) {
+        self.network = data;
+        self._ensureMap();
+        self.map.render(data, {});
+        self.elements.mapLegend.textContent =
+          "节点位置仅排版；连线是 t" + data.t + " 该轮实际消息，不代表社交关系。" +
+          "蓝点＝该轮投 B，灰点＝投 A。";
+      }, function (err) {
+        self.elements.mapLegend.textContent = "";
+        TV.showErrorLine(self.elements.mapBox, err.message);
+      });
+  };
+
+  H._ensureMap = function () {
+    if (this.map) return;
+    var self = this;
+    this.mapWrap = TV.el("div", "home-map-wrap");
+    this.elements.mapBox.appendChild(this.mapWrap);
+    this.map = TV.StarMap.create(this.mapWrap, {
+      onSelect: function (role) {
+        TV.setHash("#/seed/" + homeState.seed + "/role/" + role);
+      },
+    });
+  };
+
+  /* 選中種子 B 票對照（t10 末輪固定）：0–120 尺度兩條獨立灰階條 + 條件名/票數 + 紅綠差 */
+  H._renderVotes = function () {
+    var box = this.elements.votesBox;
+    TV.clear(box);
+    var bySeed = {};
+    this.overview.seeds.forEach(function (s) { bySeed[s.seed] = s; });
+    var s = bySeed[homeState.seed];
+    if (!s) { box.appendChild(TV.el("div", "loading-line", "无此种子数据")); return; }
+    var head = TV.el("div", "bar-head");
+    head.appendChild(TV.el("span", "bar-seed-name", "seed " + s.seed + "（t10）"));
+    head.appendChild(TV.el("span", "bar-seed-votes",
+      s.B_votes_beta0 + " → " + s.B_votes_beta1 + " B 票"));
+    head.appendChild(TV.diffEl(s.net_B_votes, { title: "B 票差（β1 − β0）" }));
+    box.appendChild(head);
+
+    var row0 = TV.el("div", "bar-row-dual");
+    row0.appendChild(TV.el("span", "bar-cond", TV.label("beta0")));
+    var fill0 = TV.el("div", "bar-fill-b0");
+    fill0.style.width = (s.B_votes_beta0 / 120 * 100) + "%";
+    fill0.setAttribute("aria-label", TV.label("beta0") + " " + s.B_votes_beta0 + " 票");
+    row0.appendChild(fill0);
+    row0.appendChild(TV.el("span", "bar-num", String(s.B_votes_beta0)));
+    box.appendChild(row0);
+
+    var row1 = TV.el("div", "bar-row-dual");
+    row1.appendChild(TV.el("span", "bar-cond", TV.label("beta1")));
+    var fill1 = TV.el("div", "bar-fill-b1");
+    fill1.style.width = (s.B_votes_beta1 / 120 * 100) + "%";
+    fill1.setAttribute("aria-label", TV.label("beta1") + " " + s.B_votes_beta1 + " 票");
+    row1.appendChild(fill1);
+    row1.appendChild(TV.el("span", "bar-num", String(s.B_votes_beta1)));
+    box.appendChild(row1);
+
+    var scale = TV.el("div", "bar-scale");
+    [0, 30, 60, 90, 120].forEach(function (v) {
+      scale.appendChild(TV.el("span", null, String(v)));
+    });
+    box.appendChild(scale);
+    box.appendChild(TV.el("p", "faint",
+      "两条灰阶条各自独立、对齐同一 0–120 尺度；差值红绿只辨方向，不代表现实好坏。"));
+  };
+
+  /* 快捷入口：三案例（標 seed）+ 四個固定案例角色（標 seed） */
+  H._renderQuick = function () {
+    var self = this;
+    var row = this.elements.quickRow;
+    TV.clear(row);
+    var bySeed = {};
+    this.overview.seeds.forEach(function (s) { bySeed[s.seed] = s; });
+    this.overview.case_entries.forEach(function (entry) {
+      var s = bySeed[entry.seed];
+      var a = document.createElement("a");
+      a.className = "case-card";
+      a.href = "#/seed/" + entry.seed;
+      var kind = entry.kind === "positive" ? "正差" : entry.kind === "negative" ? "负差" : "零差";
+      a.appendChild(TV.el("div", "case-kind", kind + " · seed " + entry.seed));
+      a.appendChild(TV.el("div", "case-title", "seed " + entry.seed));
+      a.appendChild(TV.el("div", "case-votes",
+        s.B_votes_beta0 + " → " + s.B_votes_beta1 + " B 票"));
+      a.appendChild(TV.diffEl(s.net_B_votes, { title: "B 票差（β1 − β0）" }));
+      row.appendChild(a);
+    });
+    var rolesHead = TV.el("div", "quick-roles");
+    rolesHead.appendChild(TV.el("span", "faint", "案例角色："));
+    [
+      ["2", "role-01", "负差案例"],
+      ["5", "role-02", "正差案例"],
+      ["13", "role-06", "零差案例"],
+      ["19", "role-12", "seed19 案例"],
+    ].forEach(function (pair) {
+      var btn = TV.el("button", "mini-role");
+      btn.type = "button";
+      btn.appendChild(TV.el("span", null, "seed " + pair[0] + " · " + TV.roleShort(pair[1])));
+      btn.appendChild(document.createElement("br"));
+      btn.appendChild(TV.el("span", "faint", pair[2]));
+      btn.addEventListener("click", function () {
+        TV.setHash("#/seed/" + pair[0] + "/role/" + pair[1]);
+      });
+      rolesHead.appendChild(btn);
+    });
+    row.appendChild(rolesHead);
+  };
+
+  /* 20 對總表（預設收起） */
+  H._renderTable = function () {
+    var box = this.elements.tableBody;
+    var summary = this.elements.tableSummary;
+    TV.clear(box);
+    var d = this.overview.direction_counts;
+    summary.textContent = "20 对总表（正 " + d.positive + " / 零 " + d.zero +
+      " / 负 " + d.negative + "）— 点行进种子探索";
+    var scroll = TV.el("div", "table-scroll");
+    var table = document.createElement("table");
+    table.className = "grid";
+    table.setAttribute("aria-label", "20 对种子摘要");
+    var thead = document.createElement("thead");
+    var tr = document.createElement("tr");
+    ["seed", "均等获取 B 票", "信息反馈 B 票", "B 票差", "方向", "群体选择"].forEach(function (h) {
+      var th = TV.el("th", null, h);
+      th.scope = "col";
+      tr.appendChild(th);
+    });
+    thead.appendChild(tr);
+    table.appendChild(thead);
+    var tbody = document.createElement("tbody");
+    this.overview.seeds.forEach(function (s) {
+      var r = document.createElement("tr");
+      r.tabIndex = 0;
+      r.setAttribute("aria-label", "seed " + s.seed);
+      r.appendChild(TV.el("td", null, String(s.seed)));
+      r.appendChild(TV.el("td", null, String(s.B_votes_beta0)));
+      r.appendChild(TV.el("td", null, String(s.B_votes_beta1)));
+      var tdDiff = document.createElement("td");
+      tdDiff.appendChild(TV.diffEl(s.net_B_votes));
+      r.appendChild(tdDiff);
+      var dirText = s.direction === "positive" ? "正差" : s.direction === "negative" ? "负差" : "零差";
+      r.appendChild(TV.el("td", null, dirText));
+      r.appendChild(TV.el("td", null, s.choice_beta0 + "→" + s.choice_beta1));
+      r.addEventListener("click", function () { TV.setHash("#/seed/" + s.seed); });
+      r.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          TV.setHash("#/seed/" + s.seed);
+        }
+      });
+      tbody.appendChild(r);
+    });
+    table.appendChild(tbody);
+    scroll.appendChild(table);
+    box.appendChild(scroll);
+  };
+
+  /* ---------- 初始化 ---------- */
+  document.addEventListener("DOMContentLoaded", function () {
+    applyTheme();
+    applyText();
+    bindChrome();
+    bindSettings();
+    renderSeedIndex(); /* 側欄索引外殼（overview 到達後填充） */
+    loadOverviewGlobal();
+    applyHash();
+    var footer = document.getElementById("footer-note");
+    footer.textContent = "收到不等于现实相信；q=1 收到新卡皆采纳是合成模型假设。节点位置仅排版，连线是该轮实际消息，不代表社交关系。";
   });
 })();

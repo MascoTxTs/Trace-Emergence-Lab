@@ -1,0 +1,113 @@
+{
+  "generated_at": "2026-11-13T07:44:08.683236+00:00",
+  "note": "round-4 前后源码清单。pre_fix 按 round-4-pre-fix-snapshot 实际位置计算；快照内无该文件时标 unknown 并注明原因，不补造历史。",
+  "round4_snapshot": "experiments/ui-redesign-platform-2026-11-12/round-4-pre-fix-snapshot",
+  "files": {
+    "src/viewer_static/index.html": {
+      "current_sha256": "1af1c5a0f023e2e32818507e790aed4569ff068048ca6b6bdbb23a155ac446be",
+      "pre_fix_sha256": "d0f0f392a656709414ebcf57e080d5c06b61dade4f4b8b761952f514d05dbc05",
+      "pre_fix_snapshot_path": "experiments/ui-redesign-platform-2026-11-12/round-4-pre-fix-snapshot/viewer_static/index.html"
+    },
+    "src/viewer_static/style.css": {
+      "current_sha256": "8da889d027d6a00fd0ddd27649b1c74923d3e5f0462810664a93a7869eca87d1",
+      "pre_fix_sha256": "1c8a0cc02e29d33efeb7fd793456184f4142a8904cdb4993c5edadec0da1d12a",
+      "pre_fix_snapshot_path": "experiments/ui-redesign-platform-2026-11-12/round-4-pre-fix-snapshot/viewer_static/style.css"
+    },
+    "src/viewer_static/app.js": {
+      "current_sha256": "db0ac1657e6fe8bfb8bd260258848779e40f8a4f729bd091c2f1a9739ce2c782",
+      "pre_fix_sha256": "f4e73b872ae0e9e2d5e283ac2f56941297fa54d742f0392666319002db8f80d9",
+      "pre_fix_snapshot_path": "experiments/ui-redesign-platform-2026-11-12/round-4-pre-fix-snapshot/viewer_static/app.js"
+    },
+    "src/viewer_static/starmap.js": {
+      "current_sha256": "ed4bb6395f13429e5ac4fb51638fc1ece803b086445a4786ec05a3a6b19dde51",
+      "pre_fix_sha256": "f20018b519f401d46e64e5767afe904037993f08b3364fa060d0f54f69c69403",
+      "pre_fix_snapshot_path": "experiments/ui-redesign-platform-2026-11-12/round-4-pre-fix-snapshot/viewer_static/starmap.js"
+    },
+    "src/viewer_static/table.js": {
+      "current_sha256": "83af420bf2849491da2f6c748db9b5285a34b89daa6c387355223a4312058648",
+      "pre_fix_sha256": "4472e21679bbc9caccba55ee22ee03547c592091a52e3f1abf8d4fee922ce473",
+      "pre_fix_snapshot_path": "experiments/ui-redesign-platform-2026-11-12/round-4-pre-fix-snapshot/viewer_static/table.js"
+    },
+    "src/viewer_static/role.js": {
+      "current_sha256": "10328a498e0bf8cbf4639689c8fbb65488e4aa3c4bad48d1c79274e56d09bb3e",
+      "pre_fix_sha256": "a65ad499961267bdc0b16bdd517d61eacffb1f35c85d853e327189f444a19ca7",
+      "pre_fix_snapshot_path": "experiments/ui-redesign-platform-2026-11-12/round-4-pre-fix-snapshot/viewer_static/role.js"
+    },
+    "src/viewer_static/card.js": {
+      "current_sha256": "00722748050207a8c06070c052c9d99c85441ef42b86a605697f31db21176432",
+      "pre_fix_sha256": "628b751aa59320a6ab045db1699eb980dd760a85efa7845d1bf1b58c0a6a3961",
+      "pre_fix_snapshot_path": "experiments/ui-redesign-platform-2026-11-12/round-4-pre-fix-snapshot/viewer_static/card.js"
+    },
+    "src/viewer_static/sources.js": {
+      "current_sha256": "6dcdc2dc242d5da2aaa222fcef1d281d4a1c74d188b8f8f1aca2cd7878afa148",
+      "pre_fix_sha256": "4b8bc0bf5819218082b0d2c40922d434a46eb5cf8148b24e1615b1864c3d6f17",
+      "pre_fix_snapshot_path": "experiments/ui-redesign-platform-2026-11-12/round-4-pre-fix-snapshot/viewer_static/sources.js"
+    },
+    "tests/js-bootstrap-test.mjs": {
+      "current_sha256": "d959e095d3136d98a7cf0f1413ab9dbef4384ccc345ed83086e9d8f0ed3ce27e",
+      "pre_fix_sha256": "d959e095d3136d98a7cf0f1413ab9dbef4384ccc345ed83086e9d8f0ed3ce27e",
+      "pre_fix_snapshot_path": "experiments/ui-redesign-platform-2026-11-12/round-4-pre-fix-snapshot/tests/js-bootstrap-test.mjs"
+    },
+    "tests/jsdom-stub.mjs": {
+      "current_sha256": "6d65ccc94df1d7a9d100834cc71369ae9d5a5c054115b640e241998bfab4f6b1",
+      "pre_fix_sha256": "74e72e6012fff85a925562a0cbda4b66938d5466102ae602039d081d430a06fa",
+      "pre_fix_snapshot_path": "experiments/ui-redesign-platform-2026-11-12/round-4-pre-fix-snapshot/tests/jsdom-stub.mjs"
+    },
+    "tests/js-channel-test.mjs": {
+      "current_sha256": "78031ac7022d51e048857bc238249848bb043436d33242f0bd7247e0256cd4bb",
+      "pre_fix_sha256": "c7ac2c7955adf4c980b5c862e810c8f5059ce914e43b60c86e0fade3c491ad31",
+      "pre_fix_snapshot_path": "experiments/ui-redesign-platform-2026-11-12/round-4-pre-fix-snapshot/tests/js-channel-test.mjs"
+    },
+    "README.md": {
+      "current_sha256": "ecf443233ea4264da5bafb7304b485d438a25b372e0cacbf61155b252ca4b8b0",
+      "pre_fix_sha256": "47222d21683612db74570cc6f67fe8a7bc16015791e6bde207c7300e4d488dd6",
+      "pre_fix_snapshot_path": "experiments/ui-redesign-platform-2026-11-12/round-4-pre-fix-snapshot/README.md"
+    },
+    "docs/development-log.md": {
+      "current_sha256": "a2527b23fa326af824672690ce736c70e0eb207a1b3ae69bbe8093cec9557c89",
+      "pre_fix_sha256": "ed96573e32b45e21e625499b996ca89f0f179068c142cf7176d06f939c759bb4",
+      "pre_fix_snapshot_path": "experiments/ui-redesign-platform-2026-11-12/round-4-pre-fix-snapshot/docs/development-log.md"
+    },
+    "docs/ui-design-contract.md": {
+      "current_sha256": "d2cee84c3ae808c2c423a4b3fa9d8da0e4f47ac127027407a4d37d1eb113067a",
+      "pre_fix_sha256": "53d5edb2d8812276d770d60533b3f56d89cfa5a3abe7b44594eb44e596630e9b",
+      "pre_fix_snapshot_path": "experiments/ui-redesign-platform-2026-11-12/round-4-pre-fix-snapshot/docs/ui-design-contract.md"
+    },
+    "docs/local-viewer.md": {
+      "current_sha256": "6b964f18d9d9a989292b5d846e55555d9d04ef3b324abf5e676e1ec359d2c7e6",
+      "pre_fix_sha256": "375702c06c557813c3e8740f4d70321de2daf2d06a3b3f8a8b6fb803cf862201",
+      "pre_fix_snapshot_path": "experiments/ui-redesign-platform-2026-11-12/round-4-pre-fix-snapshot/docs/local-viewer.md"
+    },
+    "docs/architecture.md": {
+      "current_sha256": "5d6c77d156f62512eee6f3b34181c6dde9b5dce4cfcb6ccf4e07d5f6efd279af",
+      "pre_fix_sha256": "unknown",
+      "pre_fix_reason": "round-4-pre-fix-snapshot 未包含该文件（快照仅复制 docs 三档：development-log、ui-design-contract、local-viewer）"
+    },
+    "docs/project-brief.md": {
+      "current_sha256": "4c82943086e19529564fc8303b6bb48f41757a65428cfa737b72a09f682d7b34",
+      "pre_fix_sha256": "unknown",
+      "pre_fix_reason": "round-4-pre-fix-snapshot 未包含该文件（快照仅复制 docs 三档：development-log、ui-design-contract、local-viewer）"
+    },
+    "docs/research-notes.md": {
+      "current_sha256": "e48e8a07faa51f320aa63f8af2edd15dde5a086369187ffaa1fc4899996ae32f",
+      "pre_fix_sha256": "unknown",
+      "pre_fix_reason": "round-4-pre-fix-snapshot 未包含该文件（快照仅复制 docs 三档：development-log、ui-design-contract、local-viewer）"
+    },
+    "docs/source-register.md": {
+      "current_sha256": "ae1fbd56199d57424347df53def09f82bff3b7e8fd1b150d5744a9fb9c660225",
+      "pre_fix_sha256": "unknown",
+      "pre_fix_reason": "round-4-pre-fix-snapshot 未包含该文件（快照仅复制 docs 三档：development-log、ui-design-contract、local-viewer）"
+    }
+  },
+  "research_backend": {
+    "src/trace_viewer.py": {
+      "current_sha256": "0f31a25f54d3ba226e6c5efd11530af2c5815e33c60628c85780edde981f5161",
+      "round3_record_sha256": "0f31a25f54d3ba226e6c5efd11530af2c5815e33c60628c85780edde981f5161"
+    },
+    "tests/test_trace_viewer_network.py": {
+      "current_sha256": "601d22f18feaf04932ce5ac961461285086a6cd5eed0f9f741e4d9eddd6f6a7f",
+      "round3_record_sha256": "601d22f18feaf04932ce5ac961461285086a6cd5eed0f9f741e4d9eddd6f6a7f"
+    }
+  },
+  "cdp_attempts_note": "experiments/ui-redesign-platform-2026-11-12/fix-round/cdp_check.py 与 browser-cdp-check.json 仅作未验证历史归档（CDP 尝试）；不再执行、不当重跑入口。"
+}
