@@ -598,7 +598,7 @@
         self.map.render(data, {});
         self.elements.mapLegend.textContent =
           "节点位置仅排版；连线是 t" + data.t + " 该轮实际消息，不代表社交关系。" +
-          "蓝点＝该轮投 B，灰点＝投 A。";
+          "冷白点＝该轮投 A，蓝白点＝投 B。";
       }, function (err) {
         if (self._pendingNetwork === want) self._pendingNetwork = null;
         self.elements.mapLegend.textContent = "";

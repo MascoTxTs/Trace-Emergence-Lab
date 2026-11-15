@@ -28,6 +28,7 @@ globalThis.matchMedia = window.matchMedia;
 globalThis.innerWidth = window.innerWidth;
 globalThis.scrollTo = window.scrollTo;
 globalThis.addEventListener = window.addEventListener.bind(window);
+globalThis.removeEventListener = window.removeEventListener.bind(window);
 globalThis.setInterval = globalObj.setInterval;
 globalThis.clearInterval = globalObj.clearInterval;
 globalThis.requestAnimationFrame = globalObj.requestAnimationFrame;
@@ -68,10 +69,19 @@ function makeDelayedFetch() {
 const fetch = makeDelayedFetch();
 globalThis.fetch = fetch;
 
+/* 旧「转场时长」偏好 360ms 遗留：新电影默认不得被它悄悄覆盖 */
+localStorage.setItem("tv.motionMs", "360");
+/* 新电影参数持久化：预存非默认值，验证模块初始化时按 KEY 名真实读取（刷新后生效） */
+localStorage.setItem("tv.cinemaEnter", "1350");
+localStorage.setItem("tv.cinemaExit", "1050");
+
 for (const name of scripts) {
   (0, eval)(readFileSync(join(STATIC, name), "utf-8"));
 }
 const TV = globalThis.TV;
+/* 模块加载即记录电影默认（用于验证旧 tv.motionMs=360 未覆盖） */
+const loadEnterMs = TV.motion.params.enterMs;
+const loadExitMs = TV.motion.params.exitMs;
 
 let failures = 0;
 function check(name, cond) {
@@ -80,6 +90,18 @@ function check(name, cond) {
 }
 const tick = () => new Promise((r) => setTimeout(r, 0));
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+/* 虚拟 rAF 时间推进：按 16.7ms 帧步进（时间线驱动用），不依赖真实等待 */
+let __vts = 0;
+function advanceFrames(ms) {
+  const end = __vts + ms;
+  let steps = 0;
+  while (__vts < end && steps < 5000) {
+    __vts += 16.7;
+    globalObj.stepRaf(__vts);
+    steps++;
+  }
+  return steps;
+}
 const view = () => document.getElementById("view");
 
 function textAll(el) {
@@ -375,27 +397,32 @@ nodeClick(node0, 11, 10);
 check("drag: static mode click still enters (onSelect fires)", calls.length === 6);
 TV.motion.setParam("staticLayout", false);
 
-/* 2h. 进入聚焦保留拖动布局：beginFocus 不重置、不跳回锚点 */
+/* 2h. 进入聚焦保留拖动布局：beginFocus（镜头推进）不重置、不跳回锚点 */
 ptr("pointerdown", node0, 10, 10);
 ptr("pointermove", node0, 90, 10);
 globalObj.stepRaf(16); /* 拖动生效，节点已偏移 */
 ptr("pointerup", node0, 90, 10); /* 回弹中（offset 仍大） */
 const idx0 = map._nodeIndex["role-00"];
 const offBefore = Math.abs(map._physics.nodes[idx0].x - map._physics.nodes[idx0].ax);
+const layerBefore2h = map.layer.getAttribute("transform");
 map.beginFocus("role-00", 120);
 check("focus: beginFocus keeps dragged layout (no reset)", Math.abs(map._physics.nodes[idx0].x - map._physics.nodes[idx0].ax) === offBefore && offBefore > 1);
 const focused = map._nodes["role-00"];
+advanceFrames(20);
 check("focus: focused node starts transform from live position",
   focused.style.transform.indexOf("translate(" + map._physics.nodes[idx0].x) >= 0);
-globalObj.stepRaf(0); globalObj.stepRaf(0);
-check("focus: physics loop cancelled (focus rafs drained, no continuous rAF)",
-  globalObj.pendingRafCount() === 0);
-check("focus: focused node transforms to center scale (真实中心)",
-  focused.style.transform === "translate(180px, 180px) scale(1.55)");
+advanceFrames(140);
+check("focus: push finished and rAF drained",
+  globalObj.pendingRafCount() === 0 && focused.style.transform.indexOf("scale(1.6") >= 0);
+check("focus: world matrix pushed around selected star (scale 2.2)",
+  map.layer.getAttribute("transform").indexOf("scale(2.2") >= 0);
 let endDone = false;
 map.endFocus("role-00", 120, function () { endDone = true; });
-await wait(200);
-check("focus: endFocus restores nodes and finishes", endDone === true && focused.style.transform === "");
+advanceFrames(140);
+check("focus: endFocus restores nodes, world matrix and finishes",
+  endDone === true && focused.style.transform === "" &&
+  map.layer.getAttribute("transform") === layerBefore2h &&
+  globalObj.pendingRafCount() === 0);
 
 /* 2i. 减少动态（运行时变更）：拖动直接跟随、不跑 rAF；恢复后正常 */
 window._reducedMotion = true;
@@ -437,23 +464,25 @@ bigDragSettle("高阻尼", 0.95);
 bigDragSettle("低阻尼", 0.1);
 TV.motion.setParam("damping", 0.86);
 
-/* ================= 3. 转场：进入/防重入/退出还原 ================= */
-TV.motion.params.ms = 120;
+/* ================= 3. 电影转场：进入/防重入/退出还原 ================= */
+TV.motion.setParam("enterMs", 1200);
+TV.motion.setParam("exitMs", 900);
+check("replay: before any enter returns false", TV.motion.replay() === false);
+const savedLayerTransform = map.layer.getAttribute("transform");
 TV.motion.enter(map, "role-01");
 check("transition: enter sets busy+active and locks re-entry",
   TV.motion.busy() === true && TV.motion.active() === true);
 TV.motion.enter(map, "role-00"); /* 转场中再点：只导航一次 */
-await wait(280);
+advanceFrames(200);
 const overlay = document.body.querySelector(".imm-overlay");
-check("transition: overlay appears after focus phase", overlay !== null);
+check("transition: overlay builds at enter (scene immediately)", overlay !== null);
 check("transition: only one overlay (double click navigated once)",
   document.body.children.filter((c) => c.classList.contains("imm-overlay")).length === 1);
-check("transition: busy released after phaseB", TV.motion.busy() === false);
 check("transition: body scroll locked while immersive",
   document.body.classList.contains("imm-lock"));
+check("transition: busy stays true during enter", TV.motion.busy() === true);
 const exitBtn = overlay.querySelector(".imm-exit");
-check("transition: exit button present", exitBtn !== null);
-check("transition: star fly element present (主题一致)", overlay.querySelector(".imm-star") !== null);
+check("transition: exit button present (返回箭头+简中)", exitBtn !== null && /返回星图/.test(exitBtn._text || exitBtn.textContent || ""));
 const headEl = overlay.querySelector(".imm-head");
 const headKids = headEl ? headEl.children : [];
 check("transition: header reserves independent star slot before title",
@@ -461,14 +490,89 @@ check("transition: header reserves independent star slot before title",
   headKids.indexOf(overlay.querySelector(".imm-star")) === 2);
 check("transition: title is deduped (no 角色 角色 duplication)",
   /角色01 · 种子/.test(overlay.querySelector(".imm-title").textContent));
-globalObj.stepRaf(16); globalObj.stepRaf(32); /* 触发 placeStarFly（双击 rAF） */
-await wait(440); /* 飞行过渡结束（jsdom 无 transitionend，走回退定时器） */
+const holeEl = overlay.querySelector(".imm-hole");
+const ringEl = overlay.querySelector(".imm-ring");
+const bgEl = overlay.querySelector(".imm-bg");
+const heroDesc = overlay.querySelector(".imm-hero-desc");
+const heroCompare = overlay.querySelector(".imm-hero-compare");
+check("transition: scene layers present (bg/hole/ring/hero/stardust)",
+  bgEl !== null && holeEl !== null && ringEl !== null && heroDesc !== null &&
+  overlay.querySelector(".imm-stardust") !== null);
+check("transition: hole hidden before hole phase", holeEl.style.opacity === "0");
+check("transition: hero shows current-t facts while role data loads",
+  /当前 t10/.test(heroDesc.textContent));
+/* 画布预栅格化图层：转场期间存在，含近/中/远 3 个有界图层；吸积盘为预绘纹理 Canvas */
+const camElB = overlay.querySelector(".imm-cam");
+const cinBandEls = camElB ? camElB.querySelectorAll(".imm-band") : [];
+const cinCanvasNear = cinBandEls.length ? cinBandEls[0] : null;
+check("transition: canvas pre-rasterized layers built (3 bounded bands, cam above bg below hole)",
+  camElB !== null && cinBandEls.length === 3 &&
+  camElB.parentNode === overlay);
+check("transition: ring is a pre-rendered canvas texture (no per-frame conic repaint)",
+  ringEl.tagName === "CANVAS" && ringEl.width === 640 && ringEl.height === 640);
+advanceFrames(600); /* t≈800：黑洞扩张中段 */
+const holeScale = parseFloat((holeEl.style.transform.match(/scale\(([\d.e-]+)\)/) || [])[1]);
+check("transition: hole expanding mid-phase (transform-only scale)",
+  isFinite(holeScale) && holeScale > 0 && holeScale < 1);
+check("transition: hole size fixed once (no per-frame width/height/left/top writes)",
+  parseFloat(holeEl.style.width) > 0 && holeEl.style.right === undefined);
+check("transition: ring pre-rendered composite (rotate+scale, no per-frame inset writes)",
+  /rotate\(/.test(ringEl.style.transform) && /scale\(/.test(ringEl.style.transform) &&
+  ringEl.style.right === undefined && ringEl.style.bottom === undefined);
+check("transition: ring visible mid-hole", parseFloat(ringEl.style.opacity) > 0);
+check("transition: head hidden until emerge", parseFloat(headEl.style.opacity) < 0.01);
+advanceFrames(700); /* t≈1500 > enterMs(1200)：完成 */
+check("transition: enter finished (busy released)", TV.motion.busy() === false);
+check("transition: black receded to deep-space bg", parseFloat(bgEl.style.opacity) > 0.99);
+check("transition: head revealed", parseFloat(headEl.style.opacity) > 0.99);
+check("transition: content shown (层级浮现)", overlay.querySelector(".imm-content").classList.contains("shown"));
 check("transition: star snapped into reserved slot after flight",
   overlay.querySelector(".imm-star") !== null &&
   overlay.querySelector(".imm-star").parentNode === overlay.querySelector(".imm-star-lot"));
+/* 终态生命周期：详情 shown 必须隐藏整个 camera/栅格层；星点 latch 后锁定终态（无尾帧回写） */
+const starTermEl = overlay.querySelector(".imm-star");
+check("terminal: camera/raster layer hidden when detail shown (三层 Canvas 不盖详情文字)",
+  camElB !== null && camElB.style.display === "none");
+check("terminal: star latched in real slot (transform 空、26px、relative、槽位内)",
+  starTermEl !== null && starTermEl.style.transform === "" &&
+  starTermEl.style.width === "26px" && starTermEl.style.height === "26px" &&
+  starTermEl.style.position === "relative" &&
+  starTermEl.parentNode === overlay.querySelector(".imm-star-lot"));
+advanceFrames(60); /* latch 后再跑几帧：同一尾帧及后续帧不得回写飞行 transform */
+check("terminal: no post-latch transform write-back (尾帧不再写飞行值)",
+  starTermEl.style.transform === "" && starTermEl.style.filter === "");
+check("transition: title focused on enter complete",
+  document._lastFocus === overlay.querySelector(".imm-title"));
+/* 画布预栅格化：世界镜头推进由 3 个有限图层合成 transform 承担，SVG 节点层转场期间让位 */
+check("transition: world push now runs on pre-rasterized canvas layers (near band ≈ 2.2×, transform-only)",
+  cinCanvasNear !== null && /scale\(2\.\d+\)/.test(cinCanvasNear.style.transform) &&
+  /translate\(/.test(cinCanvasNear.style.transform));
+check("transition: svg node layer hidden while canvas layers run (交互态数据保留)",
+  map.layer.style.display === "none");
 let inertCount = 0;
 for (const c of document.body.children) if (c !== overlay && c.hasAttribute("inert")) inertCount++;
 check("transition: background siblings are inert", inertCount === document.body.children.length - 1);
+
+/* 3a2. 景深分层：按与选星的屏幕几何距离（不是消息跳数）；焦点带只含选星 */
+const cinB = map._cin;
+const roleOfEl = new Map();
+for (const k in map._nodes) roleOfEl.set(map._nodes[k], k);
+const focusPosB = map._physics.nodes[map._nodeIndex["role-01"]];
+const distB = (role) => {
+  const n = map._physics.nodes[map._nodeIndex[role]];
+  return Math.hypot(n.x - focusPosB.x, n.y - focusPosB.y) * map.zoom / 360;
+};
+const bandRolesB = (band) => band.children.map((g) => roleOfEl.get(g));
+const nearB = bandRolesB(cinB.bands.near);
+const midB = bandRolesB(cinB.bands.mid);
+const farB = bandRolesB(cinB.bands.far);
+const BAND = TV.StarMap.CIN_BAND_SD;
+check("transition: depth bands by geometric screen distance (not message hops)",
+  nearB.every((r) => distB(r) <= BAND.near) &&
+  midB.every((r) => distB(r) > BAND.near && distB(r) <= BAND.mid) &&
+  farB.every((r) => distB(r) > BAND.mid) &&
+  nearB.length + midB.length + farB.length === 4 &&
+  cinB.focusBand.children.length === 1);
 const snapReq = fetch.findPending("/api/snapshot");
 check("transition: detail initial round = entry round (snapshot t=10)",
   snapReq !== null && snapReq.url.indexOf("t=10") >= 0);
@@ -477,11 +581,23 @@ fetch.resolveOne("/api/snapshot");
 await tick(); await tick();
 check("transition: overlay role detail rendered (reuses two-condition view)",
   /累计收件/.test(textAll(overlay)) && /均等获取/.test(textAll(overlay)));
+const immContent = overlay.querySelector(".imm-content");
+check("transition: immersive content deduped (no back/h2/badge duplicate)",
+  immContent.children.every((c) => c.tagName !== "H2") &&
+  !/回种子探索/.test(textAll(immContent)) &&
+  /群组：/.test(heroDesc.textContent));
+check("transition: hero one restrained comparison line (no stacked boxes)",
+  overlay.querySelectorAll(".cmp").length === 0 &&
+  /4\s*→\s*3/.test(textAll(heroCompare)) && /12\/12/.test(textAll(heroCompare)) &&
+  /票/.test(textAll(heroCompare)));
+check("transition: detail notes/tables collapsed into thin expanders",
+  immContent.children.some((c) => c.tagName === "DETAILS"));
 
 /* 3b. Tab 约束在沉浸详情内 */
 document.dispatch("keydown", { key: "Tab", preventDefault() {}, stopPropagation() {} });
 check("transition: Tab focus stays within overlay controls",
-  document._lastFocus !== null && document._lastFocus !== exitBtn && overlay.querySelector("button") !== null);
+  document._lastFocus !== null &&
+  overlay.querySelectorAll("button").indexOf(document._lastFocus) >= 0);
 
 /* 3c. 卡片路由在详情内可用 */
 const chip = overlay.querySelectorAll(".card-chip").filter((c) => c._text === "P2-L1")[0];
@@ -498,14 +614,15 @@ await tick();
 fetch.resolveOne("/api/role");
 fetch.resolveOne("/api/snapshot");
 await tick(); await tick();
-globalObj.stepRaf(0); globalObj.stepRaf(0); /* 重新加 shown 的双 raf */
 check("transition: card back returns to role inside overlay (shown 恢复)",
   /累计收件/.test(textAll(overlay)) &&
   overlay.querySelector(".imm-content").classList.contains("shown"));
 
-/* 3d. 退出：反向还原 */
+/* 3d. 退出：真正反向同一路径 */
 TV.motion.exit(false);
-await wait(420);
+check("exit start restores camera/raster layer for correct reverse state",
+  camElB !== null && camElB.style.display === "");
+advanceFrames(1000); /* > exitMs(900) */
 check("transition: exit removes overlay and unlocks",
   document.body.querySelector(".imm-overlay") === null &&
   document.body.classList.contains("imm-lock") === false &&
@@ -515,13 +632,71 @@ check("transition: focus restored to trigger node",
 check("transition: selected role kept on map (触发节点焦点保留)", map.selectedRole === "role-01");
 check("transition: inert removed after exit",
   document.body.children.every((c) => !c.hasAttribute("inert")));
+check("transition: world matrix restored exactly (源视图精确还原)",
+  map.layer.getAttribute("transform") === savedLayerTransform);
+check("transition: canvas layers removed and svg node layer restored after exit",
+  document.body.querySelector(".imm-cam") === null &&
+  map.layer.style.display === "");
+let nodesInLayer = 0;
+for (const k in map._nodes) if (map._nodes[k].parentNode === map.layer) nodesInLayer++;
+check("transition: all nodes back in main layer (no band leftovers)", nodesInLayer === 5);
+check("transition: transition perf recorded enter+exit (finished, real untruncated timestamps)",
+  TV.motion.perf.transitionResults.enter !== null &&
+  TV.motion.perf.transitionResults.exit !== null &&
+  TV.motion.perf.transitionResults.enter.sample_count > 0 &&
+  TV.motion.perf.transitionResults.exit.sample_count > 0 &&
+  TV.motion.perf.transitionResults.enter.aborted === false &&
+  TV.motion.perf.transitionResults.exit.aborted === false &&
+  TV.motion.perf.transitionResults.enter.finished === true &&
+  typeof TV.motion.perf.transitionResults.enter.first_frame_ms === "number" &&
+  TV.motion.perf.transitionResults.enter.conditions.nodes === 5 &&
+  typeof TV.motion.perf.transitionResults.enter.frames_over_16_7ms === "number" &&
+  typeof TV.motion.perf.transitionResults.enter.frames_over_32ms === "number");
+
+/* 3d2. 自动档实测自适应：保守起步（低），实测干净→逐级升；真实慢帧→逐级降（不干预显式档位；保三阶段+暖盘） */
+TV.motion.setParam("tier", "auto");
+TV.motion.resetAutoTier(); /* 测试/预览：session 自动档重置回保守低档 */
+check("auto-tier: cold start is conservative (low, not high)", TV.motion.effTier() === "low");
+/* 干净进入+干净退出（16.7ms 帧）：低→中→高 */
+TV.motion.enter(map, "role-01");
+advanceFrames(1450); /* 按压预绘制 ≈150ms + 进入 1200ms */
+const tierUp1 = TV.motion.perf.transitionResults.enter;
+
+check("auto-tier: clean measured enter upgrades one step (low→mid)",
+  tierUp1.auto_adjusted === "up" && tierUp1.auto_next === "mid" && TV.motion.effTier() === "mid");
+TV.motion.exit(false);
+advanceFrames(1000);
+const tierUp2 = TV.motion.perf.transitionResults.exit;
+
+check("auto-tier: another clean run upgrades again (mid→high)",
+  tierUp2.auto_adjusted === "up" && tierUp2.auto_next === "high" && TV.motion.effTier() === "high");
+/* 慢帧进入+慢帧退出：高→中→低 */
+TV.motion.enter(map, "role-01");
+advanceFrames(200);
+for (let i = 0; i < 3; i++) { __vts += 40; globalObj.stepRaf(__vts); } /* 注入 3 次真实慢帧（模拟卡顿） */
+advanceFrames(1100);
+const tierDown1 = TV.motion.perf.transitionResults.enter;
+check("auto-tier: slow frames degrade one step and record it (high→mid)",
+  tierDown1.auto_adjusted === "down" && tierDown1.auto_next === "mid" && TV.motion.effTier() === "mid");
+TV.motion.exit(false);
+advanceFrames(100);
+for (let i = 0; i < 3; i++) { __vts += 40; globalObj.stepRaf(__vts); } /* 退出也注入慢帧 */
+advanceFrames(900);
+const tierDown2 = TV.motion.perf.transitionResults.exit;
+check("auto-tier: second slow run walks down again (mid→low, floor=low)",
+  tierDown2.auto_adjusted === "down" && tierDown2.auto_next === "low" && TV.motion.effTier() === "low");
+while (fetch.pending.length) {
+  const p = fetch.pending[0];
+  fetch._settle(p, JSON.parse(JSON.stringify(p.payload)));
+}
+await tick(); await tick();
 
 /* 3e. 浏览器返回（源条目 state 通常为 null）也退出 */
 TV.motion.enter(map, "role-01");
-await wait(280);
+advanceFrames(1300);
 check("transition: re-enter works after exit", document.body.querySelector(".imm-overlay") !== null);
 window.dispatch("popstate", { state: null });
-await wait(420);
+advanceFrames(1000);
 check("transition: browser back with null state exits immersive",
   document.body.querySelector(".imm-overlay") === null && TV.motion.active() === false);
 while (fetch.pending.length) {
@@ -530,26 +705,40 @@ while (fetch.pending.length) {
 }
 await tick(); await tick();
 
-/* 3f. Esc 在聚焦阶段即可取消；旧 phaseB 不复活遮罩 */
+/* 3f. Esc 在进入中途即可取消：统一清理、不锁页、不复活遮罩 */
 TV.motion.enter(map, "role-01");
+advanceFrames(300); /* 推进中段（含黑洞扩张） */
 document.dispatch("keydown", { key: "Escape", preventDefault() {}, stopPropagation() {} });
-await wait(320);
-check("transition: Esc during focus phase cancels (no overlay, state released)",
+check("transition: Esc during enter cancels instantly (no stuck lock)",
   document.body.querySelector(".imm-overlay") === null &&
-  TV.motion.active() === false && TV.motion.busy() === false);
+  TV.motion.active() === false && TV.motion.busy() === false &&
+  document.body.classList.contains("imm-lock") === false);
+check("transition: map restored after mid-enter Esc",
+  map.layer.getAttribute("transform") === savedLayerTransform);
+check("transition: Esc mid-enter marks transition aborted (not finished)",
+  TV.motion.perf.transitionResults.enter.aborted === true &&
+  TV.motion.perf.transitionResults.enter.finished === false);
+advanceFrames(50); /* 清掉已入队的下一帧回调（tlAbort 后不再续帧） */
+check("transition: no pending rAF after cancel", globalObj.pendingRafCount() === 0);
+while (fetch.pending.length) {
+  const p = fetch.pending[0];
+  fetch._settle(p, JSON.parse(JSON.stringify(p.payload)));
+}
+await tick(); await tick();
 
 /* 3g. 失败返回：错误明确显示、退出可用、可再次进入 */
 TV.motion.enter(map, "role-01");
-await wait(280);
+advanceFrames(200);
 const failRole = fetch.findPending("/api/role");
 fetch.settleError(failRole, "HTTP 500");
 await tick(); await tick();
+advanceFrames(1300); /* 完成进入（数据失败不影响转场完成） */
 check("failure: error line shown inside overlay",
   document.body.querySelector(".error-line") !== null);
 check("failure: exit button still available on error",
   document.body.querySelector(".imm-exit") !== null);
 TV.motion.exit(false);
-await wait(420);
+advanceFrames(1000);
 check("failure: exit after error removes overlay", document.body.querySelector(".imm-overlay") === null);
 while (fetch.pending.length) {
   const p = fetch.pending[0];
@@ -557,9 +746,11 @@ while (fetch.pending.length) {
 }
 await tick(); await tick();
 TV.motion.enter(map, "role-01");
-await wait(280);
+advanceFrames(200);
 check("failure: re-enter allowed after error exit",
   document.body.querySelector(".imm-overlay") !== null);
+TV.motion.exit(false);
+advanceFrames(1000);
 while (fetch.pending.length) {
   const p = fetch.pending[0];
   fetch._settle(p, JSON.parse(JSON.stringify(p.payload)));
@@ -567,7 +758,7 @@ while (fetch.pending.length) {
 await tick(); await tick();
 
 /* 3h. 切页清理：overlay 与 rAF 一并销毁 */
-while (globalObj.pendingRafCount() > 0) globalObj.stepRaf(0);
+while (globalObj.pendingRafCount() > 0) globalObj.stepRaf(__vts);
 TV.setHash("#/seed/2");
 document.dispatch("hashchange", {});
 await tick();
@@ -591,12 +782,11 @@ while (fetch.pending.length) {
   fetch._settle(p, JSON.parse(JSON.stringify(p.payload)));
 }
 await tick(); await tick();
-TV.motion.params.ms = 120;
 TV.motion.enter(map, "role-01");
-await wait(280);
+advanceFrames(1300);
 const staleRole = fetch.findPending("/api/role");
 TV.motion.exit(false);
-await wait(420);
+advanceFrames(1000);
 fetch._settle(staleRole, JSON.parse(JSON.stringify(staleRole.payload)));
 await tick(); await tick();
 check("stale-overlay: late role response does NOT render into restored page",
@@ -611,21 +801,80 @@ while (fetch.pending.length) {
 }
 await tick(); await tick();
 
-/* ================= 4. 参数：钳位、恢复默认、localStorage 被禁用 ================= */
+/* 3j. 重播转场：最近一次成功退出后可重播（预览/微调用） */
+TV.motion.enter(map, "role-02");
+advanceFrames(1300);
+TV.motion.exit(false);
+advanceFrames(1000);
+check("replay: after exit re-enters last role", TV.motion.replay() === true &&
+  TV.motion.active() === true && TV.motion.busy() === true);
+advanceFrames(1450); /* 按压预绘制 ≈150ms + 进入 1200ms */
+check("replay: replay enter completes", TV.motion.busy() === false &&
+  document.body.querySelector(".imm-overlay") !== null);
+TV.motion.exit(false);
+advanceFrames(1000);
+while (fetch.pending.length) {
+  const p = fetch.pending[0];
+  fetch._settle(p, JSON.parse(JSON.stringify(p.payload)));
+}
+await tick(); await tick();
+
+/* 3k. 减少动态：300ms 淡入淡出，不缩放/模糊/旋转/呼吸/粒子 */
+window._reducedMotion = true;
+(window._mqHandlers || []).forEach((fn) => fn({ matches: true }));
+TV.motion.enter(map, "role-01");
+check("reduced-enter: overlay exists, scene instant (no hole/ring anim)",
+  document.body.querySelector(".imm-overlay") !== null &&
+  document.body.querySelector(".imm-hole").style.opacity === "0");
+check("reduced-enter: bg revealed + star snapped + content shown immediately",
+  parseFloat(document.body.querySelector(".imm-bg").style.opacity) === 1 &&
+  document.body.querySelector(".imm-star").parentNode === document.body.querySelector(".imm-star-lot") &&
+  document.body.querySelector(".imm-content").classList.contains("shown"));
+globalObj.stepRaf(0); globalObj.stepRaf(0); /* 淡入 class 的双 raf */
+check("reduced-enter: no timeline running (no scale/blur/rotation)",
+  document.body.querySelector(".imm-overlay").classList.contains("cin-reduced") &&
+  globalObj.pendingRafCount() === 0);
+await wait(340); /* reducedMs 300 焦点定时 */
+check("reduced-enter: title focused after 300ms", document._lastFocus === document.body.querySelector(".imm-title"));
+TV.motion.exit(false);
+await wait(340);
+check("reduced-exit: overlay removed after 300ms fade",
+  document.body.querySelector(".imm-overlay") === null &&
+  TV.motion.active() === false && TV.motion.busy() === false);
+window._reducedMotion = false;
+(window._mqHandlers || []).forEach((fn) => fn({ matches: false }));
+while (fetch.pending.length) {
+  const p = fetch.pending[0];
+  fetch._settle(p, JSON.parse(JSON.stringify(p.payload)));
+}
+await tick(); await tick();
+
+/* ================= 4. 参数：钳位、恢复默认、旧偏好不覆盖新默认、localStorage 被禁用 ================= */
+check("params: stored cinematic prefs actually applied at init (KEY 名对齐，刷新后生效)",
+  loadEnterMs === 1350 && loadExitMs === 1050);
+check("params: legacy tv.motionMs=360 remains untouched in storage (never read for new params)",
+  localStorage.getItem("tv.motionMs") === "360");
 const cp = TV.motion.setParam("pull", 2.5);
 check("params: pull clamped to [0,1] (got " + cp + ")", cp === 1);
 const cd = TV.motion.setParam("damping", 0.02);
 check("params: damping clamped to >=0.1 (got " + cd + ")", cd === 0.1);
-const cm = TV.motion.setParam("ms", 2000);
-check("params: ms clamped to <=800 (got " + cm + ")", cm === 800);
+const ce = TV.motion.setParam("enterMs", 5000);
+check("params: enterMs clamped to <=3000 (got " + ce + ")", ce === 3000);
+const cx = TV.motion.setParam("exitMs", 50);
+check("params: exitMs clamped to >=120 (got " + cx + ")", cx === 120);
 TV.motion.resetParams();
 check("params: reset restores defaults",
   TV.motion.params.pull === 0.5 && TV.motion.params.damping === 0.86 &&
-  TV.motion.params.ms === 360 && TV.motion.params.staticLayout === false);
+  TV.motion.params.enterMs === 1800 && TV.motion.params.exitMs === 1400 &&
+  TV.motion.params.ring === 1 && TV.motion.params.dust === 1 &&
+  TV.motion.params.tier === "auto" && TV.motion.params.staticLayout === false);
 check("params: prefs persisted to localStorage",
   localStorage.getItem("tv.motionPull") === "0.5" &&
   localStorage.getItem("tv.motionDamping") === "0.86" &&
-  localStorage.getItem("tv.motionMs") === "360");
+  localStorage.getItem("tv.cinemaEnter") === "1800" &&
+  localStorage.getItem("tv.cinemaExit") === "1400");
+check("params: tier clamped to known values",
+  TV.motion.setParam("tier", "bogus") === "auto" && TV.motion.setParam("tier", "low") === "low");
 const realLS = globalThis.localStorage;
 globalThis.localStorage = { getItem() { throw new Error("denied"); }, setItem() { throw new Error("denied"); } };
 const okDenied = TV.motion.setParam("pull", 0.7);
@@ -633,6 +882,7 @@ const stillAlive = typeof TV.motion.enter === "function";
 globalThis.localStorage = realLS;
 check("params: localStorage denied does not crash (got " + okDenied + ")", okDenied === 0.7 && stillAlive);
 TV.motion.setParam("pull", 0.5);
+TV.motion.resetParams();
 
 /* ================= 5. 性能采样状态机（假时钟 + 手动 rAF；Node 标注） ================= */
 const perf = TV.motion.perf;

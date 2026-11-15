@@ -123,6 +123,23 @@ export function makeDom() {
     showModal() { this.open = true; }
     close() { this.open = false; }
     setAttributeNS() {}
+    /* Canvas 2D 桩：覆盖 motion.js 预栅格化所需调用（仅记录调用，不做真实绘制） */
+    getContext(type) { return type === "2d" ? makeFakeCtx2D() : null; }
+  }
+
+  function makeFakeCtx2D() {
+    const grad = { addColorStop() {} };
+    return {
+      canvas: null,
+      setTransform() {}, save() {}, restore() {}, clearRect() {},
+      beginPath() {}, closePath() {}, moveTo() {}, lineTo() {}, arc() {}, fill() {}, stroke() {},
+      fillRect() {}, strokeRect() {}, translate() {}, rotate() {}, scale() {}, drawImage() {},
+      createRadialGradient: () => grad,
+      createConicGradient: () => grad,
+      createLinearGradient: () => grad,
+      filter: "none", fillStyle: "", strokeStyle: "", lineWidth: 1,
+      shadowBlur: 0, shadowColor: "", globalAlpha: 1, globalCompositeOperation: "source-over",
+    };
   }
 
   function walk(el, out) {
@@ -182,6 +199,11 @@ export function makeDom() {
     innerWidth: 1200,
     scrollY: 0,
     addEventListener(type, fn) { (listeners[type] = listeners[type] || []).push(fn); },
+    removeEventListener(type, fn) {
+      const arr = listeners[type] || [];
+      const i = arr.indexOf(fn);
+      if (i >= 0) arr.splice(i, 1);
+    },
     dispatch(type, ev) { (listeners[type] || []).forEach((fn) => fn(ev)); },
     scrollTo(x, y) { this.scrollY = typeof y === "number" ? y : x; },
     location: { hash: "" },

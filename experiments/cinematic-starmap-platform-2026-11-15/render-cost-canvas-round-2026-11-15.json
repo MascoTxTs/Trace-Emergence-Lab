@@ -1,0 +1,43 @@
+{
+  "round": "render-cost-canvas-round-2026-11-15",
+  "created_utc": "2026-11-15T11:21:50.028538+00:00",
+  "trigger": "外部第二轮性能不通过（证据原样归档 browser-round2/：cinematic-second/low/native-perf.txt）。外部报告非 DeepWorks 执行、非本人验收。",
+  "external_second_pass_facts": {
+    "iab_optimized": "进入 p95=29.3/max133.4；退出 p95=16.5/max37.3",
+    "fixed_390x534_low": "进入 20.8/33.4/37.5（p50/p95/max）；退出 12.5/41.7/41.9，均未达目标",
+    "deepworks_embedded_275x679": "120 节点真实鼠标点击 role41：进入 12.6/41.6/91.6（25 帧>16.7、10 帧>32、109 样本，高→中）；退出 8.4/33.3/70.8（23 帧>16.7、8 帧>32、114 样本，中→低）。不归咎侧栏环境；自动退档≠优化通过",
+    "first_frame_negative": "首帧间隔出现负数（-2.93/-2.23/-0.3），本轮纠正测量定义/时间基准"
+  },
+  "real_failure_kept": "上一轮实施中助手长时间无有效回复，26m54s 被系统自动停止，Canvas 优化半成品留在工作区（motion.js 两次编辑未落盘即中断）；本轮小步恢复并记录。",
+  "changes": [
+    "仅转场期间近/中/远星点+静态微光预绘成 3 个有界 Canvas 图层（分块 rAF 预绘制；模糊/光晕一次性烘焙；每帧只合成 transform/opacity；不再逐帧重算大量 SVG 节点 filter/大面积光晕）",
+    "选星单独共享元素（starFly div 只 translate/scale/brightness，进入从被点星实际屏幕位置起步、退出回原位置）",
+    "吸积盘预绘为有限 640px Canvas 纹理（含彗尾，分段 wedge 不依赖 conic API），每帧只旋转/缩放；无画布能力回退 div",
+    "首帧间隔：同帧派发按 0 记（负延迟无物理意义），不 clamp 后续帧、不略采样、不缩短时长、不平滑统计；prep_ms 计入条件",
+    "自动档保守起步（low）→ 实测好升/差降（中断与样本<8 不调；显式档位不干预）；只降负载，保留三阶段语义与暖色吸积盘",
+    "转场期间 SVG 节点层让位（display:none），结束恢复 SVG 与焦点；图层/纹理/句柄随 overlay 清理",
+    "首页旧「蓝B灰A」重复图例改为与星图一致的「冷白A/蓝白B」"
+  ],
+  "test_runs": {
+    "js_motion": {
+      "exit": 0,
+      "ok_count": 148,
+      "note": "新增画布图层/纹理环/节点层让位与恢复/自动档升降等断言"
+    },
+    "js_channel": {
+      "exit": 0,
+      "ok_count": 97
+    },
+    "js_bootstrap": {
+      "exit": 0,
+      "ok_count": 26
+    },
+    "python": {
+      "ran": false,
+      "note": "本轮未改 Python，按要求未重跑 130 项"
+    }
+  },
+  "server": "8767 保持运行未重启，已实测热读取全部新代码（motion/starmap/style/app 关键标记齐全）。",
+  "git": "未提交（等外部真实复测修正后按既有授权 commit/push）。",
+  "pending_external": "固定视口复测进入+退出真实 rAF（完成/中断与首帧/prep_ms 分开核对，不再有负延迟）；自动档保守起步与升降行为；275/390 窄屏星点槽位与标题；真实手机仍待验证。"
+}

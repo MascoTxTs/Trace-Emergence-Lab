@@ -17,6 +17,7 @@
       this.seed = opts.seed !== undefined && opts.seed !== null ? opts.seed : TV.state.seed;
       this.role = opts.role !== undefined && opts.role !== null ? opts.role : TV.state.role;
       this.t = opts.t !== undefined && opts.t !== null ? opts.t : 10;
+      this.imm = !!opts.imm; /* 沉浸场景：去重标题/返回按钮/群组行；来源说明与详细表下收 */
       this._build(viewEl);
     },
   };
@@ -27,6 +28,7 @@
     var self = this;
     var seed = this.seed;
     var role = this.role;
+    var imm = this.imm;
     if (seed === null || role === null) { TV.setHash("#/"); return; }
 
     var back = TV.el("button", "ghost", "← 回种子探索");
@@ -87,20 +89,49 @@
     var cardPicker = TV.el("div", "card-list");
     var cardView = TV.el("div", "section");
 
-    viewEl.appendChild(back);
-    viewEl.appendChild(title);
-    viewEl.appendChild(badge);
+    /* 沉浸模式去重：覆盖层头部已有「返回星图」按钮与角色标题（语义 heading），
+       内容区不再重复 back/h2/群组行；群组与关键对照在 hero 单行呈现。
+       普通路由保持原结构。 */
+    if (!imm) {
+      viewEl.appendChild(back);
+      viewEl.appendChild(title);
+      viewEl.appendChild(badge);
+    }
     viewEl.appendChild(tRow);
     viewEl.appendChild(condGrid);
-    viewEl.appendChild(snapNote);
-    viewEl.appendChild(knownArea);
-    viewEl.appendChild(ruleNote);
-    viewEl.appendChild(thresholdNote);
-    viewEl.appendChild(finalCompare);
-    viewEl.appendChild(timeline);
-    viewEl.appendChild(cardHead);
-    viewEl.appendChild(cardPicker);
-    viewEl.appendChild(cardView);
+    if (imm) {
+      /* 来源说明与详细表下收为细线展开；功能不丢 */
+      var knownWrap = TV.el("details", "collapsible");
+      knownWrap.appendChild(TV.el("summary", null, "已知／已采纳卡（所选时点）"));
+      var knownBody = TV.el("div", "coll-body");
+      knownBody.appendChild(knownArea);
+      knownWrap.appendChild(knownBody);
+      var notes = TV.el("details", "collapsible");
+      notes.appendChild(TV.el("summary", null, "规则与说明（来源口径）"));
+      var notesBody = TV.el("div", "coll-body");
+      notesBody.appendChild(snapNote);
+      notesBody.appendChild(thresholdNote);
+      notesBody.appendChild(ruleNote);
+      notes.appendChild(notesBody);
+      viewEl.appendChild(knownWrap);
+      viewEl.appendChild(finalCompare);
+      viewEl.appendChild(timeline);
+      viewEl.appendChild(cardHead);
+      viewEl.appendChild(cardPicker);
+      viewEl.appendChild(cardView);
+      viewEl.appendChild(notes);
+      this.knownWrap = knownWrap;
+    } else {
+      viewEl.appendChild(snapNote);
+      viewEl.appendChild(knownArea);
+      viewEl.appendChild(ruleNote);
+      viewEl.appendChild(thresholdNote);
+      viewEl.appendChild(finalCompare);
+      viewEl.appendChild(timeline);
+      viewEl.appendChild(cardHead);
+      viewEl.appendChild(cardPicker);
+      viewEl.appendChild(cardView);
+    }
 
     CARD_IDS.forEach(function (sourceId) {
       var btn = TV.el("button", "card-chip", sourceId);
@@ -135,8 +166,15 @@
         self._renderTimeline();
         /* role 資料到達：重繪快照列，讓「累計收件」用真值更新（先前可能顯示載入中） */
         self._renderCondCols();
+        /* 电影转场 hero 用同一份数据（不加新请求）；展示层说明来自真实 comparison */
+        if (TV.motion && TV.motion.onRoleLoaded) TV.motion.onRoleLoaded(data);
       }, function (err) {
-        TV.showErrorLine(self.elements.badge.parentNode, err.message);
+        if (TV.motion && TV.motion.active() && TV.motion.onRoleError) {
+          /* 沉浸模式：错误显示在 hero（失败仍可退），不重复群组/标题行 */
+          TV.motion.onRoleError(err.message);
+        } else if (self.elements.badge && self.elements.badge.parentNode) {
+          TV.showErrorLine(self.elements.badge.parentNode, err.message);
+        }
       });
   };
 
@@ -151,6 +189,7 @@
         self._renderCondCols();
         self._renderKnown();
       }, function (err) {
+        if (self.knownWrap) self.knownWrap.open = true; /* 沉浸收折时出错：展开可见 */
         TV.showErrorLine(self.elements.knownArea, err.message);
       });
   };
@@ -221,6 +260,7 @@
   };
 
   V._renderBadge = function () {
+    if (this.imm) return; /* 沉浸模式群组在 hero 单行呈现，内容区不重复 */
     var rc = this.roleData.comparison;
     var badge = this.elements.badge;
     TV.clear(badge);

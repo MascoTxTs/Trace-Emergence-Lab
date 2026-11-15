@@ -1,0 +1,46 @@
+{
+  "round": "final-external-verification-2026-11-15",
+  "created_utc": "2026-11-15T11:44:03.654430+00:00",
+  "attribution": {
+    "direction": "我（用户）的方向决定：两个终态缺陷修复方向确认（详情 shown 隐藏整个 camera 层；星点 latch 后锁定终态）；保留全部失败截图与失败性能、不挑数据；不宣称全程稳定 60fps；真实手机触摸/真实 OS 减少动态/本人审美与手感验收仍待验证，与自动逻辑验证分开；按授权提交并推送到当前私有 origin。",
+    "execution": "DeepWorks 实际执行：两处生命周期修复（camEl.display 终态 none / 退出恢复；推进与飞行两处 starSnapped 守卫）、+4 终态断言、js-motion 152 与 js-channel 97 针对性回归（exit 全 0）、764 文件起点哈希核对（13 变化全部在预期集合，0 意外）、git diff --check、提交并推送。",
+    "external_verification": "外部只读核对（不是本人审美验收）：见 notes 原档。"
+  },
+  "evidence_archived_raw": {
+    "dir": "browser-final/",
+    "files": [
+      "cinematic-external-final-notes.txt (1470B, 外部核对原始说明)",
+      "cinematic-final-perf.txt (19436B, 最终桌面转场性能原始采样)",
+      "cinematic-delivery-detail.png (49578B, 最终可用详情截图：只截当前可见内容区)",
+      "cinematic-native-drag-perf.png (151059B, 真实 10 秒鼠标拖动采样截图)"
+    ],
+    "kept_failures": "首轮/第二轮/第三轮失败截图与失败性能全部原样保留（browser-first/、browser-round2/、browser-round3/），不挑数据。"
+  },
+  "external_facts": {
+    "terminal_state": "camera 父层 display:none；标志星 relative 26px、transform 空、真实 rect 桌面 x127.35/y12.99/25.99 方形；H2 聚焦；桌面 1163 宽无横向溢出；退出 Canvas0/inert0，原 120 节点恢复。",
+    "functional": "390 宽功能：均等→反馈、t0 真实边 0/节点 120；Enter 进入显示 t0 两组初始信息；Esc 退出焦点回 role01、t0 保留、Canvas0/inert0；t10 重入 P2 链 36@0→84@5→01@6、反馈未接触；回角色和浏览器返回正常。",
+    "real_drag": "真实 DeepWorks 内嵌预览 275x679、seed2/beta0/t10/120 节点，鼠标 role41 从(1068,490)拖至(1090,540)未误开详情、回弹稳定；10 秒采样含滚动、一次拖动+回弹及静置：rAF p50/p95/max=4.2/4.7/10.1ms，>32ms=0，样本 2399。不是持续拖动、不是手机触摸、不推广至所有设备。",
+    "final_transition": "进入 1280x800/low/1800ms/prep164ms：rAF 4.2/8.3/87.4，>16.7=4、>32=2，样本 365；退出 1163x727/low/1400ms：rAF 4.2/8.4/25.1，>16.7=1、>32=0，样本 287。IAB 宿主有视口归一化，尺寸分别记录，不冒充完全相同视口配对。仍有 87.4ms 长帧，不能称全程稳定 60fps。",
+    "screenshot_note": "详情截图只截了当前可见内容区；fullPage 旧截图视口外的旧底页不是页面内沉浸失败。"
+  },
+  "frozen_check": {
+    "baseline": "experiments/cinematic-starmap-platform-2026-11-15/start-tracked-hashes.json（764 个 tracked 文件 SHA256 起点）",
+    "result": "基线 764 = 当前 git ls-files 764；变化文件 13 个全部在本轮预期集合内；0 意外变化、0 缺失——冻结数据/旧实验/core 逐字节不变。"
+  },
+  "tests": {
+    "js_motion": {
+      "exit": 0,
+      "ok_count": 152
+    },
+    "js_channel": {
+      "exit": 0,
+      "ok_count": 97
+    },
+    "python_130": {
+      "ran": false,
+      "note": "本轮未改 Python，沿用已通过结果，未无故全套重跑。"
+    }
+  },
+  "pending": "真实手机触摸、真实操作系统减少动态切换、所有设备稳定 60fps、本人审美与手感验收仍待验证；自动测试的减少动态、加载失败和重复点击只作逻辑验证，与真实系统/网络验收分开。",
+  "git": "按授权提交并推送到当前私有 origin（提交哈希见会话报告，不写入日志/记录）。"
+}

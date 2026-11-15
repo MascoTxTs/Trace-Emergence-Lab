@@ -1,0 +1,47 @@
+{
+  "round": "cinematic-starmap-2026-11-15",
+  "created_utc": "2026-11-15T08:20:01.063643+00:00",
+  "decision": "我决定新审美：旧版本本人观感验收不通过（此前技术核对通过不能当审美通过）；重做「角色星图→角色详情」电影感转场与深空场景 UI；由 DeepWorks 实际实施，外部只读核对。",
+  "git_head_start": "7232a028899be223b7e671927bb8ca593ac2e318（第七轮起点，未提交任何本轮改动）",
+  "server": {
+    "status": "机器重启后 8767 已停；由 DeepWorks 按既有只读方式隐藏重启（python -m src.trace_viewer --port 8767，仅 127.0.0.1，未杀无关进程），静态热读取已实测含全部新代码"
+  },
+  "changes": {
+    "motion.js": "CINEMA 集中参数（进入1800/退出1400/按压150/黑场100/减少动态300、两条 ease、调色、blur 上限、粒子/光环强度）；转场重构为单一 rAF 时间线（三段重叠进入/真正反向退出/可中断/jumpToEnd）；黑洞圆+吸积盘（conic-gradient 光环随半径变薄、中段最亮、全覆盖淡出）；深空 bg+程序星尘；hero（角色标志星+名称+现有说明+关键对照，复用 role.js 数据不新增请求）；重播 replay()；转场性能采样（进入+退出真实阶段 rAF：p50/p95/max、>16.7ms/>32ms、样本数、设备/视口/人数/质量档/阶段/时长）；质量档 auto/high/low；减少动态 300ms 淡入淡出；旧 tv.motionMs=360 不再读取",
+    "starmap.js": "prepareCinematic/applyCinematic/finishCinematic（世界矩阵起点=当前 zoom 矩阵、以被点星为原点 scale→2.2、BFS 三带视差/blur/淡出、finish 精确还原）；冷白/蓝白星点+径向渐变多层 glow+静态程序星尘层；面板重构（布局/电影转场/性能采样三组，含重播按钮）",
+    "style.css": "深空渐变场景、黑洞/吸积盘/毛玻璃头部/星点呼吸光、详情深色去报告感、减少动态样式",
+    "role.js": "roleData 到达钩子（供 hero 展示层复用；不补造称号/性格/简介/内心独白）",
+    "tests": "js-motion-test（132 项，新增电影时间线/黑洞/吸积盘/标题焦点/世界矩阵 2.2 推进与精确还原/Esc 中途取消/重播/减少动态 300ms/旧 360ms 不覆盖/转场性能记录）；js-channel-test 时间线参数写法迁移"
+  },
+  "real_failures_and_fixes": [
+    "CINEMA.phases 层级错误（阶段字段误放顶层，运行时 undefined.pushEnd）→ 收进 phases 子对象",
+    "KEY 表属性名与参数名不一致（enter/exit vs enterMs/exitMs）→ localStorage 存到 undefined 键、参数不持久化 → 统一属性名",
+    "减少动态分支顺序错误（renderRoleInto 在 shown 之后移除类）→ 先渲染再加 shown",
+    "测试 3f Esc 即时清理后 mock fetch 队列残留，3g 误 settle 旧请求致错误行不显示 → 测试补 drain（产品侧 ctx 旧响应正确作废，非产品缺陷）",
+    "中途取消后已入队的下一帧回调仍占 rAF 队列 → 测试补一帧步进确认不再续帧"
+  ],
+  "test_runs": {
+    "python_unittest": {
+      "exit": 0,
+      "ran": 130,
+      "result": "OK（本轮未改 Python）"
+    },
+    "js_bootstrap": {
+      "exit": 0,
+      "ok_count": 26
+    },
+    "js_channel": {
+      "exit": 0,
+      "ok_count": 97
+    },
+    "js_motion": {
+      "exit": 0,
+      "ok_count": 132
+    }
+  },
+  "baseline": "start-tracked-hashes.json（764 个 tracked 文件 SHA256 起点）",
+  "instruction_file": "instruction-2026-11-15.txt",
+  "not_committed": true,
+  "pending": "外部真实页面核对（275/390 窄屏、真实鼠标拖动、减少动态、转场手感与性能采样）；本人审美验收；真实手机未测明确待验证",
+  "preserved": "弹性拖动、条件/轮次真实边、搜索表格、原始卡片路径、退出恢复源 seed/beta/t/筛选/zoom/布局/滚动；研究数据/冻结 trace 未动"
+}

@@ -16,6 +16,16 @@
     return node;
   }
 
+  function cssVarColor(name, fallback) {
+    try {
+      if (window.getComputedStyle) {
+        var v = window.getComputedStyle(document.documentElement).getPropertyValue(name);
+        if (v && v.trim()) return v.trim();
+      }
+    } catch (e) { /* 忽略 */ }
+    return fallback;
+  }
+
   /* 自然散布：phyllotaxis（黄金角 + 平方根半径）。
      位置只为排版：确定性、稳定、低重叠；不反映任何信息或关系。
      用与 120 互质的步长把连续编号打散到螺旋上，避免编号相邻的角色挤在一起。 */
@@ -68,12 +78,40 @@
     this.container.classList.add("starmap-wrap");
     var canvas = TV.el("div", "starmap-canvas");
     this.canvas = canvas;
+    /* 深空场景：近黑深蓝紫渐变 + 静态程序星尘（零资源/外网依赖） */
+    var dust = TV.el("div", "starmap-dust");
+    this._dustEl = dust;
+    var seed = 20261115;
+    function rnd() {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+    var parts = [];
+    for (var di = 0; di < 46; di++) {
+      var x = Math.round(rnd() * 10000) / 100;
+      var y = Math.round(rnd() * 10000) / 100;
+      var s = rnd() < 0.8 ? 1 : 2;
+      var o = Math.round((0.1 + rnd() * 0.4) * 100) / 100;
+      parts.push(x + "% " + y + "% 0 " + (s === 2 ? "1px " : "0 ") + "rgba(190,208,240," + o + ")");
+    }
+    dust.style.boxShadow = parts.join(", ");
+    canvas.appendChild(dust);
     this.svg = svgEl("svg", {
       viewBox: "0 0 360 360",
       preserveAspectRatio: "xMidYMid meet",
       role: "img",
       "aria-label": "120 人星图；节点位置仅排版，连线是所选轮实际消息；节点可拖动（触屏仅节点占用指针，空白可滚动页面）",
     });
+    /* 星点柔和多层 glow：径向渐变光晕定义（无滤镜，120 节点廉价） */
+    this._defsStatic = svgEl("defs");
+    [["halo-a", "199,210,230"], ["halo-b", "140,190,255"]].forEach(function (pair) {
+      var rg = svgEl("radialGradient", { id: "starmap-" + pair[0] });
+      rg.appendChild(svgEl("stop", { offset: "0%", "stop-color": "rgba(" + pair[1] + ",0.42)", "stop-opacity": "0.42" }));
+      rg.appendChild(svgEl("stop", { offset: "55%", "stop-color": "rgba(" + pair[1] + ",0.12)", "stop-opacity": "0.12" }));
+      rg.appendChild(svgEl("stop", { offset: "100%", "stop-color": "rgba(" + pair[1] + ",0)", "stop-opacity": "0" }));
+      this._defsStatic.appendChild(rg);
+    }, this);
+    this.svg.appendChild(this._defsStatic);
     this.layer = svgEl("g");
     this.svg.appendChild(this.layer);
     this.tip = TV.el("div", "star-tip hidden");
@@ -351,92 +389,251 @@
     }
   };
 
-  /* ---------- 聚焦 / 还原（由 TV.motion 调用） ---------- */
-  StarMap.prototype.beginFocus = function (role, ms) {
-    var self = this;
-    /* 只停物理循环，不重置布局：进入前拖动偏移原样保留，退出后原样恢复 */
+  /* ---------- 电影感镜头（由 TV.motion 时间线驱动；纯视觉，不碰物理节点坐标） ---------- */
+  /* 进入：prepareCinematic 捕获状态并分层；applyCinematic(p,h,pressF) 每帧更新世界矩阵、
+     距离分层视差/模糊/淡出与选星放大变亮；退出反向 p→0 后 finishCinematic 精确还原。 */
+  StarMap.prototype.prepareCinematic = function (role) {
     this.cancelLoop();
     var focused = this._nodes[role];
     if (!focused) return;
-    if (this._dimG) {
-      for (var k in this._nodes) this.layer.appendChild(this._nodes[k]);
-      try { this._dimG.remove(); } catch (e) { /* 忽略 */ }
-      this._dimG = null;
-    }
-    this._focusNode = focused;
     var idx = this._nodeIndex ? this._nodeIndex[role] : undefined;
     var pos = idx !== undefined && this._physics ? this._physics.nodes[idx] : this.positions[idx];
+    if (!pos) return;
     var px = pos.x, py = pos.y;
-    /* 记录焦点原位置（含拖动偏移），退出时反向连续还原 */
-    this._focusPos = { x: px, y: py };
-
-    if (!this._defs) {
-      this._defs = svgEl("defs");
-      var filt = svgEl("filter", { id: this._blurId, x: "-50%", y: "-50%", width: "200%", height: "200%" });
-      filt.appendChild(svgEl("feGaussianBlur", { stdDeviation: "1.1" }));
-      this._defs.appendChild(filt);
-      this.svg.insertBefore(this._defs, this.layer);
+    var z = this.zoom;
+    /* 选星在 zoom 矩阵下的用户坐标（镜头推进终点 = 视图中心 (180,180) 的连续性基准） */
+    var P = { x: 180 + (px - 180) * z, y: 180 + (py - 180) * z };
+    /* 几何距离分层：近/中/远按与选星的屏幕几何距离（视图对角线比例），不是消息跳数。
+       视觉景深不暗示社会关系；弹性牵引仍用真实消息邻接（physics.bfs），二者分开。 */
+    var sd = {};
+    var zz = z > 0 ? z : 1;
+    for (var kk in this._nodes) {
+      var ii = this._nodeIndex[kk];
+      var np = ii !== undefined && this._physics ? this._physics.nodes[ii] : this.positions[ii];
+      var sp = np ? { x: 180 + (np.x - 180) * zz, y: 180 + (np.y - 180) * zz } : P;
+      var ddx = sp.x - P.x, ddy = sp.y - P.y;
+      sd[kk] = Math.sqrt(ddx * ddx + ddy * ddy) / 360; /* 以视图边长归一化 */
     }
-    this._dimG = svgEl("g", { class: "focus-dim" });
-    this._dimG.setAttribute("filter", "url(#" + this._blurId + ")");
-    this.layer.insertBefore(this._dimG, focused);
-    for (var k2 in this._nodes) {
-      var g = this._nodes[k2];
-      if (g !== focused) this._dimG.appendChild(g);
+    var B = TV.StarMap.CIN_BAND_SD;
+    var bands = { near: svgEl("g", { class: "cin-band cin-near" }), mid: svgEl("g", { class: "cin-band cin-mid" }), far: svgEl("g", { class: "cin-band cin-far" }) };
+    var focusBand = svgEl("g", { class: "cin-band cin-focus" });
+    this.layer.appendChild(bands.near);
+    this.layer.appendChild(bands.mid);
+    this.layer.appendChild(bands.far);
+    this.layer.appendChild(focusBand);
+    var self = this;
+    Object.keys(this._nodes).forEach(function (k) {
+      var g = self._nodes[k];
+      if (k === role) focusBand.appendChild(g);
+      else if (sd[k] <= B.near) bands.near.appendChild(g);
+      else if (sd[k] <= B.mid) bands.mid.appendChild(g);
+      else bands.far.appendChild(g);
+    });
+    /* 画布预栅格化数据：近/中/远星点（屏幕坐标+颜色+尺寸）供转场 Canvas 图层一次性绘制；
+       交互态仍保留 SVG 节点（可访问、可拖动、真实消息边），不改数据/布局/拖动。
+       星点微光/景深模糊在预绘制时一次性烘焙，动画期间每帧只合成 transform/opacity。 */
+    var mapRect = null;
+    try { mapRect = this.canvas.getBoundingClientRect(); } catch (e) { mapRect = null; }
+    var ms = 1, mox = 0, moy = 0, rectW = 0, rectH = 0;
+    if (mapRect && mapRect.width > 0 && mapRect.height > 0) {
+      rectW = mapRect.width; rectH = mapRect.height;
+      ms = Math.min(rectW, rectH) / 360; /* 与 SVG preserveAspectRatio meet 一致 */
+      mox = (rectW - 360 * ms) / 2;
+      moy = (rectH - 360 * ms) / 2;
     }
-    this.canvas.classList.add("focusing");
-    focused.classList.add("focus-star");
-    if (ms > 0) {
-      this._dimG.style.transition = "opacity " + ms + "ms ease, transform " + ms + "ms ease";
-      focused.style.transition = "transform " + ms + "ms ease";
-    } else {
-      this._dimG.style.transition = "none";
-      focused.style.transition = "none";
+    var zz2 = z > 0 ? z : 1;
+    function toLocal(npx, npy) {
+      return {
+        x: mox + (180 + (npx - 180) * zz2) * ms,
+        y: moy + (180 + (npy - 180) * zz2) * ms,
+      };
     }
-    /* CSS transform 会覆盖 SVG translate 属性：起点显式 = 当前实时坐标，
-       终点 = translate(180,180) scale(1.55)，缩放原点为节点自身中心（fill-box）。
-       函数列表同为 translate+scale，插值不闪跳、不旋转。 */
-    focused.style.transform = "translate(" + px + "px, " + py + "px) scale(1)";
-    raf(function () {
-      raf(function () {
-        if (!self._dimG || !focused) return;
-        self._dimG.classList.add("focus-dim-applied");
-        focused.style.transform = "translate(180px, 180px) scale(1.55)";
+    var cssA = cssVarColor("--star-node-a", "#9aa7bd");
+    var cssB = cssVarColor("--star-node-b", "#7fb2f5");
+    var starData = { near: [], mid: [], far: [] };
+    Object.keys(this._nodes).forEach(function (k) {
+      if (k === role) return; /* 选星单独共享元素（starFly div），不进图层 */
+      var g = self._nodes[k];
+      var ii = self._nodeIndex[k];
+      var np = ii !== undefined && self._physics ? self._physics.nodes[ii] : self.positions[ii];
+      if (!np) return;
+      var core = g.querySelector ? g.querySelector("circle.core") : null;
+      var rAttr = core && core.getAttribute ? parseFloat(core.getAttribute("r")) : NaN;
+      var rV = isFinite(rAttr) && rAttr > 0 ? rAttr : 3.2;
+      var fill = core && core.getAttribute ? core.getAttribute("fill") : "";
+      var isB = fill === "var(--star-node-b)";
+      var lp = toLocal(np.x, np.y);
+      var bandName = sd[k] <= B.near ? "near" : sd[k] <= B.mid ? "mid" : "far";
+      starData[bandName].push({
+        x: lp.x, y: lp.y,
+        r: rV * ms * zz2,
+        haloR: Math.max(8, rV * 2.8) * ms * zz2,
+        color: isB ? cssB : cssA,
+        halo: isB ? "rgb(140,190,255)" : "rgb(199,210,230)", /* 与 defs 光晕色一致 */
       });
     });
+    focused.classList.add("focus-star");
+    this._cin = {
+      role: role, focused: focused, px: px, py: py, P: P, z: z,
+      savedLayerTransform: this.layer.getAttribute("transform"),
+      bands: bands, focusBand: focusBand, active: true,
+      bandStars: starData,
+      starLocal: toLocal(px, py),
+      centerLocal: { x: rectW / 2, y: rectH / 2 },
+      cam: null, camReady: false, legacy: false,
+    };
+    this.canvas.classList.add("focusing", "cinematic");
+    this.container.classList.add("cinematic");
+    if (this.tip) this._hideTip();
+    this._setMotionStatus("转场中");
+  };
+
+  StarMap.prototype.applyCinematic = function (p, h, pressF) {
+    var cin = this._cin;
+    if (!cin || !cin.active) return;
+    var z = cin.z;
+    p = Math.max(0, Math.min(1, p || 0));
+    h = Math.max(0, Math.min(1, h || 0));
+    var caps = TV.motion.effTier ? TV.motion.effTier() : "high";
+    var blurCap = caps === "high" ? 6 : caps === "mid" ? 4 : 0;
+    if (cin.cam && cin.camReady) {
+      /* 画布预栅格化路径：每帧只写 3 个有限图层的 transform/opacity（合成器层，无重栅格化）；
+         星点模糊/微光已在预绘制时烘焙，不在每帧对大量 SVG 节点/大面积光晕重算 filter；
+         SVG 节点层在转场期间隐藏（交互态数据保留），结束由 finishCinematic 恢复 */
+      var sx = cin.starLocal.x + (cin.centerLocal.x - cin.starLocal.x) * p;
+      var sy = cin.starLocal.y + (cin.centerLocal.y - cin.starLocal.y) * p;
+      var s = 1 + 1.2 * p;
+      var rot = h * 4;
+      var bandConf = [
+        ["near", 1, 1],
+        ["mid", 0.85, 0.55],
+        ["far", 0.62, 0.3],
+      ];
+      for (var i = 0; i < bandConf.length; i++) {
+        var c = bandConf[i];
+        var el = cin.cam[c[0]];
+        if (!el) continue;
+        var bs = 1 + (c[1] - 1) * p;
+        bs *= 1 + 0.06 * h; /* 向心微拉伸（透镜视觉近似，非物理模拟） */
+        var k = s * bs;
+        el.style.transform = "translate(" + sx.toFixed(3) + "px, " + sy.toFixed(3) + "px) scale(" +
+          k.toFixed(4) + ") rotate(" + rot.toFixed(3) + "deg) translate(" + (-sx).toFixed(3) + "px, " + (-sy).toFixed(3) + "px)";
+        el.style.opacity = String((1 + (c[2] - 1) * p).toFixed(4));
+      }
+      return;
+    }
+    /* 兼容路径（无画布能力 / beginFocus 独立调用 / 预绘制未就绪的按压阶段）：保留原 SVG 分层变换 */
+    /* 选星：按压 0.92→1（约 150ms）再放大变亮 */
+    var press = 0.92 + 0.08 * Math.min(1, pressF || 0);
+    var starScale = press * (1 + 0.7 * p);
+    cin.focused.style.transform = "translate(" + cin.px + "px, " + cin.py + "px) scale(" + starScale.toFixed(4) + ")";
+    cin.focused.style.filter = p > 0 ? "brightness(" + (1 + 0.45 * p).toFixed(4) + ")" : "";
+    /* 世界层：镜头以选星为原点 scale 1→2.2，并平移到视图中心；黑洞期微旋（视觉近似） */
+    var s = 1 + 1.2 * p;
+    var shiftX = (180 - cin.P.x) * p;
+    var shiftY = (180 - cin.P.y) * p;
+    var rot = h * 4;
+    this.layer.setAttribute("transform",
+      "translate(" + shiftX.toFixed(3) + " " + shiftY.toFixed(3) + ") " +
+      "translate(180 180) scale(" + z + ") translate(-180 -180) " +
+      "translate(" + cin.px + " " + cin.py + ") scale(" + s.toFixed(4) + ") rotate(" + rot.toFixed(3) + ") translate(" + (-cin.px) + " " + (-cin.py) + ")");
+    /* 距离分层：远者缩小/模糊/淡出，轻微视差；黑洞期向心微拉伸 */
+    var bandConf = [
+      ["near", 1, 1, 0],
+      ["mid", 0.85, 0.55, blurCap * 0.5],
+      ["far", 0.62, 0.3, blurCap],
+    ];
+    for (var i = 0; i < bandConf.length; i++) {
+      var c = bandConf[i];
+      var band = cin.bands[c[0]];
+      if (!band) continue;
+      var bs = 1 + (c[1] - 1) * p;
+      bs *= 1 + 0.06 * h; /* 向心微拉伸（透镜视觉近似，非物理模拟） */
+      band.setAttribute("transform",
+        "translate(" + cin.px + " " + cin.py + ") scale(" + bs.toFixed(4) + ") translate(" + (-cin.px) + " " + (-cin.py) + ")");
+      band.style.opacity = String((1 + (c[2] - 1) * p).toFixed(4));
+      var blur = Math.round(c[3] * p * 10) / 10;
+      band.style.filter = blur > 0.05 ? "blur(" + blur + "px)" : "";
+    }
+    /* 连线/标签淡出由 CSS 类处理；will-change 仅动画期间 */
+    this.layer.style.willChange = "transform";
+  };
+
+  StarMap.prototype.finishCinematic = function () {
+    var cin = this._cin;
+    if (!cin) return;
+    this._cin = null;
+    var self = this;
+    ["near", "mid", "far"].forEach(function (k) {
+      var band = cin.bands[k];
+      if (!band) return;
+      var kids = [];
+      for (var i = 0; i < band.children.length; i++) kids.push(band.children[i]);
+      for (var j = 0; j < kids.length; j++) self.layer.appendChild(kids[j]);
+      try { band.remove(); } catch (e) { /* 忽略 */ }
+    });
+    if (cin.focusBand) {
+      var fkids = [];
+      for (var m = 0; m < cin.focusBand.children.length; m++) fkids.push(cin.focusBand.children[m]);
+      for (var n = 0; n < fkids.length; n++) self.layer.appendChild(fkids[n]);
+      try { cin.focusBand.remove(); } catch (e) { /* 忽略 */ }
+    }
+    this.layer.setAttribute("transform", cin.savedLayerTransform);
+    this.layer.style.willChange = "";
+    this.layer.style.display = ""; /* 转场期间节点层让位给画布图层，结束恢复 SVG */
+    if (cin.focused) {
+      cin.focused.style.transform = "";
+      cin.focused.style.filter = "";
+      cin.focused.classList.remove("focus-star");
+    }
+    cin.cam = null;
+    cin.camReady = false;
+    cin.legacy = false;
+    this.canvas.classList.remove("focusing", "cinematic");
+    this.container.classList.remove("cinematic");
+    this._setMotionStatus("静止");
+  };
+
+  /* 兼容接口：单用聚焦/还原（mini 时间线；测试与独立调用用） */
+  StarMap.prototype.beginFocus = function (role, ms) {
+    var self = this;
+    this.prepareCinematic(role);
+    var cin = this._cin;
+    if (!cin) return;
+    ms = ms > 0 ? ms : 0;
+    if (ms <= 0) { this.applyCinematic(1, 0, 1); return; }
+    var t0 = -1;
+    function frame(ts) {
+      if (!self._cin || self._cin !== cin || !self._cin.active) return;
+      if (!(typeof ts === "number" && isFinite(ts) && ts >= 0)) ts = Date.now();
+      if (t0 < 0) t0 = ts;
+      var t = Math.min(ts - t0, ms);
+      self.applyCinematic(t / ms, 0, Math.min(1, t / Math.max(1, (TV.motion && TV.motion.cinema ? TV.motion.cinema.pressMs : 150))));
+      if (t < ms) raf(frame);
+    }
+    raf(frame);
   };
 
   StarMap.prototype.endFocus = function (role, ms, done) {
     var self = this;
-    var focused = this._focusNode;
-    var focusPos = this._focusPos;
-    this._focusNode = null;
-    this._focusPos = null;
-    var dimG = this._dimG;
-    this._dimG = null;
-    if (this.canvas) this.canvas.classList.remove("focusing");
-    function settle() {
-      if (focused) {
-        focused.classList.remove("focus-star");
-        focused.style.transition = "";
-        focused.style.transform = "";
+    var cin = this._cin;
+    if (!cin || !cin.active) { if (done) done(); return; }
+    if (ms > 0) {
+      var t0 = -1;
+      function frame(ts) {
+        if (!self._cin || self._cin !== cin) { return; }
+        if (!(typeof ts === "number" && isFinite(ts) && ts >= 0)) ts = Date.now();
+        if (t0 < 0) t0 = ts;
+        var t = Math.min(ts - t0, ms);
+        self.applyCinematic(1 - t / ms, 0, 1);
+        if (t < ms) { raf(frame); return; }
+        self.finishCinematic();
+        if (done) done();
       }
-      if (dimG && dimG.parentNode) {
-        /* 真实 DOM：children 是 HTMLCollection，无 slice；按索引收集后再移动 */
-        var kids = [];
-        for (var i = 0; i < dimG.children.length; i++) kids.push(dimG.children[i]);
-        for (var j = 0; j < kids.length; j++) self.layer.appendChild(kids[j]);
-        try { dimG.remove(); } catch (e) { /* 忽略 */ }
-      }
-      if (done) done();
-    }
-    if (ms > 0 && focused && focused.style && focusPos) {
-      focused.style.transition = "transform " + ms + "ms ease";
-      /* 从中心连续反向回到原位置；背景节点柔和恢复（focus-dim 过渡移除） */
-      focused.style.transform = "translate(" + focusPos.x + "px, " + focusPos.y + "px) scale(1)";
-      setTimeout(settle, ms + 40);
+      raf(frame);
     } else {
-      settle();
+      this.finishCinematic();
+      if (done) done();
     }
   };
 
@@ -463,10 +660,30 @@
     var self = this;
     var wrap = TV.el("div", "map-panels");
 
-    /* 布局与转场 */
+    function sliderRow(key, label, min, max, step, unit, body) {
+      var row = TV.el("div", "pd-row");
+      row.dataset.pkey = key;
+      row.appendChild(TV.el("span", "pd-label", label + "："));
+      var inp = document.createElement("input");
+      inp.type = "range";
+      inp.min = String(min); inp.max = String(max); inp.step = String(step);
+      inp.value = String(TV.motion.params[key]);
+      inp.setAttribute("aria-label", label);
+      var badge = TV.el("span", "pd-value", String(TV.motion.params[key]) + unit);
+      inp.addEventListener("input", function () {
+        var v = TV.motion.setParam(key, parseFloat(inp.value));
+        inp.value = String(v);
+        badge.textContent = String(v) + unit;
+      });
+      row.appendChild(inp);
+      row.appendChild(badge);
+      body.appendChild(row);
+      return row;
+    }
+
+    /* ① 布局（拖动） */
     var d1 = TV.el("details", "map-details");
-    var s1 = TV.el("summary", null, "布局与转场");
-    d1.appendChild(s1);
+    d1.appendChild(TV.el("summary", null, "布局（拖动）"));
     var body1 = TV.el("div", "pd-body");
 
     var statusRow = TV.el("div", "pd-row");
@@ -494,55 +711,78 @@
       self._staticNow() ? "静止模式仍可点击进入详情；拖动不自动回弹。" : "拖动有弹性回弹；与轮次播放互不影响。"));
     body1.appendChild(modeRow);
 
-    function sliderRow(key, label, min, max, step, unit) {
-      var row = TV.el("div", "pd-row");
-      row.dataset.pkey = key;
-      row.appendChild(TV.el("span", "pd-label", label + "："));
-      var inp = document.createElement("input");
-      inp.type = "range";
-      inp.min = String(min); inp.max = String(max); inp.step = String(step);
-      inp.value = String(TV.motion.params[key]);
-      inp.setAttribute("aria-label", label);
-      var badge = TV.el("span", "pd-value", String(TV.motion.params[key]) + unit);
-      inp.addEventListener("input", function () {
-        var v = TV.motion.setParam(key, parseFloat(inp.value));
-        inp.value = String(v);
-        badge.textContent = String(v) + unit;
-      });
-      row.appendChild(inp);
-      row.appendChild(badge);
-      return row;
-    }
-    body1.appendChild(sliderRow("pull", "牵引", 0, 1, 0.05, ""));
-    body1.appendChild(sliderRow("damping", "阻尼", 0.1, 0.95, 0.01, ""));
-    body1.appendChild(sliderRow("ms", "转场时长", 120, 800, 20, " ms"));
+    sliderRow("pull", "牵引", 0, 1, 0.05, "", body1);
+    sliderRow("damping", "阻尼", 0.1, 0.95, 0.01, "", body1);
 
-    var btnRow = TV.el("div", "pd-row");
-    var defBtn = TV.el("button", null, "恢复默认");
-    defBtn.type = "button";
-    defBtn.addEventListener("click", function () {
-      TV.motion.resetParams();
-      body1.querySelectorAll("[data-pkey]").forEach(function (row) {
-        var key = row.dataset.pkey;
-        var inp = row.querySelector("input");
-        var badge = row.querySelector(".pd-value");
-        if (!inp || !badge) return;
-        inp.value = String(TV.motion.params[key]);
-        badge.textContent = String(TV.motion.params[key]) + (key === "ms" ? " ms" : "");
-      });
-      setStatic(false);
-      self.resetLayout();
-    });
+    var layoutBtnRow = TV.el("div", "pd-row");
     var resetBtn = TV.el("button", null, "重置布局");
     resetBtn.type = "button";
     resetBtn.addEventListener("click", function () { self.resetLayout(); });
-    btnRow.appendChild(defBtn);
-    btnRow.appendChild(resetBtn);
-    body1.appendChild(btnRow);
+    layoutBtnRow.appendChild(resetBtn);
+    body1.appendChild(layoutBtnRow);
     d1.appendChild(body1);
     wrap.appendChild(d1);
 
-    /* 性能采样 */
+    /* ② 电影转场（新审美：深空/黑洞/吸积盘；旧 tv.motionMs 偏好不再读取） */
+    var d3 = TV.el("details", "map-details");
+    d3.appendChild(TV.el("summary", null, "电影转场"));
+    var body3 = TV.el("div", "pd-body");
+    var ui = TV.motion.uiRanges || {};
+    sliderRow("enterMs", "进入时长", ui.enterMs[0], ui.enterMs[1], 50, " ms", body3);
+    sliderRow("exitMs", "退出时长", ui.exitMs[0], ui.exitMs[1], 50, " ms", body3);
+    sliderRow("ring", "吸积盘强度", 0, 1, 0.05, "", body3);
+    sliderRow("dust", "星尘密度", 0, 1, 0.05, "", body3);
+
+    var tierRow = TV.el("div", "pd-row");
+    tierRow.dataset.pkey = "tier";
+    tierRow.appendChild(TV.el("span", "pd-label", "质量档："));
+    var tierSel = document.createElement("select");
+    tierSel.className = "ctl";
+    ["auto", "high", "low"].forEach(function (t) {
+      var opt = document.createElement("option");
+      opt.value = t;
+      opt.textContent = t === "auto" ? "自动" : t === "high" ? "高（完整 blur/粒子）" : "低（保留三阶段语义）";
+      tierSel.appendChild(opt);
+    });
+    tierSel.value = TV.motion.params.tier;
+    tierSel.addEventListener("change", function () {
+      TV.motion.setParam("tier", tierSel.value);
+    });
+    tierRow.appendChild(tierSel);
+    body3.appendChild(tierRow);
+
+    var cinBtnRow = TV.el("div", "pd-row");
+    var replayBtn = TV.el("button", null, "重播转场");
+    replayBtn.type = "button";
+    replayBtn.addEventListener("click", function () {
+      if (!TV.motion.replay()) self._perfStatus && (self._perfStatus.textContent = "尚未进入过详情，先点星点进入一次");
+    });
+    var cinDefBtn = TV.el("button", null, "恢复默认");
+    cinDefBtn.type = "button";
+    cinDefBtn.addEventListener("click", function () {
+      var defaults = { enterMs: 1800, exitMs: 1400, ring: 1, dust: 1, tier: "auto" };
+      ["enterMs", "exitMs", "ring", "dust", "tier"].forEach(function (k) {
+        TV.motion.setParam(k, defaults[k]);
+      });
+      body3.querySelectorAll("[data-pkey]").forEach(function (row) {
+        var key = row.dataset.pkey;
+        var inp = row.querySelector("input");
+        if (!inp) return;
+        var badge = row.querySelector(".pd-value");
+        inp.value = String(TV.motion.params[key]);
+        if (badge) badge.textContent = String(TV.motion.params[key]) + (key.indexOf("Ms") >= 0 ? " ms" : "");
+      });
+      tierSel.value = TV.motion.params.tier;
+    });
+    cinBtnRow.appendChild(replayBtn);
+    cinBtnRow.appendChild(cinDefBtn);
+    body3.appendChild(cinBtnRow);
+    body3.appendChild(TV.el("span", "faint",
+      "进入=镜头推进→黑洞扩张→详情浮现（1800ms 默认）；退出=真正反向同一路径（1400ms 默认）。"));
+    d3.appendChild(body3);
+    wrap.appendChild(d3);
+
+    /* ③ 性能采样（手动 10 秒 + 转场进入/退出自动记录） */
     var d2 = TV.el("details", "map-details");
     d2.appendChild(TV.el("summary", null, "性能采样"));
     var body2 = TV.el("div", "pd-body");
@@ -604,20 +844,43 @@
   StarMap.prototype._updatePerfPanel = function () {
     if (!this._alive || !this._perfStatus) return;
     var r = TV.motion.perf.results;
+    var tr = TV.motion.perf.transitionResults || {};
     this._perfStatus.textContent = TV.motion.perf.state === "running"
       ? "采样中…"
       : r ? "已采样（10 秒）" : "未采样";
     this._perfStartBtn.classList.toggle("hidden", TV.motion.perf.state === "running");
     this._perfStopBtn.classList.toggle("hidden", TV.motion.perf.state !== "running");
+    var lines = [];
+    function trLines(mode) {
+      var x = tr[mode];
+      if (!x) return ["转场" + (mode === "enter" ? "进入" : "退出") + "：尚未记录"];
+      var tierName = { high: "高", mid: "中", low: "低" };
+      var state = x.aborted ? "被中断" : "完成";
+      var ff = (typeof x.first_frame_ms === "number" && isFinite(x.first_frame_ms))
+        ? x.first_frame_ms + " ms" : "—";
+      var autoNote = x.auto_adjusted === "up" ? "；自动档实测升至「" + tierName[x.auto_next] + "」"
+        : x.auto_adjusted === "down" ? "；自动档实测退至「" + tierName[x.auto_next] + "」" : "";
+      return [
+        "转场" + (mode === "enter" ? "进入" : "退出") + "（" + x.durationMs + "ms，" + state +
+          autoNote + "）：rAF p50/p95/max = " +
+          x.p50 + " / " + x.p95 + " / " + x.max + " ms",
+        "  首帧间隔 " + ff + "；>16.7ms " + x.frames_over_16_7ms + " 帧；>32ms " + x.frames_over_32ms + " 帧；样本 " + x.sample_count,
+        "  条件：" + JSON.stringify(x.conditions),
+        "  " + x.note,
+      ];
+    }
+    lines = lines.concat(trLines("enter")).concat(trLines("exit"));
     if (r) {
-      var lines = [
-        "rAF 间隔 p50/p95/max：" + r.p50 + " / " + r.p95 + " / " + r.max + " ms",
+      lines = lines.concat([
+        "手动 10 秒采样：rAF 间隔 p50/p95/max：" + r.p50 + " / " + r.p95 + " / " + r.max + " ms",
         ">32ms 帧数：" + r.frames_over_32ms + "，样本数：" + r.sample_count,
         "布局单帧耗时（含 physics 与 DOM 节点/边更新）p50/p95/max：" + r.layout_ms_p50 +
           " / " + r.layout_ms_p95 + " / " + r.layout_ms_max + " ms（步样本 " + r.step_samples + "）",
         "条件：" + JSON.stringify(r.conditions),
         r.note,
-      ];
+      ]);
+    }
+    if (lines.length) {
       this._perfOut.textContent = lines.join("\n");
       this._perfOut.classList.remove("hidden");
     }
@@ -635,6 +898,7 @@
     this._dimG = null;
     this._focusNode = null;
     this._focusPos = null;
+    this._cin = null;
     this.canvas.classList.remove("focusing", "dragging");
     this._setMotionStatus("静止");
     this.cancelLoop();
@@ -680,11 +944,12 @@
       self.layer.appendChild(line);
     });
 
-    /* 节点 */
+    /* 节点：冷白/蓝白星点 + 多层柔和 glow（径向渐变光晕，无滤镜）；尺寸=信息量、颜色=票型 */
     network.nodes.forEach(function (node, i) {
       var pos = self.positions[i];
       var isB = node.vote === "B";
       var color = isB ? "var(--star-node-b)" : "var(--star-node-a)";
+      var haloFill = isB ? "url(#starmap-halo-b)" : "url(#starmap-halo-a)";
       var r = 3.2 + Math.min(node.m, 8) * 0.35;
       var g = svgEl("g", {
         class: "star-node",
@@ -696,7 +961,8 @@
       });
       if (dim(node.role)) g.classList.add("dimmed");
       g.dataset.role = node.role;
-      g.appendChild(svgEl("circle", { r: r, fill: color, "fill-opacity": 0.92 }));
+      g.appendChild(svgEl("circle", { class: "halo", r: Math.max(8, r * 2.8), fill: haloFill }));
+      g.appendChild(svgEl("circle", { class: "core", r: r, fill: color, "fill-opacity": 0.95 }));
       var title = svgEl("title");
       title.textContent = node.role + " · m " + node.m + " · 收件 " + node.received + " · 票 " + node.vote;
       g.appendChild(title);
@@ -743,8 +1009,8 @@
     var empty = this.filterRoles && matched === 0;
     this.emptyBadge.classList.toggle("hidden", !empty);
     this.legend.textContent =
-      "节点位置仅排版；连线是该轮实际消息，不代表社交关系。蓝点＝该轮投 B，灰点＝投 A；" +
-      "可拖动节点（相邻节点柔和牵引，松手回弹）。" +
+      "节点位置仅排版；连线是该轮实际消息，不代表社交关系。冷白点＝该轮投 A，蓝白点＝投 B，" +
+      "星点大小＝信息量 m；可拖动节点（相邻节点柔和牵引，松手回弹）。" +
       (this.filterRoles
         ? (empty
           ? "当前筛选 0 匹配（120 人未变，仅筛选收窄；图中为淡化的背景星）。"
@@ -825,5 +1091,7 @@
 
   TV.StarMap = {
     create: function (container, opts) { return new StarMap(container, opts); },
+    /* 电影镜头景深阈值：与选星的屏幕几何距离 / 视图边长（视觉景深与消息邻接无关） */
+    CIN_BAND_SD: { near: 0.16, mid: 0.38 },
   };
 })();

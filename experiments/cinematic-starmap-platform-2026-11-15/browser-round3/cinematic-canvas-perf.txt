@@ -1,0 +1,311 @@
+- navigation "主要导航":
+  - generic: Trace & Emergence Lab
+  - generic: 合成 q=1 固定批次 · 只读
+  - list:
+    - link "总览 20 对":
+      - /url: "#/"
+      - text: 总览
+      - generic: 20 对
+    - link "种子探索 120 人":
+      - /url: "#/seed/2"
+      - text: 种子探索
+      - generic: 120 人
+    - link "来源与验证":
+      - /url: "#/sources"
+  - navigation "20 个种子索引":
+    - generic: 20 个种子（单选）
+    - radio "种子 0"
+    - generic: "0"
+    - generic: 60 → 57
+    - generic "B 票差（β1 − β0）": "-3"
+    - radio "种子 1"
+    - generic: "1"
+    - generic: 55 → 53
+    - generic "B 票差（β1 − β0）": "-2"
+    - radio "种子 2" [checked]
+    - generic: "2"
+    - generic: 64 → 56
+    - generic "B 票差（β1 − β0）": "-8"
+    - radio "种子 3"
+    - generic: "3"
+    - generic: 54 → 46
+    - generic "B 票差（β1 − β0）": "-8"
+    - radio "种子 4"
+    - generic: "4"
+    - generic: 56 → 46
+    - generic "B 票差（β1 − β0）": "-10"
+    - radio "种子 5"
+    - generic: "5"
+    - generic: 49 → 57
+    - generic "B 票差（β1 − β0）": "+8"
+    - radio "种子 6"
+    - generic: "6"
+    - generic: 52 → 58
+    - generic "B 票差（β1 − β0）": "+6"
+    - radio "种子 7"
+    - generic: "7"
+    - generic: 54 → 54
+    - generic "B 票差（β1 − β0）": "0"
+    - radio "种子 8"
+    - generic: "8"
+    - generic: 51 → 45
+    - generic "B 票差（β1 − β0）": "-6"
+    - radio "种子 9"
+    - generic: "9"
+    - generic: 47 → 47
+    - generic "B 票差（β1 − β0）": "0"
+    - radio "种子 10"
+    - generic: "10"
+    - generic: 48 → 49
+    - generic "B 票差（β1 − β0）": "+1"
+    - radio "种子 11"
+    - generic: "11"
+    - generic: 50 → 42
+    - generic "B 票差（β1 − β0）": "-8"
+    - radio "种子 12"
+    - generic: "12"
+    - generic: 46 → 55
+    - generic "B 票差（β1 − β0）": "+9"
+    - radio "种子 13"
+    - generic: "13"
+    - generic: 45 → 45
+    - generic "B 票差（β1 − β0）": "0"
+    - radio "种子 14"
+    - generic: "14"
+    - generic: 56 → 53
+    - generic "B 票差（β1 − β0）": "-3"
+    - radio "种子 15"
+    - generic: "15"
+    - generic: 53 → 45
+    - generic "B 票差（β1 − β0）": "-8"
+    - radio "种子 16"
+    - generic: "16"
+    - generic: 49 → 48
+    - generic "B 票差（β1 − β0）": "-1"
+    - radio "种子 17"
+    - generic: "17"
+    - generic: 58 → 50
+    - generic "B 票差（β1 − β0）": "-8"
+    - radio "种子 18"
+    - generic: "18"
+    - generic: 51 → 44
+    - generic "B 票差（β1 − β0）": "-7"
+    - radio "种子 19"
+    - generic: "19"
+    - generic: 63 → 58
+    - generic "B 票差（β1 − β0）": "-5"
+    - generic: 正 4 / 零 3 / 负 13
+  - text: 120 人 · 0 LLM 角色 · 10 轮 · 只读
+  - button "显示设置"
+- banner:
+  - button "开启导航": ☰
+  - generic: Trace & Emergence Lab
+  - button "显示设置"
+- main:
+  - heading "20 个种子对的冻结只读总览" [level=2]
+  - paragraph: 120 个规则角色在 10 轮内交换 9 张卡；比较均等获取与信息反馈两种条件。q=1 是合成假设：收到新卡一律采纳，不等于现实相信。本页只读既有 20 个种子对的冻结结果，不重新运行模拟。
+  - heading "所选 seed 的角色消息网（真实 trace）" [level=2]
+  - button "均等获取" [pressed]
+  - button "信息反馈"
+  - slider "首页轮次滑杆 t0..t10": "10"
+  - generic: t10
+  - generic: 点星点进该角色详情
+  - img "120 人星图；节点位置仅排版，连线是所选轮实际消息；节点可拖动（触屏仅节点占用指针，空白可滚动页面）":
+    - button "role-04，不同分散信息数 2，收件 2，票 A，可拖动或点按进入详情"
+    - button "role-07，不同分散信息数 5，收件 0，票 B，可拖动或点按进入详情"
+    - button "role-57，不同分散信息数 4，收件 0，票 B，可拖动或点按进入详情"
+    - button "role-59，不同分散信息数 4，收件 3，票 B，可拖动或点按进入详情"
+    - button "role-60，不同分散信息数 5，收件 0，票 B，可拖动或点按进入详情"
+    - button "role-62，不同分散信息数 2，收件 0，票 A，可拖动或点按进入详情"
+    - button "role-63，不同分散信息数 5，收件 1，票 B，可拖动或点按进入详情"
+    - button "role-65，不同分散信息数 5，收件 0，票 B，可拖动或点按进入详情"
+    - button "role-115，不同分散信息数 4，收件 0，票 B，可拖动或点按进入详情"
+    - button "role-118，不同分散信息数 5，收件 2，票 B，可拖动或点按进入详情"
+    - button "role-00，不同分散信息数 4，收件 2，票 B，可拖动或点按进入详情"
+    - button "role-02，不同分散信息数 4，收件 3，票 B，可拖动或点按进入详情"
+    - button "role-03，不同分散信息数 3，收件 0，票 A，可拖动或点按进入详情"
+    - button "role-05，不同分散信息数 5，收件 0，票 B，可拖动或点按进入详情"
+    - button "role-06，不同分散信息数 3，收件 0，票 A，可拖动或点按进入详情"
+    - button "role-09，不同分散信息数 3，收件 1，票 A，可拖动或点按进入详情"
+    - button "role-10，不同分散信息数 4，收件 0，票 B，可拖动或点按进入详情"
+    - button "role-12，不同分散信息数 3，收件 0，票 A，可拖动或点按进入详情"
+    - button "role-15，不同分散信息数 4，收件 0，票 B，可拖动或点按进入详情"
+    - button "role-52，不同分散信息数 5，收件 1，票 B，可拖动或点按进入详情"
+    - button "role-53，不同分散信息数 5，收件 0，票 B，可拖动或点按进入详情"
+    - button "role-54，不同分散信息数 3，收件 0，票 A，可拖动或点按进入详情"
+    - button "role-55，不同分散信息数 4，收件 2，票 B，可拖动或点按进入详情"
+    - button "role-56，不同分散信息数 4，收件 2，票 B，可拖动或点按进入详情"
+    - button "role-58，不同分散信息数 4，收件 2，票 B，可拖动或点按进入详情"
+    - button "role-61，不同分散信息数 3，收件 0，票 A，可拖动或点按进入详情"
+    - button "role-64，不同分散信息数 2，收件 2，票 A，可拖动或点按进入详情"
+    - button "role-66，不同分散信息数 3，收件 1，票 A，可拖动或点按进入详情"
+    - button "role-67，不同分散信息数 2，收件 0，票 A，可拖动或点按进入详情"
+    - button "role-68，不同分散信息数 3，收件 1，票 A，可拖动或点按进入详情"
+    - button "role-70，不同分散信息数 4，收件 0，票 B，可拖动或点按进入详情"
+    - button "role-71，不同分散信息数 2，收件 1，票 A，可拖动或点按进入详情"
+    - button "role-73，不同分散信息数 1，收件 0，票 A，可拖动或点按进入详情"
+    - button "role-74，不同分散信息数 3，收件 3，票 A，可拖动或点按进入详情"
+    - button "role-76，不同分散信息数 3，收件 0，票 A，可拖动或点按进入详情"
+    - button "role-79，不同分散信息数 2，收件 4，票 A，可拖动或点按进入详情"
+    - button "role-110，不同分散信息数 3，收件 2，票 A，可拖动或点按进入详情"
+    - button "role-113，不同分散信息数 3，收件 3，票 A，可拖动或点按进入详情"
+    - button "role-114，不同分散信息数 4，收件 2，票 B，可拖动或点按进入详情"
+    - button "role-116，不同分散信息数 3，收件 1，票 A，可拖动或点按进入详情"
+    - button "role-117，不同分散信息数 5，收件 1，票 B，可拖动或点按进入详情"
+    - button "role-119，不同分散信息数 5，收件 1，票 B，可拖动或点按进入详情"
+    - button "role-08，不同分散信息数 3，收件 1，票 A，可拖动或点按进入详情"
+    - button "role-11，不同分散信息数 5，收件 2，票 B，可拖动或点按进入详情"
+    - button "role-13，不同分散信息数 2，收件 1，票 A，可拖动或点按进入详情"
+    - button "role-14，不同分散信息数 3，收件 0，票 A，可拖动或点按进入详情"
+    - button "role-16，不同分散信息数 3，收件 0，票 A，可拖动或点按进入详情"
+    - button "role-17，不同分散信息数 2，收件 0，票 A，可拖动或点按进入详情"
+    - button "role-18，不同分散信息数 3，收件 1，票 A，可拖动或点按进入详情"
+    - button "role-19，不同分散信息数 4，收件 2，票 B，可拖动或点按进入详情"
+    - button "role-20，不同分散信息数 3，收件 0，票 A，可拖动或点按进入详情"
+    - button "role-21，不同分散信息数 4，收件 2，票 B，可拖动或点按进入详情"
+    - button "role-22，不同分散信息数 3，收件 1，票 A，可拖动或点按进入详情"
+    - button "role-23，不同分散信息数 4，收件 1，票 B，可拖动或点按进入详情"
+    - button "role-24，不同分散信息数 2，收件 2，票 A，可拖动或点按进入详情"
+    - button "role-25，不同分散信息数 5，收件 2，票 B，可拖动或点按进入详情"
+    - button "role-26，不同分散信息数 3，收件 1，票 A，可拖动或点按进入详情"
+    - button "role-27，不同分散信息数 4，收件 2，票 B，可拖动或点按进入详情"
+    - button "role-28，不同分散信息数 3，收件 0，票 A，可拖动或点按进入详情"
+    - button "role-29，不同分散信息数 4，收件 1，票 B，可拖动或点按进入详情"
+    - button "role-30，不同分散信息数 3，收件 1，票 A，可拖动或点按进入详情"
+    - button "role-31，不同分散信息数 4，收件 2，票 B，可拖动或点按进入详情"
+    - button "role-32，不同分散信息数 4，收件 0，票 B，可拖动或点按进入详情"
+    - button "role-33，不同分散信息数 4，收件 1，票 B，可拖动或点按进入详情"
+    - button "role-34，不同分散信息数 4，收件 1，票 B，可拖动或点按进入详情"
+    - button "role-35，不同分散信息数 5，收件 0，票 B，可拖动或点按进入详情"
+    - button "role-36，不同分散信息数 4，收件 1，票 B，可拖动或点按进入详情"
+    - button "role-37，不同分散信息数 6，收件 2，票 B，可拖动或点按进入详情"
+    - button "role-38，不同分散信息数 4，收件 1，票 B，可拖动或点按进入详情"
+    - button "role-39，不同分散信息数 4，收件 2，票 B，可拖动或点按进入详情"
+    - button "role-40，不同分散信息数 4，收件 3，票 B，可拖动或点按进入详情"
+    - button "role-41，不同分散信息数 4，收件 2，票 B，可拖动或点按进入详情"
+    - button "role-42，不同分散信息数 2，收件 1，票 A，可拖动或点按进入详情"
+    - button "role-43，不同分散信息数 5，收件 1，票 B，可拖动或点按进入详情"
+    - button "role-44，不同分散信息数 6，收件 0，票 B，可拖动或点按进入详情"
+    - button "role-45，不同分散信息数 5，收件 1，票 B，可拖动或点按进入详情"
+    - button "role-46，不同分散信息数 2，收件 2，票 A，可拖动或点按进入详情"
+    - button "role-47，不同分散信息数 4，收件 0，票 B，可拖动或点按进入详情"
+    - button "role-48，不同分散信息数 2，收件 0，票 A，可拖动或点按进入详情"
+    - button "role-49，不同分散信息数 4，收件 1，票 B，可拖动或点按进入详情"
+    - button "role-50，不同分散信息数 4，收件 2，票 B，可拖动或点按进入详情"
+    - button "role-51，不同分散信息数 4，收件 1，票 B，可拖动或点按进入详情"
+    - button "role-69，不同分散信息数 2，收件 0，票 A，可拖动或点按进入详情"
+    - button "role-72，不同分散信息数 5，收件 4，票 B，可拖动或点按进入详情"
+    - button "role-75，不同分散信息数 4，收件 1，票 B，可拖动或点按进入详情"
+    - button "role-77，不同分散信息数 3，收件 0，票 A，可拖动或点按进入详情"
+    - button "role-78，不同分散信息数 4，收件 1，票 B，可拖动或点按进入详情"
+    - button "role-80，不同分散信息数 4，收件 0，票 B，可拖动或点按进入详情"
+    - button "role-81，不同分散信息数 1，收件 0，票 A，可拖动或点按进入详情"
+    - button "role-82，不同分散信息数 3，收件 0，票 A，可拖动或点按进入详情"
+    - button "role-83，不同分散信息数 3，收件 0，票 A，可拖动或点按进入详情"
+    - button "role-84，不同分散信息数 5，收件 0，票 B，可拖动或点按进入详情"
+    - button "role-85，不同分散信息数 6，收件 1，票 B，可拖动或点按进入详情"
+    - button "role-86，不同分散信息数 4，收件 2，票 B，可拖动或点按进入详情"
+    - button "role-87，不同分散信息数 2，收件 1，票 A，可拖动或点按进入详情"
+    - button "role-88，不同分散信息数 3，收件 2，票 A，可拖动或点按进入详情"
+    - button "role-89，不同分散信息数 2，收件 0，票 A，可拖动或点按进入详情"
+    - button "role-90，不同分散信息数 4，收件 0，票 B，可拖动或点按进入详情"
+    - button "role-91，不同分散信息数 2，收件 0，票 A，可拖动或点按进入详情"
+    - button "role-92，不同分散信息数 2，收件 1，票 A，可拖动或点按进入详情"
+    - button "role-93，不同分散信息数 4，收件 2，票 B，可拖动或点按进入详情"
+    - button "role-94，不同分散信息数 4，收件 2，票 B，可拖动或点按进入详情"
+    - button "role-95，不同分散信息数 2，收件 0，票 A，可拖动或点按进入详情"
+    - button "role-96，不同分散信息数 5，收件 0，票 B，可拖动或点按进入详情"
+    - button "role-97，不同分散信息数 4，收件 0，票 B，可拖动或点按进入详情"
+    - button "role-98，不同分散信息数 3，收件 5，票 A，可拖动或点按进入详情"
+    - button "role-99，不同分散信息数 3，收件 0，票 A，可拖动或点按进入详情"
+    - button "role-100，不同分散信息数 3，收件 0，票 A，可拖动或点按进入详情"
+    - button "role-101，不同分散信息数 2，收件 0，票 A，可拖动或点按进入详情"
+    - button "role-102，不同分散信息数 4，收件 0，票 B，可拖动或点按进入详情"
+    - button "role-103，不同分散信息数 5，收件 0，票 B，可拖动或点按进入详情"
+    - button "role-104，不同分散信息数 3，收件 1，票 A，可拖动或点按进入详情"
+    - button "role-105，不同分散信息数 3，收件 2，票 A，可拖动或点按进入详情"
+    - button "role-106，不同分散信息数 3，收件 1，票 A，可拖动或点按进入详情"
+    - button "role-107，不同分散信息数 4，收件 3，票 B，可拖动或点按进入详情"
+    - button "role-108，不同分散信息数 6，收件 1，票 B，可拖动或点按进入详情"
+    - button "role-109，不同分散信息数 3，收件 0，票 A，可拖动或点按进入详情"
+    - button "role-111，不同分散信息数 3，收件 2，票 A，可拖动或点按进入详情"
+    - button "role-112，不同分散信息数 3，收件 1，票 A，可拖动或点按进入详情"
+    - button "role-01，不同分散信息数 4，收件 0，票 B，可拖动或点按进入详情"
+  - generic: 节点位置仅排版；连线是该轮实际消息，不代表社交关系。冷白点＝该轮投 A，蓝白点＝投 B，星点大小＝信息量 m；可拖动节点（相邻节点柔和牵引，松手回弹）。点节点看角色详情。
+  - generic "布局（拖动）"
+  - generic "电影转场"
+  - generic: 进入时长：
+  - slider "进入时长": "1800"
+  - generic: 1800 ms
+  - generic: 退出时长：
+  - slider "退出时长": "1400"
+  - generic: 1400 ms
+  - generic: 吸积盘强度：
+  - slider "吸积盘强度": "1"
+  - generic: "1"
+  - generic: 星尘密度：
+  - slider "星尘密度": "1"
+  - generic: "1"
+  - generic: 质量档：
+  - combobox:
+    - option "自动" [selected]
+    - option "高（完整 blur/粒子）"
+    - option "低（保留三阶段语义）"
+  - button "重播转场"
+  - button "恢复默认"
+  - text: 进入=镜头推进→黑洞扩张→详情浮现（1800ms 默认）；退出=真正反向同一路径（1400ms 默认）。
+  - generic "性能采样" [active]
+  - generic: 未采样
+  - button "开始采样（10 秒）"
+  - generic: "转场进入（1800ms，完成；自动档实测升至「中」）：rAF p50/p95/max = 8.3 / 12.6 / 29.2 ms 首帧间隔 3.4 ms；>16.7ms 1 帧；>32ms 0 帧；样本 211 条件：{\"mode\":\"enter\",\"durationMs\":1800,\"viewport\":\"390x534\",\"nodes\":120,\"tier\":\"low\",\"reduced\":false,\"zoom\":1,\"device\":\"Win32\",\"prep_ms\":180,\"renderer\":\"canvas-layers\"} 转场真实 rAF 采样（进入+退出阶段；真实时间戳，不 clamp 尾帧、不略采样、不平滑统计）；Node/stub 仅逻辑基准，不算浏览器 60fps 证据。 转场退出（1400ms，完成）：rAF p50/p95/max = 12.5 / 20.8 / 29.3 ms 首帧间隔 2.9 ms；>16.7ms 12 帧；>32ms 0 帧；样本 129 条件：{\"mode\":\"exit\",\"durationMs\":1400,\"viewport\":\"390x534\",\"nodes\":120,\"tier\":\"mid\",\"reduced\":false,\"zoom\":1,\"device\":\"Win32\",\"prep_ms\":null,\"renderer\":\"canvas-layers\"} 转场真实 rAF 采样（进入+退出阶段；真实时间戳，不 clamp 尾帧、不略采样、不平滑统计）；Node/stub 仅逻辑基准，不算浏览器 60fps 证据。"
+  - generic: 节点位置仅排版；连线是 t10 该轮实际消息，不代表社交关系。冷白点＝该轮投 A，蓝白点＝投 B。
+  - heading "B 票对照（t10 末轮，不随上方时点变动）" [level=2]
+  - generic: seed 2（t10）
+  - generic: 64 → 56 B 票
+  - generic "B 票差（β1 − β0）": "-8"
+  - generic: 均等获取
+  - generic "均等获取 64 票"
+  - generic: "64"
+  - generic: 信息反馈
+  - generic "信息反馈 56 票"
+  - generic: "56"
+  - generic: "0"
+  - generic: "30"
+  - generic: "60"
+  - generic: "90"
+  - generic: "120"
+  - paragraph: 两条灰阶条各自独立、对齐同一 0–120 尺度；差值红绿只辨方向，不代表现实好坏。
+  - heading "快捷入口" [level=2]
+  - link "正差 · seed 5 seed 5 49 → 57 B 票 +8":
+    - /url: "#/seed/5"
+    - generic: 正差 · seed 5
+    - generic: seed 5
+    - generic: 49 → 57 B 票
+    - text: "+8"
+  - link "零差 · seed 13 seed 13 45 → 45 B 票 0":
+    - /url: "#/seed/13"
+    - generic: 零差 · seed 13
+    - generic: seed 13
+    - generic: 45 → 45 B 票
+    - text: "0"
+  - link "负差 · seed 2 seed 2 64 → 56 B 票 -8":
+    - /url: "#/seed/2"
+    - generic: 负差 · seed 2
+    - generic: seed 2
+    - generic: 64 → 56 B 票
+    - text: "-8"
+  - generic: 案例角色：
+  - button "seed 2 · 角色01 负差案例":
+    - text: seed 2 · 角色01
+    - text: 负差案例
+  - button "seed 5 · 角色02 正差案例":
+    - text: seed 5 · 角色02
+    - text: 正差案例
+  - button "seed 13 · 角色06 零差案例":
+    - text: seed 13 · 角色06
+    - text: 零差案例
+  - button "seed 19 · 角色12 seed19 案例":
+    - text: seed 19 · 角色12
+    - text: seed19 案例
+  - generic "20 对总表（正 4 / 零 3 / 负 13）— 点行进种子探索"
+- generic: 收到不等于现实相信；q=1 收到新卡皆采纳是合成模型假设。节点位置仅排版，连线是该轮实际消息，不代表社交关系。

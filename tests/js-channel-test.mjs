@@ -66,6 +66,7 @@ globalThis.matchMedia = window.matchMedia;
 globalThis.innerWidth = window.innerWidth;
 globalThis.scrollTo = window.scrollTo;
 globalThis.addEventListener = window.addEventListener.bind(window);
+globalThis.removeEventListener = window.removeEventListener.bind(window);
 globalThis.setInterval = globalObj.setInterval;
 globalThis.clearInterval = globalObj.clearInterval;
 
@@ -192,13 +193,14 @@ await tick(); await tick();
 check("home: round badge shows t6", /t6/.test(textAll(view().querySelector(".round-badge"))));
 
 /* 1d. 首頁點星點 → 页内沉浸转场（hash 不变；overlay 出现；退出还原） */
-TV.motion.params.ms = 120; /* 加速测试转场 */
+TV.motion.setParam("enterMs", 120);
+TV.motion.setParam("exitMs", 120); /* 加速测试转场（时间线走真实时钟） */
 const hashBefore = location.hash; /* 进入前后 hash 不变（原首页无 hash 时为空串） */
 const firstNode = document.querySelectorAll(".star-node")
   .filter((n) => n.dataset.role === "role-01")[0];
 check("home: target role-01 node present for immersive test", !!firstNode);
 click(firstNode);
-await new Promise((r) => setTimeout(r, 260)); /* focus + phaseB(ms+40) */
+await new Promise((r) => setTimeout(r, 260)); /* 电影进入时间线（120ms）完成 */
 check("home: star click opens immersive overlay WITHOUT hash change",
   TV.motion.active() === true && location.hash === hashBefore &&
   document.body.querySelector(".imm-overlay") !== null);
@@ -228,7 +230,8 @@ await tick(); await tick();
 /* ========== 1e. 全流程回归（外部浏览器首轮缺陷修复验证）：
    进入→卡片→回角色→退出→切 beta+t0→网络实际生效（0 边/正确时点）→再次进入为 t0；
    aria-pressed 同步；滚动/布局保留；切轮在途禁止进入（锁定旧时点）。 ========== */
-TV.motion.params.ms = 120;
+TV.motion.setParam("enterMs", 120);
+TV.motion.setParam("exitMs", 120);
 /* 上面的重置块用 splice(0) 有意弃置了首页 network；这里真正重渲染并完整 drain */
 TV.setHash("#/");
 await tick();

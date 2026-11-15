@@ -1,0 +1,41 @@
+{
+  "round": "lifecycle-terminal-fix-2026-11-15",
+  "created_utc": "2026-11-15T11:32:58.275021+00:00",
+  "trigger": "外部第三轮真实页面（含右侧内嵌预览直接可见）发现两个必须修复的终态缺陷。",
+  "evidence_archived_raw": {
+    "dir": "browser-round3/",
+    "files": [
+      "cinematic-new-detail.png (78863B, 失败截图，非验收通过)",
+      "cinematic-canvas-perf.txt (20029B)",
+      "cinematic-canvas-regression.txt (9655B)"
+    ]
+  },
+  "external_third_pass_facts": {
+    "canvas_first_390x534": "进入 low p50/p95/max 8.3/12.6/29.2，>16.7=1、>32=0/211 样本，prep180；退出 mid 12.5/20.8/29.3，12 帧>16.7、0 帧>32/129 样本",
+    "regression": "后续功能回归入场 max154.2、prep259；首次有改善但仍未全程达标，不挑好数据称 60fps",
+    "defect1": "进入完成后 imm-cam 三层 Canvas 仍 opacity 1/.55/.3，模糊星团盖在详情文字上",
+    "defect2": "角色标志星没在左上槽位：详情完成 H2 已聚焦但 imm-star 仍有 transform:translate(-475.47,-320.49) scale(.8667)（relative 26px）——latch 后同一尾帧又回写飞行 transform"
+  },
+  "fixes": [
+    "详情 shown 终态隐藏整个 camera/栅格层（camEl.display=none，tlFinish 非退出分支）；退出开始恢复 display，driveExit 首帧即把三层写回正确反向状态；jumpToEnd 终态同样隐藏",
+    "星点 latch 锁定：driveEnter 推进写块与 flyStarTowardLot 均加 starSnapped 守卫/早退，终态 transform/filter 重置、position relative 26px 真实槽位（left/top 0）；退出起点从真实槽位重新测量（exitStarFrom）；breathe 只动 box-shadow，不与 transform 冲突"
+  ],
+  "test_runs": {
+    "js_motion": {
+      "exit": 0,
+      "ok_count": 152,
+      "new": "终态 cam 隐藏、星点锁定无尾帧回写、latch 后 60ms 不回写、退出恢复反向"
+    },
+    "js_channel": {
+      "exit": 0,
+      "ok_count": 97
+    },
+    "python": {
+      "ran": false,
+      "note": "本轮未改 Python，按要求未重跑 130 项"
+    }
+  },
+  "server": "8767 保持运行未重启，已实测热读取两处生命周期修复。",
+  "git": "未提交（等外部复测）。",
+  "pending_external": "右侧内嵌预览直接核对：详情文字上方无模糊星团；标志星在左上槽位且退出起点正确；性能仍按固定视口全程记录，不称 60fps。"
+}

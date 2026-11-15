@@ -567,3 +567,141 @@ product-source-hashes-round3.json。仍未提交 Git：等外部最终窄屏与�
   .opencode/uploads/.env/未归档 runtime），核对无凭证/个人资料、原始证据 staged 字节一致、
   产品代码与维护文档 diff 空白检查通过、原始日志/快照未为通过检查而清洗，实际 commit 并
   push origin main 成功（真实 hash 留 Git 与会话，不写进日志）。
+
+
+### 第七轮：电影感转场与场景 UI（2026-11-15，我决定新审美 → DeepWorks 实施）
+
+背景：上一轮（第六轮）技术核对通过不等于审美通过；我本人观感验收旧版本不通过，决定新方向：
+深空、克制、有体积感（参考《星际穿越》黑洞空间感 + Apple 式精致动效），场景固定近黑深蓝紫，
+不再做白底普通报表。不偷称旧契约没变——这是新方向决定。
+实施（DeepWorks 实际执行，全部代码/测试/文档）：
+- motion.js：CINEMA 集中参数（进入 1800/退出 1400/按压 150/黑场 100/减少动态 300、两条
+  cubic-bezier ease、调色、blur 上限、粒子/光环强度）；转场重构为单一 rAF 时间线（阶段重叠、
+  可中断、无 setTimeout 链）；三段重叠进入（镜头推进/黑洞扩张+吸积盘/详情浮现）、真正反向退出、
+  jumpToEnd/即时清理（Esc 中途取消、切页、隐藏、减少动态运行时变化均不锁页）；英雄区 hero
+  （角色标志星+名称+简短现有说明+关键对照，数据复用 role.js 同一请求不新增 fetch、不补造数据）；
+  重播转场 replay()；性能采样新增进入+退出真实阶段 rAF 记录；旧 tv.motionMs=360 不再读取。
+- starmap.js：prepareCinematic/applyCinematic/finishCinematic（世界矩阵以被点星为原点 scale→2.2
+  起点=当前 zoom 矩阵连续不跳锚点；BFS 分三带视差/blur/淡出；finishCinematic 精确还原）；
+  星点径向渐变多层 glow（无滤镜）、静态程序星尘层；面板重构为布局（拖动）/电影转场/性能采样三组。
+- style.css：场景深空渐变+黑洞+吸积盘（conic-gradient 光环随半径变薄、中段最亮）+毛玻璃头部+
+  详情深色去报告感（减框线/卡片堆叠/大块警告）；减少动态 300ms 淡入淡出。
+- role.js：数据到达钩子供 hero 复用（展示层说明来自真实 comparison，不补造称号/性格/内心独白）。
+真实失败与修正（保留真实历史，不抹去）：
+1) CINEMA.phases 层级错误（阶段字段误放顶层，运行时报 undefined.pushEnd）→ 收进 phases 子对象；
+2) KEY 表属性名与参数名不一致（enter/exit vs enterMs/exitMs）→ localStorage 存到 undefined 键，
+   参数不持久化 → 统一属性名；
+3) 减少动态分支顺序错误（renderRoleInto 在 shown 之后移除类）→ 先渲染再加 shown；
+4) 测试 3f Esc 即时清理后 mock fetch 队列残留，3g 误 settle 旧请求致错误行不显示 → 测试补 drain；
+5) 中途取消后已入队的下一帧回调仍占 rAF 队列 → 测试补一帧步进确认不再续帧。
+真实测试（exit 全 0，落盘 checks/）：Python 130 OK；js-bootstrap 26；js-channel 97；
+js-motion 132（新增：三阶段时间线、黑洞/吸积盘中段、标题焦点、世界矩阵 2.2 推进与精确还原、
+Esc 中途取消、重播、减少动态 300ms、旧 360ms 不覆盖新默认、转场性能记录）。8767 未重启已热读取。
+外部随后做真实页面核对（真实手机未测待验证）；本人审美验收仍待进行；暂未提交 Git。
+
+
+### 第七轮补丁：外部首版真实页面核对不通过 → 六项最小修复（2026-11-15）
+
+外部首版真实页面核对不通过（原始证据原样归档 experiments/cinematic-starmap-platform-2026-11-15/browser-first/：
+cinematic-first-perf.txt、cinematic-first-detail.png；外部报告非 DeepWorks 执行、非本人验收）。
+外部实测：进入 1280x720 高档 rAF p50/p95/max 20.8/58.3/133.2ms（>16.7=40、>32=14/69 样本）；
+退出 390x534 8.4/29.2/45.8ms（>16.7=31、>32=5/103 样本）。不称 60fps。截图/宿主尺寸变化分开记录，后续固定视口复测。
+按外部只读定位的六项缺陷最小修复（不扩特效、不加依赖、8767 未重启热读取）：
+1) tlFinish 原先调 tlAbort → 正常完成总被标「被中断」；改为 finished/cancel 分开（tlFinish→transitionEnd(false)，
+   tlAbort→transitionEnd(true)）；采样改真实未截断 rAF 时间戳（不 clamp 到 total 缩短尾帧），
+   新增首帧间隔 first_frame_ms；固定视口复测分开记录完成/中断与首帧。
+2) 每帧 layout 读写去除：黑洞固定尺寸（进入/resize 各测一次对角线）+ 每帧只 transform:scale/opacity；
+   吸积盘 640px 预绘制有限尺寸，每帧只 rotate/scale/opacity（不再每帧写 inset 与巨渐变重绘）；
+   飞行星点基准测一次、只 translate/scale；槽位目标进入/resize 测一次；退出起点只测一次；will-change 动画期加、结束清。
+3) 景深分层由消息跳数改为与选星的屏幕几何距离（阈值 TV.StarMap.CIN_BAND_SD={near:0.16,mid:0.38}）；
+   弹性牵引仍用真实消息邻接，二者分开，视觉深度不暗示社会关系。
+4) params 初始读取 KEY.enter/KEY.exit 未定义 → KEY.enterMs/KEY.exitMs，偏好刷新后真实生效。
+5) 沉浸详情去重：内容区不再重复返回按钮/标题/群组行；hero 三张小框改一行克制关键对照（真实 comparison）；
+   来源说明与已知卡/详细表收进 details 细线展开；加载失败显示在 hero（仍可退）；
+   星点槽位 align-self:flex-start 对齐标题首行（不落名字下方、不盖标题，275/390 待外部核对）。
+6) 详情标题语义 heading（h2、tabindex=-1 可聚焦）；自动档按真实实测逐级降档（p95>24ms 或 >32ms≥3 帧且样本≥8 →
+   session 内高→中→低，只降 blur/星尘/旋转，保留三阶段语义与暖色吸积盘，不退回普通淡入；显式档位不干预）。
+真实失败与修正（本轮实施过程，保留不抹去）：测试注入 1 次 40ms 慢帧时 p95 仍 16.7（1/71 样本不足以推高 p95）
+→ 注入 3 次慢帧触发 frames_over_32ms≥3 退档断言；js-channel 测试环境缺 window.removeEventListener 绑定 → stub 补。
+真实测试（exit 全 0）：Python 130 OK；js-bootstrap 26；js-channel 97；js-motion 140（新增完成/中断标记、首帧、
+transform-only、几何景深、KEY 对齐、沉浸去重与单行对照、自动退档断言）。
+暂未提交 Git；等外部固定视口复测修正后按既有授权 commit/push。
+
+
+### 第八轮：针对性渲染降本（Canvas 预栅格化）+ 首帧测量口径修正 + 自动档保守起步（2026-11-15）
+
+真实失败（保留不抹去）：上一轮实施中助手长时间没有产生新的有效回复，26m54s 被系统自动停止，Canvas 优化半成品
+留在工作区（motion.js 两次编辑未落盘即中断）。本轮按小步恢复：先 node --check 两文件（语法均通过），核对
+motion.js 剩余缺口（buildCinemaLayers/beginEnterPrep/退出反向/清理/导出）逐一补齐，再跑针对性回归。
+外部第二轮性能证据已原样归档 experiments/cinematic-starmap-platform-2026-11-15/browser-round2/
+（cinematic-second-perf.txt 964B、cinematic-low-perf.txt 1246B、cinematic-native-perf.txt 16128B），原样保留不宣称 60fps：
+IAB 优化后进入 p95=29.3/max133.4、退出 p95=16.5/max37.3；固定 390x534 低档进入 20.8/33.4/37.5（p50/p95/max）、
+退出 12.5/41.7/41.9；独立 DeepWorks 内嵌 275x679/120 节点真实点击进入 12.6/41.6/91.6（高→中）、
+退出 8.4/33.3/70.8（中→低）；自动退档不等于优化通过；首帧间隔出现负数（-2.93/-2.23/-0.3）已纠正测量口径。
+本轮渲染降本（零依赖 Canvas 预栅格化，用户明确允许，不新增依赖/视频/图片）：
+1) 仅转场期间把几何近/中/远星点与静态微光预绘成 3 个有界 Canvas 图层（分块 rAF 预绘制，避免一次性长任务；
+   景深模糊/光晕一次性烘焙；动画期每帧只写 transform/opacity 合成，不再对大量 SVG 节点/大面积光晕逐帧重算 filter）；
+   选星为单独共享元素（starFly div，跟随镜头只 translate/scale/brightness）；交互态仍保留现 SVG 与可访问节点、
+   真实消息边，不改数据/布局/拖动；结束清 Canvas/纹理/动画句柄，恢复 SVG 与焦点。
+2) 吸积盘预绘为有限 640px Canvas 纹理（一次性烘焙含彗尾，分段 wedge 绘制不依赖 conic API），每帧只 transform 旋转/缩放，
+   不再持续重绘巨 conic-gradient（无画布能力时保留 div 回退）。
+3) 首帧间隔纠正测量定义/时间基准：同帧派发时 rAF 时间戳可能早于调度瞬间捕获的 wall-clock，负间隔无物理意义按 0 记；
+   不 clamp 后续帧间隔、不丢弃样本、不缩短时长、不平滑统计；点击→时间线开始的按压反馈+图层预绘制耗时
+   以 prep_ms 单独计入采样条件。
+4) 自动档初始保守（冷启动低档，不再高档先卡再降），按真实转场 rAF 实测逐级升降（好：p95≤16.7 且 >32ms=0 且 >16.7≤3
+   升一档；差：p95>24 或 >32ms≥3 降一档；中断/样本<8 不调；显式档位不干预）；只降负载，保留三阶段语义与暖色吸积盘。
+5) 首页旧「蓝点＝投 B，灰点＝投 A」重复图例改为与星图一致的「冷白点＝该轮投 A，蓝白点＝投 B」。
+真实测试（exit 全 0）：js-motion 148 项（+8：画布图层构建/纹理环/节点层让位与恢复/自动档升降/图例口径等）、
+js-channel 97 项、js-bootstrap 26 项；本轮未改 Python，按要求未重跑完整 130 项；8767 保持运行未重启，
+已实测热读取全部新代码。暂未提交 Git；等外部真实复测。
+
+
+### 第八轮补丁：第三轮真实页面两个终态生命周期缺陷修复（2026-11-15）
+
+外部第三轮真实页面发现两个终态缺陷（失败截图与原样证据已归档 browser-round3/：cinematic-new-detail.png
+78.9KB、cinematic-canvas-perf.txt 20.0KB、cinematic-canvas-regression.txt 9.7KB；截图是失败证据，不是验收通过；
+性能初次 Canvas 390x534：进入 low 8.3/12.6/29.2（p50/p95/max，>16.7=1、>32=0/211，prep180）、
+退出 mid 12.5/20.8/29.3（12 帧>16.7、0 帧>32/129）；后续功能回归入场 max154.2、prep259，仍不称 60fps）。
+只做两个生命周期修复，不扩展：
+1) 进入完成（tlFinish 非退出分支）后 imm-cam 三层 Canvas 仍 opacity 1/.55/.3 盖在详情文字上 →
+   详情 shown 终态隐藏整个 camera/栅格层（camEl.display=none）；退出开始（反向时间线启动前）恢复
+   display 使 driveExit 首帧即把三层写回正确反向状态；jumpToEnd 落到终态同样隐藏。
+2) 角色标志星 latch 后同一尾帧及后续帧仍回写飞行 transform（translate(-475.47,-320.49) scale(.8667)）：
+   收进槽位后 starSnapped 锁定——driveEnter 推进写块与 flyStarTowardLot 都加 !starSnapped/早退守卫，
+   终态 transform/filter 重置、位置 relative 26px 真实槽位（left/top 0），退出起点再从真实槽位测量
+   （exitStarFrom）；breathe 只动 box-shadow 呼吸光，不与 transform 冲突。
+针对性回归（真实，exit 全 0）：js-motion 152 项（+4 终态断言：终态 cam 隐藏、星点锁定无尾帧回写、
+latch 后再跑 60ms 不回写、退出开始恢复反向状态）、js-channel 97 项；本轮未改 Python 未重跑 130 项；
+8767 热读取已验证。暂未提交 Git。
+
+
+### 第九轮补丁：最终外部核对与收尾归档（2026-11-15）
+
+【我的方向决定】两个终态缺陷的修复方向由我确认：详情 shown 后隐藏整个 camera/栅格层；标志星 latch 后
+锁定终态、不再写 transform。我要求保留全部失败截图与失败性能数据（首轮/第二轮/第三轮均原样在档），
+不挑好数据；最终仍有长帧，不宣称全程稳定 60fps；真实手机触摸、真实 OS 减少动态切换、我的审美与手感
+验收仍待验证，与自动逻辑验证分开记录。详情截图只截了当前可见内容区，fullPage 旧截图视口外的旧底页
+不是页面内沉浸失败。
+
+【DeepWorks 实际执行】1) 进入完成（tlFinish 非退出分支）与 jumpToEnd 终态把 camEl.display 置 none；
+退出反向时间线启动前恢复 display。2) driveEnter 推进写块加 !starSnapped、flyStarTowardLot 加
+starSnapped 早退，latch 后不再回写飞行 transform。3) 补 4 项终态断言并跑针对性回归：js-motion 152 项、
+js-channel 97 项（exit 全 0，真实记录）。4) 用 start-tracked-hashes.json 核对 764 文件起点哈希：
+基线 764=当前 764，13 个变化文件全部在本轮预期集合内，0 意外变化、0 缺失——冻结数据/旧实验/core 逐字节
+不变。5) git diff --check 通过后按我的授权提交并推送到当前私有 origin。
+
+【外部只读核对（不是我的审美验收）】最终终态：camera 父层 display:none，标志星 relative 26px 且
+transform 空，真实 rect 桌面 x127.35/y12.99/25.99 方形，H2 聚焦；桌面 1163 宽无横向溢出；退出
+Canvas 0/inert 0，原 120 节点恢复。390 宽功能：均等→反馈，t0 真实边 0/节点 120；Enter 进入显示 t0
+两组初始信息；Esc 退出焦点回 role01、t0 保留、Canvas0/inert0；t10 重入 P2 链 36@0→84@5→01@6，反馈
+未接触；回角色和浏览器返回正常。真实 DeepWorks 内嵌预览 275x679、seed2/beta0/t10/120 节点，鼠标
+role41 从(1068,490)拖至(1090,540)未误开详情、回弹稳定；10 秒采样含滚动、一次拖动+回弹及静置，
+rAF p50/p95/max=4.2/4.7/10.1ms，>32ms=0，样本 2399（证据 cinematic-native-drag-perf.png；不是持续
+拖动、不是手机触摸、不推广至所有设备）。最终桌面转场：进入 1280x800/low/1800ms/prep164ms，
+rAF 4.2/8.3/87.4，>16.7=4、>32=2，样本 365；退出 1163x727/low/1400ms，rAF 4.2/8.4/25.1，>16.7=1、
+>32=0，样本 287；IAB 宿主有视口归一化，尺寸分别记录，不冒充完全相同视口配对。仍有 87.4ms 长帧，
+不能称全程稳定 60fps。原始证据在 browser-final/：cinematic-external-final-notes.txt、
+cinematic-final-perf.txt、cinematic-delivery-detail.png、cinematic-native-drag-perf.png。
+
+【仍待验证】真实手机触摸、真实操作系统减少动态切换、所有设备稳定 60fps、我的审美与手感验收；
+自动测试的减少动态、加载失败和重复点击只作逻辑验证，与真实系统/网络验收分开。

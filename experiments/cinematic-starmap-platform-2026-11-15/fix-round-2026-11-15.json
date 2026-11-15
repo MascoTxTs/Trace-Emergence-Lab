@@ -1,0 +1,63 @@
+{
+  "round": "cinematic-first-fix-2026-11-15",
+  "created_utc": "2026-11-15T09:01:25.516216+00:00",
+  "trigger": "外部首版真实页面核对不通过（原样证据已归档 browser-first/：cinematic-first-perf.txt、cinematic-first-detail.png；外部报告非 DeepWorks 执行、非本人验收）。",
+  "external_first_pass_facts": {
+    "enter": "rAF p50/p95/max = 20.8/58.3/133.2ms，>16.7=40，>32=14/69 样本，视口 1280x720，tier high，不称 60fps",
+    "exit": "rAF p50/p95/max = 8.4/29.2/45.8ms，>16.7=31，>32=5/103 样本，视口 390x534（截图/宿主尺寸变化，分开记录，后续固定尺寸复测）",
+    "note": "「被中断」标签在正常完成时也出现（原 tlFinish→tlAbort bug）；截图另有详情重复/堆叠与星点位置问题"
+  },
+  "fixes": [
+    {
+      "id": 1,
+      "title": "tlFinish 不再经 tlAbort：正常完成与中断分开标记；采样改用真实未截断 rAF 时间戳",
+      "detail": "tlFinish→perf.transitionEnd(false)（finished:true）；tlAbort→transitionEnd(true)（aborted:true）；transitionFrame 收原始 ts（不被 clamp 到 total），尾帧间隔真实；新增 first_frame_ms（调度→首帧）；固定视口复测时完成/中断与首帧耗时分开显示。"
+    },
+    {
+      "id": 2,
+      "title": "黑洞/吸积盘/飞行星点去每帧 layout 读写；吸积盘预绘制有限尺寸只合成缩放旋转",
+      "detail": "黑洞固定直径（进入/resize 各测一次窗口对角线），每帧只写 transform:scale+opacity；吸积盘 640px 有限尺寸预绘制，每帧只 rotate/scale/opacity（相对厚度渐薄用 rel 因子纯 transform 实现）；飞行星点基准尺寸/位置测一次，飞行只 translate/scale；槽位目标进入/resize 各测一次；退出起点退出开始测一次；will-change 仅动画期间（transform/opacity），结束清。"
+    },
+    {
+      "id": 3,
+      "title": "景深分层由消息跳数改为与选星的屏幕几何距离",
+      "detail": "近/中/远按几何距离（视图边长归一化，阈值 StarMap.CIN_BAND_SD = {near:0.16, mid:0.38}）；弹性牵引仍用真实消息邻接，二者分开；视觉深度不暗示社会关系。"
+    },
+    {
+      "id": 4,
+      "title": "params 初始读取 KEY.enter/KEY.exit（未定义）→ KEY.enterMs/KEY.exitMs",
+      "detail": "修复后进入/退出时长偏好刷新后真实生效（测试预存 1350/1050 验证初始化读取）。"
+    },
+    {
+      "id": 5,
+      "title": "沉浸详情去重：标题/返回按钮/群组行不重复；首屏一行克制关键对照；说明与详细表细线展开",
+      "detail": "内容区不再渲染 back/h2/badge（head 已有返回+语义标题；群组在 hero 单行）；hero 三张小框改为一行文本对照（m 4→3 · 票 B→A · 收件 12/12，真实 comparison 数据）；来源说明（snap/阈值/规则）与已知卡收进 details 细线展开；加载失败显示在 hero（可退）；星点槽位 align-self:flex-start 对齐标题首行，标题换行时不落到名字下方/不盖标题（275/390 待外部核对）。"
+    },
+    {
+      "id": 6,
+      "title": "详情标题改为语义 heading（h2, tabindex=-1）可聚焦；自动档按真实实测逐级降档",
+      "detail": "自动档记录每次转场真实 rAF：p95>24ms 或 >32ms≥3 帧且样本≥8 → session 内单调退一档（高→中→低），只降 blur/星尘/旋转等负载，保留三阶段语义与暖色吸积盘，不为快变回普通淡入；显式档位不干预；结果记录 auto_degraded_to。"
+    }
+  ],
+  "test_runs_fix": {
+    "python_unittest": {
+      "exit": 0,
+      "ran": 130,
+      "result": "OK"
+    },
+    "js_bootstrap": {
+      "exit": 0
+    },
+    "js_channel": {
+      "exit": 0
+    },
+    "js_motion": {
+      "exit": 0,
+      "ok_count": 140,
+      "new_checks": "完成/中断标记、首帧间隔、真实时间戳、transform-only 黑洞/吸积盘/飞行星、几何景深分层、KEY 名对齐刷新生效、沉浸去重与单行对照、自动档实测退档"
+    }
+  },
+  "server": "8767 保持运行未重启，已实测热读取全部新代码（motion/starmap/role/style 关键标记齐全）。",
+  "git": "未提交（等外部核对修正后按既有授权 commit/push）。",
+  "pending_external": "固定视口复测进入+退出真实 rAF（分开记录完成/中断/首帧）；275/390 窄屏星点槽位与标题；详情去重观感；自动档实测退档行为；真实手机仍待验证。"
+}

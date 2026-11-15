@@ -1,0 +1,13 @@
+布局（拖动）
+电影转场
+性能采样
+未采样
+开始采样（10 秒）
+转场进入（1800ms，被中断）：rAF p50/p95/max = 20.8 / 58.3 / 133.2 ms
+  >16.7ms 40 帧；>32ms 14 帧；样本 69
+  条件：{"mode":"enter","durationMs":1800,"viewport":"1280x720","nodes":120,"tier":"high","reduced":false,"zoom":1,"device":"Win32"}
+  转场真实 rAF 采样（进入+退出阶段）；Node/stub 仅逻辑基准，不算浏览器 60fps 证据。
+转场退出（1400ms，被中断）：rAF p50/p95/max = 8.4 / 29.2 / 45.8 ms
+  >16.7ms 31 帧；>32ms 5 帧；样本 103
+  条件：{"mode":"exit","durationMs":1400,"viewport":"390x534","nodes":120,"tier":"high","reduced":false,"zoom":1,"device":"Win32"}
+  转场真实 rAF 采样（进入+退出阶段）；Node/stub 仅逻辑基准，不算浏览器 60fps 证据。

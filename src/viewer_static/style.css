@@ -396,29 +396,52 @@ select.ctl {
 .group-pop label:hover { background: var(--accent-weak); }
 .group-pop .pop-actions { display: flex; gap: 6px; margin-top: 6px; }
 
-/* ---------- 星圖 ---------- */
+/* ---------- 星圖（新審美：深空/克制/有體積感；場景固定近黑深藍紫，不隨頁面明暗） ---------- */
 .starmap-wrap { position: relative; }
 .starmap-canvas {
   width: 100%;
   height: 420px;
-  background: var(--star-bg);
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
+  background: linear-gradient(180deg, #05060f 0%, #0b0d1f 100%);
+  border-radius: 14px;
+  border: 1px solid rgba(127, 178, 245, 0.16);
   overflow: hidden;
   position: relative;
+  /* 場景內語義色：冷白點=投 A、藍白點=投 B（文字/浮窗/細標記保留事實標識） */
+  --star-node-a: #cdd6e8;
+  --star-node-b: #9dc4ff;
+  --star-edge: rgba(158, 178, 214, 0.18);
+  --star-edge-hi: #7fb2f5;
 }
-.starmap-canvas svg { display: block; width: 100%; height: 100%; touch-action: auto; }
+.starmap-dust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.85;
+}
+.starmap-canvas svg { display: block; width: 100%; height: 100%; touch-action: auto; position: relative; z-index: 1; }
 .star-node { cursor: grab; touch-action: none; }
 .starmap-canvas.dragging .star-node { cursor: grabbing; }
 .starmap-canvas.dragging { user-select: none; }
-.star-node circle { transition: r 120ms ease-out; }
-.star-node:hover circle, .star-node:focus circle { r: 7; }
-.star-node.focus-self circle { stroke: #ffffff; stroke-width: 1.5; }
+.star-node circle.core { transition: r 120ms ease-out; }
+.star-node circle.halo { transition: opacity 200ms ease; opacity: 0.85; }
+.star-node:hover circle.core, .star-node:focus circle.core { r: 7; }
+.star-node:hover circle.halo, .star-node:focus circle.halo { opacity: 1; }
+.star-node.focus-self circle.core { stroke: #ffffff; stroke-width: 1.5; }
+.star-node.focus-self circle.halo { opacity: 1; }
 .star-edge { stroke: var(--star-edge); stroke-width: 1; }
 .star-edge.hi { stroke: var(--star-edge-hi); stroke-width: 2; }
 .star-node.dimmed, .star-edge.dimmed { opacity: 0.14; }
-.star-node.focus-self circle { stroke: #ffffff; stroke-width: 1.5; }
 .star-node.focus-self { opacity: 1 !important; }
+.star-node.focus-star {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+/* 镜头转场：连线/标签同步淡出；画布内禁止指针（转场锁） */
+.starmap-canvas.cinematic { pointer-events: none; }
+.starmap-canvas.cinematic .star-edge { opacity: 0; transition: opacity 0.5s ease 0.15s; }
+.starmap-wrap.cinematic .map-legend { opacity: 0; transition: opacity 0.4s ease; }
+.starmap-canvas.focusing .star-edge { opacity: 0.16; }
 th .group-filter { position: relative; display: inline-block; margin-left: 4px; }
 th .th-filter {
   border: none; background: transparent; padding: 0 2px;
@@ -636,24 +659,247 @@ dialog.pref-dialog::backdrop { background: rgba(0, 0, 0, 0.4); }
 
 .footer-note { color: var(--muted); font-size: 12px; padding: 12px 0 4px; }
 
-/* ---------- 星图动态与沉浸转场 ---------- */
-.star-edge { transition: opacity 0.36s ease; }
-.starmap-canvas.focusing .star-edge { opacity: 0.16; }
-.star-node.focus-star {
-  transform-box: fill-box;
-  transform-origin: center;
+/* ---------- 电影感沉浸转场（新审美：深空/黑洞/吸积盘/克制动效） ---------- */
+/* 覆盖层本体透明：深空场景与黑洞由内部图层承担 */
+.imm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow-y: auto;
+  color: #e8ecf5;
+  background: transparent;
+}
+body.imm-lock { overflow: hidden; }
+
+/* 深空背景层（细节浮现时淡入） */
+.imm-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, #05060f 0%, #0b0d1f 100%);
+  opacity: 0;
+}
+.imm-stardust { position: absolute; inset: 0; opacity: 0.8; }
+
+/* 黑洞（纯黑圆扩张/收缩；固定尺寸 + transform scale，每帧零 layout 读写；resize 重测一次） */
+.imm-hole {
+  position: fixed;
   z-index: 2;
-}
-.starmap-canvas .focus-dim {
-  transform-box: view-box;
+  border-radius: 50%;
+  background: #000;
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(0);
   transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+.imm-ring, .imm-ring-tail {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+.imm-ring {
+  background: conic-gradient(from 0deg,
+    rgba(255, 178, 91, 0) 0deg,
+    rgba(255, 178, 91, 0.9) 55deg,
+    rgba(255, 95, 143, 0.75) 120deg,
+    rgba(106, 92, 255, 0.55) 200deg,
+    rgba(106, 92, 255, 0) 300deg);
+  opacity: 0;
+}
+.imm-ring:is(canvas) {
+  /* 吸积盘预绘纹理：一次性烘焙进 Canvas，动画期只合成旋转/缩放，不重绘巨渐变 */
+  background: none;
+  display: block;
+}
+.imm-ring-tail {
+  background: conic-gradient(from 240deg,
+    rgba(255, 178, 91, 0) 0deg,
+    rgba(255, 159, 143, 0.5) 40deg,
+    rgba(106, 92, 255, 0.18) 90deg,
+    rgba(106, 92, 255, 0) 150deg);
+  opacity: 0;
+}
+
+/* 转场画布图层（零依赖预栅格化）：近/中/远星点+静态微光一次性预绘，
+   动画期每帧只合成 transform/opacity；结束随 overlay 移除并恢复 SVG */
+.imm-cam {
+  position: fixed;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: transform;
+}
+.imm-band {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* 头部：半透明毛玻璃，返回箭头 + 简中文字；星点/标题各自独立槽位 */
+.imm-head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: rgba(9, 11, 24, 0.55);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.imm-exit {
+  background: rgba(255, 255, 255, 0.06);
+  color: #e8ecf5;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  flex: 0 0 auto;
+}
+.imm-exit:hover {
+  background: rgba(127, 178, 245, 0.14);
+  border-color: rgba(127, 178, 245, 0.5);
+  box-shadow: 0 0 12px rgba(127, 178, 245, 0.35);
+}
+.imm-star-lot {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  align-self: flex-start; /* 星点槽位对齐标题首行：标题换行时星点不落到名字下方/不盖标题 */
+  margin-top: 1px;
+}
+.imm-star {
+  position: fixed;
+  z-index: 6;
+  border-radius: 50%;
+  box-shadow: 0 0 14px rgba(140, 190, 255, 0.85);
+  pointer-events: none;
+}
+.imm-star.breathe { animation: star-breathe 3.4s ease-in-out infinite; }
+@keyframes star-breathe {
+  0%, 100% { box-shadow: 0 0 10px rgba(140, 190, 255, 0.55); }
+  50% { box-shadow: 0 0 20px rgba(140, 190, 255, 0.95); }
+}
+.imm-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0; /* 语义 heading（h2）去 UA 外边距 */
+  color: #f0f3fa;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  outline: none;
+}
+
+/* 首屏 hero：角色标志星（头部槽位）+ 名称 + 简短现有说明 + 关键对照（不补造数据） */
+.imm-hero {
+  position: relative;
+  z-index: 5;
+  max-width: 960px;
+  margin: 20px auto 0;
+  padding: 0 20px;
+  display: grid;
+  gap: 10px;
+}
+.imm-hero-desc {
+  color: rgba(232, 236, 245, 0.72);
+  font-size: 13.5px;
+  min-height: 1.3em;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+/* 首屏一行克制关键对照（不叠三张小框）；详细表收在内容区展开 */
+.imm-hero-compare { display: block; }
+.cmp-line {
+  display: inline-block;
+  font-size: 13px;
+  color: rgba(232, 236, 245, 0.62);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.cmp-line b { color: #9dc4ff; font-weight: 700; }
+
+/* 详情内容：层级错开浮现；文本不进镜头模糊滤镜 */
+.imm-content {
+  position: relative;
+  z-index: 5;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 14px 20px 48px;
+}
+.imm-content > * {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.imm-content.shown > * { opacity: 1; transform: translateY(0); }
+
+/* 减少动态：300ms 淡入淡出，不缩放/模糊/旋转/呼吸/粒子 */
+.imm-overlay.cin-reduced {
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.imm-overlay.cin-reduced.cin-on { opacity: 1; }
+.imm-overlay.cin-fade-out { opacity: 0 !important; transition: opacity 300ms ease; }
+.imm-overlay.cin-reduced .imm-content > * {
   opacity: 1;
-  transform: scale(1);
+  transform: none;
+  transition: none;
 }
-.starmap-canvas .focus-dim.focus-dim-applied {
-  opacity: 0.3;
-  transform: scale(0.82);
+.imm-overlay.cin-reduced .imm-bg { opacity: 1; }
+
+/* 沉浸详情内：深色去报告感（减框线/卡片堆叠/大块警告；清晰层次+留白+细分隔） */
+.imm-overlay .section,
+.imm-overlay .cond-col,
+.imm-overlay .collapsible {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
 }
+.imm-overlay .cond-grid { gap: 12px; }
+.imm-overlay .warn-line {
+  background: rgba(255, 178, 91, 0.07);
+  border: 1px solid rgba(255, 178, 91, 0.22);
+  border-left: 3px solid rgba(255, 178, 91, 0.55);
+  color: rgba(255, 213, 160, 0.9);
+}
+.imm-overlay .note-line { color: rgba(232, 236, 245, 0.6); }
+.imm-overlay h2, .imm-overlay h3, .imm-overlay h4 { color: #eef2fb; }
+.imm-overlay .muted { color: rgba(232, 236, 245, 0.62); }
+.imm-overlay table.grid { border-color: rgba(255, 255, 255, 0.08); }
+.imm-overlay table.grid th, .imm-overlay table.grid td {
+  border-color: rgba(255, 255, 255, 0.07);
+  color: #dfe5f2;
+}
+.imm-overlay table.grid th { color: rgba(232, 236, 245, 0.66); }
+.imm-overlay .card-chip {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #dfe5f2;
+}
+.imm-overlay .card-chip.sel {
+  background: rgba(127, 178, 245, 0.16);
+  border-color: rgba(127, 178, 245, 0.5);
+  color: #bcd8ff;
+}
+.imm-overlay .collapsible summary { color: #9dc4ff; }
+.imm-overlay .round-badge { background: rgba(127, 178, 245, 0.16); color: #bcd8ff; }
+.imm-overlay .playbar input[type="range"] { accent-color: #7fb2f5; }
+.imm-overlay button.ghost {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #dfe5f2;
+}
+.imm-overlay button.ghost:hover { background: rgba(127, 178, 245, 0.14); }
+.imm-overlay .diff-pos { color: #7fd8a8; }
+.imm-overlay .diff-neg { color: #ff8f9f; }
 
 /* 参数与性能采样折叠区 */
 .map-panels { margin-top: 6px; min-width: 0; max-width: 100%; }
@@ -690,63 +936,3 @@ dialog.pref-dialog::backdrop { background: rgba(0, 0, 0, 0.4); }
   margin: 6px 0 0;
   color: var(--muted);
 }
-
-/* 沉浸式角色详情（页内全屏；不用浏览器 Fullscreen API；继承明暗/跟随系统主题） */
-.imm-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  background: var(--bg);
-  overflow-y: auto;
-  transition: clip-path 0.38s ease;
-}
-.imm-overlay.instant { transition: none; }
-.imm-head {
-  position: sticky;
-  top: 0;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 18px;
-  background: var(--panel);
-  border-bottom: 1px solid var(--line);
-}
-.imm-exit {
-  background: var(--panel);
-  color: var(--ink);
-  border: 1px solid var(--line-strong);
-  flex: 0 0 auto;
-}
-.imm-exit:hover { background: var(--accent-weak); border-color: var(--accent); }
-.imm-star-lot {
-  flex: 0 0 26px;
-  width: 26px;
-  height: 26px;
-}
-.imm-star {
-  position: fixed;
-  z-index: 4;
-  border-radius: 50%;
-  box-shadow: 0 0 14px rgba(127, 178, 245, 0.85);
-  pointer-events: none;
-}
-.imm-title {
-  flex: 1 1 auto;
-  min-width: 0;
-  color: var(--ink);
-  font-weight: 600;
-  font-size: 14px;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-}
-.imm-content {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 14px 20px 48px;
-  opacity: 0;
-  transition: opacity 0.24s ease;
-}
-.imm-content.shown { opacity: 1; }
-.imm-overlay.instant .imm-content { transition: none; opacity: 1; }
-body.imm-lock { overflow: hidden; }
