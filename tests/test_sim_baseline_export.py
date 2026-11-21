@@ -270,6 +270,38 @@ class ExportRoundTripTests(unittest.TestCase):
                 self.assertEqual(s["vote"], independent_vote(state["B"], self.by_clue)[0], (t, role))
                 self.assertEqual(s["vote"], state["vote"], (t, role))
 
+    def test_received_matches_messages_and_sums_to_N(self):
+        """每輪各 receiver 收件數與快照 received 一致，且每輪 sum(received)==N。"""
+        role_ids = self.trace["role_ids"]
+        n = len(role_ids)
+        snap_by_round = {}
+        for s in self.snapshots:
+            snap_by_round.setdefault(s["round"], {})[s["role"]] = s
+        for t in range(1, 5):
+            received = {role: 0 for role in role_ids}
+            for row in self.messages:
+                if row["round"] == t:
+                    received[row["receiver"]] += 1
+            self.assertEqual(sum(received.values()), n, (t, "sum(received)!=N"))
+            for role in role_ids:
+                self.assertEqual(received[role],
+                                 snap_by_round[t][role]["received"], (t, role))
+
+    def test_m_recomputed_from_t0_plus_adoptions(self):
+        """從 t0 初始 B 疊加每輪 adopt_outcome is True 的新線索，重算 m 對齊快照。"""
+        role_ids = self.trace["role_ids"]
+        snap_by_round = {}
+        for s in self.snapshots:
+            snap_by_round.setdefault(s["round"], {})[s["role"]] = s
+        B = {role: set(self.trace["t0"]["states"][role]["B"]) for role in role_ids}
+        for t in range(1, 5):
+            for row in self.messages:
+                if row["round"] == t and row["adopt_outcome"] is True:
+                    B[row["receiver"]].add(row["clue_id"])
+            for role in role_ids:
+                self.assertEqual(sb._p_count(B[role], self.src),
+                                 snap_by_round[t][role]["m"], (t, role))
+
     def test_holdings_traceable_from_export(self):
         """按日誌追溯持卡：初始 4 卡 + 每輪 is_first 新卡，等於快照 k。"""
         initial = {role: 4 for role in self.trace["role_ids"]}
