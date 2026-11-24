@@ -38,6 +38,28 @@
         <span class="spacer"></span>
         <button type="button" class="ghost" id="topbar-settings">显示设置</button>
       </header>
+      <div class="onboard" id="onboard" role="region" aria-label="首屏大白话导览">
+        <div class="onboard-bar">
+          <span class="onboard-title">一句话看懂这个网站</span>
+          <button type="button" class="ghost onboard-toggle" id="onboard-toggle" aria-expanded="true" aria-controls="onboard-body" aria-label="收起导览">收起 ▴</button>
+        </div>
+        <div class="onboard-body" id="onboard-body">
+          <p class="onboard-one">120 人信息传播小社会实验：每个人开局只知道部分线索（都投次优 A，最优解 B 的线索分散在不同人手里）。这里对比「人人随机聊」与「越懂越收消息」，看信息集中后大家还能不能拼出真相。</p>
+          <ol class="onboard-steps">
+            <li>拖「轮次」滑杆（0→10 轮），看消息如何在 120 颗星之间传开；</li>
+            <li>悬停或点击任意一颗星，看它怎么一步步改票，并追溯是哪一轮谁发的消息；</li>
+            <li>点「快捷入口」里的典型案例，或切到实验台自己调参数，对比不同规则下的群体结果。</li>
+          </ol>
+          <div class="onboard-legend">
+            <span class="lg"><i class="dot" style="background:var(--star-node-a)"></i>A 票色</span>
+            <span class="lg"><i class="dot" style="background:var(--star-node-b)"></i>B 票色</span>
+            <span class="lg"><b>β0</b>＝均等传话</span>
+            <span class="lg"><b>β1</b>＝懂王集中</span>
+            <span class="lg"><b>m</b>＝采纳的关键 B 线索数（满 4 条改投 B）</span>
+            <span class="lg"><b>k</b>＝接触过的不同线索数</span>
+          </div>
+        </div>
+      </div>
       <main id="view" aria-live="polite"></main>
       <div class="footer-note" id="footer-note"></div>
     </div>

@@ -1,0 +1,33 @@
+ok - guard: 调试面板仅 imm-debug=cinema 显式开启
+ok - guard: C 点径钳制单位（raw=px*6.5 / min(raw,uMaxPointPx) / 仅×一次 DPR）
+ok - guard: A 坍缩/按压仅 aFocus（pressK / uCollapse * aFocus）
+ok - guard: C core 用 1-smoothstep 升序边界
+ok - guard: F _ensureLoop 检查 _frozen
+ok - guard: B keyHandler 用 activeElement + isTabFocusable
+ok - guard: D app.js setOverviewMap 在 onSelect 外
+ok - panel: 默认（无 URL 参数）不创建验收面板
+ok - panel: 显式 URL 创建验收面板（data-debug-panel=cinema）
+ok - panel: 规格时间点按钮 0/200/400/600/800/940/980/1020/1200/1400
+ok - panel: 状态行与底色按钮存在
+ok - panel: 进入转场后 active/busy 且自动暂停
+ok - panel: 冻结期间星空渲染循环停排（setFrozen→_rafId=null）
+ok - panel: 进入即挂全视窗幕布（enterCinema3D 同步建立）
+ok - panel: 暂停期间真实转场不推进（canvas 未搬入舞台、s=0）
+ok - panel: seek 400 → 被点星坍缩进行中（uCollapse>0，真实着色器 uniform）
+ok - panel: seek 600 → 黑洞幕布扩张（uCollapse=1、未换场）
+ok - panel: seek 800 → 幕布继续扩张且仍单环阶段
+ok - panel: 回拨被拒（seek 400 后仍停留在 s=800ms）
+ok - panel: seek 940 → 黑场换场完成（canvas 已搬入舞台、a11y 总览列表挂起、已换场）
+ok - panel: seek 980 → 全黑停顿（幕布存在、已换场保持）
+ok - panel: seek 1200 → 揭开阶段（内容浮现、幕布仍在、总览列表仍挂起）
+ok - panel: 暂停期间面板不被 inert（dialog 外可点）
+ok - panel: 白底切换生效
+ok - panel: 深底切换生效
+ok - panel: 底色还原
+ok - panel: seek 1400 → 详情终态（幕布移除、非 busy、仍 active、overlay 保留）
+ok - panel: 完成后总览列表仍挂起（详情内不可 Tab）+ 解除冻结（渲染循环恢复）
+ok - B: 详情可 Tab 控件≥2（不止返回按钮）
+ok - B: Tab 前进（焦点从标题/body 移到可聚焦控件，非始终返回按钮）
+ok - B: Tab 遍历环回（前进后焦点重复出现，闭环）
+ok - panel: Esc 退出清理（overlay/幕布移除、非 active、canvas 搬回、a11y 恢复、面板保留）
+ALL DEBUG PANEL TESTS PASSED

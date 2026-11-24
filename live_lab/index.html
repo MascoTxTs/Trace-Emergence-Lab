@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trace-Emergence-Lab · 实时交互实验台</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 统一顶部导航栏：实验台 / 星空图谱 联动 + 主题切换 -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-title">Trace-Emergence-Lab</span>
+      <span class="brand-sub">信息反馈 × 社交网络拓扑</span>
+    </div>
+    <nav class="nav-tabs" aria-label="页面切换">
+      <button type="button" class="nav-tab on" data-view="lab">实时交互实验台</button>
+      <button type="button" class="nav-tab" data-view="star">3D 星空图谱</button>
+    </nav>
+    <div class="topbar-actions">
+      <div class="theme-seg" id="theme-seg" role="group" aria-label="主题切换">
+        <button type="button" data-theme="light" class="on">浅色</button>
+        <button type="button" data-theme="dark">深色</button>
+        <button type="button" data-theme="system">跟随系统</button>
+      </div>
+      <a class="ghost-btn" href="http://127.0.0.1:8767/" target="_blank" rel="noopener">新窗口打开 3D 星空 ↗</a>
+    </div>
+  </header>
+
+  <!-- 视图一：实时交互实验台 -->
+  <div class="view" id="view-lab">
+    <main class="layout">
+      <aside class="controls panel">
+        <h2>实验设定</h2>
+
+        <div class="control-group">
+          <label for="beta">信息集中度（β）</label>
+          <div class="slider-row">
+            <input type="range" id="beta" min="0" max="2" step="0.1" value="1.0">
+            <output id="beta-value" class="slider-value">1.0</output>
+          </div>
+          <p class="hint">0 = 人人平等发声，越高 = 少数大 V 越主导</p>
+        </div>
+
+        <div class="control-group">
+          <label for="q">新消息采纳率（q）</label>
+          <div class="slider-row">
+            <input type="range" id="q" min="0.05" max="1" step="0.05" value="0.8">
+            <output id="q-value" class="slider-value">0.8</output>
+          </div>
+          <p class="hint">越高 = 大家越容易接受新消息</p>
+        </div>
+
+        <div class="control-group">
+          <label>社交网络形态</label>
+          <div class="segmented" id="topology-seg">
+            <button type="button" data-topo="all_to_all">全员互聊</button>
+            <button type="button" data-topo="small_world_medium">小圈子·中桥接</button>
+            <button type="button" data-topo="small_world_low" class="active">小圈子·低桥接</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="seed">随机种子（Seed）</label>
+          <input type="number" id="seed" min="0" step="1" value="2" class="seed-input">
+        </div>
+
+        <button type="button" id="run-btn" class="primary run-btn">一键运行对比</button>
+      </aside>
+
+      <section class="results">
+        <div class="status-row">
+          <span class="status-text">均等基线（β=0） vs 当前设定 · 1–10 轮对比</span>
+          <span id="elapsed-badge" class="badge">实时计算 — ms</span>
+        </div>
+
+        <div class="cards">
+          <div class="card baseline-card">
+            <div class="card-label">均等基线（β=0）</div>
+            <div class="choice" id="base-choice">—</div>
+            <div class="stat">第 10 轮 B 票：<b id="base-b">—</b> 票（<span id="base-b-share">—</span>）</div>
+            <div class="stat">信息差距 gini_k：<b id="base-gini">—</b></div>
+          </div>
+          <div class="card current-card">
+            <div class="card-label">当前设定（β=<span id="cur-beta-label">1.0</span>）</div>
+            <div class="choice" id="cur-choice">—</div>
+            <div class="stat">第 10 轮 B 票：<b id="cur-b">—</b> 票（<span id="cur-b-share">—</span>）</div>
+            <div class="stat">信息差距 gini_k：<b id="cur-gini">—</b> <span class="delta" id="gini-delta"></span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>1–10 轮 B 票走势</h3>
+            <span class="legend-inline">
+              <span class="lg lg-base">－ 均等基线</span>
+              <span class="lg lg-cur">─ 当前设定</span>
+            </span>
+          </div>
+          <div id="chart" class="chart"></div>
+        </div>
+
+        <div class="panel">
+          <h3>信息分布差距对比</h3>
+          <div class="gini-bars" id="gini-bars"></div>
+          <div class="interpretation" id="interpretation"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 视图二：3D 星空图谱（iframe 无缝嵌入只读查看器） -->
+  <div class="view view-starmap" id="view-starmap" hidden>
+    <iframe id="starmap-frame" src="about:blank" title="3D 星空图谱" referrerpolicy="no-referrer"></iframe>
+    <div class="starmap-hint" id="starmap-hint" hidden>
+      <div class="hint-box">
+        <h3>3D 星空图谱尚未启动</h3>
+        <p>请在另一个终端窗口运行：</p>
+        <code>python -m src.trace_viewer --port 8767</code>
+        <p>启动后点击下方按钮重试。</p>
+        <button type="button" class="primary" id="starmap-retry">重试加载</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

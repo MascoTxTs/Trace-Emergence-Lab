@@ -1,0 +1,50 @@
+ok - detail: renderMode=three3d（未回退）
+ok - detail: map.enterDetail 存在
+ok - detail: enterDetail 成功且 inDetail
+ok - detail: 邻居 3 个（role-01/02/03，排除无关 role-04/05）
+ok - detail: 邻居按消息条数降序（role-01=3 在前）
+ok - detail: 双向聚合正确（role-01 outgoing=2 incoming=1）
+ok - detail: 单向 outgoing（role-02 outgoing=2 incoming=0）
+ok - detail: 单向 incoming（role-03 incoming=1）
+ok - detail: 邻居偏向屏幕右半球（dir·right ≥ 0）
+ok - detail: 邻居半径在 [5,11]
+ok - detail: setViewOffset 偏移 = (w/2 − sx, h/2 − sy)（符号正确，被点星投影落槽位 (200,150)）
+ok - detail: 流光点数量 = 3+2+1 = 6
+ok - detail: 微动后邻居位置漂移（Lissajous）
+ok - detail: exitDetail 成功且退出详情
+ok - detail: 退出后位置恢复原位（被点星/邻居回到银河原位）
+ok - motion: cinema=off 静态详情（.imm-detail overlay 立即存在、无幕布）
+ok - motion: 静态详情模式激活（map.inDetail + motion.active）
+ok - motion: 左列结构齐全（返回按钮/槽位/标题/数据面板）
+ok - motion: 标题去重（无重复「角色 角色」）
+ok - motion: 邻居标签层存在且立即可见（静态路径无 pending）
+ok - motion: 详情无旧黑洞/吸积盘/预栅格化元素（主路径替换旧彩色转场）
+FAIL - motion: 详情邻居键盘列表（roving tabindex 首项 0，aria=前往 X）
+ok - motion: dialog 内总览键盘列表已挂起（hidden，非 Tab 落点）
+ok - motion: dialog 内 Tab 焦点无法落在总览列表（tabStops 不含其任何 item，含邻居列表项）
+ok - motion: exit 移除 overlay 并解锁
+FAIL - motion: 退出后 canvas 搬回原宿主 + 总览列表精确恢复（无 hidden、roving 聚焦项 tabindex=0）
+ok - motion: short overlay 立即构建（imm-short 类、无幕布）
+ok - motion: short 完成（busy 释放、内容浮现、无黑洞元素、总览列表已挂起）
+ok - motion: short 转场采样记录（finished、非 aborted）
+FAIL - motion: short exit 清理干净
+ok - motion: full enter 即挂全视窗幕布（fixed canvas 图层、aria-hidden、overlay 未构建）
+ok - motion: 全黑换场后构建 .imm-detail overlay（非 legacy、非 short）
+ok - motion: 换场后 canvas 已搬入 3D 舞台（imm-stage）
+ok - motion: 换场后总览键盘列表已挂起（hidden，非 Tab 落点）
+ok - motion: 邻居标签 pending（1180 浮现交错未触发）
+ok - motion: full enter 完成（busy 释放、幕布移除、标题聚焦）
+ok - motion: 内容浮现交错已触发（labels.shown + content.shown）
+ok - motion: full enter 转场采样（finished、real rAF 时间戳、nodes=6、mode=enter）
+FAIL - motion: full exit 清理（overlay/幕布移除、解锁、canvas 插回、总览列表恢复、perf 记录不报错）
+ok - motion: Esc 前 canvas 在宿主、幕布在
+ok - motion: Esc 中途取消立即清理（幕布移除、无 overlay、不锁页、canvas 未搬走）
+FAIL - motion: Esc 未换场不挂起总览列表（从未进入 dialog，状态原样）
+ok - motion: 取消后时间线已死（长时间推进不出现 overlay/幕布/详情，转场不复活）
+ok - motion: Esc 中断标记为 aborted（不是 finished）
+ok - motion: 快进直达详情终态（busy 释放、幕布移除、overlay 存在、labels shown）
+FAIL - motion: 快进后 exit 清理干净
+ok - motion: 进入前 canvas 是宿主首个子节点（图例/参数面板之前）
+FAIL - motion: 连续进出（full 时间线）+ resize 取消后 canvas 精确插回原位置（index + nextSibling 引用一致）
+ok - motion: 退出后 resize 不影响 canvas 位置（onDetailResize 已解绑）
+7 FAILURES

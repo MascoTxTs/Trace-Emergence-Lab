@@ -1456,3 +1456,71 @@ body.imm-lock { overflow: hidden; }
   opacity: 0;
   transition: opacity 260ms ease;
 }
+
+/* ========================================================================
+   首屏大白话导览条（深色半透明玻璃，与星图深空背景一致；可收起）
+   ======================================================================== */
+.onboard {
+  margin: 12px 0 4px;
+  background: rgba(8, 11, 26, 0.62);
+  border: 1px solid rgba(160, 185, 235, 0.16);
+  border-radius: 10px;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: rgba(232, 236, 245, 0.90);
+}
+.onboard-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+}
+.onboard-title {
+  font-weight: 700;
+  font-size: 13px;
+  color: #eaf0fb;
+}
+.onboard-toggle {
+  flex: 0 0 auto;
+  border: 1px solid rgba(160, 185, 235, 0.18);
+  background: rgba(10, 14, 32, 0.55);
+  color: rgba(232, 236, 245, 0.82);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.onboard-toggle:hover { border-color: rgba(160, 185, 235, 0.55); color: #fff; }
+
+.onboard-body {
+  padding: 0 14px 12px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.onboard-one { margin-bottom: 8px; }
+.onboard-steps {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+.onboard-steps li { margin-bottom: 3px; }
+.onboard-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  border-top: 1px solid rgba(160, 185, 235, 0.12);
+  padding-top: 8px;
+  font-size: 12px;
+  color: rgba(232, 236, 245, 0.78);
+}
+.onboard-legend .lg { display: inline-flex; align-items: center; gap: 5px; }
+.onboard-legend .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+.onboard-legend b { color: #eaf0fb; font-weight: 700; }
+.onboard.collapsed .onboard-body { display: none; }

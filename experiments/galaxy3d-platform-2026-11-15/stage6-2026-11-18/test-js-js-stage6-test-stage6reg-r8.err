@@ -1,0 +1,8 @@
+file:///C:/Users/lenovo/Desktop/s/Trace-Emergence-Lab/tests/js-stage6-test.mjs:402
+  btnGpu.click();
+         ^
+
+TypeError: btnGpu.click is not a function
+    at file:///C:/Users/lenovo/Desktop/s/Trace-Emergence-Lab/tests/js-stage6-test.mjs:402:10
+
+Node.js v24.21.0

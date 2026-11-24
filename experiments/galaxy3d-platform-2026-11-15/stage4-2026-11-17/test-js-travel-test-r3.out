@@ -1,0 +1,55 @@
+ok - travel: enterDetail role-00 邻居 3 个
+ok - travel: 详情稳态相机距离 = 9（第九节，非 26）
+ok - travel: 终距 9 下邻居在前向锥内 + 横向角 < fov 半角（屏内可见）
+ok - travel: travelTo 同一角色拒绝（role-00 === 当前）
+ok - travel: travelTo 建立滑行状态（_travel 非空）
+ok - travel: travelTo 滑行中重入拒绝（_travel 已存在）
+ok - travel: travelTo 准备后相机 world 不跳（== 起点，无终点闪跳）
+ok - travel: lookStart 跟随当前渲染位（含微动偏移，≠ home 快照）
+ok - travel: lookEnd = target 最终 home 位（保留回 home 目标）
+ok - travel: 控制点偏离量 = 0.25 × 当前可见连线长（非 home 连线）
+ok - travel: 弹簧需移动角色非空（旧星/旧邻居/新星/新邻居）
+ok - travel: 相机控制点偏离连线（camControl ≠ 起终点中点）
+ok - travel: applyTravel(0) 相机在起点（不跳变）
+ok - travel: applyTravel(0.5) 相机沿弧线移动（≠ 起点）
+ok - travel: applyTravel(0.5) 弹簧位置已移动（≠ start）
+ok - travel: applyTravel(1) 相机到终点（dist=DETAIL.camDist 位姿）
+ok - travel: endTravel 提交新详情（_detail.role=role-01，_travel 清空）
+ok - travel: endTravel 后旧邻居回到银河原位（role-03 非 role-01 邻居 → home）
+ok - travel: 真实 seed2 role-00 邻居 = 25/27/90（got role-25,role-27,role-90）
+ok - travel: 真实邻居稳态距离 = 9（非 26）
+ok - travel: 真实邻居半径在规格 [5,11] 内（未缩放伪造）
+ok - travel: 真实邻居 dist=9 前向锥内 + 横向角 < fov 半角
+ok - travel: 进入详情 currentRole=role-00、面包屑初始 1 项
+ok - travel: 触发滑行 → busy=true + _travel 建立 + 面包屑追加 role-01
+ok - travel: 跳转起始旧标题/数据进入 swap-out（0–240 淡出）
+ok - travel: 跳转期间标签层 swapping（旧标签隐藏）
+ok - travel: 滑行完成 busy 释放、_travel 清空、_detail.role=role-01
+ok - travel: 完成换入新标题（swap-in + 文本=role-01）
+ok - travel: 完成后标签层解除 swapping 并按新邻居重建
+ok - travel: perf.transitionResults.travel 记录（finished、非 aborted、mode=travel）
+ok - travel: 面包屑当前项高亮（.current）
+ok - travel: 快进前 busy=true（滑行进行中）
+ok - travel: 快进直达终态（busy 释放、_travel 清空、_detail.role=role-01、无残留 inert）
+ok - travel: 快进后 exit 清理干净
+ok - travel: Esc 安全退出（overlay 移除、active=false、不锁页、canvas 回宿主）
+ok - travel: Esc 后不复活（长时间推进无 overlay/详情）
+ok - travel: off 直接切换（无 _travel、_detail.role=role-02、busy=false）
+ok - travel: 面包屑 ≤5（got 4）
+ok - travel: travelMs 钳位到 ≥120（got 120）
+ok - travel: travelMs 钳位到 ≤3000（got 3000）
+ok - travel: resetParams 恢复 travelMs=520
+ok - travel: beginSwapOut 固定旧测量高度（用 height 非 min-height 占位）
+ok - travel: 换入后按事件测自然高（height 过渡/保持）
+ok - travel: 晚到数据触发高度重测（height 过渡到新自然高 900）
+ok - travel: 退出释放固定高度（height 清空）
+ok - travel: 动画结束 role-01 数据晚到前仍详情中（_detail.role=role-01）
+ok - travel: 动画结束后晚到数据仍显示（目标不丢、不复活错误）
+ok - travel: 快进直达终态（_detail.role=role-01、busy 释放）
+ok - travel: 快进后当前目标晚到仍显示 + 旧角色晚到不覆盖
+ok - travel: 退出后晚到数据不复活（active=false、无 overlay）
+ok - travel: 换入前失败暂存（未 commit 前错误不提前落旧内容）
+ok - travel: 换入前失败 → 换入后错误留在可见面板（.error-line）
+ok - travel: 失败后仍可退出（返回按钮存在、active）
+ok - travel: 换入后失败 → 错误立即显示在可见面板
+ALL TRAVEL TESTS PASSED

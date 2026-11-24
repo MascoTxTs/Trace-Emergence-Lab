@@ -1,0 +1,9 @@
+[starmap] 3D 初始化失败（设备/环境 WebGL 不可用）：no-webgl，回退旧 SVG 视图。
+file:///C:/Users/lenovo/Desktop/s/Trace-Emergence-Lab/tests/js-stage6-test.mjs:644
+  m3.destroy();
+     ^
+
+TypeError: m3.destroy is not a function
+    at file:///C:/Users/lenovo/Desktop/s/Trace-Emergence-Lab/tests/js-stage6-test.mjs:644:6
+
+Node.js v24.21.0

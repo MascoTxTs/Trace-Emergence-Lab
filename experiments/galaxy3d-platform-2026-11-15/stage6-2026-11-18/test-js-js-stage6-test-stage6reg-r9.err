@@ -1,0 +1,16 @@
+<anonymous_script>:2560
+    this._roleGeo.attributes.aFocus.needsUpdate = true;
+                  ^
+
+TypeError: Cannot read properties of null (reading 'attributes')
+    at Galaxy3DMap.setExitCollapse (eval at <anonymous> (file:///C:/Users/lenovo/Desktop/s/Trace-Emergence-Lab/tests/js-stage6-test.mjs:94:18), <anonymous>:2560:19)
+    at doExitSwap (eval at <anonymous> (file:///C:/Users/lenovo/Desktop/s/Trace-Emergence-Lab/tests/js-stage6-test.mjs:94:18), <anonymous>:1719:34)
+    at driveExit (eval at <anonymous> (file:///C:/Users/lenovo/Desktop/s/Trace-Emergence-Lab/tests/js-stage6-test.mjs:94:18), <anonymous>:1671:7)
+    at tlTick (eval at <anonymous> (file:///C:/Users/lenovo/Desktop/s/Trace-Emergence-Lab/tests/js-stage6-test.mjs:94:18), <anonymous>:338:10)
+    at file:///C:/Users/lenovo/Desktop/s/Trace-Emergence-Lab/tests/jsdom-stub.mjs:272:27
+    at Array.forEach (<anonymous>)
+    at Object.stepRaf (file:///C:/Users/lenovo/Desktop/s/Trace-Emergence-Lab/tests/jsdom-stub.mjs:272:11)
+    at stepFrames (file:///C:/Users/lenovo/Desktop/s/Trace-Emergence-Lab/tests/js-stage6-test.mjs:100:89)
+    at file:///C:/Users/lenovo/Desktop/s/Trace-Emergence-Lab/tests/js-stage6-test.mjs:507:5
+
+Node.js v24.21.0

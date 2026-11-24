@@ -1,0 +1,109 @@
+ok - physics-compat: create returns nodes at anchors with zero velocity
+ok - physics-compat: state.dragging stays null (无拖动状态)
+ok - physics-compat: setDrag/step are no-ops (不做任何物理计算)
+ok - physics-compat: settled always true (无收敛计算)
+ok - physics-compat: hops returns null (无多跳邻接计算)
+ok - physics-compat: moveTo/reset are no-ops (节点保持锚点不被改写)
+ok - fallback: create returns legacy instance (no WebGL in Node)
+ok - fallback: legacyFallback flag set for 300ms fade transitions
+ok - fallback: pointerdown+up without move is a click (onSelect once)
+ok - fallback: drag disabled (transform unchanged)
+ok - fallback: no rAF loop scheduled by drag
+ok - fallback: synthetic click after drag suppressed (no navigation)
+ok - fallback: next clean click navigates (suppress consumed only once)
+ok - fallback: pointercancel does not navigate
+ok - fallback: pointercancel leaves no pending rAF and node unchanged
+ok - fallback: click works right after pointercancel (no leftover suppression)
+ok - fallback: non-primary button does not drag
+ok - fallback: second pointer ignored (no node moved)
+ok - fallback: multi-pointer release leaves no stuck loop
+ok - fallback: hide clears pointer drag without stuck rAF
+ok - fallback: no leftover suppression after visibility cleanup
+ok - fallback: interaction works normally after visibility cleanup
+ok - fallback: fast drag does not move node before any rAF
+ok - fallback: no navigation on fast drag
+ok - fallback: no loop after fast drag release
+ok - params: staticLayout on via setParam
+ok - fallback: static mode drag disabled (no movement, no rAF)
+ok - fallback: static release click suppressed
+ok - fallback: static mode click still enters (onSelect fires)
+ok - fallback: beginFocus disabled (no rAF, no transform change)
+ok - fallback: endFocus disabled callback fires
+ok - reduced-motion: runtime change flips reduced()
+ok - fallback: reduced-motion drag disabled (no movement, no rAF)
+ok - reduced-motion: restored flag
+ok - fallback-120: drag disabled at 120 nodes (no movement, no rAF)
+ok - replay: before any enter returns false
+ok - transition: enter sets busy+active and locks re-entry
+ok - transition: overlay builds at enter (legacy fade, scene immediately)
+ok - transition: only one overlay (double click navigated once)
+ok - transition: body scroll locked while immersive
+ok - transition: busy stays true during fade
+ok - transition: exit button present (返回箭头+简中)
+ok - transition: legacy overlay classes (imm-detail + imm-legacy)
+ok - transition: no curtain/old hole/ring/cam layers (旧彩色转场与预栅格化已删除)
+ok - transition: title is deduped (no 角色 角色 duplication)
+ok - transition: detail initial round = entry round (snapshot t=10)
+ok - transition: overlay role detail rendered (reuses two-condition view)
+ok - transition: immersive content deduped (no back/h2 duplicate)
+ok - transition: fade-in finished (cin-on, busy released)
+ok - transition: title focused after fade
+ok - transition: background siblings are inert
+ok - transition: Tab focus stays within overlay controls
+ok - transition: P2-L1 chip present in overlay
+ok - transition: card route renders inside overlay
+ok - transition: card back returns to role inside overlay (shown 恢复)
+ok - exit start: cin-fade-out class applied (300ms fade)
+ok - transition: exit removes overlay and unlocks
+ok - transition: focus restored to trigger node
+ok - transition: selected role kept on map (触发节点焦点保留)
+ok - transition: inert removed after exit
+ok - transition: world matrix restored exactly (源视图精确还原)
+ok - perf: legacy fade path records no fake transition samples (不冒充真实 rAF 采样；3D 主路径采样由 detail 测试覆盖)
+ok - rerender: 详情中再次 render 全量重建节点（旧 node1 已换新）
+ok - rerender: 退出焦点回重建后的新节点（不落 BODY/旧节点）
+ok - rerender: 新节点连接在 layer 中（connected 可聚焦）
+ok - transition: re-enter works after exit
+ok - transition: browser back with null state exits immersive
+ok - transition: Esc exits cleanly (no stuck lock/inert/overlay)
+ok - transition: map restored after Esc exit
+ok - failure: error line shown inside overlay
+ok - failure: exit button still available on error
+ok - failure: exit after error removes overlay
+ok - failure: re-enter allowed after error exit
+ok - failure: second exit clean
+ok - cleanup: page switch destroys overlay and unlocks
+ok - cleanup: no pending layout rAF after page switch
+ok - stale-overlay: late role response does NOT render into restored page
+ok - replay: after exit re-enters last role
+ok - replay: overlay built immediately (legacy fade)
+ok - replay: replay exit clean
+ok - reduced-motion: runtime change flips reduced()
+ok - reduced-enter: overlay exists with instant scene (cin-reduced, no timeline anim)
+ok - reduced-enter: title focused after 300ms
+ok - reduced-exit: overlay removed after 300ms fade
+ok - reduced-motion: restored flag
+ok - params: stored cinematic prefs actually applied at init (KEY 名对齐，刷新后生效)
+ok - params: legacy tv.motionMs=360 remains untouched in storage (never read for new params)
+ok - params: pull clamped to [0,1] (got 1)
+ok - params: damping clamped to >=0.1 (got 0.1)
+ok - params: enterMs clamped to <=3000 (got 3000)
+ok - params: exitMs clamped to >=120 (got 120)
+ok - params: reset restores defaults
+ok - params: prefs persisted to localStorage
+ok - params: tier clamped to known values
+ok - params: localStorage denied does not crash (got 0.7)
+ok - perf: idle by default, no auto overhead
+ok - perf: begin starts sampling; second begin rejected
+ok - perf: running state + conditions recorded
+ok - perf: finished sampling back to idle
+ok - perf: sample count = 4
+ok - perf: rAF p50=60 p95=110 max=110
+ok - perf: frames over 32ms = 2
+ok - perf: layout step p50=25 p95=25 max=25 (step samples 2)
+ok - perf: note labels browser-vs-Node and DOM-inclusive layout cost
+ok - perf: re-begin after finish works
+ok - perf: begin while running rejected
+ok - perf: stop() mid-run returns results and idles
+ok - perf: cleanup stops running sampling and clears panel hook
+ALL MOTION TESTS PASSED

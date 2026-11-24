@@ -1,0 +1,32 @@
+ok - exit: driveExitReturn(0) world == 飞近终点（target=星）
+ok - exit: driveExitReturn(1) world == 总览位姿（target 精确回 overviewCam）
+ok - exit: driveExitReturn(1) 景深复位 + 光丝渐显（focusRange 回 400、bokeh 0、焦点回中心）
+ok - exit: driveExitReturn(0.5) world 为中点（双线性插值连续，无跳变）
+ok - exit: 进入完成（active + inDetail + 相机在飞近终点 dist≈9）
+ok - exit: 退出开始即挂幕布 + overlay 加 imm-exiting（0–260 面板淡出）
+ok - exit: t≈300 径向收拢中（幕布在、canvas 仍在中 stage、未换场）
+ok - exit: t≈500 换场完成（canvas 搬回宿主）+ 被点星坍缩态（uCollapse=1）
+ok - exit: t≈850 反坍缩进行（uCollapse 已 <1）+ 镜头拉回中（dist>9）
+ok - exit: full 退出完成（overlay/幕布移除、active=false、canvas 回宿主、相机回总览 dist≈118）
+ok - exit: perf.transitionResults.exit 真实采样（finished、mode=exit、sample_count>0）
+ok - exit: off 直接切换（立即清理、无幕布、相机直回总览）
+ok - exit: short 退出开始（无黑洞幕布 + overlay 淡出 class）
+ok - exit: short 退出完成（清理 + 镜头拉回总览 dist≈118）
+ok - exit: reduced 淡出路径由 matchMedia 驱动（stub 恒 false，真实浏览器核对）
+ok - exit: 多次 travel 后当前角色 role-02（origin.role 仍是原点击 role-00）
+ok - exit: 多次 travel 后退出回原总览相机（非默认缩放/平移/旋转精确还原）
+ok - exit: 退出后筛选不变（filterRoles/matchCount 保留）
+ok - exit: 退出后页面滚动位置精确还原（scrollY=123）
+ok - exit: 退出后焦点回原点击星的无障碍按钮（roving 焦点）
+ok - exit: 退出后快速再进无残留（active=true、详情正常）
+ok - exit: 快速再进后再退出干净
+ok - exit: 时点 0ms Esc 立即清理（无幕布/overlay/inert/body 锁/RT 残留）
+ok - exit: 时点 200ms（收拢中） Esc 立即清理（无幕布/overlay/inert/body 锁/RT 残留）
+ok - exit: 时点 450ms（换场后） Esc 立即清理（无幕布/overlay/inert/body 锁/RT 残留）
+ok - exit: 时点 600ms（黑洞收缩中） Esc 立即清理（无幕布/overlay/inert/body 锁/RT 残留）
+ok - exit: 时点 900ms（镜头拉回中） Esc 立即清理（无幕布/overlay/inert/body 锁/RT 残留）
+ok - exit: 所有退出时点 Esc 均安全清理
+ok - exit: 退出中 resize 安全（继续完成清理，无残留）
+ok - exit: 退出中页面隐藏立即清理（abortExit 回总览，无残留）
+ok - exit: 退出中运行时 reduced 立即清理（无残留）
+ALL EXIT TESTS PASSED

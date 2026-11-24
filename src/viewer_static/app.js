@@ -357,6 +357,24 @@
     if (mq.addEventListener) mq.addEventListener("change", function () {
       if (theme === "system") applyTheme();
     });
+
+    /* 首屏导览条：收起/展开，状态记 localStorage（tv.onboard，默认展开） */
+    var onboard = document.getElementById("onboard");
+    var onboardToggle = document.getElementById("onboard-toggle");
+    if (onboard && onboardToggle) {
+      function setOnboardCollapsed(collapsed) {
+        onboard.classList.toggle("collapsed", collapsed);
+        onboardToggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+        onboardToggle.setAttribute("aria-label", collapsed ? "展开导览" : "收起导览");
+        onboardToggle.textContent = collapsed ? "展开 ▾" : "收起 ▴";
+      }
+      setOnboardCollapsed(readPref("tv.onboard", "") === "0");
+      onboardToggle.addEventListener("click", function () {
+        var next = !onboard.classList.contains("collapsed");
+        setOnboardCollapsed(next);
+        try { localStorage.setItem("tv.onboard", next ? "0" : "1"); } catch (e) { /* 忽略 */ }
+      });
+    }
   }
 
   /* ---------- 公共 API（先建立，供本檔後段與後續腳本使用） ---------- */

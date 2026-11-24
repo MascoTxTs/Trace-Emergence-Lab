@@ -1,0 +1,90 @@
+ok - calib high: 校准窗口开启（90 帧待采）
+ok - calib high: 进行中样本诚实累计（首帧基准外各帧实采）
+ok - calib high: 完成 + 样本数 = 90（未截断）
+ok - calib high: summary 阶段/帧数/档位完整
+ok - calib high: motion autoTier 实测初档生效
+ok - calib high: motion.calibration() 导出一致
+ok - calib high: 档位立即应用（dpr/dust 随档更新）
+ok - calib mid: 校准窗口开启（90 帧待采）
+ok - calib mid: 进行中样本诚实累计（首帧基准外各帧实采）
+ok - calib mid: 完成 + 样本数 = 90（未截断）
+ok - calib mid: summary 阶段/帧数/档位完整
+ok - calib mid: motion autoTier 实测初档生效
+ok - calib mid: motion.calibration() 导出一致
+ok - calib mid: 档位立即应用（dpr/dust 随档更新）
+ok - calib low: 校准窗口开启（90 帧待采）
+ok - calib low: 进行中样本诚实累计（首帧基准外各帧实采）
+ok - calib low: 完成 + 样本数 = 90（未截断）
+ok - calib low: summary 阶段/帧数/档位完整
+ok - calib low: motion autoTier 实测初档生效
+ok - calib low: motion.calibration() 导出一致
+ok - calib low: 档位立即应用（dpr/dust 随档更新）
+ok - calib long: 长帧前样本累计（30 帧 → 首帧跳过 + 基准帧外 28 样本）
+ok - calib long: 250ms 长帧原样计入（序列保留、不重开窗口）
+ok - calib long: 样本数恰 90 完成（remaining 由 90-samples 派生）
+ok - calib long: 长帧如实反映（max=250、超32ms=1，档位降为 mid 而非虚高）
+ok - calib hidden: 隐藏前样本累计 28
+ok - calib hidden: 隐藏即停渲染循环
+ok - calib hidden: 恢复首帧只重设基准（暂停时长不混入、样本保留不重开）
+ok - calib hidden: 恢复后样本继续累计（边界无大间隔混入）
+ok - calib once: 首窗完成（90 样本 high）
+ok - calib once: 完成后 render 不重置已完成初档
+ok - calib once: 筛选不重置初档
+ok - calib once: 首窗进行中样本 28
+ok - calib once: 进行中 render 重开窗口（负载变化重测）
+ok - calib manual: 手动 high 优先，实测 low 不覆盖
+ok - calib manual: 校准 summary 仍如实记录实测档
+ok - calib manual: setCalibTier 手动模式返回手动档
+ok - dispose: nebula 重建旧纹理/材质及时释放（计数回落）
+ok - dispose: nebula 重建未影响 dust
+ok - dispose: resourceInfo() 真实返回（存活期计数 > 0）
+ok - dispose: destroy 后几何差值回基线
+ok - dispose: destroy 后材质差值回基线
+ok - dispose: destroy 后纹理差值回基线
+ok - dispose: destroy 后渲染器差值回基线
+ok - dispose: destroy 后 window/document 监听全部解绑
+ok - dispose: destroy 后 DOM 清空 + wrap class 移除
+ok - dispose: destroy 幂等（重复调用不重复释放渲染器）
+ok - dispose: resourceInfo 无渲染器返回 null（不虚报）
+ok - fallback: 初始为 3D 模式
+ok - fallback: context loss 后标记 legacy-fallback
+ok - fallback: motion legacyFallback 开启（转场降级 300ms）
+ok - fallback: motion 安全结束（无 active/busy 残留）
+ok - fallback: body 无 imm-lock / 幕布残留
+ok - fallback: 3D 详情链路关闭（enterDetail 代理为 null → motion 走 legacy）
+ok - fallback: 透镜/渲染桩代理为空实现（不崩）
+ok - fallback: legacy 收到真实筛选（同引用 Set + matchCount 真值）
+ok - fallback: 公开画布/节点表同步指向 legacy 真实对象（非旧 3D DOM）
+ok - fallback: 旧 3D 画布立即加淡出类（300ms 转场）
+ok - fallback: 320ms 后旧 3D 画布已移除
+ok - fallback: legacy 画布未被误删（仍在 DOM）
+ok - fallback: 代理 render 可用（真实数据转发 legacy）
+ok - fallback: 代理 render 同步筛选状态为真实值（空筛选用 null）
+ok - fallback: 代理 render 转发筛选后同步真实筛选（同引用）
+ok - fallback: 代理 setSelected 可用并同步选中（真实值）
+ok - fallback: 代理 screenPointOf 可用（motion 转场圆心来源）
+ok - fallback: legacy 实例保留（含 3D 期数据/回调）
+ok - fallback: contextrestored 不回 3D（回退保持）
+ok - fallback: 回退后仍可进入详情（legacy 路径）
+ok - fallback: legacy 进入 300ms 淡入后解锁
+ok - fallback: legacy 退出完成（回到总览）
+ok - fallback: 代理 destroy 可用且幂等（真实清理）
+ok - fallback-fast-destroy: 回退后立即 destroy 不崩且定时器已清
+ok - fallback-fast-destroy: 400ms 后无回调异常、容器仍空
+ok - fallback-mid: 进入转场进行中
+ok - fallback-mid: 转场中 context loss → 安全结束
+ok - fallback-mid: 幕布/inert/锁全清
+ok - fallback-mid: overlay 已移除
+ok - reduced: 运行时切换后 motion.reduced() = true
+ok - reduced: map._reducedNow 响应运行时切换
+ok - reduced: reduced 下空闲自转停
+ok - reduced: 运行时恢复后 reduced = false
+[qa] QA 面板就绪：点击「20 轮真实进出基线」或「真实 context loss」；诊断区每秒刷新。
+ok - qa-panel: 面板创建（仅显式 imm-debug=qa）
+ok - qa-panel: 操作按钮齐备（20 轮基线 / 真实 context loss / 刷新）
+ok - qa-panel: 只读诊断输出真实值（模式/内存/校准摘要）
+ok - qa-panel: 日志区就绪（结果可复制）
+ok - qa-panel: 幂等创建（不重复）
+ok - qa-panel: stopQaPanel 清理（面板移除）
+
+stage6: 全部通过（exit 0）

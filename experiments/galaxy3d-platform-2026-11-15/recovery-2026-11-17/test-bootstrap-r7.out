@@ -1,0 +1,27 @@
+ok - TV namespace defined
+ok - views.home defined
+ok - views.explore defined
+ok - views.role defined
+ok - views.card defined
+ok - views.sources defined
+ok - StarMap defined
+ok - Table defined
+ok - filterMatches defined
+ok - filter: dm_neg matches 4->3
+ok - filter: dm_neg rejects 3->4
+ok - filter: m_thresh >=4 either
+ok - filter: m_thresh rejects 2/2
+ok - filter: recv_diff rejects equal
+ok - filter: search role matches
+ok - filter: group off rejects
+ok - table renders 120 rows sorted numerically
+ok - role-100 after role-11 (numeric order)
+ok - table renders last role role-119
+ok - sort by dm ascending
+ok - home rendered into #view
+ok - home 20-row overview table rendered (1 header + 20 data)
+ok - explore rendered after hash change
+ok - stopPlayback clears timer and flag
+ok - reducedMotion returns boolean
+ok - refresh with data text mode ok
+ALL JS BOOTSTRAP TESTS PASSED
