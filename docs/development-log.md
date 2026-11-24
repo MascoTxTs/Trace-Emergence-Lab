@@ -706,3 +706,14 @@ cinematic-final-perf.txt、cinematic-delivery-detail.png、cinematic-native-drag
 
 【仍待验证】真实手机触摸、真实操作系统减少动态切换、所有设备稳定 60fps、我的审美与手感验收；
 自动测试的减少动态、加载失败和重复点击只作逻辑验证，与真实系统/网络验收分开。
+
+
+### 3D 银河三项修订：收尾归档（2026-11-24）
+
+在既有六阶段 3D 银河改版（experiments/galaxy3d-platform-2026-11-15/：①总览+导航 → ②详情静态版 →
+③进入转场与黑洞幕布 → ④角色间跳转 → ⑤真正反向退出 → ⑥降级性能与交付收尾）基础上完成三项收尾修订并归档：
+总览 Ribbon 带状连线与悬停流光、详情深空版面重构为 2D 关系方块（含按相机可见半宽 visibleHalf 重新标定
+邻居布局半径、新增边界切向分开 `_resolveBoxTangent` 修复分叉线过短/重合）、单星弹性拖拽与平行短标签、
+进入/跳转/退出动画闭环、`imm:true` 研究数据排版。测试：Node 8 套（bootstrap/channel/motion/detail/
+debugpanel/travel/exit/stage6）全部 exit 0 + Python 43 项 OK + node --check 通过。详见
+[3d-galaxy-revision-summary.md](docs/3d-galaxy-revision-summary.md)。

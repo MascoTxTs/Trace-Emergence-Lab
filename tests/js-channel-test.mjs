@@ -15,7 +15,7 @@ import { makeDom, mockPayload } from "./jsdom-stub.mjs";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
 const STATIC = join(ROOT, "src", "viewer_static");
-const scripts = ["app.js", "starmap.js", "table.js", "role.js", "card.js", "sources.js", "motion.js"];
+const scripts = ["app.js", "starmap-legacy.js", "starmap.js", "table.js", "role.js", "card.js", "sources.js", "motion.js"];
 
 /* ---------- 延遲 fetch：可控制 resolve 順序/內容/錯誤 ---------- */
 function makeDelayedFetch() {

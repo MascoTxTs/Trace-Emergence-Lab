@@ -10,7 +10,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
 const STATIC = join(ROOT, "src", "viewer_static");
 
-const scripts = ["app.js", "starmap.js", "table.js", "role.js", "card.js", "sources.js", "motion.js"];
+const scripts = ["app.js", "starmap-legacy.js", "starmap.js", "table.js", "role.js", "card.js", "sources.js", "motion.js"];
 const { document, window, localStorage, globalObj } = makeDom();
 
 /* 全局環境：window 即 globalThis（模擬瀏覽器行為，讓 window.TV 成為全域 TV） */

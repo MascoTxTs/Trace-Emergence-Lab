@@ -18,6 +18,7 @@
       this.role = opts.role !== undefined && opts.role !== null ? opts.role : TV.state.role;
       this.t = opts.t !== undefined && opts.t !== null ? opts.t : 10;
       this.imm = !!opts.imm; /* 沉浸场景：去重标题/返回按钮/群组行；来源说明与详细表下收 */
+      this.metricsEl = opts.metricsEl || null; /* 阶段3：摘要指标条容器（.imm-metrics，4 块等宽 m/票/当轮收件/k，β0→β1） */
       this._build(viewEl);
     },
   };
@@ -149,6 +150,7 @@
       ruleNote: ruleNote,
     };
     this._renderCondCols(); /* 初始即顯示兩列「載入中」，資料到達再逐欄更新 */
+    this._renderMetricsBar(); /* 阶段3：摘要指标条骨架（数据未到显示「—」shimmer） */
     this._loadRole();
     this._loadSnapshot();
   };
@@ -187,7 +189,10 @@
       function (data) {
         self.snap = data;
         self._renderCondCols();
+        self._renderMetricsBar();
         self._renderKnown();
+        /* 沉浸模式：snapshot 晚到可能改变内容高度 → 通知 motion 按事件重测高度过渡 */
+        if (TV.motion && TV.motion.onSnapshotLoaded) TV.motion.onSnapshotLoaded(data);
       }, function (err) {
         if (self.knownWrap) self.knownWrap.open = true; /* 沉浸收折时出错：展开可见 */
         TV.showErrorLine(self.elements.knownArea, err.message);
@@ -203,6 +208,38 @@
       if (row.t <= this.t) total += row["received_" + betaKey];
     }, this);
     return total;
+  };
+
+  /* 阶段3：摘要指标条——4 块等宽 m / 票 / 当轮收件 / k（含 β0 → β1 对照）。
+     数据未到显示「—」+ 骨架 shimmer；数据到达后填充真值并移除 loading。 */
+  V._renderMetricsBar = function () {
+    if (!this.metricsEl) return;
+    var cond0 = this.snap ? this.snap.conditions.beta0 : null;
+    var cond1 = this.snap ? this.snap.conditions.beta1 : null;
+    var metrics = [
+      { key: "m", label: "m" },
+      { key: "vote", label: "票" },
+      { key: "received", label: "当轮收件" },
+      { key: "k", label: "k" },
+    ];
+    if (!cond0 && !cond1) this.metricsEl.classList.add("loading");
+    else this.metricsEl.classList.remove("loading");
+    TV.clear(this.metricsEl);
+    metrics.forEach(function (m) {
+      var v0 = cond0 ? String(cond0[m.key]) : "—";
+      var v1 = cond1 ? String(cond1[m.key]) : "—";
+      var bar = TV.el("div", "imm-metric");
+      bar.appendChild(TV.el("span", "imm-metric-name", m.label));
+      var vals = TV.el("span", "imm-metric-vals");
+      var b0 = TV.el("span", "imm-metric-b0", "β0 " + v0);
+      var arrow = TV.el("span", "imm-metric-arrow", "→");
+      var b1 = TV.el("span", "imm-metric-b1", "β1 " + v1);
+      vals.appendChild(b0);
+      vals.appendChild(arrow);
+      vals.appendChild(b1);
+      bar.appendChild(vals);
+      this.metricsEl.appendChild(bar);
+    }, this);
   };
 
   V._condCol = function (betaKey) {

@@ -36,7 +36,13 @@ export function makeDom() {
       this.tabIndex = -1;
       this.open = false;
       this.min = ""; this.max = ""; this.step = "";
+      this._scrollHeight = undefined;   /* 可手动设置以模拟内容自然高度（stub 不做真实布局） */
+      this._offsetHeight = undefined;
     }
+    get scrollHeight() { return this._scrollHeight !== undefined ? this._scrollHeight : (this._offsetHeight !== undefined ? this._offsetHeight : 0); }
+    set scrollHeight(v) { this._scrollHeight = v; }
+    get offsetHeight() { return this._offsetHeight !== undefined ? this._offsetHeight : (this._scrollHeight !== undefined ? this._scrollHeight : 0); }
+    set offsetHeight(v) { this._offsetHeight = v; }
     set name(v) { this._name = String(v); this.attributes.name = String(v); }
     get name() { return this.attributes.name !== undefined ? this.attributes.name : this._name; }
     set className(v) {
@@ -57,7 +63,8 @@ export function makeDom() {
         String(v).split(/\s+/).filter(Boolean).forEach((c) => this.classList._set.add(c));
       }
     }
-    getAttribute(k) { return this.attributes[k]; }
+    getAttribute(k) { return k in this.attributes ? this.attributes[k] : null; } /* DOM 语义：不存在返回 null（此前 undefined 会让 === null 判定失真） */
+    hasAttribute(k) { return k in this.attributes; }
     removeAttribute(k) { delete this.attributes[k]; }
     appendChild(child) {
       if (child.parentNode) child.parentNode.removeChild(child);
@@ -66,6 +73,7 @@ export function makeDom() {
       return child;
     }
     insertBefore(child, ref) {
+      if (child.parentNode) child.parentNode.removeChild(child);
       child.parentNode = this;
       const idx = ref ? this.children.indexOf(ref) : -1;
       if (idx >= 0) this.children.splice(idx, 0, child);
@@ -80,6 +88,18 @@ export function makeDom() {
     }
     remove() { if (this.parentNode) this.parentNode.removeChild(this); }
     get firstChild() { return this.children[0] || null; }
+    get nextSibling() {
+      const p = this.parentNode;
+      if (!p) return null;
+      const i = p.children.indexOf(this);
+      return (i >= 0 && i + 1 < p.children.length) ? p.children[i + 1] : null;
+    }
+    get previousSibling() {
+      const p = this.parentNode;
+      if (!p) return null;
+      const i = p.children.indexOf(this);
+      return i > 0 ? p.children[i - 1] : null;
+    }
     addEventListener(type, fn) {
       (this.listeners[type] = this.listeners[type] || []).push(fn);
     }
@@ -114,7 +134,15 @@ export function makeDom() {
     querySelector(sel) { return findOne(this, sel); }
     querySelectorAll(sel) { return findAll(this, sel); }
     scrollIntoView() {}
-    focus() { if (document) document._lastFocus = this; }
+    focus() {
+      if (document) {
+        document._lastFocus = this;      /* 兼容旧测试断言 */
+        document.activeElement = this;   /* 真实 DOM 语义：focus() 更新 activeElement */
+      }
+    }
+    blur() {
+      if (document && document.activeElement === this) document.activeElement = document.body;
+    }
     setPointerCapture() {}
     releasePointerCapture() {}
     getBoundingClientRect() { return { width: 800, height: 600, left: 0, top: 0, right: 800, bottom: 600 }; }
@@ -181,6 +209,8 @@ export function makeDom() {
     hidden: false,
     registerId(id) { if (!byId.has(id)) byId.set(id, new El("div")); return byId.get(id); },
   };
+  /* 真实 DOM 语义：初始焦点在 body；focus()/blur() 更新 activeElement */
+  document.activeElement = document.body;
   /* index.html 引用的 id 預先註冊 */
   ["sidebar", "scrim", "nav-list", "seed-nav", "seed-index-list", "seed-index-total",
    "open-settings", "topbar-settings", "menu-toggle",
@@ -260,6 +290,35 @@ export function makeFetch() {
   };
 }
 
+/* 可延迟 fetch mock：测试真实异步生命周期（请求在换入后/动画结束后才到、晚到、失败时机）。
+   返回的函数就是 fetch；其 .pending 记录未决请求，.resolve/.reject 按 url 子串命中并落定。
+   落定后需 await 一个 microtask（tick）让 ctx.api 的 Promise 链回调执行。 */
+export function makeDeferredFetch() {
+  const pending = [];
+  const fn = function fetch(url) {
+    return new Promise((resolve, reject) => {
+      pending.push({ url, resolve, reject });
+    });
+  };
+  fn.pending = pending;
+  fn._settle = function (urlSubstr, payload, isError) {
+    const hits = pending.filter((p) => p.url.indexOf(urlSubstr) >= 0);
+    hits.forEach((p) => {
+      if (isError) p.reject(new Error(payload || "boom"));
+      else {
+        const data = payload !== undefined ? payload : mockPayload(p.url);
+        p.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(data))) });
+      }
+    });
+    return hits.length;
+  };
+  fn.resolve = function (urlSubstr, payload) { return fn._settle(urlSubstr, payload, false); };
+  fn.reject = function (urlSubstr, message) { return fn._settle(urlSubstr, message, true); };
+  fn.resolveAll = function () { return fn._settle("", undefined, false); };
+  fn.rejectAll = function (message) { return fn._settle("", message, true); };
+  return fn;
+}
+
 function mockPayload(url) {
   const roles = [];
   for (let i = 0; i < 120; i++) {
@@ -330,6 +389,7 @@ function mockPayload(url) {
     };
   }
   if (url.includes("/api/role")) {
+    const role = String((url.match(/role=([^&]+)/) || [])[1] || "role-01");
     const timeline = [];
     for (let t = 0; t <= 10; t++) {
       timeline.push({
@@ -339,9 +399,9 @@ function mockPayload(url) {
       });
     }
     return {
-      seed: 2, role: "role-01",
+      seed: 2, role: role,
       comparison: {
-        seed: 2, role: "role-01", group: "lost",
+        seed: 2, role: role, group: "lost",
         m_beta0: 4, m_beta1: 3, vote_beta0: "B", vote_beta1: "A",
         received_beta0: 12, received_beta1: 12,
         present_only_beta0: "P2-L1", present_only_beta1: "",
@@ -354,8 +414,9 @@ function mockPayload(url) {
   }
   if (url.includes("/api/snapshot")) {
     const t = Number((url.match(/t=(\d+)/) || [])[1] || 10);
+    const role = String((url.match(/role=([^&]+)/) || [])[1] || "role-01");
     return {
-      seed: 2, role: "role-01", t,
+      seed: 2, role: role, t,
       conditions: {
         beta0: { k: 7, b: 7, m: 4, scores: { A: 10, B: 11, C: 4 }, vote: "B", received: 1, new_distinct: 1, duplicates: 0, adopted_new: 1, K: ["C1-L1", "P2-L1"], B: ["C1-L1", "P2-L1"], trace_location: "x.gz" },
         beta1: { k: 6, b: 6, m: 3, scores: { A: 10, B: 9, C: 4 }, vote: "A", received: 0, new_distinct: 0, duplicates: 1, adopted_new: 0, K: ["C1-L1"], B: ["C1-L1"], trace_location: "x.gz" },
