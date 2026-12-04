@@ -66,7 +66,11 @@ body {
   overflow-x: hidden;
 }
 
-.tabular {
+.tabular,
+.metric-value,
+.slider-val,
+.observatory-badge,
+.observatory-foot {
   font-variant-numeric: tabular-nums;
 }
 
