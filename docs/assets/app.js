@@ -1,4 +1,4 @@
-/* Trace-Emergence-Lab — 互动科普长文交互逻辑 */
+/* Trace-Emergence-Lab — 交互状态与实验记录更新逻辑 */
 (function () {
   "use strict";
 
@@ -8,7 +8,7 @@
 
   function $(id) { return document.getElementById(id); }
 
-  /* ---- 0. 阅读进度条 ---- */
+  /* ---- 0. 顶部阅读进度细线 ---- */
   var progressEl = $("reading-progress");
   function updateProgress() {
     var doc = document.documentElement;
@@ -20,7 +20,7 @@
   window.addEventListener("scroll", updateProgress, { passive: true });
   updateProgress();
 
-  /* ---- 1. 开篇直觉投票 ---- */
+  /* ---- 1. 首屏直觉预测（不剧透具体票数） ---- */
   var pollBtns = document.querySelectorAll("#intuition-poll .poll-btn");
   var pollFeedback = $("poll-feedback");
   pollBtns.forEach(function (btn) {
@@ -29,17 +29,17 @@
       btn.classList.add("selected");
       var guess = btn.getAttribute("data-guess");
       if (guess === "faster") {
-        pollFeedback.innerHTML =
-          "<strong>非常符合大多数人的第一直觉！</strong>把信息交给懂行的人，听起来确实像“好钢用在刀刃上”。不过别急着下结论——往下滑，我们在同一批 120 个人里先跑一轮“人人平等”，再打开“懂王集中”，看看直觉会不会被打脸。";
+        pollFeedback.textContent =
+          "已记录预测：投 B 人数更多。继续向下先看第 01 章均等交流基准，再在第 02 章同屏回放检验这一判断。";
       } else {
-        pollFeedback.innerHTML =
-          "<strong>敏锐的直觉！</strong>你已经嗅到了“马太效应”的隐患。但具体是怎么发生的——为什么懂王越多，反而越容易拖垮投票？往下滑，你可以在深空观测窗里亲手抓出那 21 位被拖偏的成员。";
+        pollFeedback.textContent =
+          "已记录预测：投 B 人数更少。继续向下先看第 01 章均等交流基准，再在第 02 章同屏回放核对两侧差异。";
       }
       pollFeedback.classList.add("visible");
     });
   });
 
-  /* ---- 2. 第 1 章：人人平等聊（seed=2, beta=0, q=1.0） ---- */
+  /* ---- 2. 第 01 章：均等交流基准（seed=2, beta=0, q=1.0） ---- */
   var ch1Sim = E.runSimulation({ N: 120, rounds: 10, seed: 2, beta: 0.0, q: 1.0, topology: "all_to_all" });
   var ch1Canvas = new V.ObservatoryCanvas($("ch1-canvas"), { layoutMode: "galaxy" });
   var ch1Round = 0;
@@ -48,7 +48,7 @@
   function renderCh1(animatePulse) {
     var snap = ch1Sim.snapshots[ch1Round];
     ch1Canvas.setState(snap, { animatePulse: !!animatePulse });
-    $("ch1-round-text").textContent = "第 " + ch1Round + " / 10 轮";
+    $("ch1-round-text").textContent = ch1Round + " / 10";
     $("ch1-a-votes").textContent = String(snap.aVotes);
     $("ch1-b-votes").textContent = String(snap.bVotes);
     $("ch1-new-p").textContent = String(snap.totalNewP);
@@ -56,18 +56,16 @@
 
     var badge = $("ch1-badge");
     var isBWin = snap.bVotes > snap.aVotes;
-    badge.textContent = isBWin ? "当前群体选择：B（找到最优解）" : "当前群体选择：A（次优）";
+    badge.textContent = "多数投票：" + (isBWin ? "B" : "A") + "（B " + snap.bVotes + " : A " + snap.aVotes + "）";
     badge.className = "observatory-badge tabular " + (isBWin ? "choice-b" : "choice-a");
 
     var cap = $("ch1-caption");
     if (ch1Round === 0) {
-      cap.textContent = "开局第 0 轮：所有人只看到表面夸 A 的公开资料，加上各自手里 1 条零碎的 B 线索，120 人全部投给 A。点击「传话 1 轮」开始聊天。";
-    } else if (ch1Round <= 3) {
-      cap.textContent = "第 " + ch1Round + " 轮：关键 B 线索正在人群里四散传开，但大多数人手里还没凑齐 4 条，所以星盘依然以暖琥珀色（投 A）为主。";
+      cap.textContent = "初始状态：每人仅持有 1 块私有线索，120 人全投选项 A。";
     } else if (ch1Round < 10) {
-      cap.textContent = "第 " + ch1Round + " 轮：冰青蓝星点开始成片点亮！已有 " + snap.bVotes + " 人攒够了至少 4 条 B 的关键优势，改投方案 B。";
+      cap.textContent = "第 " + ch1Round + " 轮：本轮新增送达 " + snap.totalNewP + " 次私有线索，已有 " + snap.bVotes + " 人凑齐 4 块并改投 B。";
     } else {
-      cap.textContent = "第 10 轮终局：在人人平等的交流下，共有 " + snap.bVotes + " 人（超过半数）改投 B，群体成功跨越信息盲区，选出了真正更好的方案 B！";
+      cap.textContent = "第 10 轮终态：均等交流下共 64 人改投 B（超过 60 票半数线），群体多数选出更优的选项 B。";
     }
   }
 
@@ -102,7 +100,7 @@
       ch1Round = 0;
       renderCh1(false);
     }
-    $("ch1-play").textContent = "暂停播放";
+    $("ch1-play").textContent = "暂停";
     ch1Timer = setInterval(function () {
       if (ch1Round >= 10) {
         stopCh1Play();
@@ -111,16 +109,16 @@
       ch1Round++;
       renderCh1(true);
       if (ch1Round >= 10) stopCh1Play();
-    }, 680);
+    }, 600);
   });
 
   renderCh1(false);
 
-  /* ---- 3. 第 2 章：双窗对比（β=0 vs β=1）+ 点击被拖偏成员 ---- */
+  /* ---- 3. 第 02 章：左右并排同屏对比（初始停在 t=0，不提前剧透，播放/直达终态后揭晓） ---- */
   var ch2Cmp = E.runComparison({ N: 120, rounds: 10, seed: 2, beta: 1.0, q: 1.0, topology: "all_to_all" });
   var ch2LostSet = new Set(ch2Cmp.lostRoles);
-  var ch2Round = 10;
-  var ch2Selected = ch2Cmp.lostRoles[0];
+  var ch2Round = 0;
+  var ch2Selected = null;
   var ch2Timer = null;
 
   var ch2Left = new V.ObservatoryCanvas($("ch2-left-canvas"), {
@@ -139,38 +137,43 @@
   }
 
   function renderCh2Inspector(roleIdx) {
+    var inspector = $("ch2-inspector");
+    if (roleIdx === null || roleIdx === undefined) {
+      inspector.hidden = true;
+      return;
+    }
+    inspector.hidden = false;
+
     var diag = E.diagnoseRole(ch2Cmp, roleIdx);
     var titleEl = $("ch2-role-title");
     var metaEl = $("ch2-role-meta");
     var storyEl = $("ch2-role-story");
     var chipsEl = $("ch2-role-clues");
 
-    metaEl.textContent = "编号 " + diag.roleId + " · 累计收信：" + diag.baseline.totalReceived + " 条（均等）→ " + diag.current.totalReceived + " 条（集中）";
+    metaEl.textContent = diag.roleId + " · 10 轮收信：" + diag.baseline.totalReceived + " 条（均等）→ " + diag.current.totalReceived + " 条（集中）";
 
     if (diag.status === "lost_B") {
-      titleEl.innerHTML = diag.displayName + ' <span class="hl-drift">被拖偏：原本投 B → 改投 A</span>';
+      titleEl.innerHTML = diag.roleId + ' <span class="hl-trace">偏移个案：均等投 B → 集中投 A</span>';
       var firstMiss = diag.missedClues[0];
-      var missSentence = firstMiss
-        ? "比如在人人平等的群里，TA 第 <strong>" + firstMiss.roundInBaseline + " 轮</strong>就收到了关键线索【" + firstMiss.label + "】；"
+      var missClause = firstMiss
+        ? "均等组中该节点在第 " + firstMiss.roundInBaseline + " 轮收到「" + firstMiss.label + "」，集中组中未收到。"
         : "";
-      storyEl.innerHTML =
-        "在“人人平等”的群里，TA 最终攒齐了 <strong>" + diag.baseline.m + " 条</strong> B 的关键优势，顺利改投最优方案 B。" +
-        "但开启“懂王集中”后，消息更多流向了别人，" + missSentence +
-        "结果 TA 到第 10 轮只攒到 <strong>" + diag.current.m + " 条</strong>关键线索（差一点才够 4 条），只能继续投给次优方案 A。";
+      storyEl.textContent =
+        "均等收信下，该节点末轮攒齐 " + diag.baseline.m + " 块私有线索并改投 B；" +
+        "向高信息节点集中后，末轮仅持有 " + diag.current.m + " 块（未达 4 块门槛），停留在 A。" + missClause;
     } else if (diag.status === "gained_B") {
-      titleEl.innerHTML = diag.displayName + ' <span class="hl-b">受益者：原本投 A → 改投 B</span>';
-      storyEl.innerHTML =
-        "在“懂王集中”模式里，TA 因为较早拿到更多线索而被系统偏爱，总共收到 <strong>" + diag.current.totalReceived +
-        " 条</strong>消息（均等时只有 " + diag.baseline.totalReceived + " 条），攒够了 " + diag.current.m +
-        " 条关键线索改投 B。但全群这样的受益者只有 13 人，远抵不上被拖偏的 21 人。";
+      titleEl.innerHTML = diag.roleId + ' <span class="hl-b">补入个案：均等投 A → 集中投 B</span>';
+      storyEl.textContent =
+        "集中模式下该节点共收到 " + diag.current.totalReceived + " 条消息（均等组为 " + diag.baseline.totalReceived +
+        " 条），攒齐 " + diag.current.m + " 块私有线索改投 B。全群此类补入共 13 人，少于流失的 21 人。";
     } else if (diag.status === "stable_B") {
-      titleEl.innerHTML = diag.displayName + ' <span class="hl-b">两边都选对了 B</span>';
-      storyEl.innerHTML =
-        "无论是否开启集中，TA 都凑齐了至少 4 条 B 线索（均等 " + diag.baseline.m + " 条 / 集中 " + diag.current.m + " 条），坚定投给 B。可以试试点击带粉色光环的星点，看看被拖偏的成员。";
+      titleEl.innerHTML = diag.roleId + ' <span class="hl-b">两组均投 B</span>';
+      storyEl.textContent =
+        "该节点在两侧均凑齐至少 4 块私有线索（均等 " + diag.baseline.m + " 块 / 集中 " + diag.current.m + " 块）。可点击带细白外环的节点查看偏移个案。";
     } else {
-      titleEl.innerHTML = diag.displayName + ' <span class="hl-a">两边都停留在 A</span>';
-      storyEl.innerHTML =
-        "在两种规则下，TA 到第 10 轮都只攒到不足 4 条 B 线索（均等 " + diag.baseline.m + " 条 / 集中 " + diag.current.m + " 条），始终投给 A。试试点击带粉色光环的星点，查看被拖偏的成员。";
+      titleEl.innerHTML = diag.roleId + ' <span class="hl-a">两组均投 A</span>';
+      storyEl.textContent =
+        "该节点在两侧均未凑齐 4 块私有线索（均等 " + diag.baseline.m + " 块 / 集中 " + diag.current.m + " 块）。可点击带细白外环的节点查看偏移个案。";
     }
 
     chipsEl.innerHTML = "";
@@ -178,13 +181,15 @@
       diag.missedClues.forEach(function (mc) {
         var span = document.createElement("span");
         span.className = "clue-chip";
-        span.textContent = "错过线索：" + mc.label + "（原第 " + mc.roundInBaseline + " 轮拿到）";
+        span.textContent = "集中组漏收：" + mc.sourceId + " " + mc.label + "（均等组第 " + mc.roundInBaseline + " 轮收到）";
         chipsEl.appendChild(span);
       });
     }
   }
 
   function selectCh2Role(idx) {
+    stopCh2Play();
+    if (ch2Round < 10) ch2Round = 10;
     ch2Selected = idx;
     renderCh2(false);
     renderCh2Inspector(idx);
@@ -206,20 +211,39 @@
       selectedRole: ch2Selected,
     });
 
-    $("ch2-round-text").textContent = "第 " + ch2Round + " / 10 轮";
+    $("ch2-round-text").textContent = ch2Round + " / 10";
     var lb = $("ch2-left-badge");
     var rb = $("ch2-right-badge");
     var leftBWin = bSnap.bVotes > bSnap.aVotes;
     var rightBWin = cSnap.bVotes > cSnap.aVotes;
-    lb.textContent = "B：" + bSnap.bVotes + " 票 · " + (leftBWin ? "选 B" : "选 A");
+    lb.textContent = "B: " + bSnap.bVotes + " · 多数选 " + (leftBWin ? "B" : "A");
     lb.className = "observatory-badge tabular " + (leftBWin ? "choice-b" : "choice-a");
-    rb.textContent = "B：" + cSnap.bVotes + " 票 · " + (rightBWin ? "选 B" : (ch2Round === 10 ? "翻车选 A" : "选 A"));
+    rb.textContent = "B: " + cSnap.bVotes + " · 多数选 " + (rightBWin ? "B" : "A");
     rb.className = "observatory-badge tabular " + (rightBWin ? "choice-b" : "choice-a");
 
-    $("ch2-left-dup").textContent = String(cumulativeDuplicates(ch2Cmp.baseline, ch2Round));
-    $("ch2-right-dup").textContent = String(cumulativeDuplicates(ch2Cmp.current, ch2Round));
+    var leftDup = cumulativeDuplicates(ch2Cmp.baseline, ch2Round);
+    var rightDup = cumulativeDuplicates(ch2Cmp.current, ch2Round);
+    $("ch2-left-dup").textContent = String(leftDup);
+    $("ch2-right-dup").textContent = String(rightDup);
     $("ch2-left-gini").textContent = bSnap.giniK.toFixed(3);
     $("ch2-right-gini").textContent = cSnap.giniK.toFixed(3);
+
+    var sumEl = $("ch2-summary");
+    if (ch2Round === 0) {
+      sumEl.textContent = "两侧起点完全相同（B 票均为 0）。点击「同步回放 10 轮」观察分叉过程。";
+    } else if (ch2Round < 10) {
+      var diffNow = cSnap.bVotes - bSnap.bVotes;
+      sumEl.textContent = "第 " + ch2Round + " 轮对照：左侧均等组 B 票 " + bSnap.bVotes + "，右侧集中组 B 票 " + cSnap.bVotes +
+        "（差值 " + (diffNow > 0 ? "+" : "") + diffNow + "；右侧重复消息累计 " + rightDup + " 条）。";
+    } else {
+      sumEl.textContent = "第 10 轮终态揭晓：右侧集中组重复消息升至 " + rightDup + " 条，B 票由左侧的 64 票降至 56 票（流失 21 人、补入 13 人），群体多数由 B 退回 A。点击画布中带细白外环的节点可查看漏收详情。";
+      if (ch2Selected === null) {
+        ch2Selected = ch2Cmp.lostRoles[0];
+        ch2Left.setState(bSnap, { animatePulse: false, highlightSet: showLostRing, selectedRole: ch2Selected });
+        ch2Right.setState(cSnap, { animatePulse: false, highlightSet: showLostRing, selectedRole: ch2Selected });
+        renderCh2Inspector(ch2Selected);
+      }
+    }
   }
 
   function stopCh2Play() {
@@ -227,7 +251,7 @@
       clearInterval(ch2Timer);
       ch2Timer = null;
     }
-    $("ch2-play").textContent = "同屏播放 10 轮";
+    $("ch2-play").textContent = "同步回放 10 轮";
   }
 
   $("ch2-play").addEventListener("click", function () {
@@ -236,8 +260,10 @@
       return;
     }
     ch2Round = 0;
+    ch2Selected = null;
+    renderCh2Inspector(null);
     renderCh2(false);
-    $("ch2-play").textContent = "暂停播放";
+    $("ch2-play").textContent = "暂停";
     ch2Timer = setInterval(function () {
       if (ch2Round >= 10) {
         stopCh2Play();
@@ -246,7 +272,7 @@
       ch2Round++;
       renderCh2(true);
       if (ch2Round >= 10) stopCh2Play();
-    }, 680);
+    }, 600);
   });
 
   $("ch2-jump").addEventListener("click", function () {
@@ -255,39 +281,37 @@
     renderCh2(false);
   });
 
-  var ch2LostCursor = 0;
+  var ch2LostCursor = -1;
   $("ch2-pick-lost").addEventListener("click", function () {
     stopCh2Play();
-    ch2Round = 10;
     ch2LostCursor = (ch2LostCursor + 1) % ch2Cmp.lostRoles.length;
     selectCh2Role(ch2Cmp.lostRoles[ch2LostCursor]);
   });
 
   renderCh2(false);
-  renderCh2Inspector(ch2Selected);
 
-  /* ---- 4. 第 3 章：小圈子对比 ---- */
+  /* ---- 4. 第 03 章：局部连接拓扑对照 ---- */
   var ch3Canvas = new V.ObservatoryCanvas($("ch3-canvas"), { layoutMode: "galaxy" });
   var ch3Tabs = document.querySelectorAll("#ch3-topo-tabs .seg-btn");
 
   var TOPO_DESC = {
     all_to_all: {
-      name: "全员互聊",
+      name: "全连接网络",
       layout: "galaxy",
-      bridgeText: "全员两两可达（无圈层壁垒）",
-      explain: "没有圈层阻隔时，关键 B 线索在全群自由流动；但开启“懂王集中”后，流量向高信息节点倾斜，仍会让 B 票净减少。",
+      bridgeText: "全员互为候选接收者",
+      explain: "全连接下线索可跨全群直接传递。",
     },
     small_world_medium: {
       name: "小圈子 · 中桥接",
       layout: "clusters",
-      bridgeText: "30 个 4 人小圈子 + 50% 跨圈连接",
-      explain: "熟人小圈子开始成形，但跨圈桥梁依然充足，线索还能较快跨圈扩散，此时“懂王集中”与圈层效应共同作用。",
+      bridgeText: "30 个 4 人圈 + 跨圈桥接率 0.50",
+      explain: "保留一半跨圈连接时，线索仍能跨圈流动，但扩散速度受邻居集合约束。",
     },
     small_world_low: {
       name: "小圈子 · 低桥接",
       layout: "clusters",
-      bridgeText: "30 个 4 人小圈子 + 仅 10% 跨圈桥",
-      explain: "当跨圈桥梁骤减到 10%，线索更容易在小圈子内部打转重复，信息分布不均与圈层壁垒叠加，决定了多少人能跨越 4 条线索门槛。",
+      bridgeText: "30 个 4 人圈 + 跨圈桥接率 0.10",
+      explain: "跨圈桥接率降至 0.10 后，大部分消息在 4 人圈内循环，两侧终局 B 票同步下降。",
     },
   };
 
@@ -297,13 +321,13 @@
     var finalSnap = cmp.current.snapshots[10];
 
     ch3Canvas.setState(finalSnap, { layoutMode: info.layout, animatePulse: true });
-    $("ch3-title").textContent = info.name + " · 第 10 轮终局（开启 β = 1）";
-    $("ch3-topo-meta").textContent = "跨圈桥接率：" + Math.round(cmp.current.network.bridgeRatio * 100) + "%";
+    $("ch3-title").textContent = info.name + " · 第 10 轮终态（β = 1）";
+    $("ch3-topo-meta").textContent = "桥接概率 " + cmp.current.network.bridgeRatio.toFixed(2);
     $("ch3-bridge-count").textContent = info.bridgeText;
 
     var badge = $("ch3-badge");
     var isB = cmp.current.final.choice === "B";
-    badge.textContent = "群体选择：" + cmp.current.final.choice + (isB ? "（最优）" : "（次优）");
+    badge.textContent = "多数投票：" + cmp.current.final.choice;
     badge.className = "observatory-badge tabular " + (isB ? "choice-b" : "choice-a");
 
     $("ch3-base-b").textContent = String(cmp.baseline.final.bVotes);
@@ -312,8 +336,7 @@
     $("ch3-diff-b").textContent = (d > 0 ? "+" : "") + d;
     $("ch3-gini").textContent = cmp.current.final.giniK.toFixed(3);
     $("ch3-caption").textContent = info.explain +
-      " 本设定下：均等基准 B 票为 " + cmp.baseline.final.bVotes + "，开启集中后变为 " + cmp.current.final.bVotes +
-      "（差值 " + (d > 0 ? "+" : "") + d + " 票，信息不均 Gini = " + cmp.current.final.giniK.toFixed(3) + "）。";
+      "（seed = 2, q = 1.0：均等组 B 票 " + cmp.baseline.final.bVotes + " → 集中组 " + cmp.current.final.bVotes + "）。";
   }
 
   ch3Tabs.forEach(function (tab) {
@@ -326,12 +349,12 @@
 
   renderCh3("all_to_all");
 
-  /* ---- 5. 第 4 章：自由实验台 ---- */
+  /* ---- 5. 第 04 章：多参数实验台 ---- */
   var COCOON_LEVELS = [
-    { label: "全员互聊", topology: "all_to_all", bridgeRatio: 1.0 },
-    { label: "中桥接 (50%)", topology: "small_world_medium", bridgeRatio: 0.5 },
-    { label: "低桥接 (10%)", topology: "small_world_low", bridgeRatio: 0.1 },
-    { label: "极封闭 (4%)", topology: "small_world_low", bridgeRatio: 0.04 },
+    { label: "全连接", topology: "all_to_all", bridgeRatio: 1.0 },
+    { label: "桥接 0.50", topology: "small_world_medium", bridgeRatio: 0.5 },
+    { label: "桥接 0.10", topology: "small_world_low", bridgeRatio: 0.1 },
+    { label: "桥接 0.04", topology: "small_world_low", bridgeRatio: 0.04 },
   ];
 
   var labSeed = 2;
@@ -345,7 +368,7 @@
     var cocoon = COCOON_LEVELS[parseInt(sliderCocoon.value, 10)] || COCOON_LEVELS[0];
 
     $("val-beta").textContent = beta.toFixed(1);
-    $("val-q").textContent = Math.round(q * 100) + "%";
+    $("val-q").textContent = q.toFixed(2);
     $("val-cocoon").textContent = cocoon.label;
     $("lab-seed-num").textContent = String(labSeed);
 
@@ -362,31 +385,26 @@
     var elapsed = performance.now() - t0;
 
     V.renderComparisonChart($("lab-chart"), cmp);
-    $("lab-elapsed").textContent = "浏览器实时计算耗时：" + elapsed.toFixed(1) + " ms";
+    $("lab-elapsed").textContent = "本地耗时：" + elapsed.toFixed(1) + " ms";
     $("lab-base-b").textContent = String(cmp.baseline.final.bVotes);
     $("lab-cur-b").textContent = String(cmp.current.final.bVotes);
     $("lab-gini").textContent = cmp.current.final.giniK.toFixed(3);
 
     var choiceEl = $("lab-choice");
-    choiceEl.textContent = "方案 " + cmp.current.final.choice;
+    choiceEl.textContent = cmp.current.final.choice;
     choiceEl.className = "metric-value " + (cmp.current.final.choice === "B" ? "val-b" : "val-a");
 
     var diffB = cmp.diff.bVotes;
     var diffGini = cmp.diff.giniK;
-    var summary = "种子 #" + labSeed + "、采信率 " + Math.round(q * 100) + "%、" + cocoon.label + " 下：";
     if (beta === 0) {
-      summary += "当前 β = 0（与人人平等基准重合），最终 " + cmp.current.final.bVotes + " 人投 B，群体选择方案 " + cmp.current.final.choice + "。试着把“信息集中度”往右拉！";
-    } else if (diffB < 0) {
-      summary += "开启 β = " + beta.toFixed(1) + " 后，信息不均度 Gini 上升了 +" + diffGini.toFixed(3) +
-        "，支持最优方案 B 的票数反而少了 " + Math.abs(diffB) + " 票（" + cmp.baseline.final.bVotes + " → " + cmp.current.final.bVotes + "）。";
-    } else if (diffB === 0) {
-      summary += "虽然 B 票总数持平（均为 " + cmp.current.final.bVotes + " 票），但信息不均度 Gini 变化了 " + (diffGini >= 0 ? "+" : "") + diffGini.toFixed(3) +
-        "，人群内部已有 " + cmp.lostRoles.length + " 人流失 B 票、" + cmp.gainedRoles.length + " 人补入。";
+      $("lab-caption").textContent = "seed = " + labSeed + "，β = 0.0（与基准重合）：终局 B 票 " +
+        cmp.current.final.bVotes + "，多数选 " + cmp.current.final.choice + "。向右拖动 β 可对比集中效应。";
     } else {
-      summary += "在这组特定随机开局下，B 票增加了 +" + diffB + " 票（" + cmp.baseline.final.bVotes + " → " + cmp.current.final.bVotes +
-        "），但信息不均度仍上升了 +" + diffGini.toFixed(3) + "——不同随机种子各有起伏，多点几次“换一批随机开局”可以看到整体趋势。";
+      $("lab-caption").textContent = "seed = " + labSeed + "，β = " + beta.toFixed(1) + "，q = " + q.toFixed(2) + "（" + cocoon.label + "）：" +
+        "B 票 " + cmp.baseline.final.bVotes + " → " + cmp.current.final.bVotes +
+        "（差值 " + (diffB > 0 ? "+" : "") + diffB + "，流失 " + cmp.lostRoles.length + " / 补入 " + cmp.gainedRoles.length + "），" +
+        "k-Gini 变化 " + (diffGini >= 0 ? "+" : "") + diffGini.toFixed(3) + "。";
     }
-    $("lab-caption").textContent = summary;
   }
 
   sliderBeta.addEventListener("input", runLab);

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>为什么信息越向“懂王”集中，群聊反而越容易选错？ — Trace-Emergence-Lab</title>
-  <meta name="description" content="一篇可玩的互动科普长文：用 120 人可复现群体模拟，直观体验为什么信息越向懂行的人集中，群聊反而越容易错过真相。" />
+  <title>信息越集中，群体越容易选错？ — Trace-Emergence-Lab</title>
+  <meta name="description" content="120 人信息传播交互实验：观察消息向高信息量成员集中时，群体多数投票如何发生偏移。" />
   <link rel="preconnect" href="https://fonts.loli.net" />
   <link rel="preconnect" href="https://gstatic.loli.net" crossorigin />
-  <link href="https://fonts.loli.net/css2?family=Inter:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.loli.net/css2?family=Inter:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
+  <link href="https://fonts.loli.net/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.loli.net/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
@@ -20,64 +20,78 @@
       <span>Trace-Emergence-Lab</span>
     </a>
     <nav class="site-nav" aria-label="章节导航">
-      <a href="#ch1">人人平等</a>
-      <a href="#ch2">懂王反转</a>
-      <a href="#ch3">信息茧房</a>
-      <a href="#ch4">自由实验台</a>
-      <a href="#epilogue">透明声明</a>
+      <a href="#ch1">01 均等交流</a>
+      <a href="#ch2">02 集中对照</a>
+      <a href="#ch3">03 局部圈层</a>
+      <a href="#ch4">04 实验台</a>
+      <a href="#epilogue">05 研究边界</a>
     </nav>
   </header>
 
   <main>
-    <!-- ==================== 开篇引入 ==================== -->
+    <!-- ==================== 首屏：极简问题与可视化规则图解 ==================== -->
     <article class="hero" id="intro">
-      <div class="hero-kicker">可玩的互动科普实验 · 120 人实时模拟</div>
-      <h1>为什么信息越向“懂王”集中，群聊反而越容易选错？</h1>
+      <h1>信息越集中，群体越容易选错？</h1>
       <p class="hero-lead">
-        你大概经历过这样的群聊：谁平时懂得多、发言准，大家就越喜欢把新消息发给谁。听起来很合理——让最聪明的人掌握最多信息，集体决策岂不是更靠谱？我们把 120 个人装进下面这几扇深空观测窗里，结果却恰恰相反。
+        120 人用 10 轮交流做一次投票，每轮每人向一名同伴分享 1 条已知线索。如果消息更容易流向“已经知道很多的人”，集体判断会变准，还是变偏？
       </p>
 
-      <div class="setup-grid">
-        <div class="setup-card">
-          <div class="setup-card-title"><span class="dot-a"></span>方案 A：表面最香的次优解</div>
-          <p>开局时，<strong>所有 120 个人</strong>手里都有 3 张公开资料（租金、交通、档期），全都在夸 A 场地（合计 10 分 vs B 只有 3 分）。如果不交流，120 人会全票选 A。</p>
+      <!-- 极简分值条对比（替代大段文字规则） -->
+      <div class="rule-board" aria-label="选项A与选项B计分结构对比">
+        <div class="rule-row">
+          <div class="rule-head">
+            <span class="rule-title"><span class="dot-a"></span>选项 A · 表面占优</span>
+            <span class="rule-tag tabular">开局 120 人全投 A</span>
+          </div>
+          <div class="score-track">
+            <div class="score-bar-a tabular" style="width: 66.7%;">公开基础分 10</div>
+          </div>
         </div>
-        <div class="setup-card">
-          <div class="setup-card-title"><span class="dot-b"></span>方案 B：藏在碎片里的最优解</div>
-          <p>B 场地其实有 <strong>6 条硬核优势</strong>（投影、音响、圆桌、无障碍、通风、签到区），但被拆散在群里——开局每人只知道其中 1 条。谁能凑齐至少 <strong>4 条</strong>，就会发现 B 更好并改投 B。</p>
+
+        <div class="rule-row">
+          <div class="rule-head">
+            <span class="rule-title"><span class="dot-b"></span>选项 B · 实际更优（满分 15）</span>
+            <span class="rule-tag rule-tag-b tabular">攒够 4 块私有线索（11 分）→ 改投 B</span>
+          </div>
+          <div class="score-track score-track-b">
+            <div class="score-bar-b-public tabular">公开 3</div>
+            <div class="clue-blocks" aria-label="6条分散私有线索，每条加2分">
+              <span class="clue-blk need" title="私有线索 P1 (+2)">+2</span>
+              <span class="clue-blk need" title="私有线索 P2 (+2)">+2</span>
+              <span class="clue-blk need" title="私有线索 P3 (+2)">+2</span>
+              <span class="clue-blk need threshold-mark" title="第 4 块：达到 11 分改投 B">+2</span>
+              <span class="clue-blk extra" title="私有线索 P5 (+2)">+2</span>
+              <span class="clue-blk extra" title="私有线索 P6 (+2)">+2</span>
+            </div>
+          </div>
+          <div class="rule-subnote">6 块私有线索拆散在人群中，开局每人仅持有其中 1 块（初始仅 5 分）。</div>
         </div>
       </div>
 
-      <p>
-        规则非常简单：一共聊 <strong>10 轮</strong>。每轮里，每个人都会从自己知道的线索里随机挑 1 条，发给群里的某位同伴。但在按下播放键之前，先凭直觉猜一猜：
-      </p>
-
+      <!-- 直觉预测 -->
       <div class="poll-card" id="intuition-poll">
-        <p class="poll-question">如果把规则改成“谁手里线索越多，别人就越爱把消息发给谁”，10 轮后群体会……</p>
+        <p class="poll-question">先做一个预测：若让已知线索更多的人优先收到消息，10 轮后投 B 的人数会如何变化？</p>
         <div class="poll-actions">
           <button type="button" class="poll-btn" data-guess="faster">
-            <strong>更快找到最优方案 B</strong>
-            <span>信息向“懂王”汇聚，强强联合，好线索传得更稳。</span>
+            <strong>投 B 的人数更多</strong>
+            <span>中心成员快速汇总线索，再向外传开</span>
           </button>
           <button type="button" class="poll-btn" data-guess="worse">
-            <strong>反而更容易选错方案 A</strong>
-            <span>消息扎堆塞给少数人，大多数普通人拿不到关键碎片。</span>
+            <strong>投 B 的人数更少</strong>
+            <span>消息扎堆在少数人手里，多数人凑不齐 4 块</span>
           </button>
         </div>
         <div class="poll-feedback" id="poll-feedback" role="status" aria-live="polite"></div>
       </div>
     </article>
 
-    <!-- ==================== 第 1 章：人人平等聊 ==================== -->
+    <!-- ==================== 01 均等交流 ==================== -->
     <section class="chapter" id="ch1">
       <div class="prose">
-        <div class="chapter-tag">第 1 章 · 均等基准</div>
-        <h2>先看看“人人平等聊”会发生什么</h2>
+        <div class="chapter-tag">01 / 均等基准</div>
+        <h2>所有人机会均等时，分散线索如何拼齐</h2>
         <p>
-          我们先不搞任何流量倾斜：每轮传话时，每个人对其他 119 位同伴一视同仁，完全随机挑一个人分享自己手里的一条线索。
-        </p>
-        <p>
-          下面这扇深空观测窗里的 <strong>120 颗星点</strong>，就是这 120 个人。开局全是<span class="hl-a">暖琥珀色（投 A）</span>；只要有人凑齐了 4 条 B 的关键线索，他的星点就会点亮成<span class="hl-b">冰青蓝色（投 B）</span>。试着点一点「传话 1 轮」或「播放 10 轮」：
+          先看没有任何流量倾斜的基准情况：每轮每个人随机挑一名同伴分享线索。点击「播放 10 轮」，观察有多少浅灰节点凑齐 4 块私有线索、转为<span class="hl-b">冷蓝实心点（改投 B）</span>。
         </p>
       </div>
 
@@ -86,121 +100,117 @@
           <div class="stage-toolbar">
             <div class="btn-group">
               <button type="button" class="btn btn-primary" id="ch1-play">播放 10 轮</button>
-              <button type="button" class="btn" id="ch1-step">传话 1 轮</button>
-              <button type="button" class="btn" id="ch1-reset">重置开局</button>
+              <button type="button" class="btn" id="ch1-step">单步 1 轮</button>
+              <button type="button" class="btn" id="ch1-reset">重置</button>
             </div>
-            <div class="tabular" style="font-size: 14px; color: var(--ink-secondary); font-weight: 600;">
-              当前进度：<span id="ch1-round-text">第 0 / 10 轮</span>
+            <div class="tabular stage-status">
+              轮次 <span id="ch1-round-text">0 / 10</span>
+              <span class="corner-param">seed=2 · q=1.0 · β=0</span>
             </div>
           </div>
 
           <div class="observatory">
             <div class="observatory-head">
-              <span class="observatory-title">均等交流观测窗（人人机会均等）</span>
-              <span class="observatory-badge choice-a tabular" id="ch1-badge">当前群体选择：A</span>
+              <span class="observatory-title">均等交流网络</span>
+              <span class="observatory-badge choice-a tabular" id="ch1-badge">多数投票：A</span>
             </div>
             <div class="observatory-canvas-wrap">
-              <canvas id="ch1-canvas" aria-label="120人信息传播星图"></canvas>
+              <canvas id="ch1-canvas" aria-label="120节点均等基准传播图"></canvas>
             </div>
             <div class="observatory-foot">
               <div class="legend-row">
-                <span class="legend-item"><span class="dot-a"></span>投 A（次优）</span>
-                <span class="legend-item"><span class="dot-b"></span>投 B（最优）</span>
-                <span class="legend-item">冰青光丝 = 首次送达的关键 B 线索</span>
+                <span class="legend-item"><span class="dot-a"></span>投 A</span>
+                <span class="legend-item"><span class="dot-b"></span>投 B（凑齐 ≥4 块）</span>
+                <span class="legend-item"><span class="line-sample"></span>新送达私有线索</span>
               </div>
-              <span class="tabular">星点越大 = 掌握关键线索越多</span>
+              <span class="tabular">节点越大 = 掌握线索越多</span>
             </div>
           </div>
 
           <div class="metrics-strip tabular">
             <div class="metric-box">
-              <div class="metric-label">投 A（次优）</div>
+              <div class="metric-label">投 A 人数</div>
               <div class="metric-value val-a" id="ch1-a-votes">120</div>
             </div>
             <div class="metric-box">
-              <div class="metric-label">投 B（最优）</div>
+              <div class="metric-label">投 B 人数</div>
               <div class="metric-value val-b" id="ch1-b-votes">0</div>
             </div>
             <div class="metric-box">
-              <div class="metric-label">本轮新到关键线索</div>
+              <div class="metric-label">当轮新增私有线索</div>
               <div class="metric-value" id="ch1-new-p">0</div>
             </div>
             <div class="metric-box">
-              <div class="metric-label">信息不均度（Gini）</div>
+              <div class="metric-label">信息不均（k-Gini）</div>
               <div class="metric-value" id="ch1-gini">0.000</div>
             </div>
           </div>
 
-          <div class="live-caption" id="ch1-caption">
-            开局第 0 轮：所有人只看到表面夸 A 的公开资料，加上各自手里 1 条零碎的 B 线索，120 人全部投给 A。点击「传话 1 轮」开始聊天。
-          </div>
+          <p class="stage-note" id="ch1-caption"></p>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 第 2 章：开启“懂王集中”与反直觉反转 ==================== -->
+    <!-- ==================== 02 集中对照（左右并排同屏、先看后揭晓） ==================== -->
     <section class="chapter" id="ch2">
       <div class="prose">
-        <div class="chapter-tag">第 2 章 · 反直觉反转</div>
-        <h2>开启“懂王集中”：为什么 B 票反而掉下去了？</h2>
+        <div class="chapter-tag">02 / 集中对照</div>
+        <h2>让高信息量节点优先收信，同屏跑 10 轮</h2>
         <p>
-          现在我们保持<strong>完全相同的开局、完全相同的随机种子</strong>，只改动一条规则：谁手里掌握的线索越多，下一轮别人就越倾向于把消息发给他（权重按 <code>1 + β·k</code> 放大，这里开启 <code>β = 1</code>）。
-        </p>
-        <p>
-          看起来像是“让信息流向更有眼光的人”，可一旦同屏跑完 10 轮，你会看到令人意外的反转：右边的群聊虽然造出了更多“消息灵通人士”，但<strong>重复传话变多、真正送到普通人手里的新线索变少</strong>，最终 B 票从 <strong>64 票跌到 56 票</strong>——整个群体硬生生从选对 B 翻车成了选错 A。
-        </p>
-        <p>
-          右边观测窗里那些带着<span class="hl-drift">粉色光环</span>的星点，就是 <strong>21 位被拖偏的成员</strong>——他们在“人人平等”的群里本来会选对 B，却因为信息扎堆而错过了关键拼图。<strong>点击任意一颗带粉环的星点</strong>，看看 TA 到底在哪一轮错过了哪条线索：
+          保持完全相同的开局，右侧仅增加一条倾向：谁手里已知线索越多，下一轮越容易被选为收信人。点击「同步回放 10 轮」对比两侧终局；回放结束后可点击右侧带<span class="hl-trace">细白外环</span>的节点查看个体差异。
         </p>
       </div>
 
-      <div class="stage-wrap">
+      <div class="stage-wrap stage-wide">
         <div class="stage-card">
           <div class="stage-toolbar">
             <div class="btn-group">
-              <button type="button" class="btn btn-primary" id="ch2-play">同屏播放 10 轮</button>
-              <button type="button" class="btn" id="ch2-jump">直达第 10 轮终局</button>
-              <button type="button" class="btn" id="ch2-pick-lost">随机看一位被拖偏成员</button>
+              <button type="button" class="btn btn-primary" id="ch2-play">同步回放 10 轮</button>
+              <button type="button" class="btn" id="ch2-jump">直达第 10 轮终态</button>
+              <button type="button" class="btn" id="ch2-pick-lost">随机抽查偏移节点</button>
             </div>
-            <div class="tabular" style="font-size: 14px; color: var(--ink-secondary); font-weight: 600;">
-              对比进度：<span id="ch2-round-text">第 10 / 10 轮</span>
+            <div class="tabular stage-status">
+              轮次 <span id="ch2-round-text">0 / 10</span>
+              <span class="corner-param">权重 1+β·k · seed=2 · q=1.0</span>
             </div>
           </div>
 
           <div class="dual-grid">
             <div class="observatory">
               <div class="observatory-head">
-                <span class="observatory-title">对照 A：人人平等（β = 0）</span>
-                <span class="observatory-badge choice-b tabular" id="ch2-left-badge">B：64 票 · 选 B</span>
+                <span class="observatory-title">左侧基准：均等收信（β = 0）</span>
+                <span class="observatory-badge choice-a tabular" id="ch2-left-badge">B: 0 · 多数选 A</span>
               </div>
               <div class="observatory-canvas-wrap compact">
-                <canvas id="ch2-left-canvas" aria-label="人人平等对照星图"></canvas>
+                <canvas id="ch2-left-canvas" aria-label="均等收信对照图"></canvas>
               </div>
               <div class="observatory-foot tabular">
-                <span>重复消息：<strong id="ch2-left-dup" style="color: var(--space-ink);">—</strong> 条</span>
-                <span>信息不均：<strong id="ch2-left-gini" style="color: var(--space-ink);">—</strong></span>
+                <span>累计重复消息：<strong id="ch2-left-dup" class="foot-num">0</strong></span>
+                <span>信息不均 k-Gini：<strong id="ch2-left-gini" class="foot-num">0.000</strong></span>
               </div>
             </div>
 
             <div class="observatory">
               <div class="observatory-head">
-                <span class="observatory-title">对照 B：越懂越收消息（β = 1）</span>
-                <span class="observatory-badge choice-a tabular" id="ch2-right-badge">B：56 票 · 翻车选 A</span>
+                <span class="observatory-title">右侧实验：向高信息节点集中（β = 1）</span>
+                <span class="observatory-badge choice-a tabular" id="ch2-right-badge">B: 0 · 多数选 A</span>
               </div>
               <div class="observatory-canvas-wrap compact">
-                <canvas id="ch2-right-canvas" aria-label="懂王集中对照星图"></canvas>
+                <canvas id="ch2-right-canvas" aria-label="高信息节点集中对照图"></canvas>
               </div>
               <div class="observatory-foot tabular">
-                <span>重复消息：<strong id="ch2-right-dup" style="color: var(--space-ink);">—</strong> 条</span>
-                <span>信息不均：<strong id="ch2-right-gini" style="color: var(--space-ink);">—</strong></span>
+                <span>累计重复消息：<strong id="ch2-right-dup" class="foot-num">0</strong></span>
+                <span>信息不均 k-Gini：<strong id="ch2-right-gini" class="foot-num">0.000</strong></span>
               </div>
             </div>
           </div>
 
-          <div class="role-inspector" id="ch2-inspector" aria-live="polite">
+          <p class="stage-note" id="ch2-summary"></p>
+
+          <div class="role-inspector" id="ch2-inspector" aria-live="polite" hidden>
             <div class="role-inspector-head">
-              <div class="role-inspector-title" id="ch2-role-title">点击右侧任意带粉环的星点，查看 TA 的故事</div>
-              <div class="tabular" style="font-size: 13px; color: var(--ink-muted);" id="ch2-role-meta"></div>
+              <div class="role-inspector-title" id="ch2-role-title">节点溯源记录</div>
+              <div class="tabular role-inspector-meta" id="ch2-role-meta"></div>
             </div>
             <p class="role-story" id="ch2-role-story"></p>
             <div class="clue-chips" id="ch2-role-clues"></div>
@@ -209,16 +219,13 @@
       </div>
     </section>
 
-    <!-- ==================== 第 3 章：加上“信息茧房” ==================== -->
+    <!-- ==================== 03 局部拓扑 ==================== -->
     <section class="chapter" id="ch3">
       <div class="prose">
-        <div class="chapter-tag">第 3 章 · 社交圈层</div>
-        <h2>再加上“信息茧房”：小圈子会放大还是改变结果？</h2>
+        <div class="chapter-tag">03 / 局部连接拓扑</div>
+        <h2>加入熟人小圈子：沟通边界如何限制扩散</h2>
         <p>
-          真实的群聊很少是“120 个人互相都能直接私聊”，更常见的是一个个 4 人左右的熟人小圈子，只有少数“跨圈好友”把不同圈子连起来。
-        </p>
-        <p>
-          切换下面三个按钮，观察深空观测窗如何从<strong>全员星盘</strong>收拢成 <strong>30 个小圈子星团</strong>，并看看当跨圈桥梁越来越少时，最优方案 B 的票数会发生什么变化：
+          把 120 人拆成 30 个 4 人小圈子，仅靠跨圈桥接边传递外部线索。切换下方三种网络结构，观察跨圈连接变稀后两组终局 B 票的变化。
         </p>
       </div>
 
@@ -226,64 +233,64 @@
         <div class="stage-card">
           <div class="stage-toolbar">
             <div class="seg-control" role="tablist" aria-label="网络拓扑切换" id="ch3-topo-tabs">
-              <button type="button" class="seg-btn active" data-topo="all_to_all">全员互聊</button>
-              <button type="button" class="seg-btn" data-topo="small_world_medium">小圈子 · 中桥接</button>
-              <button type="button" class="seg-btn" data-topo="small_world_low">小圈子 · 低桥接</button>
+              <button type="button" class="seg-btn active" data-topo="all_to_all">全连接网络</button>
+              <button type="button" class="seg-btn" data-topo="small_world_medium">小圈子 · 中桥接 (0.5)</button>
+              <button type="button" class="seg-btn" data-topo="small_world_low">小圈子 · 低桥接 (0.1)</button>
             </div>
-            <div class="tabular" style="font-size: 13.5px; color: var(--ink-secondary);" id="ch3-topo-meta">
-              跨圈桥接率：100%
+            <div class="tabular stage-status" id="ch3-topo-meta">
+              桥接概率 1.00
             </div>
           </div>
 
           <div class="observatory">
             <div class="observatory-head">
-              <span class="observatory-title" id="ch3-title">全员互聊 · 第 10 轮终局（开启 β = 1）</span>
-              <span class="observatory-badge choice-a tabular" id="ch3-badge">群体选择：A</span>
+              <span class="observatory-title" id="ch3-title">全连接网络 · 第 10 轮终态（β = 1）</span>
+              <span class="observatory-badge choice-a tabular" id="ch3-badge">多数投票：A</span>
             </div>
             <div class="observatory-canvas-wrap">
-              <canvas id="ch3-canvas" aria-label="社交网络拓扑对比星图"></canvas>
+              <canvas id="ch3-canvas" aria-label="网络拓扑对照图"></canvas>
             </div>
             <div class="observatory-foot">
               <div class="legend-row">
                 <span class="legend-item"><span class="dot-a"></span>投 A</span>
                 <span class="legend-item"><span class="dot-b"></span>投 B</span>
-                <span class="legend-item">微弱圆环 = 4 人熟人小圈子</span>
+                <span class="legend-item">细灰圆环 = 4 人局部圈层</span>
               </div>
-              <span class="tabular" id="ch3-bridge-count">全员两两可达</span>
+              <span class="tabular" id="ch3-bridge-count">全员互为邻居</span>
             </div>
           </div>
 
           <div class="metrics-strip tabular">
             <div class="metric-box">
-              <div class="metric-label">人人平等（β=0）B 票</div>
+              <div class="metric-label">均等组 B 票（β = 0）</div>
               <div class="metric-value val-b" id="ch3-base-b">—</div>
             </div>
             <div class="metric-box">
-              <div class="metric-label">懂王集中（β=1）B 票</div>
-              <div class="metric-value val-a" id="ch3-cur-b">—</div>
+              <div class="metric-label">集中组 B 票（β = 1）</div>
+              <div class="metric-value" id="ch3-cur-b">—</div>
             </div>
             <div class="metric-box">
-              <div class="metric-label">B 票净变化</div>
-              <div class="metric-value val-drift" id="ch3-diff-b">—</div>
+              <div class="metric-label">配对差（β1 − β0）</div>
+              <div class="metric-value" id="ch3-diff-b">—</div>
             </div>
             <div class="metric-box">
-              <div class="metric-label">信息不均度（Gini）</div>
+              <div class="metric-label">集中组 k-Gini</div>
               <div class="metric-value" id="ch3-gini">—</div>
             </div>
           </div>
 
-          <div class="live-caption" id="ch3-caption"></div>
+          <p class="stage-note" id="ch3-caption"></p>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 第 4 章：自由实验台 ==================== -->
+    <!-- ==================== 04 参数实验台 ==================== -->
     <section class="chapter" id="ch4">
       <div class="prose">
-        <div class="chapter-tag">第 4 章 · 自由实验台</div>
-        <h2>把控制权交给你：自己调一调这三个旋钮</h2>
+        <div class="chapter-tag">04 / 参数实验台</div>
+        <h2>多参数自由组合与跨种子验证</h2>
         <p>
-          上面我们只演示了几个固定切片。现在你可以亲自拖动下面 3 个滑杆——改变<strong>信息向懂王集中的程度</strong>、改变<strong>大家采信新线索的难易度</strong>、改变<strong>小圈子的封闭程度</strong>，甚至换一批随机开局，所有计算都在你的浏览器里几十毫秒内实时完成。
+          前文使用固定种子（<code>seed = 2</code>）演示单条样本路径。下方实验台支持自由调节正反馈强度 <code>β</code>、新卡采纳率 <code>q</code> 与跨圈桥接密度，并在 20 组随机种子间实时切换对比。
         </p>
       </div>
 
@@ -292,51 +299,51 @@
           <div class="lab-controls">
             <div class="slider-box">
               <div class="slider-top">
-                <label class="slider-name" for="slider-beta">信息集中度（β）</label>
+                <label class="slider-name" for="slider-beta">正反馈强度（β）</label>
                 <span class="slider-val tabular" id="val-beta">1.0</span>
               </div>
               <input type="range" id="slider-beta" min="0" max="3" step="0.1" value="1.0" />
-              <div class="slider-hint">0 = 人人平等；越大越爱把消息塞给“懂王”。</div>
+              <div class="slider-hint">接收权重 1 + β·k；0 为均等抽样基准。</div>
             </div>
 
             <div class="slider-box">
               <div class="slider-top">
-                <label class="slider-name" for="slider-q">大家多容易采信（q）</label>
-                <span class="slider-val tabular" id="val-q">100%</span>
+                <label class="slider-name" for="slider-q">新卡采纳率（q）</label>
+                <span class="slider-val tabular" id="val-q">1.00</span>
               </div>
               <input type="range" id="slider-q" min="0.5" max="1.0" step="0.05" value="1.0" />
-              <div class="slider-hint">收到新线索时真正信服并记住的概率。</div>
+              <div class="slider-hint">首次收到未知卡片时纳入计分的概率。</div>
             </div>
 
             <div class="slider-box">
               <div class="slider-top">
-                <label class="slider-name" for="slider-cocoon">小圈子封闭度</label>
-                <span class="slider-val tabular" id="val-cocoon">全员互聊</span>
+                <label class="slider-name" for="slider-cocoon">网络拓扑与桥接</label>
+                <span class="slider-val tabular" id="val-cocoon">全连接</span>
               </div>
               <input type="range" id="slider-cocoon" min="0" max="3" step="1" value="0" />
-              <div class="slider-hint">从全员互聊逐步收紧到低桥接小圈子。</div>
+              <div class="slider-hint">切换全连接与桥接率 0.5 / 0.1 / 0.04。</div>
             </div>
           </div>
 
-          <div class="stage-toolbar" style="margin-bottom: 14px;">
+          <div class="stage-toolbar" style="margin-bottom: 12px;">
             <div class="btn-group">
-              <button type="button" class="btn btn-primary" id="lab-rerun">一键重跑对比</button>
-              <button type="button" class="btn" id="lab-next-seed">换一批随机开局（当前种子 #<span id="lab-seed-num">2</span>）</button>
+              <button type="button" class="btn btn-primary" id="lab-rerun">重新计算配对结果</button>
+              <button type="button" class="btn" id="lab-next-seed">切换随机种子（seed = <span id="lab-seed-num">2</span>）</button>
             </div>
-            <div class="tabular" style="font-size: 13px; color: var(--ink-muted);" id="lab-elapsed">
-              浏览器实时计算耗时：— ms
+            <div class="tabular" style="font-size: 12.5px; color: var(--ink-muted);" id="lab-elapsed">
+              本地耗时：— ms
             </div>
           </div>
 
           <div class="chart-panel">
             <div class="chart-header">
-              <span>1–10 轮支持最优方案 B 的票数走势</span>
+              <span>0–10 轮选项 B 票数轨迹</span>
               <div class="legend-row">
-                <span class="legend-item"><span style="display:inline-block;width:14px;border-top:2px dashed #CBD5E1;"></span>人人平等基准（β=0）</span>
-                <span class="legend-item"><span style="display:inline-block;width:14px;border-top:3px solid #38BDF8;"></span>你的当前设定</span>
+                <span class="legend-item"><span class="legend-line-dashed"></span>基准组（β = 0）</span>
+                <span class="legend-item"><span class="legend-line-solid"></span>当前参数组</span>
               </div>
             </div>
-            <svg class="chart-svg" id="lab-chart" role="img" aria-label="1到10轮B票走势对比折线图"></svg>
+            <svg class="chart-svg" id="lab-chart" role="img" aria-label="0到10轮选项B票数对比折线图"></svg>
           </div>
 
           <div class="metrics-strip tabular">
@@ -346,46 +353,43 @@
             </div>
             <div class="metric-box">
               <div class="metric-label">当前终局 B 票</div>
-              <div class="metric-value val-a" id="lab-cur-b">—</div>
+              <div class="metric-value" id="lab-cur-b">—</div>
             </div>
             <div class="metric-box">
-              <div class="metric-label">信息不均（Gini）</div>
+              <div class="metric-label">当前终局 k-Gini</div>
               <div class="metric-value" id="lab-gini">—</div>
             </div>
             <div class="metric-box">
-              <div class="metric-label">最终群体选择</div>
+              <div class="metric-label">当前多数结果</div>
               <div class="metric-value" id="lab-choice">—</div>
             </div>
           </div>
 
-          <div class="live-caption" id="lab-caption"></div>
+          <p class="stage-note" id="lab-caption"></p>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 尾声：现实启发与透明声明 ==================== -->
+    <!-- ==================== 05 研究边界与统计背书 ==================== -->
     <section class="chapter" id="epilogue">
       <div class="prose">
-        <div class="chapter-tag">尾声 · 启发与边界</div>
-        <h2>回到日常群聊，这给我们的三个提醒</h2>
+        <div class="chapter-tag">05 / 批次统计与模型边界</div>
+        <h2>20 组配对种子结论与适用说明</h2>
         <ul class="takeaway-list">
-          <li><strong>“懂王越懂”不等于“集体越对”：</strong>当多数人靠投票或共识做决定时，把新信息反复喂给已经很懂的少数核心节点，只会制造大量重复确认，反而挤占了让沉默大多数补齐拼图的机会。</li>
-          <li><strong>少量的“边缘发声”比扎堆刷屏更值钱：</strong>真正帮群体跨过门槛的，往往不是核心圈里第 5 遍转发，而是把分散在角落里的关键异见稳定送达给还没听过它的人。</li>
-          <li><strong>当心“算法推荐 + 小圈子”的双重叠加：</strong>高权重节点吸引更多信息、再加上圈层壁垒，会让一部分人信息过载、另一部分人长期停留在开局的片面印象里。</li>
+          <li><strong>集中收信增加重复损耗：</strong>每轮总发送配额固定时，高信息量节点吸走更多消息会推高重复投递率，使处于 <code>m = 2..3</code> 门槛边缘的普通节点更难补齐第 4 张私有卡。</li>
+          <li><strong>采纳率决定群体能否越过门槛：</strong>在归档的 20 组配对种子中，<code>q = 0.5</code> 与 <code>q = 0.8</code> 下两组多数结果全部停留在 A；仅 <code>q = 1.0</code> 时出现多数选 B。</li>
+          <li><strong>全批次配对分布（q = 1.0，20 组种子）：</strong>信息不均指标 <code>k-Gini</code> 在全部 20 组中均上升；<code>β = 1</code> 相比 <code>β = 0</code> 使 B 票减少 13 组（<code>seed = 2</code> 与 <code>seed = 19</code> 发生 B→A 多数翻转）、持平 3 组、增加 4 组。</li>
         </ul>
 
         <div class="transparency-box">
-          <h3>科学透明与边界声明</h3>
-          <p style="margin-bottom: 10px;">
-            本页面展示的是<strong>固定合成规则的机制实验</strong>（120 个规则角色、0 个大模型、SHA-256 键控可复现随机流），用来揭示“信息获取正反馈”在逻辑上为什么会导致反直觉的群体退化，<strong>不是对现实社交媒体或人类心理的经验预测</strong>。
-          </p>
+          <h3>复现与模型边界</h3>
           <p style="margin-bottom: 0;">
-            在不同随机开局（种子）下，开启 <code>β = 1</code> 都会稳定拉大信息不均（Gini 上升），但具体 B 票增减与是否发生 B→A 翻盘会随种子而变（正文第 1–2 章选用既有归档的 <code>seed = 2, q = 1.0</code> 作为最具代表性的翻转案例；欢迎在第 4 章切换不同种子亲自验证）。
+            前端引擎与仓库冻结核心 <code>src/information_feedback.py</code>（v0.1.1，120 个规则角色、0 LLM、SHA-256 键控随机流）逐人对齐。本文仅呈现该隐藏信息（Hidden Profile）合成规则的组合机制，不作现实社交平台预测；全部原始轨迹与复核脚本可在仓库直接重跑。
           </p>
           <div class="transparency-links">
-            <a href="https://github.com/MascoTxTs/Trace-Emergence-Lab" target="_blank" rel="noopener noreferrer">查看 GitHub 源码与完整数据</a>
-            <a href="https://github.com/MascoTxTs/Trace-Emergence-Lab/blob/main/docs/all-seed-q1-diagnosis.md" target="_blank" rel="noopener noreferrer">20 组随机种子完整诊断报告</a>
-            <a href="https://github.com/MascoTxTs/Trace-Emergence-Lab/blob/main/src/information_feedback.py" target="_blank" rel="noopener noreferrer">冻结核心模型 v0.1.1</a>
+            <a href="https://github.com/MascoTxTs/Trace-Emergence-Lab" target="_blank" rel="noopener noreferrer">GitHub 仓库源码</a>
+            <a href="https://github.com/MascoTxTs/Trace-Emergence-Lab/blob/main/docs/all-seed-q1-diagnosis.md" target="_blank" rel="noopener noreferrer">20 组种子配对诊断</a>
+            <a href="https://github.com/MascoTxTs/Trace-Emergence-Lab/blob/main/src/information_feedback.py" target="_blank" rel="noopener noreferrer">冻结核心 v0.1.1</a>
           </div>
         </div>
       </div>
@@ -394,7 +398,7 @@
 
   <footer class="site-footer">
     <span>Trace-Emergence-Lab · 可溯源群体信息传播对照实验台</span>
-    <span>纯静态前端 · 浏览器内本地计算 · 零外部 API</span>
+    <span>纯静态本地计算 · 零外部运行时依赖</span>
   </footer>
 
   <script src="assets/engine.js"></script>

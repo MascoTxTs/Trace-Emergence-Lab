@@ -1,5 +1,5 @@
-/* Trace-Emergence-Lab — 深空观测窗星图渲染器 & SVG 曲线
- * 在 #070A14 深空画布内以发光星点（A=暖琥珀 / B=冰青蓝）与流动光丝呈现 120 人信息传播。
+/* Trace-Emergence-Lab — 精密星表风格节点渲染器 & SVG 折线图
+ * 视觉规范：深炭黑底 (#0B0E14)，无发光光晕，低饱和黑白灰区分层级 + 单一克制冷蓝 (#6BA3D6) 标注投 B 节点。
  */
 (function (root) {
   "use strict";
@@ -8,21 +8,20 @@
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* 确定性伪随机，仅用于星空背景尘埃与轻微视觉抖动（不影响任何模拟数据） */
   function detRand(i, salt) {
     var x = Math.sin((i + 1) * 12.9898 + (salt + 1) * 78.233) * 43758.5453;
     return x - Math.floor(x);
   }
 
-  /* 120 个星点的两种布局：
-   * - galaxy：黄金角螺旋星盘（全员互聊）
-   * - clusters：30 个 4 人小圈子沿双环星团排布（小圈子模式）
+  /* 120 节点的两种几何排布：
+   * - galaxy：费马螺旋均匀星表（全连接网络）
+   * - clusters：30 个 4 人局部圈层双环排布
    */
   function computePositions(N, width, height, mode) {
     var cx = width * 0.5;
     var cy = height * 0.5;
-    var rx = Math.min(width * 0.43, height * 0.43 * 1.38);
-    var ry = height * 0.42;
+    var rx = Math.min(width * 0.42, height * 0.42 * 1.35);
+    var ry = height * 0.41;
     var pts = new Array(N);
 
     if (mode === "clusters") {
@@ -38,10 +37,10 @@
         var ringScale = isInner ? 0.48 : 0.88;
         var ccx = cx + Math.cos(angle) * rx * ringScale;
         var ccy = cy + Math.sin(angle) * ry * ringScale;
-        var subR = Math.min(width, height) * 0.042;
+        var subR = Math.min(width, height) * 0.038;
         for (var m = 0; m < clusterSize; m++) {
           var idx = c * clusterSize + m;
-          var a2 = (m / clusterSize) * Math.PI * 2 + c * 0.4;
+          var a2 = (m / clusterSize) * Math.PI * 2 + Math.PI * 0.25;
           pts[idx] = {
             x: ccx + Math.cos(a2) * subR,
             y: ccy + Math.sin(a2) * subR,
@@ -54,13 +53,13 @@
 
     var goldenAngle = 2.399963229728653;
     for (var i = 0; i < N; i++) {
-      var norm = Math.sqrt((i + 0.65) / N);
+      var norm = Math.sqrt((i + 0.6) / N);
       var theta = i * goldenAngle + 0.35;
-      var jitterX = (detRand(i, 1) - 0.5) * 6;
-      var jitterY = (detRand(i, 2) - 0.5) * 6;
+      var jx = (detRand(i, 1) - 0.5) * 3.0;
+      var jy = (detRand(i, 2) - 0.5) * 3.0;
       pts[i] = {
-        x: cx + Math.cos(theta) * rx * norm + jitterX,
-        y: cy + Math.sin(theta) * ry * norm + jitterY,
+        x: cx + Math.cos(theta) * rx * norm + jx,
+        y: cy + Math.sin(theta) * ry * norm + jy,
         cluster: Math.floor(i / 4),
       };
     }
@@ -77,20 +76,10 @@
     this.selectedRole = null;
     this.hoveredRole = null;
     this.positions = [];
-    this.bgStars = [];
     this.pulseProgress = 1;
     this.rafId = null;
     this.width = 600;
-    this.height = 360;
-
-    for (var i = 0; i < 64; i++) {
-      this.bgStars.push({
-        u: detRand(i, 11),
-        v: detRand(i, 23),
-        r: 0.5 + detRand(i, 37) * 1.1,
-        a: 0.12 + detRand(i, 51) * 0.28,
-      });
-    }
+    this.height = 350;
 
     var self = this;
     this._bindEvents();
@@ -114,7 +103,7 @@
       var x = evt.clientX - rect.left;
       var y = evt.clientY - rect.top;
       var best = -1;
-      var bestDist = 18;
+      var bestDist = 16;
       for (var i = 0; i < self.positions.length; i++) {
         var dx = self.positions[i].x - x;
         var dy = self.positions[i].y - y;
@@ -157,7 +146,7 @@
   ObservatoryCanvas.prototype.resize = function () {
     var parent = this.canvas.parentElement;
     var w = parent ? parent.clientWidth : 600;
-    var h = parent ? parent.clientHeight : 360;
+    var h = parent ? parent.clientHeight : 350;
     if (w < 10 || h < 10) return;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     this.width = w;
@@ -197,7 +186,7 @@
     var self = this;
     if (this.rafId) cancelAnimationFrame(this.rafId);
     var start = performance.now();
-    var duration = 640;
+    var duration = 560;
 
     function tick(now) {
       var p = Math.min(1, (now - start) / duration);
@@ -212,20 +201,42 @@
     this.rafId = requestAnimationFrame(tick);
   };
 
+  ObservatoryCanvas.prototype._drawReticleGrid = function (ctx, w, h) {
+    var cx = w * 0.5;
+    var cy = h * 0.5;
+    var rx = Math.min(w * 0.42, h * 0.42 * 1.35);
+    var ry = h * 0.41;
+
+    ctx.save();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.038)";
+    ctx.lineWidth = 1;
+
+    // 两道极细星表参考椭圆环
+    [0.52, 0.92].forEach(function (scale) {
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx * scale, ry * scale, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+
+    // 十字中心微刻度线
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.05)";
+    ctx.beginPath();
+    ctx.moveTo(cx - 8, cy);
+    ctx.lineTo(cx + 8, cy);
+    ctx.moveTo(cx, cy - 8);
+    ctx.lineTo(cx, cy + 8);
+    ctx.stroke();
+    ctx.restore();
+  };
+
   ObservatoryCanvas.prototype.draw = function () {
     var ctx = this.ctx;
     var w = this.width;
     var h = this.height;
     ctx.clearRect(0, 0, w, h);
 
-    // 1. 极微弱远景星尘
-    for (var s = 0; s < this.bgStars.length; s++) {
-      var st = this.bgStars[s];
-      ctx.fillStyle = "rgba(226, 232, 240, " + st.a.toFixed(2) + ")";
-      ctx.beginPath();
-      ctx.arc(st.u * w, st.v * h, st.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    // 1. 精密星表坐标参考环（无随机彩色噪点）
+    this._drawReticleGrid(ctx, w, h);
 
     if (!this.snapshot) return;
     var roles = this.snapshot.roles;
@@ -235,11 +246,11 @@
       pts = this.positions;
     }
 
-    // 2. 小圈子模式下绘制极淡圈内星团轮廓
+    // 2. 小圈子模式下绘制极细圈层边界
     if (this.layoutMode === "clusters") {
       ctx.save();
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.09)";
+      ctx.lineWidth = 0.8;
       for (var c = 0; c < roles.length; c += 4) {
         var cx = 0, cy = 0;
         for (var m = 0; m < 4; m++) {
@@ -248,17 +259,17 @@
         }
         cx /= 4; cy /= 4;
         ctx.beginPath();
-        ctx.arc(cx, cy, Math.min(w, h) * 0.058, 0, Math.PI * 2);
+        ctx.arc(cx, cy, Math.min(w, h) * 0.052, 0, Math.PI * 2);
         ctx.stroke();
       }
       ctx.restore();
     }
 
-    // 3. 流动光丝（展示本轮抽样消息传播，最多绘制 54 条保持星图通透高级）
+    // 3. 当轮通信轨迹细丝（常规消息用极淡银灰，新私有卡用克制冷蓝）
     var msgs = this.snapshot.messages || [];
     if (msgs.length > 0) {
       var p = this.pulseProgress;
-      var stride = Math.max(1, Math.floor(msgs.length / 54));
+      var stride = Math.max(1, Math.floor(msgs.length / 56));
       ctx.save();
       for (var i = 0; i < msgs.length; i += stride) {
         var msg = msgs[i];
@@ -270,94 +281,106 @@
         var my = (p1.y + p2.y) * 0.5;
         var dx = p2.x - p1.x;
         var dy = p2.y - p1.y;
-        var bend = (i % 2 === 0 ? 1 : -1) * 0.14;
+        var bend = (i % 2 === 0 ? 1 : -1) * 0.12;
         var ctrlX = mx - dy * bend;
         var ctrlY = my + dx * bend;
 
         var isKeyB = msg.isPrivate && msg.isFirstThisRound;
-        var baseAlpha = isKeyB ? 0.34 : 0.11;
-        var fade = p < 1 ? (0.4 + 0.6 * Math.sin(p * Math.PI)) : 0.55;
+        var fade = p < 1 ? (0.45 + 0.55 * Math.sin(p * Math.PI)) : 0.6;
         ctx.strokeStyle = isKeyB
-          ? "rgba(56, 189, 248, " + (baseAlpha * fade).toFixed(3) + ")"
-          : "rgba(245, 158, 11, " + (baseAlpha * fade).toFixed(3) + ")";
-        ctx.lineWidth = isKeyB ? 1.25 : 0.75;
+          ? "rgba(107, 163, 214, " + (0.38 * fade).toFixed(3) + ")"
+          : "rgba(148, 163, 184, " + (0.09 * fade).toFixed(3) + ")";
+        ctx.lineWidth = isKeyB ? 0.95 : 0.6;
         ctx.beginPath();
         ctx.moveTo(p1.x, p1.y);
         ctx.quadraticCurveTo(ctrlX, ctrlY, p2.x, p2.y);
         ctx.stroke();
 
-        // 流动光点沿二次贝塞尔曲线滑动
         if (p < 1 && isKeyB) {
           var inv = 1 - p;
           var sx = inv * inv * p1.x + 2 * inv * p * ctrlX + p * p * p2.x;
           var sy = inv * inv * p1.y + 2 * inv * p * ctrlY + p * p * p2.y;
-          ctx.fillStyle = "rgba(186, 230, 253, 0.92)";
+          ctx.fillStyle = "#BFD9F2";
           ctx.beginPath();
-          ctx.arc(sx, sy, 1.9, 0, Math.PI * 2);
+          ctx.arc(sx, sy, 1.4, 0, Math.PI * 2);
           ctx.fill();
         }
       }
       ctx.restore();
     }
 
-    // 4. 120 颗发光星点（A=暖琥珀 / B=冰青蓝）
+    // 4. 120 个精密节点（无 shadowBlur / 无渐变光晕）
+    //    - 投 A：m=1 为极细灰空心环；m=2..3 为不同明度的中性灰小实心点
+    //    - 投 B（m >= 4）：锐利冷蓝实心圆点 (#6BA3D6)
     for (var r = 0; r < roles.length; r++) {
       var role = roles[r];
       var pt = pts[r];
       var isB = role.vote === "B";
-      var isDrifted = this.highlightSet && this.highlightSet.has(r);
+      var isTracked = this.highlightSet && this.highlightSet.has(r);
       var isSelected = this.selectedRole === r;
       var isHovered = this.hoveredRole === r;
 
-      // 星点大小随已采纳关键线索数 m 轻微增大
-      var coreR = 2.6 + Math.min(role.m, 6) * 0.42;
-      if (isSelected || isHovered) coreR += 1.4;
-
-      var glowR = coreR * (isB ? 3.5 : 2.9);
-      var grad = ctx.createRadialGradient(pt.x, pt.y, 0.4, pt.x, pt.y, glowR);
+      var radius;
       if (isB) {
-        grad.addColorStop(0, "rgba(224, 242, 254, 0.98)");
-        grad.addColorStop(0.32, "rgba(56, 189, 248, 0.85)");
-        grad.addColorStop(1, "rgba(56, 189, 248, 0)");
+        radius = 3.3 + Math.max(0, role.m - 4) * 0.45;
+        ctx.fillStyle = "#6BA3D6";
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, radius, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (role.m <= 1) {
+        radius = 2.3;
+        ctx.strokeStyle = "rgba(148, 158, 172, 0.58)";
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, radius, 0, Math.PI * 2);
+        ctx.stroke();
       } else {
-        grad.addColorStop(0, "rgba(254, 243, 199, 0.95)");
-        grad.addColorStop(0.32, "rgba(245, 158, 11, 0.82)");
-        grad.addColorStop(1, "rgba(245, 158, 11, 0)");
+        radius = role.m === 2 ? 2.5 : 2.9;
+        ctx.fillStyle = role.m === 2
+          ? "rgba(148, 158, 172, 0.46)"
+          : "rgba(186, 194, 206, 0.68)";
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, radius, 0, Math.PI * 2);
+        ctx.fill();
       }
 
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(pt.x, pt.y, glowR, 0, Math.PI * 2);
-      ctx.fill();
-
-      // 核心亮核
-      ctx.fillStyle = isB ? "#E0F2FE" : "#FEF3C7";
-      ctx.beginPath();
-      ctx.arc(pt.x, pt.y, Math.max(1.6, coreR * 0.56), 0, Math.PI * 2);
-      ctx.fill();
-
-      // 被拖偏角色外环（引导点击）
-      if (isDrifted) {
-        ctx.strokeStyle = isSelected ? "#FFFFFF" : "rgba(244, 114, 182, 0.9)";
-        ctx.lineWidth = isSelected ? 2.1 : 1.3;
+      // 流失节点溯源标记：极细灰白精准描边（无粉色光环）
+      if (isTracked && !isSelected) {
+        ctx.strokeStyle = "rgba(226, 232, 240, 0.72)";
+        ctx.lineWidth = 0.95;
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, coreR + 3.6, 0, Math.PI * 2);
+        ctx.arc(pt.x, pt.y, radius + 2.8, 0, Math.PI * 2);
         ctx.stroke();
-      } else if (isSelected || isHovered) {
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.88)";
-        ctx.lineWidth = 1.6;
+      }
+
+      // 选中 / 悬停节点：纯白细圆环 + 四向精密十字准星短刻度
+      if (isSelected || isHovered) {
+        var selR = radius + 3.6;
+        ctx.strokeStyle = isSelected ? "#FFFFFF" : "rgba(226, 232, 240, 0.85)";
+        ctx.lineWidth = 1.15;
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, coreR + 3.2, 0, Math.PI * 2);
+        ctx.arc(pt.x, pt.y, selR, 0, Math.PI * 2);
         ctx.stroke();
+
+        if (isSelected) {
+          var tickIn = selR + 1.5;
+          var tickOut = selR + 4.2;
+          ctx.beginPath();
+          ctx.moveTo(pt.x - tickOut, pt.y); ctx.lineTo(pt.x - tickIn, pt.y);
+          ctx.moveTo(pt.x + tickIn, pt.y); ctx.lineTo(pt.x + tickOut, pt.y);
+          ctx.moveTo(pt.x, pt.y - tickOut); ctx.lineTo(pt.x, pt.y - tickIn);
+          ctx.moveTo(pt.x, pt.y + tickIn); ctx.lineTo(pt.x, pt.y + tickOut);
+          ctx.stroke();
+        }
       }
     }
   };
 
-  /* ---- 第 4 章：SVG 1–10 轮 B 票走势曲线 ---- */
+  /* ---- 第 4 章：SVG 0–10 轮 B 票轨迹折线图（黑白灰 + 克制冷蓝） ---- */
   function renderComparisonChart(svgEl, comparison) {
     var W = 760;
-    var H = 260;
-    var padL = 48;
+    var H = 256;
+    var padL = 46;
     var padR = 24;
     var padT = 22;
     var padB = 34;
@@ -382,50 +405,50 @@
 
     var lines = [];
     lines.push('<defs><linearGradient id="curArea" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>' +
-      '<stop offset="100%" stop-color="#38BDF8" stop-opacity="0.01"/></linearGradient></defs>');
+      '<stop offset="0%" stop-color="#6BA3D6" stop-opacity="0.16"/>' +
+      '<stop offset="100%" stop-color="#6BA3D6" stop-opacity="0.0"/></linearGradient></defs>');
 
-    // 水平刻度线 0 / 30 / 60 / 90 / 120
+    // 水平参考线 0 / 30 / 60 / 90 / 120
     [0, 30, 60, 90, 120].forEach(function (val) {
       var y = yAt(val).toFixed(1);
       var isHalf = val === 60;
       lines.push('<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="' +
-        (isHalf ? 'rgba(245,158,11,0.55)' : 'rgba(148,163,184,0.16)') +
-        '" stroke-dasharray="' + (isHalf ? '5 4' : 'none') + '" stroke-width="' + (isHalf ? '1.3' : '1') + '"/>');
+        (isHalf ? 'rgba(226,232,240,0.32)' : 'rgba(255,255,255,0.07)') +
+        '" stroke-dasharray="' + (isHalf ? '4 4' : 'none') + '" stroke-width="1"/>');
       lines.push('<text x="' + (padL - 8) + '" y="' + (Number(y) + 4) +
-        '" text-anchor="end" fill="#94A3B8" font-size="11.5" font-family="Inter, sans-serif">' + val + '</text>');
+        '" text-anchor="end" fill="#8B95A5" font-size="11" font-family="Inter, sans-serif">' + val + '</text>');
     });
 
-    // 60 票过半线标签
+    // 多数门槛标注（中性灰白，不用亮黄）
     lines.push('<text x="' + (W - padR) + '" y="' + (yAt(60) - 6).toFixed(1) +
-      '" text-anchor="end" fill="#FCD34D" font-size="11" font-weight="600">过半线（60 票）</text>');
+      '" text-anchor="end" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">多数门槛 (60)</text>');
 
     // X 轴轮次
     for (var t = 0; t <= rounds; t += 2) {
       var x = xAt(t).toFixed(1);
       lines.push('<text x="' + x + '" y="' + (H - 10) +
-        '" text-anchor="middle" fill="#94A3B8" font-size="11.5" font-family="Inter, sans-serif">第 ' + t + ' 轮</text>');
+        '" text-anchor="middle" fill="#8B95A5" font-size="11" font-family="Inter, sans-serif">t=' + t + '</text>');
     }
 
-    // 当前设定下方柔光面积
+    // 当前参数曲线下方极淡面积
     var areaD = pathFor(curSeries) + "L" + xAt(rounds).toFixed(1) + "," + yAt(0).toFixed(1) +
       "L" + xAt(0).toFixed(1) + "," + yAt(0).toFixed(1) + "Z";
     lines.push('<path d="' + areaD + '" fill="url(#curArea)"/>');
 
-    // 人人平等基准（虚线浅白）
+    // 基准组（中性灰虚线）
     lines.push('<path d="' + pathFor(baseSeries) +
-      '" fill="none" stroke="#CBD5E1" stroke-width="2.2" stroke-dasharray="6 4"/>');
+      '" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 4"/>');
 
-    // 当前设定（实线冰青蓝）
+    // 当前参数组（克制冷蓝实线）
     lines.push('<path d="' + pathFor(curSeries) +
-      '" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>');
+      '" fill="none" stroke="#6BA3D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>');
 
-    // 终点圆点与标注
+    // 终态数据点
     var endBaseY = yAt(baseSeries[rounds]);
     var endCurY = yAt(curSeries[rounds]);
     var endX = xAt(rounds);
-    lines.push('<circle cx="' + endX.toFixed(1) + '" cy="' + endBaseY.toFixed(1) + '" r="4.5" fill="#E2E8F0"/>');
-    lines.push('<circle cx="' + endX.toFixed(1) + '" cy="' + endCurY.toFixed(1) + '" r="5" fill="#38BDF8" stroke="#070A14" stroke-width="1.5"/>');
+    lines.push('<circle cx="' + endX.toFixed(1) + '" cy="' + endBaseY.toFixed(1) + '" r="3" fill="#0B0E14" stroke="#94A3B8" stroke-width="1.5"/>');
+    lines.push('<circle cx="' + endX.toFixed(1) + '" cy="' + endCurY.toFixed(1) + '" r="3.5" fill="#6BA3D6"/>');
 
     svgEl.setAttribute("viewBox", "0 0 " + W + " " + H);
     svgEl.innerHTML = lines.join("");
