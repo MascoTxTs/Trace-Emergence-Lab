@@ -469,12 +469,11 @@ p {
   border-top: 1px solid var(--border-warm);
   font-size: 13.5px;
   line-height: 1.6;
-  color: var(--ink-secondary);
-  display: none;
+  color: var(--ink-muted);
 }
 
 .poll-feedback.visible {
-  display: block;
+  color: var(--ink-secondary);
 }
 
 /* ---- 实验展台外框 ---- */
@@ -554,6 +553,12 @@ p {
 .btn-primary:hover:not(:disabled) {
   background: #27272A;
   border-color: #27272A;
+}
+
+#lab-next-seed {
+  font-variant-numeric: tabular-nums;
+  min-width: 196px;
+  text-align: center;
 }
 
 .seg-control {
@@ -950,8 +955,20 @@ p {
     gap: 8px;
   }
   .site-nav {
-    gap: 12px;
-    font-size: 13px;
+    gap: 9px;
+    font-size: 12px;
+    width: 100%;
+  }
+  .seg-control {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+  .seg-btn {
+    padding: 6px 4px;
+    font-size: 12px;
+    text-align: center;
+    white-space: nowrap;
   }
   .hero {
     margin-top: 20px;

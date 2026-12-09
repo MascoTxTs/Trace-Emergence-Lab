@@ -72,16 +72,16 @@
       <div class="poll-card" id="intuition-poll">
         <p class="poll-question">先做一个预测：若让已知线索更多的人优先收到消息，10 轮后投 B 的人数会如何变化？</p>
         <div class="poll-actions">
-          <button type="button" class="poll-btn" data-guess="faster">
+          <button type="button" class="poll-btn" data-guess="faster" aria-pressed="false">
             <strong>投 B 的人数更多</strong>
             <span>中心成员快速汇总线索，再向外传开</span>
           </button>
-          <button type="button" class="poll-btn" data-guess="worse">
+          <button type="button" class="poll-btn" data-guess="worse" aria-pressed="false">
             <strong>投 B 的人数更少</strong>
             <span>消息扎堆在少数人手里，多数人凑不齐 4 块</span>
           </button>
         </div>
-        <div class="poll-feedback" id="poll-feedback" role="status" aria-live="polite"></div>
+        <div class="poll-feedback" id="poll-feedback" role="status" aria-live="polite">点选上方任一判断后，向下滑动用回放数据核对。</div>
       </div>
     </article>
 
@@ -192,7 +192,7 @@
 
             <div class="observatory">
               <div class="observatory-head">
-                <span class="observatory-title">右侧实验：向高信息节点集中（β = 1）</span>
+                <span class="observatory-title">右侧实验：集中收信（β = 1）</span>
                 <span class="observatory-badge choice-a tabular" id="ch2-right-badge">B: 0 · 多数选 A</span>
               </div>
               <div class="observatory-canvas-wrap compact">
@@ -234,8 +234,8 @@
           <div class="stage-toolbar">
             <div class="seg-control" role="tablist" aria-label="网络拓扑切换" id="ch3-topo-tabs">
               <button type="button" class="seg-btn active" data-topo="all_to_all">全连接网络</button>
-              <button type="button" class="seg-btn" data-topo="small_world_medium">小圈子 · 中桥接 (0.5)</button>
-              <button type="button" class="seg-btn" data-topo="small_world_low">小圈子 · 低桥接 (0.1)</button>
+              <button type="button" class="seg-btn" data-topo="small_world_medium">小圈子·中桥接</button>
+              <button type="button" class="seg-btn" data-topo="small_world_low">小圈子·低桥接</button>
             </div>
             <div class="tabular stage-status" id="ch3-topo-meta">
               桥接概率 1.00
@@ -398,7 +398,7 @@
 
   <footer class="site-footer">
     <span>Trace-Emergence-Lab · 可溯源群体信息传播对照实验台</span>
-    <span>纯静态本地计算 · 零外部运行时依赖</span>
+    <span>纯静态本地计算 · 零后端与外部 API 依赖</span>
   </footer>
 
   <script src="assets/engine.js"></script>

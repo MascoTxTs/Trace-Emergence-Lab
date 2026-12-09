@@ -25,8 +25,12 @@
   var pollFeedback = $("poll-feedback");
   pollBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      pollBtns.forEach(function (b) { b.classList.remove("selected"); });
+      pollBtns.forEach(function (b) {
+        b.classList.remove("selected");
+        b.setAttribute("aria-pressed", "false");
+      });
       btn.classList.add("selected");
+      btn.setAttribute("aria-pressed", "true");
       var guess = btn.getAttribute("data-guess");
       if (guess === "faster") {
         pollFeedback.textContent =
@@ -67,6 +71,20 @@
     } else {
       cap.textContent = "第 10 轮终态：均等交流下共 64 人改投 B（超过 60 票半数线），群体多数选出更优的选项 B。";
     }
+    syncCh1Buttons();
+  }
+
+  function syncCh1Buttons() {
+    $("ch1-step").disabled = ch1Round >= 10;
+    if (ch1Timer) {
+      $("ch1-play").textContent = "暂停";
+    } else if (ch1Round === 0) {
+      $("ch1-play").textContent = "播放 10 轮";
+    } else if (ch1Round >= 10) {
+      $("ch1-play").textContent = "重播 10 轮";
+    } else {
+      $("ch1-play").textContent = "继续播放";
+    }
   }
 
   function stopCh1Play() {
@@ -74,7 +92,7 @@
       clearInterval(ch1Timer);
       ch1Timer = null;
     }
-    $("ch1-play").textContent = "播放 10 轮";
+    syncCh1Buttons();
   }
 
   $("ch1-step").addEventListener("click", function () {
@@ -100,7 +118,6 @@
       ch1Round = 0;
       renderCh1(false);
     }
-    $("ch1-play").textContent = "暂停";
     ch1Timer = setInterval(function () {
       if (ch1Round >= 10) {
         stopCh1Play();
@@ -110,6 +127,7 @@
       renderCh1(true);
       if (ch1Round >= 10) stopCh1Play();
     }, 600);
+    syncCh1Buttons();
   });
 
   renderCh1(false);
@@ -188,27 +206,42 @@
   }
 
   function selectCh2Role(idx) {
+    if (ch2Round < 10) return;
     stopCh2Play();
-    if (ch2Round < 10) ch2Round = 10;
     ch2Selected = idx;
     renderCh2(false);
     renderCh2Inspector(idx);
   }
 
+  function syncCh2Buttons() {
+    if (ch2Timer) {
+      $("ch2-play").textContent = "暂停";
+    } else if (ch2Round === 0) {
+      $("ch2-play").textContent = "同步回放 10 轮";
+    } else if (ch2Round >= 10) {
+      $("ch2-play").textContent = "重播 10 轮";
+    } else {
+      $("ch2-play").textContent = "继续回放";
+    }
+  }
+
   function renderCh2(animatePulse) {
     var bSnap = ch2Cmp.baseline.snapshots[ch2Round];
     var cSnap = ch2Cmp.current.snapshots[ch2Round];
-    var showLostRing = ch2Round === 10 ? ch2LostSet : null;
+    var isTerminal = ch2Round === 10;
+    var showLostRing = isTerminal ? ch2LostSet : null;
 
     ch2Left.setState(bSnap, {
       animatePulse: !!animatePulse,
       highlightSet: showLostRing,
-      selectedRole: ch2Selected,
+      selectedRole: isTerminal ? ch2Selected : null,
+      interactive: isTerminal,
     });
     ch2Right.setState(cSnap, {
       animatePulse: !!animatePulse,
       highlightSet: showLostRing,
-      selectedRole: ch2Selected,
+      selectedRole: isTerminal ? ch2Selected : null,
+      interactive: isTerminal,
     });
 
     $("ch2-round-text").textContent = ch2Round + " / 10";
@@ -239,11 +272,12 @@
       sumEl.textContent = "第 10 轮终态揭晓：右侧集中组重复消息升至 " + rightDup + " 条，B 票由左侧的 64 票降至 56 票（流失 21 人、补入 13 人），群体多数由 B 退回 A。点击画布中带细白外环的节点可查看漏收详情。";
       if (ch2Selected === null) {
         ch2Selected = ch2Cmp.lostRoles[0];
-        ch2Left.setState(bSnap, { animatePulse: false, highlightSet: showLostRing, selectedRole: ch2Selected });
-        ch2Right.setState(cSnap, { animatePulse: false, highlightSet: showLostRing, selectedRole: ch2Selected });
+        ch2Left.setState(bSnap, { animatePulse: false, highlightSet: showLostRing, selectedRole: ch2Selected, interactive: true });
+        ch2Right.setState(cSnap, { animatePulse: false, highlightSet: showLostRing, selectedRole: ch2Selected, interactive: true });
         renderCh2Inspector(ch2Selected);
       }
     }
+    syncCh2Buttons();
   }
 
   function stopCh2Play() {
@@ -251,7 +285,7 @@
       clearInterval(ch2Timer);
       ch2Timer = null;
     }
-    $("ch2-play").textContent = "同步回放 10 轮";
+    syncCh2Buttons();
   }
 
   $("ch2-play").addEventListener("click", function () {
@@ -259,11 +293,12 @@
       stopCh2Play();
       return;
     }
-    ch2Round = 0;
-    ch2Selected = null;
-    renderCh2Inspector(null);
-    renderCh2(false);
-    $("ch2-play").textContent = "暂停";
+    if (ch2Round >= 10) {
+      ch2Round = 0;
+      ch2Selected = null;
+      renderCh2Inspector(null);
+      renderCh2(false);
+    }
     ch2Timer = setInterval(function () {
       if (ch2Round >= 10) {
         stopCh2Play();
@@ -273,6 +308,7 @@
       renderCh2(true);
       if (ch2Round >= 10) stopCh2Play();
     }, 600);
+    syncCh2Buttons();
   });
 
   $("ch2-jump").addEventListener("click", function () {
@@ -284,6 +320,7 @@
   var ch2LostCursor = -1;
   $("ch2-pick-lost").addEventListener("click", function () {
     stopCh2Play();
+    ch2Round = 10;
     ch2LostCursor = (ch2LostCursor + 1) % ch2Cmp.lostRoles.length;
     selectCh2Role(ch2Cmp.lostRoles[ch2LostCursor]);
   });
